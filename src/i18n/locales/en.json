@@ -1,0 +1,509 @@
+{
+  "meta": {
+    "nativeName": "English"
+  },
+  "app": {
+    "name": "PQC Check",
+    "tagline": "Post-quantum readiness, checked on your device"
+  },
+  "nav": {
+    "check": "Check",
+    "watchlist": "Watchlist",
+    "algorithms": "Algorithms",
+    "learn": "Learn",
+    "contact": "Contact",
+    "getApp": "Get the app",
+    "home": "Home",
+    "menu": "Menu",
+    "yourData": "Your data",
+    "skip": "Skip to content"
+  },
+  "learnMenu": {
+    "overview": "All topics",
+    "howItWorks": "How it works",
+    "howItWorksDesc": "What happens when you press Check, and why nothing leaves your device.",
+    "whyPqc": "Why PQC",
+    "whyPqcDesc": "The quantum threat in plain language, and what hybrid key exchange means.",
+    "migration": "The migration is underway",
+    "migrationDesc": "What governments and standards bodies are asking organisations to do.",
+    "nextSteps": "What to do next",
+    "nextStepsDesc": "A practical checklist for administrators.",
+    "scope": "What a check covers",
+    "scopeDesc": "Supported versus used, and why a CDN edge is not the origin."
+  },
+  "footer": {
+    "howItWorks": "How it works",
+    "about": "About",
+    "privacy": "Privacy",
+    "contact": "Contact",
+    "language": "Language",
+    "initiative": "An initiative by {publisher}",
+    "openSource": "Open source · Apache-2.0",
+    "source": "Source code",
+    "versions": "Engine {engine} · Registry v{registry}"
+  },
+  "check": {
+    "title": "Check your website or SSH server for post-quantum cryptography.",
+    "subtitle": "Understand the result, keep a private list on this device and check again after a change.",
+    "inputLabel": "Website or server",
+    "inputPlaceholder": "example.com or ssh://server.example.com",
+    "inputHint": "Paste a link, type a name, or drop a link here.",
+    "submit": "Check",
+    "options": "{protocol} · port {port}",
+    "optionsTitle": "Protocol and port",
+    "protocolAuto": "Detect from input",
+    "protocolTls": "Website (TLS)",
+    "protocolSsh": "SSH server",
+    "port": "Port",
+    "portDefault": "Default",
+    "apply": "Apply",
+    "privacyStored": "Your saved assets and results stay in this browser.",
+    "privacyLive": "Live checks connect directly from your device to the service you select.",
+    "stripped": "We kept only {target}. Paths and parameters are never stored or sent.",
+    "stepsTitle": "How it works",
+    "step1Title": "Add",
+    "step1Body": "Enter a website or SSH server.",
+    "step2Title": "Check",
+    "step2Body": "Your device asks the server which key exchanges it accepts.",
+    "step3Title": "Remember",
+    "step3Body": "Keep it on this device and recheck after updates."
+  },
+  "input": {
+    "error": {
+      "empty": "Enter a website or server name.",
+      "credentials": "Remove the user name or password. No login is needed for a check.",
+      "scheme": "Use a website name, an https:// link or an ssh:// address.",
+      "port": "Use a port between 1 and 65535.",
+      "host": "This doesn't look like a valid server name or IP address.",
+      "too_long": "This input is too long."
+    }
+  },
+  "capability": {
+    "website": {
+      "title": "Live checks run in the PQC Check app",
+      "body": "A normal web page cannot open the connections a check needs. The installable app can, and it runs entirely on your device.",
+      "action": "Get the app"
+    },
+    "no-direct-sockets": {
+      "title": "Live checks are not available here",
+      "body": "This copy of the app is running as an ordinary page, so the browser blocks direct connections. Install PQC Check as an app in Chrome to run checks.",
+      "action": "How to install"
+    },
+    "no-engine": {
+      "title": "The checking engine did not load",
+      "body": "Reload the app. If this keeps happening, reinstall it.",
+      "action": "Reload"
+    }
+  },
+  "progress": {
+    "title": "Checking {target}",
+    "connecting": "Connecting…",
+    "trying": "Asking about {group}",
+    "readingSsh": "Reading the server's key-exchange list",
+    "cancel": "Cancel",
+    "result": {
+      "completed": "accepted, exchange completed",
+      "retry": "accepted",
+      "rejected": "not accepted",
+      "not_tls13": "TLS 1.3 not offered",
+      "malformed": "no clear answer",
+      "error": "connection failed"
+    }
+  },
+  "verdict": {
+    "pqc_used": {
+      "label": "PQC used",
+      "title": "PQC used in this checked connection",
+      "summary": "Your device completed a post-quantum hybrid key exchange with {target}.",
+      "next": "Nothing to change for key exchange. Recheck after server or CDN updates."
+    },
+    "pqc_supported": {
+      "label": "PQC supported",
+      "title": "PQC supported — use in a real connection not verified",
+      "summary": "{target} accepts or advertises a post-quantum hybrid key exchange.",
+      "next": "Make sure the clients that matter to you offer it too (current browsers and OpenSSH 10 do)."
+    },
+    "classical": {
+      "label": "Classical only",
+      "title": "Classical key exchange observed — consider a PQC upgrade",
+      "summary": "{target} answered clearly, but only with classical key exchange.",
+      "next": "Enable a hybrid group such as X25519MLKEM768 (TLS) or mlkem768x25519-sha256 (SSH). See What to do next."
+    },
+    "experimental": {
+      "label": "Experimental",
+      "title": "Experimental PQC detected — review the algorithm",
+      "summary": "{target} only accepts a draft, pre-standard post-quantum algorithm.",
+      "next": "Replace the draft algorithm with its standardised ML-KEM successor."
+    },
+    "unknown": {
+      "label": "Could not check",
+      "title": "Could not determine PQC status",
+      "summary": "We could not get a reliable answer from {target}.",
+      "next": "Check the name and port, make sure the service is reachable from this device, then try again."
+    }
+  },
+  "reason": {
+    "timeout": "The server did not answer within 10 seconds.",
+    "unreachable": "The server could not be reached from this device.",
+    "refused": "The connection was refused. Is the port correct?",
+    "dns": "The name could not be resolved.",
+    "malformed": "The server's reply was incomplete or not valid.",
+    "not_ssh": "The service on this port does not speak SSH.",
+    "incomplete_evidence": "Some answers were missing, so no conclusion is safe.",
+    "no_known_kex": "The server listed no key exchange we recognise.",
+    "unrecognised_algorithm": "The server lists an algorithm that is not in our registry yet. We don't guess.",
+    "no_data": "No data was collected.",
+    "tls13_unavailable": "The server does not offer TLS 1.3, which post-quantum key exchange requires.",
+    "pq_exchange_completed": "A hybrid key exchange completed and the server's Finished message verified.",
+    "pq_group_accepted": "The server accepted a hybrid group but the exchange was not completed.",
+    "pq_kex_advertised": "The server lists a hybrid key exchange in its first message.",
+    "classical_only": "Every post-quantum option was refused; a classical exchange worked.",
+    "draft_only": "Only a draft algorithm was accepted."
+  },
+  "measurement": {
+    "completed": "Completed connection",
+    "capability": "Server accepted the offer",
+    "advertised": "Advertised by the server",
+    "imported": "Imported evidence",
+    "none": "No measurement"
+  },
+  "result": {
+    "asset": "Service",
+    "checkedAt": "Checked",
+    "measurement": "Measurement",
+    "whatNext": "What to do next",
+    "technicalDetails": "Technical details",
+    "keyExchange": "Key exchange",
+    "authentication": "Authentication (separate from key exchange)",
+    "authenticationNote": "A post-quantum key exchange does not make the certificate or host key post-quantum, and a classical certificate does not cancel a hybrid key exchange.",
+    "signature": "Server signature",
+    "certificates": "Certificates sent",
+    "cipher": "Cipher suite",
+    "cipherNote": "The cipher (for example AES-256) does not tell you whether key exchange is post-quantum.",
+    "endpoint": "Connected to",
+    "versions": "Engine {engine}, registry v{registry}",
+    "group": "Group",
+    "outcome": "Answer",
+    "banner": "Server identification",
+    "advertisedKex": "Key exchanges offered by the server",
+    "negotiated": "What a current OpenSSH client would use",
+    "hostKeys": "Host key algorithms",
+    "excerpt": "Raw evidence (hex)",
+    "remember": "Remember on this device",
+    "remembered": "Saved on this device",
+    "storageNote": "Clearing browser data removes this list.",
+    "checkAgain": "Check again",
+    "checkAnother": "Check another",
+    "retry": "Try again",
+    "viewHistory": "View history",
+    "cdnNote": "A public website check may reach a CDN edge, not your origin server."
+  },
+  "watchlist": {
+    "title": "Watchlist",
+    "subtitle": "Services you chose to remember on this device.",
+    "empty": "Nothing saved yet. Check a service, then choose Remember on this device.",
+    "emptyAction": "Check a service",
+    "recheckAll": "Recheck all",
+    "recheck": "Recheck",
+    "export": "Export",
+    "exportJson": "Full data (JSON)",
+    "exportCsv": "Summary (CSV)",
+    "import": "Import",
+    "colAsset": "Service",
+    "colProtocol": "Protocol",
+    "colResult": "Last result",
+    "colChecked": "Last check",
+    "colActions": "Actions",
+    "never": "Not checked yet",
+    "changed": "Changed",
+    "open": "Open",
+    "edit": "Edit",
+    "remove": "Remove",
+    "removeTitle": "Remove {target}?",
+    "removeBody": "Its history on this device will be deleted too.",
+    "editTitle": "Edit {target}",
+    "labelField": "Label (optional)",
+    "staleTitle_one": "{count} result is more than a day old",
+    "staleTitle_other": "{count} results are more than a day old",
+    "staleBody": "Results are refreshed only when you ask. Nothing runs while the app is closed.",
+    "staleAction": "Refresh now",
+    "full": "The watchlist is full ({max} services). Remove one to add another.",
+    "importDone_one": "Imported {count} service.",
+    "importDone_other": "Imported {count} services.",
+    "importError": {
+      "not_json": "This file is not valid JSON.",
+      "wrong_schema": "This is not a PQC Check export file.",
+      "unsupported_version": "This export was made by a newer version of PQC Check.",
+      "invalid": "This file contains invalid entries and was not imported.",
+      "too_large": "This file is too large."
+    }
+  },
+  "asset": {
+    "history": "History",
+    "historyNote": "Up to {max} results are kept per service.",
+    "notFound": "This service is not on this device.",
+    "back": "Back to watchlist"
+  },
+  "registry": {
+    "title": "Algorithm registry",
+    "description": "The exact identifiers PQC Check recognises. Anything else is reported as unknown, never as a pass.",
+    "version": "Registry v{version} · updated {date}",
+    "search": "Search identifiers",
+    "tabTls": "TLS groups",
+    "tabSsh": "SSH key exchange",
+    "colId": "Identifier",
+    "colCode": "Code point",
+    "colType": "Type",
+    "colMaturity": "Maturity",
+    "colSays": "Result when seen",
+    "colSource": "Source",
+    "colProbe": "Probed",
+    "type": {
+      "hybrid": "Hybrid",
+      "pq": "Post-quantum",
+      "classical": "Classical",
+      "signal": "Protocol signal"
+    },
+    "maturity": {
+      "current": "Current",
+      "draft": "Draft",
+      "deprecated": "Deprecated"
+    },
+    "says": {
+      "pqc": "PQC",
+      "experimental": "Experimental",
+      "classical": "Classical",
+      "ignore": "Ignored"
+    },
+    "probe": {
+      "full": "Full handshake",
+      "retry": "Offer only",
+      "none": "Not probed"
+    },
+    "experimentalGroup": "Drafts and experiments",
+    "openFull": "Open full page",
+    "noMatch": "No identifier matches."
+  },
+  "data": {
+    "title": "Your data",
+    "subtitle": "Everything PQC Check keeps is stored in this browser only.",
+    "statusTitle": "Storage on this device",
+    "persistent": "Saved in this browser profile. It survives restarts but not clearing browser data.",
+    "session": "Session only: this browser blocked storage, so the list disappears when you close the app.",
+    "counts": "{assets} services · {observations} results",
+    "size": "About {size} used",
+    "exportTitle": "Export and import",
+    "exportBody": "Exports are created on this device and saved where you choose. Nothing is uploaded.",
+    "clearTitle": "Clear watchlist",
+    "clearBody": "Removes every saved service and result. Your language choice is kept.",
+    "clearAction": "Clear watchlist",
+    "clearConfirm": "Remove all saved services and results?",
+    "cleared": "Watchlist cleared.",
+    "cleanTitle": "Clean all data from this browser",
+    "cleanBody": "Removes everything PQC Check stored in this browser, including settings and language, and returns the app to its first-run state.",
+    "cleanAction": "Clean all data",
+    "cleanConfirmTitle": "Clean all PQC Check data from this browser?",
+    "cleanWill": "This will permanently delete:",
+    "cleanItem1": "all saved services and their history",
+    "cleanItem2": "settings, including your language choice",
+    "cleanItem3": "any cached app files and background workers",
+    "cleanExportHint": "Export first if you want to keep a copy. This cannot be undone.",
+    "cleanOutside": "Browser history and your system's DNS cache are outside the app's control.",
+    "cleanDone": "All PQC Check data was removed from this browser."
+  },
+  "contact": {
+    "title": "Contact us",
+    "lead": "Need help navigating AI and post-quantum security in your organisation? Talk to {publisher}.",
+    "body": "We help teams plan their migration: inventory, priorities, vendor questions and a realistic roadmap.",
+    "placeholder": "Contact form coming soon",
+    "placeholderBody": "The form will appear here once it is configured.",
+    "openForm": "Open the contact form",
+    "embedNotice": "This form is provided by HubSpot. Loading it sends a request to HubSpot's servers.",
+    "loadForm": "Load contact form (provided by HubSpot)",
+    "privacyNote": "Contacting us is the only time information reaches {publisher}, and only what you type. Your watchlist and results are never attached.",
+    "ctaTitle": "Planning a migration?",
+    "ctaBody": "We can help your organisation prioritise and plan.",
+    "ctaAction": "Contact us",
+    "fallbackPublisher": "the publisher"
+  },
+  "common": {
+    "close": "Close",
+    "cancel": "Cancel",
+    "save": "Save",
+    "remove": "Remove",
+    "learnMore": "Learn more",
+    "source": "Source",
+    "checkedOn": "checked on {date}",
+    "example": "Example",
+    "tls": "TLS",
+    "ssh": "SSH",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "learn": {
+    "title": "Learn",
+    "subtitle": "Short, plain-language explanations for administrators."
+  },
+  "how": {
+    "title": "How it works",
+    "step1": "Add a website or SSH service.",
+    "step2": "Run a local check from your device.",
+    "step3": "Read what was observed and what to change.",
+    "step4": "Remember the service on this device and recheck after updates.",
+    "detailTitle": "What a check does",
+    "detailTls": "For a website, your device opens a few short TLS 1.3 connections. Each one offers a single key-exchange method, such as X25519MLKEM768. If the server completes the exchange, we verify its Finished message, which proves the server really used that method. No web page is requested and no data is sent.",
+    "detailSsh": "For an SSH server, your device reads the server's identification and its list of key-exchange methods, then disconnects. It never logs in and never runs a command.",
+    "privateTitle": "Private by design",
+    "privateLead": "The check runs entirely in your browser. There is no PQC Check server in the path.",
+    "diagramDevice": "Your device",
+    "diagramService": "The service you check",
+    "diagramDns": "Your usual DNS",
+    "diagramPublisher": "PQC Check publisher",
+    "diagramNotInPath": "not in the path",
+    "private1": "Your assets, results and history are stored only in this browser.",
+    "private2": "Nothing is sent to us: no account, no analytics, no telemetry, no crash reports.",
+    "private3": "The only network traffic is your device connecting to the service you chose, plus your normal DNS lookup.",
+    "private4": "The website host only sees ordinary requests for the app's files, like any website.",
+    "private5": "Clearing browser data, or Clean all data, removes everything.",
+    "verify": "Don't take our word for it: the code is open source, and your browser's network panel shows every connection.",
+    "verifyCode": "Read the source code",
+    "verifyPrivacy": "Read the privacy notice"
+  },
+  "why": {
+    "title": "Why post-quantum cryptography",
+    "p1": "A future quantum computer could break widely used public-key cryptography. PQC algorithms are designed to resist that threat. Hybrid key exchange combines classical and post-quantum methods. This check assesses the evidence available for one service; it is not a security certification.",
+    "hndlTitle": "Harvest now, decrypt later",
+    "hndl": "Traffic recorded today can be stored and decrypted later, once a capable quantum computer exists. That is why key exchange, which protects the confidentiality of a connection, is the first thing to upgrade.",
+    "kexTitle": "Key exchange and signatures are different",
+    "kex": "Key exchange agrees the secret that encrypts a connection. Signatures (certificates, SSH host keys) prove who you are talking to. Today's migration starts with key exchange; post-quantum signatures follow later.",
+    "hybridTitle": "What hybrid means",
+    "hybrid": "A hybrid key exchange such as X25519MLKEM768 runs a classical method (X25519) and a post-quantum one (ML-KEM-768) together. The connection stays secure as long as either of them holds."
+  },
+  "migration": {
+    "title": "The migration is underway",
+    "lead": "Standards are published and public bodies are setting timelines. Each item links to its official source.",
+    "disclaimer": "Summaries are simplified. Always read the source for the exact requirements that apply to you.",
+    "groupStandards": "Standards",
+    "groupUs": "United States",
+    "groupEurope": "Europe",
+    "secondary": "Reported by secondary sources; the original could not be checked.",
+    "items": {
+      "nistFips": {
+        "title": "First post-quantum standards published",
+        "body": "NIST finalised ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures and SLH-DSA (FIPS 205) as a hash-based backup signature. These are the algorithms organisations are expected to move to."
+      },
+      "nistHqc": {
+        "title": "HQC chosen as a backup to ML-KEM",
+        "body": "NIST selected HQC, based on different mathematics, as a second key-establishment algorithm in case ML-KEM is ever weakened. It is not meant to replace ML-KEM."
+      },
+      "nistIr8547": {
+        "title": "Transition timeline for RSA and elliptic curves",
+        "body": "NIST will deprecate quantum-vulnerable public-key algorithms (RSA, ECDSA, EdDSA, DH, ECDH) after 2030 and disallow them after 2035. Systems protecting long-lived secrets should move first."
+      },
+      "usEo": {
+        "title": "US executive order on advanced cryptographic attacks",
+        "body": "US federal high-value and high-impact systems must use post-quantum key establishment by the end of 2030 and post-quantum signatures by the end of 2031."
+      },
+      "omb": {
+        "title": "OMB memo on executing the migration",
+        "body": "US federal agencies must reduce quantum risk as far as feasible by the end of 2030, in phases from discovery (2026–27) to full migration (2035). Systems that cannot support PQC should be prioritised for replacement."
+      },
+      "cisa": {
+        "title": "Quantum-readiness factsheet",
+        "body": "Start now: build a quantum-readiness roadmap, inventory where cryptography is used, assess the supply chain and ask vendors about their PQC plans."
+      },
+      "nsa": {
+        "title": "NSA advises immediate transition to PQC",
+        "body": "NSA told owners, operators and vendors of US national security systems to accelerate their move to post-quantum cryptography now, ahead of CNSA 2.0 requirements for new acquisitions from 2027."
+      },
+      "eu": {
+        "title": "EU coordinated roadmap for the transition",
+        "body": "Every Member State should have a first national PQC roadmap by the end of 2026. High-risk use cases should be migrated by the end of 2030, and medium-risk ones by the end of 2035."
+      },
+      "ncsc": {
+        "title": "UK migration timelines",
+        "body": "By 2028, set goals, finish discovery and have an initial plan. By 2031, complete the highest-priority migrations. By 2035, complete the migration of all systems, services and products."
+      },
+      "anssi": {
+        "title": "ANSSI opinion on migrating to PQC",
+        "body": "France's cybersecurity agency recommends hybrid (post-quantum plus classical) protection, especially for products that must protect data beyond 2030."
+      },
+      "de": {
+        "title": "German national PQC guideline",
+        "body": "Germany's federal guideline, implementing the EU roadmap, says high-risk applications should be quantum-safe by the end of 2030 and most others by 2035."
+      }
+    }
+  },
+  "next": {
+    "title": "What to do next",
+    "lead": "A practical order of work for administrators.",
+    "i1t": "Make a list",
+    "i1": "Note the public websites, APIs and SSH servers you run, including those behind a CDN or load balancer.",
+    "i2t": "Check each one",
+    "i2": "Use PQC Check to see which already accept hybrid key exchange.",
+    "i3t": "Update the software",
+    "i3": "Recent OpenSSL (3.5 or later) and OpenSSH (10 or later) enable hybrid key exchange by default. Many CDNs offer it with a setting.",
+    "i4t": "Prefer standard hybrids",
+    "i4": "Use X25519MLKEM768 for TLS and mlkem768x25519-sha256 for SSH. Remove draft Kyber groups.",
+    "i5t": "Plan authentication next",
+    "i5": "Post-quantum certificates and host keys are a separate, later step. Ask your certificate authority and vendors about their plans.",
+    "i6t": "Recheck after changes",
+    "i6": "Keep services in your watchlist and recheck after upgrades or configuration changes."
+  },
+  "scope": {
+    "title": "What a check covers",
+    "p1": "Supported means an endpoint accepts or advertises a PQ algorithm. Used means a completed connection selected it. A public website check may cover a CDN edge; it does not establish the protection of the origin server, other clients or every backend.",
+    "p2": "For SSH, PQC Check reads the list the server advertises. It does not complete the key exchange, so SSH results are reported as supported, not used.",
+    "p3": "Results describe what this device observed at that moment, over its own network path."
+  },
+  "about": {
+    "title": "About",
+    "p1": "Built by {publisher} to make post-quantum cryptography easier to inspect and understand. Our design keeps asset lists and analysis on the user's device and makes the evidence visible.",
+    "p2": "PQC Check is open source under the Apache 2.0 licence. The checking engine is written in Rust with RustCrypto libraries and runs as WebAssembly in your browser."
+  },
+  "privacy": {
+    "title": "Privacy",
+    "lead": "PQC Check is designed so that we never receive your asset names, target addresses, evidence or history.",
+    "localTitle": "What stays on your device",
+    "local": "Saved services, results, history and settings are stored in this browser profile. They are not encrypted by the app and can be lost when browser data is cleared.",
+    "networkTitle": "What the network sees",
+    "network": "A live check connects directly from your device to the service you select, using your device's normal name resolution. That service and your DNS resolver see the connection, as with any visit.",
+    "hostTitle": "What the website host sees",
+    "host": "Loading the app's files is an ordinary web request. The files contain no information about what you check.",
+    "noneTitle": "What we don't do",
+    "none": "No account, no analytics, no tracking, no crash reports, no third-party scripts, no remote scanner and no cloud backup.",
+    "contactTitle": "When you contact us",
+    "contact": "If you use the contact form, we receive only what you type in it. The form is hosted by HubSpot.",
+    "controlTitle": "Your control",
+    "control": "Export, remove or clear your data at any time from Your data.",
+    "controlAction": "Go to Your data"
+  },
+  "site": {
+    "heroTitle": "Is your server ready for post-quantum cryptography?",
+    "heroBody": "PQC Check tests a website or SSH server from your own device, explains the result in plain language and remembers it privately.",
+    "secondary": "How it works",
+    "exampleCaption": "Example result, not a live check",
+    "v1t": "Local",
+    "v1": "Checks run on your device. Nothing is sent to us.",
+    "v2t": "Explained",
+    "v2": "One clear conclusion, one next step, and the evidence for experts.",
+    "v3t": "Remembered",
+    "v3": "Keep a private watchlist and recheck after changes."
+  },
+  "install": {
+    "title": "Get the PQC Check app",
+    "lead": "Live checks need direct network connections, which ordinary web pages are not allowed to open. PQC Check runs as an installable Isolated Web App in Chrome, so it can connect while keeping everything on your device.",
+    "supportedTitle": "Your browser can run PQC Check",
+    "chromeos": "On ChromeOS, your administrator can install PQC Check for managed devices from the signed app bundle.",
+    "desktop": "On Chrome for desktop, PQC Check installs from its signed app bundle. Availability depends on your Chrome version and on policies set by your organisation.",
+    "steps": "Installation steps",
+    "step1": "Download the signed app bundle from the project's releases page.",
+    "step2": "Install it in Chrome, or ask your administrator to deploy it.",
+    "step3": "Open PQC Check from your apps and enter a service.",
+    "releases": "Go to releases",
+    "status": "Installation without developer settings is still being validated per platform. We only list platforms that work.",
+    "otherTitle": "Not available in this browser yet",
+    "other": "Firefox, Safari and mobile browsers do not support the connections a check needs. You can still read how it works, browse the algorithm registry and plan your migration here.",
+    "otherAction": "Read how it works"
+  }
+}

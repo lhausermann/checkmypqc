@@ -1,0 +1,21 @@
+# Controlled targets for live verification (PRD §8): hybrid vs classical TLS and SSH.
+# nginx:alpine and alpine:3.22 ship OpenSSL 3.5+ / OpenSSH 10, which implement ML-KEM hybrids.
+services:
+  tls-hybrid:
+    image: nginx:alpine
+    ports: ["8443:443"]
+    volumes:
+      - ./certs:/certs:ro
+      - ./nginx-hybrid.conf:/etc/nginx/conf.d/default.conf:ro
+  tls-classical:
+    image: nginx:alpine
+    ports: ["9443:443"]
+    volumes:
+      - ./certs:/certs:ro
+      - ./nginx-classical.conf:/etc/nginx/conf.d/default.conf:ro
+  ssh-hybrid:
+    build: { context: ., dockerfile: ssh.Dockerfile, args: { KEX: "mlkem768x25519-sha256,sntrup761x25519-sha512,curve25519-sha256" } }
+    ports: ["2222:22"]
+  ssh-classical:
+    build: { context: ., dockerfile: ssh.Dockerfile, args: { KEX: "curve25519-sha256,ecdh-sha2-nistp256" } }
+    ports: ["2223:22"]

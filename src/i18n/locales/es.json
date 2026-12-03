@@ -1,0 +1,511 @@
+{
+  "meta": {
+    "nativeName": "Español"
+  },
+  "app": {
+    "name": "PQC Check",
+    "tagline": "Preparación poscuántica, comprobada en su dispositivo"
+  },
+  "nav": {
+    "check": "Comprobar",
+    "watchlist": "Lista de seguimiento",
+    "algorithms": "Algoritmos",
+    "learn": "Aprender",
+    "contact": "Contacto",
+    "getApp": "Obtener la aplicación",
+    "home": "Inicio",
+    "menu": "Menú",
+    "yourData": "Sus datos",
+    "skip": "Ir al contenido"
+  },
+  "learnMenu": {
+    "overview": "Todos los temas",
+    "howItWorks": "Cómo funciona",
+    "howItWorksDesc": "Qué ocurre al pulsar Comprobar y por qué nada sale de su dispositivo.",
+    "whyPqc": "Por qué la PQC",
+    "whyPqcDesc": "La amenaza cuántica explicada con sencillez y qué significa el intercambio de claves híbrido.",
+    "migration": "La migración está en marcha",
+    "migrationDesc": "Qué piden los gobiernos y los organismos de normalización a las organizaciones.",
+    "nextSteps": "Qué hacer a continuación",
+    "nextStepsDesc": "Una lista de tareas práctica para administradores.",
+    "scope": "Qué abarca una comprobación",
+    "scopeDesc": "Compatible frente a utilizado, y por qué un nodo perimetral de CDN no es el servidor de origen."
+  },
+  "footer": {
+    "howItWorks": "Cómo funciona",
+    "about": "Acerca de",
+    "privacy": "Privacidad",
+    "contact": "Contacto",
+    "language": "Idioma",
+    "initiative": "Una iniciativa de {publisher}",
+    "openSource": "Código abierto · Apache-2.0",
+    "source": "Código fuente",
+    "versions": "Motor {engine} · Registro v{registry}"
+  },
+  "check": {
+    "title": "Compruebe si su sitio web o servidor SSH usa criptografía poscuántica.",
+    "subtitle": "Entienda el resultado, guarde una lista privada en este dispositivo y vuelva a comprobar tras un cambio.",
+    "inputLabel": "Sitio web o servidor",
+    "inputPlaceholder": "example.com o ssh://server.example.com",
+    "inputHint": "Pegue un enlace, escriba un nombre o suelte un enlace aquí.",
+    "submit": "Comprobar",
+    "options": "{protocol} · puerto {port}",
+    "optionsTitle": "Protocolo y puerto",
+    "protocolAuto": "Detectar a partir de la entrada",
+    "protocolTls": "Sitio web (TLS)",
+    "protocolSsh": "Servidor SSH",
+    "port": "Puerto",
+    "portDefault": "Predeterminado",
+    "apply": "Aplicar",
+    "privacyStored": "Sus activos y resultados guardados permanecen en este navegador.",
+    "privacyLive": "Las comprobaciones en vivo se conectan directamente desde su dispositivo al servicio que usted elija.",
+    "stripped": "Solo hemos conservado {target}. Las rutas y los parámetros nunca se almacenan ni se envían.",
+    "stepsTitle": "Cómo funciona",
+    "step1Title": "Añadir",
+    "step1Body": "Introduzca un sitio web o un servidor SSH.",
+    "step2Title": "Comprobar",
+    "step2Body": "Su dispositivo pregunta al servidor qué intercambios de claves acepta.",
+    "step3Title": "Recordar",
+    "step3Body": "Guárdelo en este dispositivo y vuelva a comprobar tras las actualizaciones."
+  },
+  "input": {
+    "error": {
+      "empty": "Introduzca el nombre de un sitio web o de un servidor.",
+      "credentials": "Quite el nombre de usuario o la contraseña. Una comprobación no requiere iniciar sesión.",
+      "scheme": "Use el nombre de un sitio web, un enlace https:// o una dirección ssh://.",
+      "port": "Use un puerto entre 1 y 65535.",
+      "host": "Esto no parece un nombre de servidor ni una dirección IP válidos.",
+      "too_long": "La entrada es demasiado larga."
+    }
+  },
+  "capability": {
+    "website": {
+      "title": "Las comprobaciones en vivo se realizan en la aplicación PQC Check",
+      "body": "Una página web normal no puede abrir las conexiones que necesita una comprobación. La aplicación instalable sí puede, y se ejecuta íntegramente en su dispositivo.",
+      "action": "Obtener la aplicación"
+    },
+    "no-direct-sockets": {
+      "title": "Las comprobaciones en vivo no están disponibles aquí",
+      "body": "Esta copia de la aplicación se ejecuta como una página normal, por lo que el navegador bloquea las conexiones directas. Instale PQC Check como aplicación en Chrome para realizar comprobaciones.",
+      "action": "Cómo instalarla"
+    },
+    "no-engine": {
+      "title": "El motor de comprobación no se ha cargado",
+      "body": "Vuelva a cargar la aplicación. Si el problema persiste, reinstálela.",
+      "action": "Volver a cargar"
+    }
+  },
+  "progress": {
+    "title": "Comprobando {target}",
+    "connecting": "Conectando…",
+    "trying": "Consultando {group}",
+    "readingSsh": "Leyendo la lista de intercambios de claves del servidor",
+    "cancel": "Cancelar",
+    "result": {
+      "completed": "aceptado, intercambio completado",
+      "retry": "aceptado",
+      "rejected": "no aceptado",
+      "not_tls13": "TLS 1.3 no ofrecido",
+      "malformed": "sin respuesta clara",
+      "error": "error de conexión"
+    }
+  },
+  "verdict": {
+    "pqc_used": {
+      "label": "PQC utilizada",
+      "title": "PQC utilizada en esta conexión comprobada",
+      "summary": "Su dispositivo completó un intercambio de claves híbrido poscuántico con {target}.",
+      "next": "No hay nada que cambiar en el intercambio de claves. Vuelva a comprobar tras actualizaciones del servidor o de la CDN."
+    },
+    "pqc_supported": {
+      "label": "PQC compatible",
+      "title": "PQC compatible: su uso en una conexión real no se ha verificado",
+      "summary": "{target} acepta o anuncia un intercambio de claves híbrido poscuántico.",
+      "next": "Asegúrese de que los clientes que le importan también lo ofrecen (los navegadores actuales y OpenSSH 10 lo hacen)."
+    },
+    "classical": {
+      "label": "Solo clásico",
+      "title": "Se observó un intercambio de claves clásico: considere migrar a PQC",
+      "summary": "{target} respondió con claridad, pero solo con intercambio de claves clásico.",
+      "next": "Habilite un grupo híbrido como X25519MLKEM768 (TLS) o mlkem768x25519-sha256 (SSH). Consulte Qué hacer a continuación."
+    },
+    "experimental": {
+      "label": "Experimental",
+      "title": "PQC experimental detectada: revise el algoritmo",
+      "summary": "{target} solo acepta un algoritmo poscuántico en borrador, anterior al estándar.",
+      "next": "Sustituya el algoritmo en borrador por su sucesor estandarizado, ML-KEM."
+    },
+    "unknown": {
+      "label": "No se pudo comprobar",
+      "title": "No se pudo determinar el estado de la PQC",
+      "summary": "No obtuvimos una respuesta fiable de {target}.",
+      "next": "Revise el nombre y el puerto, asegúrese de que el servicio es accesible desde este dispositivo y vuelva a intentarlo."
+    }
+  },
+  "reason": {
+    "timeout": "El servidor no respondió en 10 segundos.",
+    "unreachable": "No se pudo acceder al servidor desde este dispositivo.",
+    "refused": "Se rechazó la conexión. ¿Es correcto el puerto?",
+    "dns": "No se pudo resolver el nombre.",
+    "malformed": "La respuesta del servidor estaba incompleta o no era válida.",
+    "not_ssh": "El servicio de este puerto no habla SSH.",
+    "incomplete_evidence": "Faltaron algunas respuestas, por lo que no es posible sacar una conclusión segura.",
+    "no_known_kex": "El servidor no indicó ningún intercambio de claves que reconozcamos.",
+    "unrecognised_algorithm": "El servidor indica un algoritmo que aún no está en nuestro registro. No hacemos suposiciones.",
+    "no_data": "No se recopiló ningún dato.",
+    "tls13_unavailable": "El servidor no ofrece TLS 1.3, que es necesario para el intercambio de claves poscuántico.",
+    "pq_exchange_completed": "Se completó un intercambio de claves híbrido y se verificó el mensaje Finished del servidor.",
+    "pq_group_accepted": "El servidor aceptó un grupo híbrido, pero el intercambio no se completó.",
+    "pq_kex_advertised": "El servidor indica un intercambio de claves híbrido en su primer mensaje.",
+    "classical_only": "Se rechazaron todas las opciones poscuánticas; un intercambio clásico funcionó.",
+    "draft_only": "Solo se aceptó un algoritmo en borrador."
+  },
+  "measurement": {
+    "completed": "Conexión completada",
+    "capability": "El servidor aceptó la oferta",
+    "advertised": "Anunciado por el servidor",
+    "imported": "Evidencia importada",
+    "none": "Sin medición"
+  },
+  "result": {
+    "asset": "Servicio",
+    "checkedAt": "Comprobado",
+    "measurement": "Medición",
+    "whatNext": "Qué hacer a continuación",
+    "technicalDetails": "Detalles técnicos",
+    "keyExchange": "Intercambio de claves",
+    "authentication": "Autenticación (independiente del intercambio de claves)",
+    "authenticationNote": "Un intercambio de claves poscuántico no convierte en poscuánticos el certificado ni la clave de host, y un certificado clásico no anula un intercambio de claves híbrido.",
+    "signature": "Firma del servidor",
+    "certificates": "Certificados enviados",
+    "cipher": "Conjunto de cifrado",
+    "cipherNote": "El cifrado (por ejemplo, AES-256) no indica si el intercambio de claves es poscuántico.",
+    "endpoint": "Conectado a",
+    "versions": "Motor {engine}, registro v{registry}",
+    "group": "Grupo",
+    "outcome": "Respuesta",
+    "banner": "Identificación del servidor",
+    "advertisedKex": "Intercambios de claves ofrecidos por el servidor",
+    "negotiated": "Lo que usaría un cliente OpenSSH actual",
+    "hostKeys": "Algoritmos de clave de host",
+    "excerpt": "Evidencia sin procesar (hex)",
+    "remember": "Guardar en este dispositivo",
+    "remembered": "Guardado en este dispositivo",
+    "storageNote": "Borrar los datos del navegador elimina esta lista.",
+    "checkAgain": "Volver a comprobar",
+    "checkAnother": "Comprobar otro",
+    "retry": "Reintentar",
+    "viewHistory": "Ver historial",
+    "cdnNote": "La comprobación de un sitio web público puede llegar a un nodo perimetral de una CDN, no a su servidor de origen."
+  },
+  "watchlist": {
+    "title": "Lista de seguimiento",
+    "subtitle": "Servicios que ha decidido guardar en este dispositivo.",
+    "empty": "Todavía no hay nada guardado. Compruebe un servicio y elija Guardar en este dispositivo.",
+    "emptyAction": "Comprobar un servicio",
+    "recheckAll": "Volver a comprobar todo",
+    "recheck": "Volver a comprobar",
+    "export": "Exportar",
+    "exportJson": "Datos completos (JSON)",
+    "exportCsv": "Resumen (CSV)",
+    "import": "Importar",
+    "colAsset": "Servicio",
+    "colProtocol": "Protocolo",
+    "colResult": "Último resultado",
+    "colChecked": "Última comprobación",
+    "colActions": "Acciones",
+    "never": "Aún sin comprobar",
+    "changed": "Ha cambiado",
+    "open": "Abrir",
+    "edit": "Editar",
+    "remove": "Eliminar",
+    "removeTitle": "¿Eliminar {target}?",
+    "removeBody": "También se eliminará su historial en este dispositivo.",
+    "editTitle": "Editar {target}",
+    "labelField": "Etiqueta (opcional)",
+    "staleTitle_one": "{count} resultado tiene más de un día",
+    "staleTitle_many": "{count} resultados tienen más de un día",
+    "staleTitle_other": "{count} resultados tienen más de un día",
+    "staleBody": "Los resultados solo se actualizan cuando usted lo solicita. No se ejecuta nada mientras la aplicación está cerrada.",
+    "staleAction": "Actualizar ahora",
+    "full": "La lista de seguimiento está llena ({max} servicios). Elimine uno para añadir otro.",
+    "importDone_one": "Se importó {count} servicio.",
+    "importDone_many": "Se importaron {count} servicios.",
+    "importDone_other": "Se importaron {count} servicios.",
+    "importError": {
+      "not_json": "Este archivo no es un JSON válido.",
+      "wrong_schema": "Este no es un archivo de exportación de PQC Check.",
+      "unsupported_version": "Esta exportación se creó con una versión más reciente de PQC Check.",
+      "invalid": "Este archivo contiene entradas no válidas y no se ha importado.",
+      "too_large": "Este archivo es demasiado grande."
+    }
+  },
+  "asset": {
+    "history": "Historial",
+    "historyNote": "Se conservan hasta {max} resultados por servicio.",
+    "notFound": "Este servicio no está en este dispositivo.",
+    "back": "Volver a la lista de seguimiento"
+  },
+  "registry": {
+    "title": "Registro de algoritmos",
+    "description": "Los identificadores exactos que reconoce PQC Check. Cualquier otro se indica como desconocido, nunca como aprobado.",
+    "version": "Registro v{version} · actualizado el {date}",
+    "search": "Buscar identificadores",
+    "tabTls": "Grupos TLS",
+    "tabSsh": "Intercambio de claves SSH",
+    "colId": "Identificador",
+    "colCode": "Código",
+    "colType": "Tipo",
+    "colMaturity": "Madurez",
+    "colSays": "Resultado si se detecta",
+    "colSource": "Fuente",
+    "colProbe": "Sondeado",
+    "type": {
+      "hybrid": "Híbrido",
+      "pq": "Poscuántico",
+      "classical": "Clásico",
+      "signal": "Señal de protocolo"
+    },
+    "maturity": {
+      "current": "Vigente",
+      "draft": "Borrador",
+      "deprecated": "Obsoleto"
+    },
+    "says": {
+      "pqc": "PQC",
+      "experimental": "Experimental",
+      "classical": "Clásico",
+      "ignore": "Ignorado"
+    },
+    "probe": {
+      "full": "Negociación completa",
+      "retry": "Solo oferta",
+      "none": "No sondeado"
+    },
+    "experimentalGroup": "Borradores y experimentos",
+    "openFull": "Abrir página completa",
+    "noMatch": "Ningún identificador coincide."
+  },
+  "data": {
+    "title": "Sus datos",
+    "subtitle": "Todo lo que guarda PQC Check se almacena únicamente en este navegador.",
+    "statusTitle": "Almacenamiento en este dispositivo",
+    "persistent": "Guardado en este perfil del navegador. Se conserva tras reiniciar, pero no tras borrar los datos del navegador.",
+    "session": "Solo durante la sesión: este navegador bloqueó el almacenamiento, por lo que la lista desaparece al cerrar la aplicación.",
+    "counts": "{assets} servicios · {observations} resultados",
+    "size": "Aproximadamente {size} en uso",
+    "exportTitle": "Exportar e importar",
+    "exportBody": "Las exportaciones se crean en este dispositivo y se guardan donde usted elija. No se sube nada.",
+    "clearTitle": "Vaciar la lista de seguimiento",
+    "clearBody": "Elimina todos los servicios y resultados guardados. Se conserva su elección de idioma.",
+    "clearAction": "Vaciar la lista",
+    "clearConfirm": "¿Eliminar todos los servicios y resultados guardados?",
+    "cleared": "Lista de seguimiento vaciada.",
+    "cleanTitle": "Borrar todos los datos de este navegador",
+    "cleanBody": "Elimina todo lo que PQC Check ha almacenado en este navegador, incluidos la configuración y el idioma, y devuelve la aplicación a su estado inicial.",
+    "cleanAction": "Borrar todos los datos",
+    "cleanConfirmTitle": "¿Borrar todos los datos de PQC Check de este navegador?",
+    "cleanWill": "Se eliminará de forma permanente:",
+    "cleanItem1": "todos los servicios guardados y su historial",
+    "cleanItem2": "la configuración, incluida su elección de idioma",
+    "cleanItem3": "los archivos de la aplicación en caché y los procesos en segundo plano",
+    "cleanExportHint": "Exporte primero si quiere conservar una copia. Esta acción no se puede deshacer.",
+    "cleanOutside": "El historial del navegador y la caché DNS de su sistema quedan fuera del control de la aplicación.",
+    "cleanDone": "Se han eliminado todos los datos de PQC Check de este navegador."
+  },
+  "contact": {
+    "title": "Contacto",
+    "lead": "¿Necesita ayuda con la IA y la seguridad poscuántica en su organización? Hable con {publisher}.",
+    "body": "Ayudamos a los equipos a planificar su migración: inventario, prioridades, preguntas a proveedores y una hoja de ruta realista.",
+    "placeholder": "Formulario de contacto disponible próximamente",
+    "placeholderBody": "El formulario aparecerá aquí cuando esté configurado.",
+    "openForm": "Abrir el formulario de contacto",
+    "embedNotice": "Este formulario lo proporciona HubSpot. Al cargarlo se envía una solicitud a los servidores de HubSpot.",
+    "loadForm": "Cargar el formulario de contacto (proporcionado por HubSpot)",
+    "privacyNote": "Contactarnos es el único caso en que llega información a {publisher}, y solo lo que usted escriba. Su lista de seguimiento y sus resultados nunca se adjuntan.",
+    "ctaTitle": "¿Planifica una migración?",
+    "ctaBody": "Podemos ayudar a su organización a priorizar y planificar.",
+    "ctaAction": "Contactar",
+    "fallbackPublisher": "el editor"
+  },
+  "common": {
+    "close": "Cerrar",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "remove": "Eliminar",
+    "learnMore": "Más información",
+    "source": "Fuente",
+    "checkedOn": "comprobado el {date}",
+    "example": "Ejemplo",
+    "tls": "TLS",
+    "ssh": "SSH",
+    "yes": "Sí",
+    "no": "No"
+  },
+  "learn": {
+    "title": "Aprender",
+    "subtitle": "Explicaciones breves y sencillas para administradores."
+  },
+  "how": {
+    "title": "Cómo funciona",
+    "step1": "Añada un sitio web o un servicio SSH.",
+    "step2": "Ejecute una comprobación local desde su dispositivo.",
+    "step3": "Lea lo que se observó y qué conviene cambiar.",
+    "step4": "Guarde el servicio en este dispositivo y vuelva a comprobarlo tras las actualizaciones.",
+    "detailTitle": "Qué hace una comprobación",
+    "detailTls": "Para un sitio web, su dispositivo abre unas pocas conexiones TLS 1.3 breves. Cada una ofrece un único método de intercambio de claves, como X25519MLKEM768. Si el servidor completa el intercambio, verificamos su mensaje Finished, lo que demuestra que el servidor realmente usó ese método. No se solicita ninguna página web ni se envía ningún dato.",
+    "detailSsh": "Para un servidor SSH, su dispositivo lee la identificación del servidor y su lista de métodos de intercambio de claves, y después se desconecta. Nunca inicia sesión ni ejecuta comandos.",
+    "privateTitle": "Privado desde el diseño",
+    "privateLead": "La comprobación se ejecuta íntegramente en su navegador. No hay ningún servidor de PQC Check de por medio.",
+    "diagramDevice": "Su dispositivo",
+    "diagramService": "El servicio que comprueba",
+    "diagramDns": "Su DNS habitual",
+    "diagramPublisher": "Editor de PQC Check",
+    "diagramNotInPath": "no interviene",
+    "private1": "Sus activos, resultados e historial se almacenan únicamente en este navegador.",
+    "private2": "No se nos envía nada: ni cuenta, ni analítica, ni telemetría, ni informes de errores.",
+    "private3": "El único tráfico de red es la conexión de su dispositivo con el servicio que eligió, más su consulta DNS habitual.",
+    "private4": "El alojamiento del sitio web solo ve solicitudes normales de los archivos de la aplicación, como en cualquier sitio web.",
+    "private5": "Borrar los datos del navegador, o usar Borrar todos los datos, lo elimina todo.",
+    "verify": "No se fíe solo de nuestra palabra: el código es abierto y el panel de red de su navegador muestra todas las conexiones.",
+    "verifyCode": "Leer el código fuente",
+    "verifyPrivacy": "Leer el aviso de privacidad"
+  },
+  "why": {
+    "title": "Por qué la criptografía poscuántica",
+    "p1": "Un futuro ordenador cuántico podría romper la criptografía de clave pública de uso generalizado. Los algoritmos PQC están diseñados para resistir esa amenaza. El intercambio de claves híbrido combina métodos clásicos y poscuánticos. Esta comprobación evalúa la evidencia disponible para un servicio; no es una certificación de seguridad.",
+    "hndlTitle": "Recolectar ahora, descifrar después",
+    "hndl": "El tráfico registrado hoy puede almacenarse y descifrarse más adelante, cuando exista un ordenador cuántico capaz. Por eso el intercambio de claves, que protege la confidencialidad de una conexión, es lo primero que hay que actualizar.",
+    "kexTitle": "El intercambio de claves y las firmas son cosas distintas",
+    "kex": "El intercambio de claves acuerda el secreto que cifra una conexión. Las firmas (certificados, claves de host SSH) demuestran con quién se está comunicando. La migración actual empieza por el intercambio de claves; las firmas poscuánticas vendrán después.",
+    "hybridTitle": "Qué significa híbrido",
+    "hybrid": "Un intercambio de claves híbrido como X25519MLKEM768 ejecuta a la vez un método clásico (X25519) y uno poscuántico (ML-KEM-768). La conexión sigue siendo segura mientras cualquiera de los dos resista."
+  },
+  "migration": {
+    "title": "La migración está en marcha",
+    "lead": "Los estándares ya están publicados y los organismos públicos están fijando plazos. Cada elemento enlaza a su fuente oficial.",
+    "disclaimer": "Los resúmenes están simplificados. Consulte siempre la fuente para conocer los requisitos exactos que le aplican.",
+    "groupStandards": "Estándares",
+    "groupUs": "Estados Unidos",
+    "groupEurope": "Europa",
+    "secondary": "Información de fuentes secundarias; no se pudo consultar el original.",
+    "items": {
+      "nistFips": {
+        "title": "Publicados los primeros estándares poscuánticos",
+        "body": "NIST finalizó ML-KEM (FIPS 203) para el establecimiento de claves, ML-DSA (FIPS 204) para firmas y SLH-DSA (FIPS 205) como firma de respaldo basada en hash. Son los algoritmos a los que se espera que migren las organizaciones."
+      },
+      "nistHqc": {
+        "title": "HQC elegido como respaldo de ML-KEM",
+        "body": "NIST seleccionó HQC, basado en otra base matemática, como segundo algoritmo de establecimiento de claves por si ML-KEM llegara a debilitarse. No pretende sustituir a ML-KEM."
+      },
+      "nistIr8547": {
+        "title": "Calendario de transición para RSA y curvas elípticas",
+        "body": "NIST declarará obsoletos los algoritmos de clave pública vulnerables a la computación cuántica (RSA, ECDSA, EdDSA, DH, ECDH) después de 2030 y los prohibirá después de 2035. Los sistemas que protegen secretos de larga duración deberían migrar primero."
+      },
+      "usEo": {
+        "title": "Orden ejecutiva de EE. UU. sobre ataques criptográficos avanzados",
+        "body": "Los sistemas federales de EE. UU. de alto valor y alto impacto deben usar establecimiento de claves poscuántico antes de que termine 2030 y firmas poscuánticas antes de que termine 2031."
+      },
+      "omb": {
+        "title": "Memorando de la OMB sobre la ejecución de la migración",
+        "body": "Las agencias federales de EE. UU. deben reducir el riesgo cuántico en la medida de lo posible antes de que termine 2030, por fases que van desde el descubrimiento (2026–27) hasta la migración completa (2035). Los sistemas que no admitan PQC deberían priorizarse para su sustitución."
+      },
+      "cisa": {
+        "title": "Ficha informativa sobre preparación cuántica",
+        "body": "Empiece ya: elabore una hoja de ruta de preparación cuántica, inventaríe dónde se usa la criptografía, evalúe la cadena de suministro y pregunte a los proveedores por sus planes de PQC."
+      },
+      "nsa": {
+        "title": "La NSA recomienda la transición inmediata a la PQC",
+        "body": "La NSA pidió a los propietarios, operadores y proveedores de sistemas de seguridad nacional de EE. UU. que aceleren ya su migración a la criptografía poscuántica, antes de los requisitos de CNSA 2.0 para nuevas adquisiciones a partir de 2027."
+      },
+      "eu": {
+        "title": "Hoja de ruta coordinada de la UE para la transición",
+        "body": "Cada Estado miembro debería contar con una primera hoja de ruta nacional de PQC antes de que termine 2026. Los casos de uso de alto riesgo deberían migrarse antes de que termine 2030, y los de riesgo medio antes de que termine 2035."
+      },
+      "ncsc": {
+        "title": "Plazos de migración del Reino Unido",
+        "body": "Para 2028, fijar objetivos, terminar el descubrimiento y tener un plan inicial. Para 2031, completar las migraciones de mayor prioridad. Para 2035, completar la migración de todos los sistemas, servicios y productos."
+      },
+      "anssi": {
+        "title": "Dictamen de la ANSSI sobre la migración a la PQC",
+        "body": "La agencia de ciberseguridad de Francia recomienda una protección híbrida (poscuántica más clásica), especialmente para productos que deban proteger datos más allá de 2030."
+      },
+      "de": {
+        "title": "Directriz nacional alemana sobre PQC",
+        "body": "La directriz federal de Alemania, que aplica la hoja de ruta de la UE, establece que las aplicaciones de alto riesgo deberían ser resistentes a la computación cuántica antes de que termine 2030, y la mayoría de las demás antes de 2035."
+      }
+    }
+  },
+  "next": {
+    "title": "Qué hacer a continuación",
+    "lead": "Un orden de trabajo práctico para administradores.",
+    "i1t": "Haga una lista",
+    "i1": "Anote los sitios web públicos, las API y los servidores SSH que gestiona, incluidos los que están detrás de una CDN o de un balanceador de carga.",
+    "i2t": "Compruebe cada uno",
+    "i2": "Use PQC Check para ver cuáles aceptan ya el intercambio de claves híbrido.",
+    "i3t": "Actualice el software",
+    "i3": "Las versiones recientes de OpenSSL (3.5 o posterior) y OpenSSH (10 o posterior) habilitan por defecto el intercambio de claves híbrido. Muchas CDN lo ofrecen mediante una opción de configuración.",
+    "i4t": "Prefiera los híbridos estándar",
+    "i4": "Use X25519MLKEM768 para TLS y mlkem768x25519-sha256 para SSH. Elimine los grupos Kyber en borrador.",
+    "i5t": "Planifique después la autenticación",
+    "i5": "Los certificados y las claves de host poscuánticos son un paso independiente y posterior. Pregunte a su autoridad de certificación y a sus proveedores por sus planes.",
+    "i6t": "Vuelva a comprobar tras los cambios",
+    "i6": "Mantenga los servicios en su lista de seguimiento y vuelva a comprobarlos tras actualizaciones o cambios de configuración."
+  },
+  "scope": {
+    "title": "Qué abarca una comprobación",
+    "p1": "Compatible significa que un punto de conexión acepta o anuncia un algoritmo PQ. Utilizado significa que una conexión completada lo seleccionó. La comprobación de un sitio web público puede abarcar un nodo perimetral de una CDN; no acredita la protección del servidor de origen, de otros clientes ni de todos los sistemas de backend.",
+    "p2": "Para SSH, PQC Check lee la lista que anuncia el servidor. No completa el intercambio de claves, por lo que los resultados SSH se indican como compatibles, no como utilizados.",
+    "p3": "Los resultados describen lo que este dispositivo observó en ese momento, a través de su propia ruta de red."
+  },
+  "about": {
+    "title": "Acerca de",
+    "p1": "Creado por {publisher} para que la criptografía poscuántica sea más fácil de inspeccionar y comprender. Nuestro diseño mantiene las listas de activos y el análisis en el dispositivo del usuario y hace visible la evidencia.",
+    "p2": "PQC Check es de código abierto bajo la licencia Apache 2.0. El motor de comprobación está escrito en Rust con las bibliotecas RustCrypto y se ejecuta como WebAssembly en su navegador."
+  },
+  "privacy": {
+    "title": "Privacidad",
+    "lead": "PQC Check está diseñado para que nunca recibamos los nombres de sus activos, las direcciones de destino, la evidencia ni el historial.",
+    "localTitle": "Qué permanece en su dispositivo",
+    "local": "Los servicios guardados, los resultados, el historial y la configuración se almacenan en este perfil del navegador. La aplicación no los cifra y pueden perderse al borrar los datos del navegador.",
+    "networkTitle": "Qué ve la red",
+    "network": "Una comprobación en vivo se conecta directamente desde su dispositivo al servicio que usted elija, usando la resolución de nombres habitual de su dispositivo. Ese servicio y su resolvedor DNS ven la conexión, como en cualquier visita.",
+    "hostTitle": "Qué ve el alojamiento del sitio web",
+    "host": "Cargar los archivos de la aplicación es una solicitud web normal. Los archivos no contienen información sobre lo que usted comprueba.",
+    "noneTitle": "Qué no hacemos",
+    "none": "Sin cuenta, sin analítica, sin seguimiento, sin informes de errores, sin scripts de terceros, sin escáner remoto y sin copia de seguridad en la nube.",
+    "contactTitle": "Cuando nos contacta",
+    "contact": "Si usa el formulario de contacto, solo recibimos lo que usted escriba en él. El formulario está alojado por HubSpot.",
+    "controlTitle": "Usted tiene el control",
+    "control": "Exporte, elimine o borre sus datos en cualquier momento desde Sus datos.",
+    "controlAction": "Ir a Sus datos"
+  },
+  "site": {
+    "heroTitle": "¿Está su servidor preparado para la criptografía poscuántica?",
+    "heroBody": "PQC Check prueba un sitio web o un servidor SSH desde su propio dispositivo, explica el resultado con claridad y lo guarda de forma privada.",
+    "secondary": "Cómo funciona",
+    "exampleCaption": "Resultado de ejemplo, no una comprobación en vivo",
+    "v1t": "Local",
+    "v1": "Las comprobaciones se ejecutan en su dispositivo. No se nos envía nada.",
+    "v2t": "Explicado",
+    "v2": "Una conclusión clara, un siguiente paso y la evidencia para los expertos.",
+    "v3t": "Recordado",
+    "v3": "Mantenga una lista de seguimiento privada y vuelva a comprobar tras los cambios."
+  },
+  "install": {
+    "title": "Obtenga la aplicación PQC Check",
+    "lead": "Las comprobaciones en vivo necesitan conexiones de red directas, que las páginas web normales no pueden abrir. PQC Check se ejecuta como una Isolated Web App instalable en Chrome, de modo que puede conectarse sin que nada salga de su dispositivo.",
+    "supportedTitle": "Su navegador puede ejecutar PQC Check",
+    "chromeos": "En ChromeOS, su administrador puede instalar PQC Check en los dispositivos gestionados a partir del paquete firmado de la aplicación.",
+    "desktop": "En Chrome para escritorio, PQC Check se instala a partir de su paquete firmado. La disponibilidad depende de su versión de Chrome y de las políticas definidas por su organización.",
+    "steps": "Pasos de instalación",
+    "step1": "Descargue el paquete firmado de la aplicación desde la página de versiones del proyecto.",
+    "step2": "Instálelo en Chrome o pida a su administrador que lo despliegue.",
+    "step3": "Abra PQC Check desde sus aplicaciones e introduzca un servicio.",
+    "releases": "Ir a las versiones",
+    "status": "La instalación sin ajustes de desarrollador aún se está validando en cada plataforma. Solo indicamos las plataformas que funcionan.",
+    "otherTitle": "Aún no disponible en este navegador",
+    "other": "Firefox, Safari y los navegadores móviles no admiten las conexiones que necesita una comprobación. Aun así, aquí puede leer cómo funciona, consultar el registro de algoritmos y planificar su migración.",
+    "otherAction": "Leer cómo funciona"
+  }
+}

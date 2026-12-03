@@ -1,0 +1,509 @@
+{
+  "meta": {
+    "nativeName": "Nederlands"
+  },
+  "app": {
+    "name": "PQC Check",
+    "tagline": "Post-quantumgereedheid, gecontroleerd op uw eigen apparaat"
+  },
+  "nav": {
+    "check": "Controleren",
+    "watchlist": "Volglijst",
+    "algorithms": "Algoritmen",
+    "learn": "Uitleg",
+    "contact": "Contact",
+    "getApp": "App downloaden",
+    "home": "Start",
+    "menu": "Menu",
+    "yourData": "Uw gegevens",
+    "skip": "Naar de inhoud"
+  },
+  "learnMenu": {
+    "overview": "Alle onderwerpen",
+    "howItWorks": "Hoe het werkt",
+    "howItWorksDesc": "Wat er gebeurt als u op Controleren drukt, en waarom er niets van uw apparaat vertrekt.",
+    "whyPqc": "Waarom PQC",
+    "whyPqcDesc": "De quantumdreiging in gewone taal, en wat hybride sleuteluitwisseling betekent.",
+    "migration": "De migratie is begonnen",
+    "migrationDesc": "Wat overheden en standaardisatie-instanties van organisaties vragen.",
+    "nextSteps": "Wat nu te doen",
+    "nextStepsDesc": "Een praktische checklist voor beheerders.",
+    "scope": "Wat een controle omvat",
+    "scopeDesc": "Ondersteund versus gebruikt, en waarom een CDN-edge niet de oorspronkelijke server is."
+  },
+  "footer": {
+    "howItWorks": "Hoe het werkt",
+    "about": "Over",
+    "privacy": "Privacy",
+    "contact": "Contact",
+    "language": "Taal",
+    "initiative": "Een initiatief van {publisher}",
+    "openSource": "Open source · Apache-2.0",
+    "source": "Broncode",
+    "versions": "Engine {engine} · Register v{registry}"
+  },
+  "check": {
+    "title": "Controleer uw website of SSH-server op post-quantumcryptografie.",
+    "subtitle": "Begrijp het resultaat, houd een privélijst bij op dit apparaat en controleer opnieuw na een wijziging.",
+    "inputLabel": "Website of server",
+    "inputPlaceholder": "example.com of ssh://server.example.com",
+    "inputHint": "Plak een link, typ een naam of sleep een link hierheen.",
+    "submit": "Controleren",
+    "options": "{protocol} · poort {port}",
+    "optionsTitle": "Protocol en poort",
+    "protocolAuto": "Afleiden uit invoer",
+    "protocolTls": "Website (TLS)",
+    "protocolSsh": "SSH-server",
+    "port": "Poort",
+    "portDefault": "Standaard",
+    "apply": "Toepassen",
+    "privacyStored": "Uw opgeslagen assets en resultaten blijven in deze browser.",
+    "privacyLive": "Live controles maken rechtstreeks verbinding vanaf uw apparaat met de service die u kiest.",
+    "stripped": "We hebben alleen {target} bewaard. Paden en parameters worden nooit opgeslagen of verzonden.",
+    "stepsTitle": "Hoe het werkt",
+    "step1Title": "Toevoegen",
+    "step1Body": "Voer een website of SSH-server in.",
+    "step2Title": "Controleren",
+    "step2Body": "Uw apparaat vraagt de server welke sleuteluitwisselingen hij accepteert.",
+    "step3Title": "Onthouden",
+    "step3Body": "Bewaar het op dit apparaat en controleer opnieuw na updates."
+  },
+  "input": {
+    "error": {
+      "empty": "Voer een website- of servernaam in.",
+      "credentials": "Verwijder de gebruikersnaam of het wachtwoord. Voor een controle is geen login nodig.",
+      "scheme": "Gebruik een websitenaam, een https://-link of een ssh://-adres.",
+      "port": "Gebruik een poort tussen 1 en 65535.",
+      "host": "Dit lijkt geen geldige servernaam of geldig IP-adres.",
+      "too_long": "Deze invoer is te lang."
+    }
+  },
+  "capability": {
+    "website": {
+      "title": "Live controles worden uitgevoerd in de PQC Check-app",
+      "body": "Een gewone webpagina kan de verbindingen die een controle nodig heeft niet openen. De installeerbare app kan dat wel, en die draait volledig op uw apparaat.",
+      "action": "App downloaden"
+    },
+    "no-direct-sockets": {
+      "title": "Live controles zijn hier niet beschikbaar",
+      "body": "Deze versie van de app draait als gewone pagina, dus de browser blokkeert directe verbindingen. Installeer PQC Check als app in Chrome om controles uit te voeren.",
+      "action": "Zo installeert u het"
+    },
+    "no-engine": {
+      "title": "De controle-engine is niet geladen",
+      "body": "Laad de app opnieuw. Blijft dit gebeuren, installeer de app dan opnieuw.",
+      "action": "Opnieuw laden"
+    }
+  },
+  "progress": {
+    "title": "{target} wordt gecontroleerd",
+    "connecting": "Verbinden…",
+    "trying": "Vraagt naar {group}",
+    "readingSsh": "Lijst met sleuteluitwisselingen van de server wordt gelezen",
+    "cancel": "Annuleren",
+    "result": {
+      "completed": "geaccepteerd, uitwisseling voltooid",
+      "retry": "geaccepteerd",
+      "rejected": "niet geaccepteerd",
+      "not_tls13": "TLS 1.3 niet aangeboden",
+      "malformed": "geen duidelijk antwoord",
+      "error": "verbinding mislukt"
+    }
+  },
+  "verdict": {
+    "pqc_used": {
+      "label": "PQC gebruikt",
+      "title": "PQC gebruikt in deze gecontroleerde verbinding",
+      "summary": "Uw apparaat heeft een hybride post-quantumsleuteluitwisseling met {target} voltooid.",
+      "next": "Voor de sleuteluitwisseling hoeft u niets te wijzigen. Controleer opnieuw na updates van de server of het CDN."
+    },
+    "pqc_supported": {
+      "label": "PQC ondersteund",
+      "title": "PQC ondersteund — gebruik in een echte verbinding niet geverifieerd",
+      "summary": "{target} accepteert of adverteert een hybride post-quantumsleuteluitwisseling.",
+      "next": "Zorg dat de clients die voor u belangrijk zijn het ook aanbieden (actuele browsers en OpenSSH 10 doen dat)."
+    },
+    "classical": {
+      "label": "Alleen klassiek",
+      "title": "Klassieke sleuteluitwisseling waargenomen — overweeg een PQC-upgrade",
+      "summary": "{target} antwoordde duidelijk, maar alleen met klassieke sleuteluitwisseling.",
+      "next": "Schakel een hybride groep in, zoals X25519MLKEM768 (TLS) of mlkem768x25519-sha256 (SSH). Zie Wat nu te doen."
+    },
+    "experimental": {
+      "label": "Experimenteel",
+      "title": "Experimentele PQC gedetecteerd — controleer het algoritme",
+      "summary": "{target} accepteert alleen een conceptversie van een post-quantumalgoritme dat nog niet gestandaardiseerd is.",
+      "next": "Vervang het conceptalgoritme door de gestandaardiseerde opvolger, ML-KEM."
+    },
+    "unknown": {
+      "label": "Controle niet mogelijk",
+      "title": "PQC-status kon niet worden vastgesteld",
+      "summary": "We kregen geen betrouwbaar antwoord van {target}.",
+      "next": "Controleer de naam en poort, zorg dat de service vanaf dit apparaat bereikbaar is en probeer het opnieuw."
+    }
+  },
+  "reason": {
+    "timeout": "De server antwoordde niet binnen 10 seconden.",
+    "unreachable": "De server was vanaf dit apparaat niet bereikbaar.",
+    "refused": "De verbinding werd geweigerd. Klopt de poort?",
+    "dns": "De naam kon niet worden opgezocht.",
+    "malformed": "Het antwoord van de server was onvolledig of ongeldig.",
+    "not_ssh": "De service op deze poort spreekt geen SSH.",
+    "incomplete_evidence": "Er ontbraken antwoorden, dus geen enkele conclusie is betrouwbaar.",
+    "no_known_kex": "De server noemde geen sleuteluitwisseling die we herkennen.",
+    "unrecognised_algorithm": "De server noemt een algoritme dat nog niet in ons register staat. We gaan niet gokken.",
+    "no_data": "Er zijn geen gegevens verzameld.",
+    "tls13_unavailable": "De server biedt geen TLS 1.3 aan, en dat is vereist voor post-quantumsleuteluitwisseling.",
+    "pq_exchange_completed": "Een hybride sleuteluitwisseling is voltooid en het Finished-bericht van de server is geverifieerd.",
+    "pq_group_accepted": "De server accepteerde een hybride groep, maar de uitwisseling werd niet voltooid.",
+    "pq_kex_advertised": "De server noemt een hybride sleuteluitwisseling in zijn eerste bericht.",
+    "classical_only": "Elke post-quantumoptie werd geweigerd; een klassieke uitwisseling werkte wel.",
+    "draft_only": "Alleen een conceptalgoritme werd geaccepteerd."
+  },
+  "measurement": {
+    "completed": "Voltooide verbinding",
+    "capability": "Server accepteerde het aanbod",
+    "advertised": "Geadverteerd door de server",
+    "imported": "Geïmporteerd bewijs",
+    "none": "Geen meting"
+  },
+  "result": {
+    "asset": "Service",
+    "checkedAt": "Gecontroleerd",
+    "measurement": "Meting",
+    "whatNext": "Wat nu te doen",
+    "technicalDetails": "Technische details",
+    "keyExchange": "Sleuteluitwisseling",
+    "authentication": "Authenticatie (los van sleuteluitwisseling)",
+    "authenticationNote": "Een post-quantumsleuteluitwisseling maakt het certificaat of de hostsleutel niet post-quantum, en een klassiek certificaat doet een hybride sleuteluitwisseling niet teniet.",
+    "signature": "Serverhandtekening",
+    "certificates": "Verzonden certificaten",
+    "cipher": "Cipher suite",
+    "cipherNote": "De cipher (bijvoorbeeld AES-256) zegt niets over of de sleuteluitwisseling post-quantum is.",
+    "endpoint": "Verbonden met",
+    "versions": "Engine {engine}, register v{registry}",
+    "group": "Groep",
+    "outcome": "Antwoord",
+    "banner": "Serveridentificatie",
+    "advertisedKex": "Door de server aangeboden sleuteluitwisselingen",
+    "negotiated": "Wat een actuele OpenSSH-client zou gebruiken",
+    "hostKeys": "Hostsleutelalgoritmen",
+    "excerpt": "Ruw bewijs (hex)",
+    "remember": "Onthouden op dit apparaat",
+    "remembered": "Opgeslagen op dit apparaat",
+    "storageNote": "Als u browsergegevens wist, verdwijnt deze lijst.",
+    "checkAgain": "Opnieuw controleren",
+    "checkAnother": "Andere controleren",
+    "retry": "Opnieuw proberen",
+    "viewHistory": "Geschiedenis bekijken",
+    "cdnNote": "Een controle van een publieke website kan bij een CDN-edge uitkomen, niet bij uw oorspronkelijke server."
+  },
+  "watchlist": {
+    "title": "Volglijst",
+    "subtitle": "Services die u op dit apparaat wilde onthouden.",
+    "empty": "Nog niets opgeslagen. Controleer een service en kies dan Onthouden op dit apparaat.",
+    "emptyAction": "Een service controleren",
+    "recheckAll": "Alles opnieuw controleren",
+    "recheck": "Opnieuw controleren",
+    "export": "Exporteren",
+    "exportJson": "Volledige gegevens (JSON)",
+    "exportCsv": "Samenvatting (CSV)",
+    "import": "Importeren",
+    "colAsset": "Service",
+    "colProtocol": "Protocol",
+    "colResult": "Laatste resultaat",
+    "colChecked": "Laatste controle",
+    "colActions": "Acties",
+    "never": "Nog niet gecontroleerd",
+    "changed": "Gewijzigd",
+    "open": "Openen",
+    "edit": "Bewerken",
+    "remove": "Verwijderen",
+    "removeTitle": "{target} verwijderen?",
+    "removeBody": "De geschiedenis ervan op dit apparaat wordt ook verwijderd.",
+    "editTitle": "{target} bewerken",
+    "labelField": "Label (optioneel)",
+    "staleTitle_one": "{count} resultaat is ouder dan een dag",
+    "staleTitle_other": "{count} resultaten zijn ouder dan een dag",
+    "staleBody": "Resultaten worden alleen vernieuwd als u daarom vraagt. Er draait niets zolang de app gesloten is.",
+    "staleAction": "Nu vernieuwen",
+    "full": "De volglijst is vol ({max} services). Verwijder er een om een nieuwe toe te voegen.",
+    "importDone_one": "{count} service geïmporteerd.",
+    "importDone_other": "{count} services geïmporteerd.",
+    "importError": {
+      "not_json": "Dit bestand is geen geldige JSON.",
+      "wrong_schema": "Dit is geen exportbestand van PQC Check.",
+      "unsupported_version": "Deze export is gemaakt met een nieuwere versie van PQC Check.",
+      "invalid": "Dit bestand bevat ongeldige items en is niet geïmporteerd.",
+      "too_large": "Dit bestand is te groot."
+    }
+  },
+  "asset": {
+    "history": "Geschiedenis",
+    "historyNote": "Per service worden maximaal {max} resultaten bewaard.",
+    "notFound": "Deze service staat niet op dit apparaat.",
+    "back": "Terug naar volglijst"
+  },
+  "registry": {
+    "title": "Algoritmeregister",
+    "description": "De exacte identifiers die PQC Check herkent. Al het andere wordt als onbekend gerapporteerd, nooit als geslaagd.",
+    "version": "Register v{version} · bijgewerkt {date}",
+    "search": "Identifiers zoeken",
+    "tabTls": "TLS-groepen",
+    "tabSsh": "SSH-sleuteluitwisseling",
+    "colId": "Identifier",
+    "colCode": "Codepunt",
+    "colType": "Type",
+    "colMaturity": "Status",
+    "colSays": "Resultaat bij detectie",
+    "colSource": "Bron",
+    "colProbe": "Getest",
+    "type": {
+      "hybrid": "Hybride",
+      "pq": "Post-quantum",
+      "classical": "Klassiek",
+      "signal": "Protocolsignaal"
+    },
+    "maturity": {
+      "current": "Actueel",
+      "draft": "Concept",
+      "deprecated": "Verouderd"
+    },
+    "says": {
+      "pqc": "PQC",
+      "experimental": "Experimenteel",
+      "classical": "Klassiek",
+      "ignore": "Genegeerd"
+    },
+    "probe": {
+      "full": "Volledige handshake",
+      "retry": "Alleen aanbod",
+      "none": "Niet getest"
+    },
+    "experimentalGroup": "Concepten en experimenten",
+    "openFull": "Volledige pagina openen",
+    "noMatch": "Geen identifier gevonden."
+  },
+  "data": {
+    "title": "Uw gegevens",
+    "subtitle": "Alles wat PQC Check bewaart, wordt alleen in deze browser opgeslagen.",
+    "statusTitle": "Opslag op dit apparaat",
+    "persistent": "Opgeslagen in dit browserprofiel. Blijft bewaard na een herstart, maar niet na het wissen van browsergegevens.",
+    "session": "Alleen deze sessie: deze browser blokkeert opslag, dus de lijst verdwijnt als u de app sluit.",
+    "counts": "{assets} services · {observations} resultaten",
+    "size": "Ongeveer {size} in gebruik",
+    "exportTitle": "Exporteren en importeren",
+    "exportBody": "Exports worden op dit apparaat gemaakt en opgeslagen waar u wilt. Er wordt niets geüpload.",
+    "clearTitle": "Volglijst wissen",
+    "clearBody": "Verwijdert alle opgeslagen services en resultaten. Uw taalkeuze blijft behouden.",
+    "clearAction": "Volglijst wissen",
+    "clearConfirm": "Alle opgeslagen services en resultaten verwijderen?",
+    "cleared": "Volglijst gewist.",
+    "cleanTitle": "Alle gegevens uit deze browser verwijderen",
+    "cleanBody": "Verwijdert alles wat PQC Check in deze browser heeft opgeslagen, inclusief instellingen en taal, en zet de app terug naar de begintoestand.",
+    "cleanAction": "Alle gegevens verwijderen",
+    "cleanConfirmTitle": "Alle PQC Check-gegevens uit deze browser verwijderen?",
+    "cleanWill": "Dit verwijdert definitief:",
+    "cleanItem1": "alle opgeslagen services en hun geschiedenis",
+    "cleanItem2": "instellingen, inclusief uw taalkeuze",
+    "cleanItem3": "eventuele gecachte app-bestanden en achtergrondprocessen",
+    "cleanExportHint": "Exporteer eerst als u een kopie wilt bewaren. Dit kan niet ongedaan worden gemaakt.",
+    "cleanOutside": "De browsergeschiedenis en de DNS-cache van uw systeem vallen buiten de controle van de app.",
+    "cleanDone": "Alle PQC Check-gegevens zijn uit deze browser verwijderd."
+  },
+  "contact": {
+    "title": "Neem contact op",
+    "lead": "Hulp nodig bij AI en post-quantumbeveiliging in uw organisatie? Neem contact op met {publisher}.",
+    "body": "We helpen teams hun migratie te plannen: inventarisatie, prioriteiten, vragen aan leveranciers en een realistische roadmap.",
+    "placeholder": "Contactformulier volgt binnenkort",
+    "placeholderBody": "Het formulier verschijnt hier zodra het is ingesteld.",
+    "openForm": "Contactformulier openen",
+    "embedNotice": "Dit formulier wordt geleverd door HubSpot. Bij het laden wordt een verzoek naar de servers van HubSpot gestuurd.",
+    "loadForm": "Contactformulier laden (geleverd door HubSpot)",
+    "privacyNote": "Alleen wanneer u contact opneemt, komt er informatie bij {publisher} terecht, en dan alleen wat u zelf typt. Uw volglijst en resultaten worden nooit meegestuurd.",
+    "ctaTitle": "Een migratie plannen?",
+    "ctaBody": "We kunnen uw organisatie helpen met prioriteren en plannen.",
+    "ctaAction": "Neem contact op",
+    "fallbackPublisher": "de uitgever"
+  },
+  "common": {
+    "close": "Sluiten",
+    "cancel": "Annuleren",
+    "save": "Opslaan",
+    "remove": "Verwijderen",
+    "learnMore": "Meer informatie",
+    "source": "Bron",
+    "checkedOn": "gecontroleerd op {date}",
+    "example": "Voorbeeld",
+    "tls": "TLS",
+    "ssh": "SSH",
+    "yes": "Ja",
+    "no": "Nee"
+  },
+  "learn": {
+    "title": "Uitleg",
+    "subtitle": "Korte uitleg in gewone taal voor beheerders."
+  },
+  "how": {
+    "title": "Hoe het werkt",
+    "step1": "Voeg een website of SSH-service toe.",
+    "step2": "Voer een lokale controle uit vanaf uw apparaat.",
+    "step3": "Lees wat er is waargenomen en wat u moet wijzigen.",
+    "step4": "Onthoud de service op dit apparaat en controleer opnieuw na updates.",
+    "detailTitle": "Wat een controle doet",
+    "detailTls": "Voor een website opent uw apparaat een paar korte TLS 1.3-verbindingen. Elke verbinding biedt één methode voor sleuteluitwisseling aan, zoals X25519MLKEM768. Als de server de uitwisseling voltooit, verifiëren we zijn Finished-bericht. Dat bewijst dat de server die methode echt heeft gebruikt. Er wordt geen webpagina opgevraagd en er worden geen gegevens verzonden.",
+    "detailSsh": "Voor een SSH-server leest uw apparaat de identificatie van de server en zijn lijst met methoden voor sleuteluitwisseling, en verbreekt dan de verbinding. Het logt nooit in en voert nooit een opdracht uit.",
+    "privateTitle": "Privacy als uitgangspunt",
+    "privateLead": "De controle draait volledig in uw browser. Er zit geen PQC Check-server tussen.",
+    "diagramDevice": "Uw apparaat",
+    "diagramService": "De service die u controleert",
+    "diagramDns": "Uw gebruikelijke DNS",
+    "diagramPublisher": "Uitgever van PQC Check",
+    "diagramNotInPath": "niet in het pad",
+    "private1": "Uw assets, resultaten en geschiedenis worden alleen in deze browser opgeslagen.",
+    "private2": "Er wordt niets naar ons gestuurd: geen account, geen analytics, geen telemetrie, geen crashrapporten.",
+    "private3": "Het enige netwerkverkeer is de verbinding van uw apparaat met de service die u kiest, plus uw normale DNS-opzoeking.",
+    "private4": "De websitehost ziet alleen gewone verzoeken voor de bestanden van de app, zoals bij elke website.",
+    "private5": "Browsergegevens wissen, of Alle gegevens verwijderen, verwijdert alles.",
+    "verify": "U hoeft ons niet op ons woord te geloven: de code is open source en het netwerkpaneel van uw browser toont elke verbinding.",
+    "verifyCode": "Broncode bekijken",
+    "verifyPrivacy": "Privacyverklaring lezen"
+  },
+  "why": {
+    "title": "Waarom post-quantumcryptografie",
+    "p1": "Een toekomstige quantumcomputer zou veelgebruikte public-keycryptografie kunnen breken. PQC-algoritmen zijn ontworpen om die dreiging te weerstaan. Hybride sleuteluitwisseling combineert klassieke en post-quantummethoden. Deze controle beoordeelt het beschikbare bewijs voor één service; het is geen beveiligingscertificering.",
+    "hndlTitle": "Harvest now, decrypt later",
+    "hndl": "Verkeer dat vandaag wordt opgenomen, kan worden bewaard en later worden ontsleuteld zodra er een voldoende krachtige quantumcomputer bestaat. Daarom is sleuteluitwisseling, die de vertrouwelijkheid van een verbinding beschermt, het eerste wat u moet upgraden.",
+    "kexTitle": "Sleuteluitwisseling en handtekeningen zijn verschillend",
+    "kex": "Sleuteluitwisseling spreekt het geheim af waarmee een verbinding wordt versleuteld. Handtekeningen (certificaten, SSH-hostsleutels) bewijzen met wie u communiceert. De huidige migratie begint bij sleuteluitwisseling; post-quantumhandtekeningen volgen later.",
+    "hybridTitle": "Wat hybride betekent",
+    "hybrid": "Een hybride sleuteluitwisseling zoals X25519MLKEM768 voert een klassieke methode (X25519) en een post-quantummethode (ML-KEM-768) samen uit. De verbinding blijft veilig zolang een van beide standhoudt."
+  },
+  "migration": {
+    "title": "De migratie is begonnen",
+    "lead": "De standaarden zijn gepubliceerd en overheidsinstanties stellen tijdlijnen vast. Elk item verwijst naar de officiële bron.",
+    "disclaimer": "De samenvattingen zijn vereenvoudigd. Lees altijd de bron voor de exacte eisen die voor u gelden.",
+    "groupStandards": "Standaarden",
+    "groupUs": "Verenigde Staten",
+    "groupEurope": "Europa",
+    "secondary": "Gemeld door secundaire bronnen; het origineel kon niet worden gecontroleerd.",
+    "items": {
+      "nistFips": {
+        "title": "Eerste post-quantumstandaarden gepubliceerd",
+        "body": "NIST heeft ML-KEM (FIPS 203) voor sleutelvaststelling, ML-DSA (FIPS 204) voor handtekeningen en SLH-DSA (FIPS 205) als hash-gebaseerde reservehandtekening vastgesteld. Naar deze algoritmen wordt van organisaties verwacht dat zij overstappen."
+      },
+      "nistHqc": {
+        "title": "HQC gekozen als reserve voor ML-KEM",
+        "body": "NIST heeft HQC, gebaseerd op andere wiskunde, gekozen als tweede algoritme voor sleutelvaststelling voor het geval ML-KEM ooit verzwakt wordt. Het is niet bedoeld om ML-KEM te vervangen."
+      },
+      "nistIr8547": {
+        "title": "Overgangstijdlijn voor RSA en elliptische krommen",
+        "body": "NIST zal quantumkwetsbare public-keyalgoritmen (RSA, ECDSA, EdDSA, DH, ECDH) na 2030 als verouderd aanmerken en na 2035 niet meer toestaan. Systemen die langlevende geheimen beschermen, zouden als eerste moeten overstappen."
+      },
+      "usEo": {
+        "title": "Amerikaans presidentieel besluit over geavanceerde cryptografische aanvallen",
+        "body": "Federale systemen in de VS met hoge waarde en grote impact moeten uiterlijk eind 2030 post-quantumsleutelvaststelling gebruiken en uiterlijk eind 2031 post-quantumhandtekeningen."
+      },
+      "omb": {
+        "title": "OMB-memo over de uitvoering van de migratie",
+        "body": "Amerikaanse federale instanties moeten het quantumrisico uiterlijk eind 2030 zo ver als haalbaar terugdringen, in fasen van inventarisatie (2026–27) tot volledige migratie (2035). Systemen die PQC niet kunnen ondersteunen, zouden met voorrang moeten worden vervangen."
+      },
+      "cisa": {
+        "title": "Factsheet over quantumgereedheid",
+        "body": "Begin nu: stel een roadmap voor quantumgereedheid op, breng in kaart waar cryptografie wordt gebruikt, beoordeel de toeleveringsketen en vraag leveranciers naar hun PQC-plannen."
+      },
+      "nsa": {
+        "title": "NSA adviseert onmiddellijke overstap op PQC",
+        "body": "De NSA heeft eigenaren, beheerders en leveranciers van Amerikaanse nationale veiligheidssystemen opgeroepen hun overstap op post-quantumcryptografie nu te versnellen, vooruitlopend op de CNSA 2.0-eisen voor nieuwe aanschaffen vanaf 2027."
+      },
+      "eu": {
+        "title": "Gecoördineerde EU-roadmap voor de overgang",
+        "body": "Elke lidstaat zou eind 2026 een eerste nationale PQC-roadmap moeten hebben. Toepassingen met een hoog risico zouden eind 2030 gemigreerd moeten zijn, en toepassingen met een gemiddeld risico eind 2035."
+      },
+      "ncsc": {
+        "title": "Britse migratietijdlijnen",
+        "body": "Stel uiterlijk in 2028 doelen vast, rond de inventarisatie af en zorg voor een eerste plan. Voltooi uiterlijk in 2031 de migraties met de hoogste prioriteit. Voltooi uiterlijk in 2035 de migratie van alle systemen, diensten en producten."
+      },
+      "anssi": {
+        "title": "ANSSI-advies over de migratie naar PQC",
+        "body": "Het Franse cyberbeveiligingsagentschap beveelt hybride bescherming aan (post-quantum plus klassiek), vooral voor producten die gegevens na 2030 moeten beschermen."
+      },
+      "de": {
+        "title": "Duitse nationale PQC-richtlijn",
+        "body": "De Duitse federale richtlijn, die de EU-roadmap uitvoert, stelt dat toepassingen met een hoog risico eind 2030 quantumveilig zouden moeten zijn en de meeste andere in 2035."
+      }
+    }
+  },
+  "next": {
+    "title": "Wat nu te doen",
+    "lead": "Een praktische werkvolgorde voor beheerders.",
+    "i1t": "Maak een lijst",
+    "i1": "Noteer de publieke websites, API's en SSH-servers die u beheert, ook die achter een CDN of load balancer.",
+    "i2t": "Controleer ze stuk voor stuk",
+    "i2": "Gebruik PQC Check om te zien welke al hybride sleuteluitwisseling accepteren.",
+    "i3t": "Werk de software bij",
+    "i3": "Recente versies van OpenSSL (3.5 of later) en OpenSSH (10 of later) schakelen hybride sleuteluitwisseling standaard in. Veel CDN's bieden het aan via een instelling.",
+    "i4t": "Kies voor standaard hybride methoden",
+    "i4": "Gebruik X25519MLKEM768 voor TLS en mlkem768x25519-sha256 voor SSH. Verwijder Kyber-conceptgroepen.",
+    "i5t": "Plan daarna de authenticatie",
+    "i5": "Post-quantumcertificaten en -hostsleutels zijn een aparte, latere stap. Vraag uw certificaatautoriteit en leveranciers naar hun plannen.",
+    "i6t": "Controleer opnieuw na wijzigingen",
+    "i6": "Houd services in uw volglijst en controleer ze opnieuw na upgrades of configuratiewijzigingen."
+  },
+  "scope": {
+    "title": "Wat een controle omvat",
+    "p1": "Ondersteund betekent dat een endpoint een PQ-algoritme accepteert of adverteert. Gebruikt betekent dat een voltooide verbinding het heeft geselecteerd. Een controle van een publieke website kan een CDN-edge betreffen; daarmee is de bescherming van de oorspronkelijke server, van andere clients of van elke backend niet vastgesteld.",
+    "p2": "Voor SSH leest PQC Check de lijst die de server adverteert. De sleuteluitwisseling wordt niet voltooid, dus SSH-resultaten worden gerapporteerd als ondersteund, niet als gebruikt.",
+    "p3": "Resultaten beschrijven wat dit apparaat op dat moment heeft waargenomen, via zijn eigen netwerkpad."
+  },
+  "about": {
+    "title": "Over",
+    "p1": "Gemaakt door {publisher} om post-quantumcryptografie makkelijker te inspecteren en te begrijpen. Ons ontwerp houdt assetlijsten en analyse op het apparaat van de gebruiker en maakt het bewijs zichtbaar.",
+    "p2": "PQC Check is open source onder de Apache 2.0-licentie. De controle-engine is geschreven in Rust met RustCrypto-bibliotheken en draait als WebAssembly in uw browser."
+  },
+  "privacy": {
+    "title": "Privacy",
+    "lead": "PQC Check is zo ontworpen dat wij nooit uw assetnamen, doeladressen, bewijs of geschiedenis ontvangen.",
+    "localTitle": "Wat op uw apparaat blijft",
+    "local": "Opgeslagen services, resultaten, geschiedenis en instellingen worden in dit browserprofiel bewaard. Ze worden niet door de app versleuteld en kunnen verloren gaan als browsergegevens worden gewist.",
+    "networkTitle": "Wat het netwerk ziet",
+    "network": "Een live controle maakt rechtstreeks verbinding vanaf uw apparaat met de service die u kiest, via de normale naamresolutie van uw apparaat. Die service en uw DNS-resolver zien de verbinding, zoals bij elk bezoek.",
+    "hostTitle": "Wat de websitehost ziet",
+    "host": "Het laden van de bestanden van de app is een gewoon webverzoek. De bestanden bevatten geen informatie over wat u controleert.",
+    "noneTitle": "Wat we niet doen",
+    "none": "Geen account, geen analytics, geen tracking, geen crashrapporten, geen scripts van derden, geen externe scanner en geen cloudback-up.",
+    "contactTitle": "Als u contact met ons opneemt",
+    "contact": "Als u het contactformulier gebruikt, ontvangen we alleen wat u erin typt. Het formulier wordt gehost door HubSpot.",
+    "controlTitle": "Uw controle",
+    "control": "U kunt uw gegevens op elk moment exporteren, verwijderen of wissen via Uw gegevens.",
+    "controlAction": "Naar Uw gegevens"
+  },
+  "site": {
+    "heroTitle": "Is uw server klaar voor post-quantumcryptografie?",
+    "heroBody": "PQC Check test een website of SSH-server vanaf uw eigen apparaat, legt het resultaat in gewone taal uit en onthoudt het privé.",
+    "secondary": "Hoe het werkt",
+    "exampleCaption": "Voorbeeldresultaat, geen live controle",
+    "v1t": "Lokaal",
+    "v1": "Controles draaien op uw apparaat. Er wordt niets naar ons gestuurd.",
+    "v2t": "Uitgelegd",
+    "v2": "Eén duidelijke conclusie, één volgende stap, en het bewijs voor experts.",
+    "v3t": "Onthouden",
+    "v3": "Houd een privévolglijst bij en controleer opnieuw na wijzigingen."
+  },
+  "install": {
+    "title": "Download de PQC Check-app",
+    "lead": "Live controles hebben directe netwerkverbindingen nodig, en gewone webpagina's mogen die niet openen. PQC Check draait als installeerbare Isolated Web App in Chrome, zodat de app verbinding kan maken terwijl alles op uw apparaat blijft.",
+    "supportedTitle": "Uw browser kan PQC Check uitvoeren",
+    "chromeos": "Op ChromeOS kan uw beheerder PQC Check voor beheerde apparaten installeren vanuit de ondertekende app-bundel.",
+    "desktop": "In Chrome voor desktop wordt PQC Check geïnstalleerd vanuit de ondertekende app-bundel. Beschikbaarheid hangt af van uw Chrome-versie en van het beleid van uw organisatie.",
+    "steps": "Installatiestappen",
+    "step1": "Download de ondertekende app-bundel van de releasepagina van het project.",
+    "step2": "Installeer de bundel in Chrome, of vraag uw beheerder om hem uit te rollen.",
+    "step3": "Open PQC Check vanuit uw apps en voer een service in.",
+    "releases": "Naar releases",
+    "status": "Installatie zonder ontwikkelaarsinstellingen wordt nog per platform gevalideerd. We vermelden alleen platforms die werken.",
+    "otherTitle": "Nog niet beschikbaar in deze browser",
+    "other": "Firefox, Safari en mobiele browsers ondersteunen de verbindingen die een controle nodig heeft niet. U kunt hier wel lezen hoe het werkt, het algoritmeregister bekijken en uw migratie plannen.",
+    "otherAction": "Lees hoe het werkt"
+  }
+}

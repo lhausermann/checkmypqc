@@ -1,0 +1,11 @@
+node_modules/
+dist/
+engine/target/
+src/engine-pkg/
+.keys/
+test-servers/certs/
+.DS_Store
+*.log
+.env
+.claude/settings.local.json
+*.tsbuildinfo

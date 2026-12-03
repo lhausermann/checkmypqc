@@ -1,0 +1,509 @@
+{
+  "meta": {
+    "nativeName": "Deutsch"
+  },
+  "app": {
+    "name": "PQC Check",
+    "tagline": "Post-Quanten-Bereitschaft, geprüft auf Ihrem Gerät"
+  },
+  "nav": {
+    "check": "Prüfen",
+    "watchlist": "Beobachtungsliste",
+    "algorithms": "Algorithmen",
+    "learn": "Wissen",
+    "contact": "Kontakt",
+    "getApp": "App herunterladen",
+    "home": "Startseite",
+    "menu": "Menü",
+    "yourData": "Ihre Daten",
+    "skip": "Zum Inhalt springen"
+  },
+  "learnMenu": {
+    "overview": "Alle Themen",
+    "howItWorks": "So funktioniert es",
+    "howItWorksDesc": "Was passiert, wenn Sie auf „Prüfen“ klicken, und warum nichts Ihr Gerät verlässt.",
+    "whyPqc": "Warum PQC",
+    "whyPqcDesc": "Die Bedrohung durch Quantencomputer verständlich erklärt, und was hybrider Schlüsselaustausch bedeutet.",
+    "migration": "Die Migration hat begonnen",
+    "migrationDesc": "Was Regierungen und Normungsgremien von Organisationen verlangen.",
+    "nextSteps": "Nächste Schritte",
+    "nextStepsDesc": "Eine praktische Checkliste für Administratoren.",
+    "scope": "Was eine Prüfung abdeckt",
+    "scopeDesc": "Unterstützt oder verwendet, und warum ein CDN-Edge nicht der Ursprungsserver ist."
+  },
+  "footer": {
+    "howItWorks": "So funktioniert es",
+    "about": "Über uns",
+    "privacy": "Datenschutz",
+    "contact": "Kontakt",
+    "language": "Sprache",
+    "initiative": "Eine Initiative von {publisher}",
+    "openSource": "Open Source · Apache-2.0",
+    "source": "Quellcode",
+    "versions": "Engine {engine} · Registry v{registry}"
+  },
+  "check": {
+    "title": "Prüfen Sie Ihre Website oder Ihren SSH-Server auf Post-Quanten-Kryptografie.",
+    "subtitle": "Verstehen Sie das Ergebnis, führen Sie eine private Liste auf diesem Gerät und prüfen Sie nach einer Änderung erneut.",
+    "inputLabel": "Website oder Server",
+    "inputPlaceholder": "example.com oder ssh://server.example.com",
+    "inputHint": "Fügen Sie einen Link ein, geben Sie einen Namen ein oder ziehen Sie einen Link hierher.",
+    "submit": "Prüfen",
+    "options": "{protocol} · Port {port}",
+    "optionsTitle": "Protokoll und Port",
+    "protocolAuto": "Aus Eingabe erkennen",
+    "protocolTls": "Website (TLS)",
+    "protocolSsh": "SSH-Server",
+    "port": "Port",
+    "portDefault": "Standard",
+    "apply": "Übernehmen",
+    "privacyStored": "Ihre gespeicherten Dienste und Ergebnisse bleiben in diesem Browser.",
+    "privacyLive": "Live-Prüfungen verbinden sich direkt von Ihrem Gerät mit dem gewählten Dienst.",
+    "stripped": "Wir haben nur {target} übernommen. Pfade und Parameter werden weder gespeichert noch gesendet.",
+    "stepsTitle": "So funktioniert es",
+    "step1Title": "Hinzufügen",
+    "step1Body": "Geben Sie eine Website oder einen SSH-Server ein.",
+    "step2Title": "Prüfen",
+    "step2Body": "Ihr Gerät fragt den Server, welche Schlüsselaustauschverfahren er akzeptiert.",
+    "step3Title": "Merken",
+    "step3Body": "Behalten Sie den Dienst auf diesem Gerät und prüfen Sie nach Updates erneut."
+  },
+  "input": {
+    "error": {
+      "empty": "Geben Sie eine Website oder einen Servernamen ein.",
+      "credentials": "Entfernen Sie Benutzername oder Passwort. Für eine Prüfung ist keine Anmeldung nötig.",
+      "scheme": "Verwenden Sie einen Websitenamen, einen https://-Link oder eine ssh://-Adresse.",
+      "port": "Verwenden Sie einen Port zwischen 1 und 65535.",
+      "host": "Dies scheint kein gültiger Servername und keine gültige IP-Adresse zu sein.",
+      "too_long": "Diese Eingabe ist zu lang."
+    }
+  },
+  "capability": {
+    "website": {
+      "title": "Live-Prüfungen laufen in der PQC Check App",
+      "body": "Eine normale Webseite kann die Verbindungen, die eine Prüfung braucht, nicht aufbauen. Die installierbare App kann das, und sie läuft vollständig auf Ihrem Gerät.",
+      "action": "App herunterladen"
+    },
+    "no-direct-sockets": {
+      "title": "Live-Prüfungen sind hier nicht verfügbar",
+      "body": "Diese Kopie der App läuft als gewöhnliche Webseite, daher blockiert der Browser direkte Verbindungen. Installieren Sie PQC Check in Chrome als App, um Prüfungen durchzuführen.",
+      "action": "Installationsanleitung"
+    },
+    "no-engine": {
+      "title": "Die Prüf-Engine wurde nicht geladen",
+      "body": "Laden Sie die App neu. Wenn das Problem weiterhin auftritt, installieren Sie sie erneut.",
+      "action": "Neu laden"
+    }
+  },
+  "progress": {
+    "title": "{target} wird geprüft",
+    "connecting": "Verbindung wird aufgebaut…",
+    "trying": "Anfrage zu {group}",
+    "readingSsh": "Liste der Schlüsselaustauschverfahren des Servers wird gelesen",
+    "cancel": "Abbrechen",
+    "result": {
+      "completed": "akzeptiert, Austausch abgeschlossen",
+      "retry": "akzeptiert",
+      "rejected": "nicht akzeptiert",
+      "not_tls13": "TLS 1.3 nicht angeboten",
+      "malformed": "keine eindeutige Antwort",
+      "error": "Verbindung fehlgeschlagen"
+    }
+  },
+  "verdict": {
+    "pqc_used": {
+      "label": "PQC verwendet",
+      "title": "PQC in dieser geprüften Verbindung verwendet",
+      "summary": "Ihr Gerät hat mit {target} einen hybriden Post-Quanten-Schlüsselaustausch abgeschlossen.",
+      "next": "Beim Schlüsselaustausch ist nichts zu ändern. Prüfen Sie nach Server- oder CDN-Updates erneut."
+    },
+    "pqc_supported": {
+      "label": "PQC unterstützt",
+      "title": "PQC unterstützt – Verwendung in einer echten Verbindung nicht verifiziert",
+      "summary": "{target} akzeptiert oder bewirbt einen hybriden Post-Quanten-Schlüsselaustausch.",
+      "next": "Stellen Sie sicher, dass auch die für Sie relevanten Clients ihn anbieten (aktuelle Browser und OpenSSH 10 tun das)."
+    },
+    "classical": {
+      "label": "Nur klassisch",
+      "title": "Klassischer Schlüsselaustausch festgestellt – Umstellung auf PQC erwägen",
+      "summary": "{target} hat eindeutig geantwortet, aber nur mit klassischem Schlüsselaustausch.",
+      "next": "Aktivieren Sie eine hybride Gruppe wie X25519MLKEM768 (TLS) oder mlkem768x25519-sha256 (SSH). Siehe „Nächste Schritte“."
+    },
+    "experimental": {
+      "label": "Experimentell",
+      "title": "Experimentelles PQC erkannt – Algorithmus überprüfen",
+      "summary": "{target} akzeptiert nur einen vorläufigen, noch nicht standardisierten Post-Quanten-Algorithmus.",
+      "next": "Ersetzen Sie den Entwurfsalgorithmus durch seinen standardisierten Nachfolger ML-KEM."
+    },
+    "unknown": {
+      "label": "Prüfung nicht möglich",
+      "title": "PQC-Status konnte nicht ermittelt werden",
+      "summary": "Wir konnten von {target} keine verlässliche Antwort erhalten.",
+      "next": "Prüfen Sie Name und Port, stellen Sie sicher, dass der Dienst von diesem Gerät aus erreichbar ist, und versuchen Sie es dann erneut."
+    }
+  },
+  "reason": {
+    "timeout": "Der Server hat nicht innerhalb von 10 Sekunden geantwortet.",
+    "unreachable": "Der Server war von diesem Gerät aus nicht erreichbar.",
+    "refused": "Die Verbindung wurde abgelehnt. Ist der Port richtig?",
+    "dns": "Der Name konnte nicht aufgelöst werden.",
+    "malformed": "Die Antwort des Servers war unvollständig oder ungültig.",
+    "not_ssh": "Der Dienst auf diesem Port spricht kein SSH.",
+    "incomplete_evidence": "Einige Antworten fehlten, daher ist keine sichere Schlussfolgerung möglich.",
+    "no_known_kex": "Der Server hat kein uns bekanntes Schlüsselaustauschverfahren aufgeführt.",
+    "unrecognised_algorithm": "Der Server führt einen Algorithmus auf, der noch nicht in unserer Registry steht. Wir raten nicht.",
+    "no_data": "Es wurden keine Daten erfasst.",
+    "tls13_unavailable": "Der Server bietet kein TLS 1.3 an, das für einen Post-Quanten-Schlüsselaustausch erforderlich ist.",
+    "pq_exchange_completed": "Ein hybrider Schlüsselaustausch wurde abgeschlossen und die Finished-Nachricht des Servers verifiziert.",
+    "pq_group_accepted": "Der Server hat eine hybride Gruppe akzeptiert, der Austausch wurde jedoch nicht abgeschlossen.",
+    "pq_kex_advertised": "Der Server führt in seiner ersten Nachricht einen hybriden Schlüsselaustausch auf.",
+    "classical_only": "Alle Post-Quanten-Optionen wurden abgelehnt; ein klassischer Austausch hat funktioniert.",
+    "draft_only": "Nur ein Entwurfsalgorithmus wurde akzeptiert."
+  },
+  "measurement": {
+    "completed": "Abgeschlossene Verbindung",
+    "capability": "Server hat das Angebot akzeptiert",
+    "advertised": "Vom Server beworben",
+    "imported": "Importierte Nachweise",
+    "none": "Keine Messung"
+  },
+  "result": {
+    "asset": "Dienst",
+    "checkedAt": "Geprüft",
+    "measurement": "Messung",
+    "whatNext": "Nächste Schritte",
+    "technicalDetails": "Technische Details",
+    "keyExchange": "Schlüsselaustausch",
+    "authentication": "Authentifizierung (unabhängig vom Schlüsselaustausch)",
+    "authenticationNote": "Ein Post-Quanten-Schlüsselaustausch macht das Zertifikat oder den Host-Schlüssel nicht Post-Quanten-sicher, und ein klassisches Zertifikat hebt einen hybriden Schlüsselaustausch nicht auf.",
+    "signature": "Serversignatur",
+    "certificates": "Gesendete Zertifikate",
+    "cipher": "Cipher Suite",
+    "cipherNote": "Die Verschlüsselung (zum Beispiel AES-256) sagt nichts darüber aus, ob der Schlüsselaustausch Post-Quanten-Verfahren nutzt.",
+    "endpoint": "Verbunden mit",
+    "versions": "Engine {engine}, Registry v{registry}",
+    "group": "Gruppe",
+    "outcome": "Antwort",
+    "banner": "Serverkennung",
+    "advertisedKex": "Vom Server angebotene Schlüsselaustauschverfahren",
+    "negotiated": "Was ein aktueller OpenSSH-Client verwenden würde",
+    "hostKeys": "Host-Schlüssel-Algorithmen",
+    "excerpt": "Rohdaten (hex)",
+    "remember": "Auf diesem Gerät merken",
+    "remembered": "Auf diesem Gerät gespeichert",
+    "storageNote": "Durch das Löschen der Browserdaten wird diese Liste entfernt.",
+    "checkAgain": "Erneut prüfen",
+    "checkAnother": "Weiteren Dienst prüfen",
+    "retry": "Erneut versuchen",
+    "viewHistory": "Verlauf anzeigen",
+    "cdnNote": "Die Prüfung einer öffentlichen Website erreicht möglicherweise einen CDN-Edge und nicht Ihren Ursprungsserver."
+  },
+  "watchlist": {
+    "title": "Beobachtungsliste",
+    "subtitle": "Dienste, die Sie auf diesem Gerät gespeichert haben.",
+    "empty": "Noch nichts gespeichert. Prüfen Sie einen Dienst und wählen Sie dann „Auf diesem Gerät merken“.",
+    "emptyAction": "Dienst prüfen",
+    "recheckAll": "Alle erneut prüfen",
+    "recheck": "Erneut prüfen",
+    "export": "Exportieren",
+    "exportJson": "Vollständige Daten (JSON)",
+    "exportCsv": "Zusammenfassung (CSV)",
+    "import": "Importieren",
+    "colAsset": "Dienst",
+    "colProtocol": "Protokoll",
+    "colResult": "Letztes Ergebnis",
+    "colChecked": "Letzte Prüfung",
+    "colActions": "Aktionen",
+    "never": "Noch nicht geprüft",
+    "changed": "Geändert",
+    "open": "Öffnen",
+    "edit": "Bearbeiten",
+    "remove": "Entfernen",
+    "removeTitle": "{target} entfernen?",
+    "removeBody": "Der zugehörige Verlauf auf diesem Gerät wird ebenfalls gelöscht.",
+    "editTitle": "{target} bearbeiten",
+    "labelField": "Bezeichnung (optional)",
+    "staleTitle_one": "{count} Ergebnis ist älter als einen Tag",
+    "staleTitle_other": "{count} Ergebnisse sind älter als einen Tag",
+    "staleBody": "Ergebnisse werden nur auf Ihre Anforderung aktualisiert. Solange die App geschlossen ist, läuft nichts.",
+    "staleAction": "Jetzt aktualisieren",
+    "full": "Die Beobachtungsliste ist voll ({max} Dienste). Entfernen Sie einen Dienst, um einen weiteren hinzuzufügen.",
+    "importDone_one": "{count} Dienst importiert.",
+    "importDone_other": "{count} Dienste importiert.",
+    "importError": {
+      "not_json": "Diese Datei ist kein gültiges JSON.",
+      "wrong_schema": "Dies ist keine Exportdatei von PQC Check.",
+      "unsupported_version": "Dieser Export wurde mit einer neueren Version von PQC Check erstellt.",
+      "invalid": "Diese Datei enthält ungültige Einträge und wurde nicht importiert.",
+      "too_large": "Diese Datei ist zu groß."
+    }
+  },
+  "asset": {
+    "history": "Verlauf",
+    "historyNote": "Pro Dienst werden bis zu {max} Ergebnisse aufbewahrt.",
+    "notFound": "Dieser Dienst ist auf diesem Gerät nicht vorhanden.",
+    "back": "Zurück zur Beobachtungsliste"
+  },
+  "registry": {
+    "title": "Algorithmen-Registry",
+    "description": "Die genauen Bezeichner, die PQC Check erkennt. Alles andere wird als unbekannt gemeldet, nie als bestanden.",
+    "version": "Registry v{version} · aktualisiert am {date}",
+    "search": "Bezeichner suchen",
+    "tabTls": "TLS-Gruppen",
+    "tabSsh": "SSH-Schlüsselaustausch",
+    "colId": "Bezeichner",
+    "colCode": "Codepoint",
+    "colType": "Typ",
+    "colMaturity": "Reifegrad",
+    "colSays": "Ergebnis bei Auftreten",
+    "colSource": "Quelle",
+    "colProbe": "Getestet",
+    "type": {
+      "hybrid": "Hybrid",
+      "pq": "Post-Quanten",
+      "classical": "Klassisch",
+      "signal": "Protokollsignal"
+    },
+    "maturity": {
+      "current": "Aktuell",
+      "draft": "Entwurf",
+      "deprecated": "Veraltet"
+    },
+    "says": {
+      "pqc": "PQC",
+      "experimental": "Experimentell",
+      "classical": "Klassisch",
+      "ignore": "Ignoriert"
+    },
+    "probe": {
+      "full": "Vollständiger Handshake",
+      "retry": "Nur Angebot",
+      "none": "Nicht getestet"
+    },
+    "experimentalGroup": "Entwürfe und Experimente",
+    "openFull": "Vollständige Seite öffnen",
+    "noMatch": "Kein passender Bezeichner."
+  },
+  "data": {
+    "title": "Ihre Daten",
+    "subtitle": "Alles, was PQC Check speichert, liegt ausschließlich in diesem Browser.",
+    "statusTitle": "Speicher auf diesem Gerät",
+    "persistent": "In diesem Browserprofil gespeichert. Bleibt nach einem Neustart erhalten, nicht aber nach dem Löschen der Browserdaten.",
+    "session": "Nur für diese Sitzung: Dieser Browser blockiert die Speicherung, daher verschwindet die Liste, wenn Sie die App schließen.",
+    "counts": "{assets} Dienste · {observations} Ergebnisse",
+    "size": "Etwa {size} belegt",
+    "exportTitle": "Export und Import",
+    "exportBody": "Exporte werden auf diesem Gerät erstellt und dort gespeichert, wo Sie es wählen. Es wird nichts hochgeladen.",
+    "clearTitle": "Beobachtungsliste leeren",
+    "clearBody": "Entfernt alle gespeicherten Dienste und Ergebnisse. Ihre Spracheinstellung bleibt erhalten.",
+    "clearAction": "Beobachtungsliste leeren",
+    "clearConfirm": "Alle gespeicherten Dienste und Ergebnisse entfernen?",
+    "cleared": "Beobachtungsliste geleert.",
+    "cleanTitle": "Alle Daten aus diesem Browser löschen",
+    "cleanBody": "Entfernt alles, was PQC Check in diesem Browser gespeichert hat, einschließlich Einstellungen und Sprache, und versetzt die App in den Zustand beim ersten Start zurück.",
+    "cleanAction": "Alle Daten löschen",
+    "cleanConfirmTitle": "Alle Daten von PQC Check aus diesem Browser löschen?",
+    "cleanWill": "Folgendes wird dauerhaft gelöscht:",
+    "cleanItem1": "alle gespeicherten Dienste und ihr Verlauf",
+    "cleanItem2": "Einstellungen, einschließlich Ihrer Spracheinstellung",
+    "cleanItem3": "zwischengespeicherte App-Dateien und Hintergrundprozesse",
+    "cleanExportHint": "Exportieren Sie Ihre Daten vorher, wenn Sie eine Kopie behalten möchten. Dies kann nicht rückgängig gemacht werden.",
+    "cleanOutside": "Der Browserverlauf und der DNS-Cache Ihres Systems liegen außerhalb der Kontrolle der App.",
+    "cleanDone": "Alle Daten von PQC Check wurden aus diesem Browser entfernt."
+  },
+  "contact": {
+    "title": "Kontakt",
+    "lead": "Brauchen Sie Unterstützung bei KI und Post-Quanten-Sicherheit in Ihrer Organisation? Sprechen Sie mit {publisher}.",
+    "body": "Wir helfen Teams, ihre Migration zu planen: Bestandsaufnahme, Prioritäten, Fragen an Anbieter und ein realistischer Fahrplan.",
+    "placeholder": "Kontaktformular folgt in Kürze",
+    "placeholderBody": "Das Formular erscheint hier, sobald es eingerichtet ist.",
+    "openForm": "Kontaktformular öffnen",
+    "embedNotice": "Dieses Formular wird von HubSpot bereitgestellt. Beim Laden wird eine Anfrage an die Server von HubSpot gesendet.",
+    "loadForm": "Kontaktformular laden (bereitgestellt von HubSpot)",
+    "privacyNote": "Nur wenn Sie uns kontaktieren, erhält {publisher} Informationen, und zwar nur das, was Sie eingeben. Ihre Beobachtungsliste und Ihre Ergebnisse werden niemals angehängt.",
+    "ctaTitle": "Planen Sie eine Migration?",
+    "ctaBody": "Wir helfen Ihrer Organisation beim Priorisieren und Planen.",
+    "ctaAction": "Kontakt aufnehmen",
+    "fallbackPublisher": "der Herausgeber"
+  },
+  "common": {
+    "close": "Schließen",
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "remove": "Entfernen",
+    "learnMore": "Mehr erfahren",
+    "source": "Quelle",
+    "checkedOn": "geprüft am {date}",
+    "example": "Beispiel",
+    "tls": "TLS",
+    "ssh": "SSH",
+    "yes": "Ja",
+    "no": "Nein"
+  },
+  "learn": {
+    "title": "Wissen",
+    "subtitle": "Kurze, verständliche Erklärungen für Administratoren."
+  },
+  "how": {
+    "title": "So funktioniert es",
+    "step1": "Fügen Sie eine Website oder einen SSH-Dienst hinzu.",
+    "step2": "Führen Sie eine lokale Prüfung von Ihrem Gerät aus durch.",
+    "step3": "Lesen Sie, was beobachtet wurde und was zu ändern ist.",
+    "step4": "Merken Sie sich den Dienst auf diesem Gerät und prüfen Sie nach Updates erneut.",
+    "detailTitle": "Was eine Prüfung macht",
+    "detailTls": "Bei einer Website öffnet Ihr Gerät einige kurze TLS-1.3-Verbindungen. Jede bietet genau ein Schlüsselaustauschverfahren an, etwa X25519MLKEM768. Schließt der Server den Austausch ab, verifizieren wir seine Finished-Nachricht. Sie belegt, dass der Server dieses Verfahren tatsächlich verwendet hat. Es wird keine Webseite abgerufen und es werden keine Daten gesendet.",
+    "detailSsh": "Bei einem SSH-Server liest Ihr Gerät die Kennung des Servers und seine Liste der Schlüsselaustauschverfahren und trennt dann die Verbindung. Es meldet sich nie an und führt nie einen Befehl aus.",
+    "privateTitle": "Datenschutz durch Technikgestaltung",
+    "privateLead": "Die Prüfung läuft vollständig in Ihrem Browser. Kein Server von PQC Check ist dazwischengeschaltet.",
+    "diagramDevice": "Ihr Gerät",
+    "diagramService": "Der geprüfte Dienst",
+    "diagramDns": "Ihr üblicher DNS",
+    "diagramPublisher": "Herausgeber von PQC Check",
+    "diagramNotInPath": "nicht im Verbindungsweg",
+    "private1": "Ihre Dienste, Ergebnisse und Ihr Verlauf werden ausschließlich in diesem Browser gespeichert.",
+    "private2": "Nichts wird an uns gesendet: kein Konto, keine Analyse, keine Telemetrie, keine Absturzberichte.",
+    "private3": "Der einzige Netzwerkverkehr ist die Verbindung Ihres Geräts mit dem gewählten Dienst sowie Ihre normale DNS-Abfrage.",
+    "private4": "Der Website-Host sieht nur gewöhnliche Anfragen nach den Dateien der App, wie bei jeder Website.",
+    "private5": "Das Löschen der Browserdaten oder „Alle Daten löschen“ entfernt alles.",
+    "verify": "Verlassen Sie sich nicht auf unser Wort: Der Code ist Open Source, und die Netzwerkanalyse Ihres Browsers zeigt jede Verbindung.",
+    "verifyCode": "Quellcode lesen",
+    "verifyPrivacy": "Datenschutzhinweis lesen"
+  },
+  "why": {
+    "title": "Warum Post-Quanten-Kryptografie",
+    "p1": "Ein künftiger Quantencomputer könnte weit verbreitete Public-Key-Kryptografie brechen. PQC-Algorithmen sind darauf ausgelegt, dieser Bedrohung standzuhalten. Hybrider Schlüsselaustausch kombiniert klassische und Post-Quanten-Verfahren. Diese Prüfung bewertet die für einen Dienst verfügbaren Nachweise; sie ist keine Sicherheitszertifizierung.",
+    "hndlTitle": "Jetzt speichern, später entschlüsseln",
+    "hndl": "Heute aufgezeichneter Datenverkehr kann gespeichert und später entschlüsselt werden, sobald ein ausreichend leistungsfähiger Quantencomputer existiert. Deshalb wird zuerst der Schlüsselaustausch umgestellt, der die Vertraulichkeit einer Verbindung schützt.",
+    "kexTitle": "Schlüsselaustausch und Signaturen sind verschiedene Dinge",
+    "kex": "Beim Schlüsselaustausch wird das Geheimnis vereinbart, mit dem eine Verbindung verschlüsselt wird. Signaturen (Zertifikate, SSH-Host-Schlüssel) belegen, mit wem Sie kommunizieren. Die aktuelle Migration beginnt beim Schlüsselaustausch; Post-Quanten-Signaturen folgen später.",
+    "hybridTitle": "Was hybrid bedeutet",
+    "hybrid": "Ein hybrider Schlüsselaustausch wie X25519MLKEM768 kombiniert ein klassisches Verfahren (X25519) mit einem Post-Quanten-Verfahren (ML-KEM-768). Die Verbindung bleibt sicher, solange eines der beiden standhält."
+  },
+  "migration": {
+    "title": "Die Migration hat begonnen",
+    "lead": "Die Standards sind veröffentlicht, und öffentliche Stellen legen Zeitpläne fest. Jeder Eintrag verweist auf seine offizielle Quelle.",
+    "disclaimer": "Die Zusammenfassungen sind vereinfacht. Lesen Sie immer die Quelle, um die genauen Anforderungen zu kennen, die für Sie gelten.",
+    "groupStandards": "Standards",
+    "groupUs": "Vereinigte Staaten",
+    "groupEurope": "Europa",
+    "secondary": "Nach Angaben von Sekundärquellen; das Original konnte nicht geprüft werden.",
+    "items": {
+      "nistFips": {
+        "title": "Erste Post-Quanten-Standards veröffentlicht",
+        "body": "NIST hat ML-KEM (FIPS 203) für den Schlüsselaufbau, ML-DSA (FIPS 204) für Signaturen und SLH-DSA (FIPS 205) als hashbasierte Ersatzsignatur verabschiedet. Auf diese Algorithmen sollen Organisationen umstellen."
+      },
+      "nistHqc": {
+        "title": "HQC als Ersatz für ML-KEM ausgewählt",
+        "body": "NIST hat HQC, das auf anderer Mathematik beruht, als zweiten Algorithmus für den Schlüsselaufbau ausgewählt, falls ML-KEM jemals geschwächt wird. Es soll ML-KEM nicht ersetzen."
+      },
+      "nistIr8547": {
+        "title": "Übergangszeitplan für RSA und elliptische Kurven",
+        "body": "NIST wird quantenanfällige Public-Key-Algorithmen (RSA, ECDSA, EdDSA, DH, ECDH) nach 2030 als veraltet einstufen und nach 2035 nicht mehr zulassen. Systeme, die langlebige Geheimnisse schützen, sollten zuerst umgestellt werden."
+      },
+      "usEo": {
+        "title": "US-Präsidialerlass zu fortgeschrittenen kryptografischen Angriffen",
+        "body": "Hochwertige und kritische Systeme der US-Bundesbehörden müssen bis Ende 2030 einen Post-Quanten-Schlüsselaufbau und bis Ende 2031 Post-Quanten-Signaturen verwenden."
+      },
+      "omb": {
+        "title": "OMB-Memo zur Umsetzung der Migration",
+        "body": "US-Bundesbehörden müssen das Quantenrisiko bis Ende 2030 so weit wie möglich verringern, in Phasen von der Bestandsaufnahme (2026–27) bis zur vollständigen Migration (2035). Systeme, die PQC nicht unterstützen können, sollten vorrangig ersetzt werden."
+      },
+      "cisa": {
+        "title": "Factsheet zur Quantenbereitschaft",
+        "body": "Beginnen Sie jetzt: Erstellen Sie einen Fahrplan zur Quantenbereitschaft, erfassen Sie, wo Kryptografie eingesetzt wird, bewerten Sie die Lieferkette und fragen Sie Anbieter nach ihren PQC-Plänen."
+      },
+      "nsa": {
+        "title": "NSA empfiehlt sofortige Umstellung auf PQC",
+        "body": "Die NSA hat Eigentümer, Betreiber und Anbieter von US-Systemen der nationalen Sicherheit aufgefordert, ihre Umstellung auf Post-Quanten-Kryptografie jetzt zu beschleunigen, noch vor den CNSA-2.0-Anforderungen für Neuanschaffungen ab 2027."
+      },
+      "eu": {
+        "title": "Koordinierter EU-Fahrplan für den Übergang",
+        "body": "Jeder Mitgliedstaat sollte bis Ende 2026 einen ersten nationalen PQC-Fahrplan haben. Anwendungsfälle mit hohem Risiko sollten bis Ende 2030 migriert sein, solche mit mittlerem Risiko bis Ende 2035."
+      },
+      "ncsc": {
+        "title": "Migrationszeitplan des Vereinigten Königreichs",
+        "body": "Bis 2028 Ziele festlegen, die Bestandsaufnahme abschließen und einen ersten Plan haben. Bis 2031 die Migrationen mit höchster Priorität abschließen. Bis 2035 die Migration aller Systeme, Dienste und Produkte abschließen."
+      },
+      "anssi": {
+        "title": "Stellungnahme der ANSSI zur Migration auf PQC",
+        "body": "Die französische Cybersicherheitsbehörde empfiehlt hybriden Schutz (Post-Quanten plus klassisch), insbesondere für Produkte, die Daten über 2030 hinaus schützen müssen."
+      },
+      "de": {
+        "title": "Nationale PQC-Leitlinie für Deutschland",
+        "body": "Die Leitlinie des Bundes setzt den EU-Fahrplan um: Anwendungen mit hohem Risiko sollen bis Ende 2030 quantensicher sein, die meisten anderen bis 2035."
+      }
+    }
+  },
+  "next": {
+    "title": "Nächste Schritte",
+    "lead": "Eine praktische Reihenfolge für Administratoren.",
+    "i1t": "Liste erstellen",
+    "i1": "Erfassen Sie die öffentlichen Websites, APIs und SSH-Server, die Sie betreiben, einschließlich derer hinter einem CDN oder Load Balancer.",
+    "i2t": "Jeden Dienst prüfen",
+    "i2": "Ermitteln Sie mit PQC Check, welche bereits hybriden Schlüsselaustausch akzeptieren.",
+    "i3t": "Software aktualisieren",
+    "i3": "Aktuelle Versionen von OpenSSL (ab 3.5) und OpenSSH (ab 10) aktivieren hybriden Schlüsselaustausch standardmäßig. Viele CDNs bieten ihn über eine Einstellung an.",
+    "i4t": "Standardisierte Hybride bevorzugen",
+    "i4": "Verwenden Sie X25519MLKEM768 für TLS und mlkem768x25519-sha256 für SSH. Entfernen Sie Kyber-Gruppen aus Entwurfsständen.",
+    "i5t": "Als Nächstes die Authentifizierung planen",
+    "i5": "Post-Quanten-Zertifikate und -Host-Schlüssel sind ein separater, späterer Schritt. Fragen Sie Ihre Zertifizierungsstelle und Ihre Anbieter nach deren Plänen.",
+    "i6t": "Nach Änderungen erneut prüfen",
+    "i6": "Behalten Sie Dienste in Ihrer Beobachtungsliste und prüfen Sie sie nach Upgrades oder Konfigurationsänderungen erneut."
+  },
+  "scope": {
+    "title": "Was eine Prüfung abdeckt",
+    "p1": "„Unterstützt“ bedeutet, dass ein Endpunkt einen PQ-Algorithmus akzeptiert oder bewirbt. „Verwendet“ bedeutet, dass eine abgeschlossene Verbindung ihn ausgewählt hat. Die Prüfung einer öffentlichen Website erfasst möglicherweise einen CDN-Edge; sie belegt nicht den Schutz des Ursprungsservers, anderer Clients oder sämtlicher Backends.",
+    "p2": "Bei SSH liest PQC Check die vom Server beworbene Liste. Der Schlüsselaustausch wird nicht abgeschlossen, daher werden SSH-Ergebnisse als „unterstützt“ und nicht als „verwendet“ gemeldet.",
+    "p3": "Die Ergebnisse beschreiben, was dieses Gerät zu diesem Zeitpunkt über seinen eigenen Netzwerkpfad beobachtet hat."
+  },
+  "about": {
+    "title": "Über uns",
+    "p1": "Entwickelt von {publisher}, um Post-Quanten-Kryptografie leichter überprüfbar und verständlich zu machen. Unser Konzept hält Dienstlisten und Analysen auf dem Gerät des Nutzers und macht die Nachweise sichtbar.",
+    "p2": "PQC Check ist Open Source unter der Apache-2.0-Lizenz. Die Prüf-Engine ist in Rust mit RustCrypto-Bibliotheken geschrieben und läuft als WebAssembly in Ihrem Browser."
+  },
+  "privacy": {
+    "title": "Datenschutz",
+    "lead": "PQC Check ist so konzipiert, dass wir Ihre Dienstnamen, Zieladressen, Nachweise und Ihren Verlauf niemals erhalten.",
+    "localTitle": "Was auf Ihrem Gerät bleibt",
+    "local": "Gespeicherte Dienste, Ergebnisse, Verlauf und Einstellungen liegen in diesem Browserprofil. Sie werden von der App nicht verschlüsselt und können verloren gehen, wenn die Browserdaten gelöscht werden.",
+    "networkTitle": "Was das Netzwerk sieht",
+    "network": "Eine Live-Prüfung verbindet sich direkt von Ihrem Gerät mit dem gewählten Dienst und nutzt dabei die normale Namensauflösung Ihres Geräts. Dieser Dienst und Ihr DNS-Resolver sehen die Verbindung, wie bei jedem Aufruf.",
+    "hostTitle": "Was der Website-Host sieht",
+    "host": "Das Laden der App-Dateien ist eine gewöhnliche Webanfrage. Die Dateien enthalten keine Informationen darüber, was Sie prüfen.",
+    "noneTitle": "Was wir nicht tun",
+    "none": "Kein Konto, keine Analyse, kein Tracking, keine Absturzberichte, keine Skripte von Drittanbietern, kein entfernter Scanner und keine Cloud-Sicherung.",
+    "contactTitle": "Wenn Sie uns kontaktieren",
+    "contact": "Wenn Sie das Kontaktformular nutzen, erhalten wir nur das, was Sie dort eingeben. Das Formular wird von HubSpot gehostet.",
+    "controlTitle": "Ihre Kontrolle",
+    "control": "Unter „Ihre Daten“ können Sie Ihre Daten jederzeit exportieren, entfernen oder löschen.",
+    "controlAction": "Zu „Ihre Daten“"
+  },
+  "site": {
+    "heroTitle": "Ist Ihr Server bereit für Post-Quanten-Kryptografie?",
+    "heroBody": "PQC Check testet eine Website oder einen SSH-Server von Ihrem eigenen Gerät aus, erklärt das Ergebnis verständlich und speichert es privat.",
+    "secondary": "So funktioniert es",
+    "exampleCaption": "Beispielergebnis, keine Live-Prüfung",
+    "v1t": "Lokal",
+    "v1": "Prüfungen laufen auf Ihrem Gerät. Nichts wird an uns gesendet.",
+    "v2t": "Erklärt",
+    "v2": "Eine klare Schlussfolgerung, ein nächster Schritt und die Nachweise für Fachleute.",
+    "v3t": "Gespeichert",
+    "v3": "Führen Sie eine private Beobachtungsliste und prüfen Sie nach Änderungen erneut."
+  },
+  "install": {
+    "title": "PQC Check App herunterladen",
+    "lead": "Live-Prüfungen benötigen direkte Netzwerkverbindungen, die gewöhnliche Webseiten nicht aufbauen dürfen. PQC Check läuft als installierbare Isolated Web App in Chrome und kann so Verbindungen aufbauen, während alles auf Ihrem Gerät bleibt.",
+    "supportedTitle": "Ihr Browser kann PQC Check ausführen",
+    "chromeos": "Unter ChromeOS kann Ihr Administrator PQC Check aus dem signierten App-Paket auf verwalteten Geräten installieren.",
+    "desktop": "In Chrome für Desktop wird PQC Check aus seinem signierten App-Paket installiert. Die Verfügbarkeit hängt von Ihrer Chrome-Version und den Richtlinien Ihrer Organisation ab.",
+    "steps": "Installationsschritte",
+    "step1": "Laden Sie das signierte App-Paket von der Release-Seite des Projekts herunter.",
+    "step2": "Installieren Sie es in Chrome oder bitten Sie Ihren Administrator, es bereitzustellen.",
+    "step3": "Öffnen Sie PQC Check über Ihre Apps und geben Sie einen Dienst ein.",
+    "releases": "Zu den Releases",
+    "status": "Die Installation ohne Entwicklereinstellungen wird noch für jede Plattform validiert. Wir führen nur Plattformen auf, die funktionieren.",
+    "otherTitle": "In diesem Browser noch nicht verfügbar",
+    "other": "Firefox, Safari und mobile Browser unterstützen die Verbindungen nicht, die eine Prüfung benötigt. Sie können hier dennoch nachlesen, wie es funktioniert, die Algorithmen-Registry durchsuchen und Ihre Migration planen.",
+    "otherAction": "So funktioniert es"
+  }
+}

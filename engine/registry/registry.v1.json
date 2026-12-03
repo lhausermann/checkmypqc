@@ -1,0 +1,39 @@
+{
+  "version": "1",
+  "updated": "2026-12-03",
+  "tls": [
+    {"id": "X25519MLKEM768", "code": 4588, "type": "hybrid", "maturity": "current", "probe": "full", "verdict": "pqc", "source": "https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/"},
+    {"id": "SecP256r1MLKEM768", "code": 4587, "type": "hybrid", "maturity": "current", "probe": "full", "verdict": "pqc", "source": "https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/"},
+    {"id": "SecP384r1MLKEM1024", "code": 4589, "type": "hybrid", "maturity": "current", "probe": "full", "verdict": "pqc", "source": "https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/"},
+    {"id": "MLKEM768", "code": 513, "type": "pq", "maturity": "current", "probe": "none", "verdict": "pqc", "source": "https://datatracker.ietf.org/doc/draft-ietf-tls-mlkem/"},
+    {"id": "MLKEM1024", "code": 514, "type": "pq", "maturity": "current", "probe": "none", "verdict": "pqc", "source": "https://datatracker.ietf.org/doc/draft-ietf-tls-mlkem/"},
+    {"id": "X25519Kyber768Draft00", "code": 25497, "type": "hybrid", "maturity": "draft", "probe": "retry", "verdict": "experimental", "source": "https://datatracker.ietf.org/doc/draft-tls-westerbaan-xyber768d00/"},
+    {"id": "SecP256r1Kyber768Draft00", "code": 25498, "type": "hybrid", "maturity": "draft", "probe": "none", "verdict": "experimental", "source": "https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-parameters-8"},
+    {"id": "x25519", "code": 29, "type": "classical", "maturity": "current", "probe": "full", "verdict": "classical", "source": "https://www.rfc-editor.org/rfc/rfc8446"},
+    {"id": "secp256r1", "code": 23, "type": "classical", "maturity": "current", "probe": "none", "verdict": "classical", "source": "https://www.rfc-editor.org/rfc/rfc8446"},
+    {"id": "secp384r1", "code": 24, "type": "classical", "maturity": "current", "probe": "none", "verdict": "classical", "source": "https://www.rfc-editor.org/rfc/rfc8446"},
+    {"id": "x448", "code": 30, "type": "classical", "maturity": "current", "probe": "none", "verdict": "classical", "source": "https://www.rfc-editor.org/rfc/rfc8446"}
+  ],
+  "ssh": [
+    {"id": "mlkem768x25519-sha256", "type": "hybrid", "maturity": "current", "verdict": "pqc", "source": "https://www.openssh.org/pq.html"},
+    {"id": "sntrup761x25519-sha512", "type": "hybrid", "maturity": "current", "verdict": "pqc", "source": "https://www.openssh.org/pq.html"},
+    {"id": "sntrup761x25519-sha512@openssh.com", "type": "hybrid", "maturity": "current", "verdict": "pqc", "source": "https://www.openssh.org/pq.html"},
+    {"id": "mlkem768nistp256-sha256", "type": "hybrid", "maturity": "draft", "verdict": "experimental", "source": "https://datatracker.ietf.org/doc/draft-ietf-sshm-mlkem-hybrid-kex/"},
+    {"id": "mlkem1024nistp384-sha384", "type": "hybrid", "maturity": "draft", "verdict": "experimental", "source": "https://datatracker.ietf.org/doc/draft-ietf-sshm-mlkem-hybrid-kex/"},
+    {"id": "sntrup4591761x25519-sha512@tinyssh.org", "type": "hybrid", "maturity": "deprecated", "verdict": "experimental", "source": "https://www.openssh.org/txt/release-8.5"},
+    {"id": "curve25519-sha256", "type": "classical", "maturity": "current", "verdict": "classical", "source": "https://www.rfc-editor.org/rfc/rfc8731"},
+    {"id": "curve25519-sha256@libssh.org", "type": "classical", "maturity": "current", "verdict": "classical", "source": "https://www.rfc-editor.org/rfc/rfc8731"},
+    {"id": "ecdh-sha2-nistp256", "type": "classical", "maturity": "current", "verdict": "classical", "source": "https://www.rfc-editor.org/rfc/rfc5656"},
+    {"id": "ecdh-sha2-nistp384", "type": "classical", "maturity": "current", "verdict": "classical", "source": "https://www.rfc-editor.org/rfc/rfc5656"},
+    {"id": "ecdh-sha2-nistp521", "type": "classical", "maturity": "current", "verdict": "classical", "source": "https://www.rfc-editor.org/rfc/rfc5656"},
+    {"id": "diffie-hellman-group-exchange-sha256", "type": "classical", "maturity": "current", "verdict": "classical", "source": "https://www.rfc-editor.org/rfc/rfc4419"},
+    {"id": "diffie-hellman-group16-sha512", "type": "classical", "maturity": "current", "verdict": "classical", "source": "https://www.rfc-editor.org/rfc/rfc8268"},
+    {"id": "diffie-hellman-group18-sha512", "type": "classical", "maturity": "current", "verdict": "classical", "source": "https://www.rfc-editor.org/rfc/rfc8268"},
+    {"id": "diffie-hellman-group14-sha256", "type": "classical", "maturity": "current", "verdict": "classical", "source": "https://www.rfc-editor.org/rfc/rfc8268"},
+    {"id": "diffie-hellman-group14-sha1", "type": "classical", "maturity": "deprecated", "verdict": "classical", "source": "https://www.rfc-editor.org/rfc/rfc9142"},
+    {"id": "diffie-hellman-group1-sha1", "type": "classical", "maturity": "deprecated", "verdict": "classical", "source": "https://www.rfc-editor.org/rfc/rfc9142"},
+    {"id": "diffie-hellman-group-exchange-sha1", "type": "classical", "maturity": "deprecated", "verdict": "classical", "source": "https://www.rfc-editor.org/rfc/rfc9142"},
+    {"id": "ext-info-s", "type": "signal", "maturity": "current", "verdict": "ignore", "source": "https://www.rfc-editor.org/rfc/rfc8308"},
+    {"id": "kex-strict-s-v00@openssh.com", "type": "signal", "maturity": "current", "verdict": "ignore", "source": "https://www.openssh.org/txt/release-9.6"}
+  ]
+}

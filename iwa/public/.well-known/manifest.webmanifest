@@ -1,0 +1,19 @@
+{
+  "name": "PQC Check",
+  "short_name": "PQC Check",
+  "description": "Check a website or SSH server for post-quantum cryptography, locally.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FAFAF7",
+  "theme_color": "#FAFAF7",
+  "version": "0.1.0",
+  "update_manifest_url": "https://example.invalid/update.json",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }],
+  "isolated_web_app": true,
+  "permissions_policy": {
+    "direct-sockets": ["self"],
+    "cross-origin-isolated": ["self"]
+  }
+}
