@@ -1,0 +1,22 @@
+#cloud-config
+# First-boot setup for the checkmypqc.com VM (Ubuntu 24.04). SSH keys come from the
+# Scaleway project (IAM SSH keys) or from `make vm-create`, never from this file.
+package_update: true
+package_upgrade: true
+packages:
+  - docker.io
+  - docker-compose-v2
+  - unattended-upgrades
+write_files:
+  - path: /etc/apt/apt.conf.d/51checkmypqc-reboot
+    content: |
+      Unattended-Upgrade::Automatic-Reboot "true";
+      Unattended-Upgrade::Automatic-Reboot-Time "04:30";
+  - path: /etc/ssh/sshd_config.d/10-checkmypqc.conf
+    content: |
+      PasswordAuthentication no
+      PermitRootLogin prohibit-password
+runcmd:
+  - systemctl enable --now docker
+  - systemctl restart ssh
+  - mkdir -p /opt/checkmypqc

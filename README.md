@@ -67,11 +67,20 @@ Run `make` to see every target.
 
 The host needs outbound TCP to the internet on the allowed ports.
 
-**Production** runs on Scaleway Serverless Containers in fr-par, from a private Container Registry. The `checkmypqc.com` DNS zone is on Scaleway too: the apex uses an `ALIAS` record and `www` a `CNAME` to the container, and Scaleway manages the certificates. Deployment identifiers are kept out of the repository: copy `.env.example` to `.env`, fill it in, then release with:
+**Production** runs on one Scaleway DEV1-S VM in fr-par-1 (`deploy/vm/`): Caddy terminates TLS and proxies to the check server container. Caddy 2.10+ offers the hybrid post-quantum group `X25519MLKEM768` by default, so checkmypqc.com itself passes its own check ("PQC used"). Scaleway's Serverless Containers front end only offers classical `x25519`, which is why the site no longer runs there. Neither Caddy nor the server writes access logs.
+
+- `deploy/vm/cloud-init.yaml` installs Docker and unattended security updates on first boot (Ubuntu 24.04).
+- `deploy/vm/compose.yaml` runs the app (read-only, no capabilities) and Caddy (ports 80, 443 TCP and 443 UDP for HTTP/3).
+- The firewall (security group) drops all inbound traffic except 22, 80 and 443.
+- The image is copied over SSH (`docker save | ssh … docker load`), so the VM needs no registry credentials.
+
+Deployment identifiers are kept out of the repository: copy `.env.example` to `.env`, fill it in, then release with:
 
 ```bash
-make deploy VERSION=0.1.2
+make deploy-vm VERSION=0.1.3
 ```
+
+`make vm-ssh` opens a shell on the VM and `make vm-logs` follows its container logs. `make deploy` still targets a Scaleway Serverless Container.
 
 ## Configuration
 

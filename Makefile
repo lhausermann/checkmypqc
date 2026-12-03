@@ -12,9 +12,12 @@ export
 SCW_REGION ?= fr-par
 VERSION ?= $(shell node -p "require('./package.json').version")
 FUZZ_TIME ?= 60
+VM_SSH ?= root@$(VM_HOST)
+VM_SSH_OPTS ?=
+VM_DIR := /opt/checkmypqc
 
 .PHONY: help doctor setup engine dev dev-site dev-iwa build build-app build-site bundle preview \
-        server dev-server docker docker-run test-server deploy \
+        server dev-server docker docker-run test-server deploy deploy-vm vm-ssh vm-logs \
         test test-engine test-web probe e2e fuzz lint fmt typecheck i18n-check \
         test-servers test-servers-down ci clean
 
@@ -88,6 +91,21 @@ deploy: ## Build amd64 image, push to Scaleway and roll out (VERSION=x.y.z; need
 	docker buildx build --platform linux/amd64 -t $(SCW_IMAGE):$(VERSION) --push .
 	scw container container update $(SCW_CONTAINER_ID) region=$(SCW_REGION) image=$(SCW_IMAGE):$(VERSION)
 	@echo "Deploying $(VERSION) to https://checkmypqc.com"
+
+deploy-vm: ## Build amd64 image, copy it to the Caddy VM over SSH and restart (VERSION=x.y.z; needs VM_HOST in .env)
+	@[ -n "$(VM_HOST)" ] || { echo "Set VM_HOST in .env (see .env.example)"; exit 1; }
+	docker buildx build --platform linux/amd64 -t checkmypqc:$(VERSION) --load .
+	docker save checkmypqc:$(VERSION) | gzip | ssh $(VM_SSH_OPTS) $(VM_SSH) 'gunzip | docker load'
+	ssh $(VM_SSH_OPTS) $(VM_SSH) 'mkdir -p $(VM_DIR) && touch $(VM_DIR)/.env'
+	scp $(VM_SSH_OPTS) deploy/vm/compose.yaml deploy/vm/Caddyfile $(VM_SSH):$(VM_DIR)/
+	ssh $(VM_SSH_OPTS) $(VM_SSH) 'cd $(VM_DIR) && sed -i "/^VERSION=/d" .env && echo VERSION=$(VERSION) >> .env && docker compose up -d --remove-orphans && docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile && docker image prune -f >/dev/null'
+	@echo "Deployed $(VERSION) to $(VM_HOST)"
+
+vm-ssh: ## Open a shell on the Caddy VM
+	ssh $(VM_SSH_OPTS) $(VM_SSH)
+
+vm-logs: ## Follow the VM's container logs (Caddy and the server log no targets)
+	ssh $(VM_SSH_OPTS) $(VM_SSH) 'cd $(VM_DIR) && docker compose logs -f --tail=50'
 
 preview: build-site ## Serve the production website locally
 	npx vite preview --mode site

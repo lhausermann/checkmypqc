@@ -1,0 +1,36 @@
+# checkmypqc.com on a single VM: Caddy (TLS, post-quantum) in front of the check server.
+# The app image is loaded with `docker load` by `make deploy-vm`; no registry access needed.
+services:
+  app:
+    image: checkmypqc:${VERSION:?set VERSION in .env}
+    restart: unless-stopped
+    environment:
+      CLIENT_IP_HEADER: x-forwarded-for   # set by Caddy from the real TCP peer
+      RATE_LIMIT: "30"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    expose: ["8080"]
+
+  caddy:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    depends_on: [app]
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-checkmypqc.com}
+      REDIRECT_ADDRESS: ${REDIRECT_ADDRESS:-www.checkmypqc.com}
+      CANONICAL_HOST: ${CANONICAL_HOST:-checkmypqc.com}
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

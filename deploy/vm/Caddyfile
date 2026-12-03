@@ -1,0 +1,19 @@
+# Caddy terminates TLS for checkmypqc.com. Caddy 2.10+ (Go 1.24+) offers the hybrid
+# post-quantum group X25519MLKEM768 by default, so visitors get PQC key exchange.
+# No access log is configured: targets and visitor IPs are never written to disk.
+{
+	servers {
+		protocols h1 h2 h3
+	}
+}
+
+{$SITE_ADDRESS:checkmypqc.com} {
+	encode zstd gzip
+	header -Server
+	reverse_proxy app:8080
+}
+
+{$REDIRECT_ADDRESS:www.checkmypqc.com} {
+	header -Server
+	redir https://{$CANONICAL_HOST:checkmypqc.com}{uri} permanent
+}
