@@ -6,6 +6,7 @@ import { existsSync, readFileSync } from "node:fs";
 import webbundle from "rollup-plugin-webbundle";
 import * as wbnSign from "wbn-sign";
 import { publisher } from "./publisher.config";
+import { buildLlms, type Registry } from "./scripts/llms";
 
 const pkg = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"));
 
@@ -50,11 +51,30 @@ function csp(target: "app" | "site", dev: boolean): Plugin {
     name: "pqc-csp",
     transformIndexHtml(html) {
       // The app gets its CSP from the signed bundle's headers; the dev server needs inline scripts for HMR.
-      const tag = target === "site" && !dev ? `<meta http-equiv="Content-Security-Policy" content="${siteCsp()}" />` : "";
+      const tag =
+        target === "site" && !dev
+          ? `<meta http-equiv="Content-Security-Policy" content="${siteCsp()}" />\n    <link rel="alternate" type="text/plain" href="/llms.txt" title="Summary for language models (llms.txt)" />`
+          : "";
       return html.replace("<!--csp-->", tag);
     },
     generateBundle() {
       if (target === "site" && !dev) this.emitFile({ type: "asset", fileName: "csp.txt", source: siteCsp() + "; frame-ancestors 'none'\n" });
+    },
+  };
+}
+
+/** Website only: emits /llms.txt, /llms-full.txt and /llms/<slug>.md (see scripts/llms.ts). */
+function llms(): Plugin {
+  return {
+    name: "pqc-llms",
+    generateBundle() {
+      const en = JSON.parse(readFileSync(new URL("./src/i18n/locales/en.json", import.meta.url), "utf8"));
+      const registry = JSON.parse(readFileSync(new URL("./engine/registry/registry.v1.json", import.meta.url), "utf8")) as Registry;
+      const out = buildLlms({ en, registry, site: publisher, version: pkg.version });
+      const emit = (fileName: string, source: string) => this.emitFile({ type: "asset", fileName, source });
+      emit("llms.txt", out.index);
+      emit("llms-full.txt", out.full);
+      for (const p of out.pages) emit(`llms/${p.slug}.md`, p.body);
     },
   };
 }
@@ -84,7 +104,7 @@ export default defineConfig(({ mode, command }) => {
   const enginePkg = new URL("./src/engine-pkg/pqc_engine.js", import.meta.url);
   const engine = target === "app" && existsSync(enginePkg) ? "./src/core/engine-entry.ts" : "./src/core/engine-stub.ts";
   return {
-    plugins: [react(), tailwindcss(), csp(target, command === "serve"), ...(target === "app" && command === "build" ? signedBundle() : [])],
+    plugins: [react(), tailwindcss(), csp(target, command === "serve"), ...(target === "site" && command === "build" ? [llms()] : []), ...(target === "app" && command === "build" ? signedBundle() : [])],
     resolve: {
       alias: {
         "@engine": fileURLToPath(new URL(engine, import.meta.url)),

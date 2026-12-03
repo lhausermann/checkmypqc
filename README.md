@@ -94,6 +94,16 @@ The private app is an Isolated Web App: checks run from your own device with Chr
 
 If you installed an earlier preview (v0.1.3 opened a blank window), uninstall it first: in `chrome://apps`, right-click it and choose **Uninstall**. Build your own signed bundle with `make bundle KEY=...`; see `docs/IWA-GATE.md` for how the gate is tested.
 
+## llms.txt
+
+The website publishes plain-text versions of its content for AI assistants and crawlers, because the pages themselves use `#` routes that language models cannot read:
+
+- `/llms.txt`: index in the [llmstxt.org](https://llmstxt.org) format.
+- `/llms-full.txt`: everything in one file.
+- `/llms/<topic>.md`: one markdown page each for how it works, why PQC, the migration, next steps, scope, what the results mean, the algorithm registry, about and privacy.
+
+They are generated at build time (`scripts/llms.ts`) from the same English text, algorithm registry and migration sources the pages use, so they cannot drift. `tests/llms.test.ts` checks the format. To serve them with the right encoding behind your own proxy, send `charset=utf-8` for these paths (see `deploy/vm/Caddyfile`).
+
 ## Configuration
 
 `publisher.config.ts` holds the publisher name, links, and the contact form (`mode: "link"` opens a hosted form; `"embed"` loads HubSpot on the website only, and only after the visitor clicks). Empty fields hide the related UI. Nothing is invented.

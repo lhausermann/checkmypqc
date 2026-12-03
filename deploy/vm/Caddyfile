@@ -10,6 +10,13 @@
 {$SITE_ADDRESS:checkmypqc.com} {
 	encode zstd gzip
 	header -Server
+
+	# llms.txt files: declare UTF-8 so browsers and crawlers decode them correctly.
+	@llms-txt path /llms.txt /llms-full.txt
+	header @llms-txt >Content-Type "text/plain; charset=utf-8"
+	@llms-md path /llms/*.md
+	header @llms-md >Content-Type "text/markdown; charset=utf-8"
+
 	reverse_proxy app:8080
 }
 
