@@ -16,6 +16,12 @@ export interface PublisherConfig {
     hubspotFormId: string;
     hubspotRegion: string;
   };
+  /** Website visit statistics (Matomo). Empty `matomoUrl` turns analytics off. Never loaded in the private app. */
+  analytics: {
+    matomoUrl: string;
+    matomoScript: string;
+    matomoSiteId: string;
+  };
 }
 
 export const publisher: PublisherConfig = {
@@ -31,5 +37,10 @@ export const publisher: PublisherConfig = {
     hubspotPortalId: "142773677",
     hubspotFormId: "2b3448d5-5d8f-4719-942f-fb1e501fae94",
     hubspotRegion: "eu1",
+  },
+  analytics: {
+    matomoUrl: "https://cygoentrepreneurs.matomo.cloud/",
+    matomoScript: "https://cdn.matomo.cloud/cygoentrepreneurs.matomo.cloud/matomo.js",
+    matomoSiteId: "5",
   },
 };

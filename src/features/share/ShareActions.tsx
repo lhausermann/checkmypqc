@@ -125,7 +125,7 @@ export function ShareActions({
             </div>
             <div className="flex flex-wrap gap-2 pt-1">
               <Button asChild variant="outline" size="sm">
-                <a href={mailto}>
+                <a href={mailto} className="matomo_ignore">
                   <Mail aria-hidden /> {t("share.email")}
                 </a>
               </Button>

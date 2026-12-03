@@ -1,7 +1,45 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "app", "runtimeExecutable": "npx", "runtimeArgs": ["vite", "--mode", "app", "--port", "5173", "--strictPort"], "port": 5173 },
-    { "name": "site", "runtimeExecutable": "npx", "runtimeArgs": ["vite", "--mode", "site", "--port", "5174", "--strictPort"], "port": 5174 }
+    {
+      "name": "app",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "--mode",
+        "app",
+        "--port",
+        "5173",
+        "--strictPort"
+      ],
+      "port": 5173
+    },
+    {
+      "name": "site",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "--mode",
+        "site",
+        "--port",
+        "5174",
+        "--strictPort"
+      ],
+      "port": 5174
+    },
+    {
+      "name": "site-preview",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "preview",
+        "--mode",
+        "site",
+        "--port",
+        "4174",
+        "--strictPort"
+      ],
+      "port": 4174
+    }
   ]
 }

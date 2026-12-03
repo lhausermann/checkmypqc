@@ -21,19 +21,23 @@ const IWA_HEADERS = {
 
 /**
  * Website CSP, the single source of truth: injected as <meta> and written to dist/site/csp.txt,
- * which the check server sends as the header. HubSpot domains are added only in "embed" mode.
+ * which the check server sends as the header. HubSpot domains are added only in "embed" mode,
+ * Matomo domains only when analytics is configured.
  */
 export function siteCsp(): string {
   const embed = publisher.contact.mode === "embed";
   const hs = (list: string) => (embed ? " " + list : "");
   const HS = "https://*.hsforms.net https://*.hsforms.com https://*.hubspot.com https://*.hubspot.net https://*.hsappstatic.net";
+  const a = publisher.analytics;
+  const mtmScript = a.matomoUrl ? " " + new URL(a.matomoScript).origin : "";
+  const mtmHit = a.matomoUrl ? " " + new URL(a.matomoUrl).origin : "";
   return [
     "default-src 'self'",
-    `script-src 'self'${hs(HS)}`,
+    `script-src 'self'${mtmScript}${hs(HS)}`,
     `style-src 'self' 'unsafe-inline'${hs("https://*.hsforms.net https://*.hsappstatic.net")}`,
-    `img-src 'self' data:${hs(HS)}`,
+    `img-src 'self' data:${mtmHit}${hs(HS)}`,
     `font-src 'self'${hs("https://*.hsappstatic.net https://*.hsforms.net")}`,
-    `connect-src 'self'${hs(HS + " https://*.hscollectedforms.net")}`,
+    `connect-src 'self'${mtmHit}${hs(HS + " https://*.hscollectedforms.net")}`,
     `frame-src ${embed ? HS : "'none'"}`,
     `form-action 'self'${hs(HS)}`,
     "base-uri 'none'",
