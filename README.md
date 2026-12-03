@@ -42,7 +42,7 @@ make test     # Rust + TypeScript tests
 make dev-server # check server on :8787 (website calls it through the dev proxy)
 make dev-site # website at http://localhost:5174
 make dev      # app UI at http://localhost:5173 (no live checks in a normal tab)
-make dev-iwa  # build engine + app, serve for Chrome's IWA dev-mode proxy
+make dev-iwa  # build engine + app, serve for Chrome's IWA dev proxy (see Private app below)
 make bundle   # signed dist/app/pqc-check.swbn
 make docker   # production image: website + check server on :8080
 make probe P=tls H=example.com   # native CLI probe around the same engine
@@ -81,6 +81,18 @@ make deploy-vm VERSION=0.1.3
 ```
 
 `make vm-ssh` opens a shell on the VM and `make vm-logs` follows its container logs. `make deploy` still targets a Scaleway Serverless Container.
+
+## Private app (preview)
+
+The private app is an Isolated Web App: checks run from your own device with Chrome's Direct Sockets and nothing reaches the checkmypqc.com server. Preview builds are on the [releases page](https://github.com/lhausermann/checkmypqc/releases) as `pqc-check.swbn`. Installing a preview needs Chrome on a computer and developer settings:
+
+1. Open `chrome://flags/#enable-isolated-web-apps` and set it to **Enabled**.
+2. Open `chrome://flags/#enable-isolated-web-app-dev-mode` and set it to **Enabled**.
+3. Click **Relaunch**.
+4. Open `chrome://iwa-dev/` (the Isolated Web App developer tool) and install the downloaded `pqc-check.swbn` as a signed web bundle.
+5. Launch **checkmypqc** from `chrome://apps` or your app launcher.
+
+If you installed an earlier preview (v0.1.3 opened a blank window), uninstall it first: in `chrome://apps`, right-click it and choose **Uninstall**. Build your own signed bundle with `make bundle KEY=...`; see `docs/IWA-GATE.md` for how the gate is tested.
 
 ## Configuration
 

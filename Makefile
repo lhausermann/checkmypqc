@@ -66,8 +66,9 @@ docker-run: docker ## Run the production image on http://localhost:8080
 	docker run --rm -p 8080:8080 checkmypqc
 
 dev-iwa: engine build-app ## Serve the app build with IWA headers for Chrome's IWA dev-mode proxy
-	@echo; echo "In Chrome: enable chrome://flags/#enable-isolated-web-app-dev-mode, then open"; \
-	echo "chrome://web-app-internals -> 'Install IWA via Dev Mode Proxy' -> http://localhost:5193"; echo
+	@echo; echo "In Chrome, enable both flags and relaunch:"; \
+	echo "  chrome://flags/#enable-isolated-web-apps"; echo "  chrome://flags/#enable-isolated-web-app-dev-mode"; \
+	echo "Then open chrome://iwa-dev/ and install via the dev proxy: http://localhost:5193"; echo
 	npx vite preview --mode app
 
 build: build-app build-site ## Build app and website

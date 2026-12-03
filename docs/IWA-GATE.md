@@ -18,9 +18,22 @@ Live checks ship only when **every** box is ticked for each platform we advertis
 
 ## How to test
 
+Current Chrome needs **two** flags, both set to *Enabled*, then a relaunch:
+
+- `chrome://flags/#enable-isolated-web-apps`
+- `chrome://flags/#enable-isolated-web-app-dev-mode`
+
+The Isolated Web App developer tool is at `chrome://iwa-dev/`.
+
 1. `make setup && make dev-iwa`
-2. Chrome → `chrome://flags/#enable-isolated-web-app-dev-mode` (dev only)
-3. `chrome://web-app-internals` → *Install IWA via Dev Mode Proxy* → `http://localhost:5193`
-4. For the real gate, `make bundle` and install the `.swbn` via enterprise policy / the platform's supported path, **without** the flag.
+2. Enable both flags and relaunch Chrome.
+3. Open `chrome://iwa-dev/` and install through the dev proxy: `http://localhost:5193`.
+4. To test the signed bundle: `make bundle KEY=.keys/iwa-release.pem`, then install `dist/app/pqc-check.swbn` from `chrome://iwa-dev/` (install from a signed web bundle).
+5. For the real gate, install the `.swbn` via enterprise policy / the platform's supported path, **without** the flags.
+
+## Findings
+
+- The IWA is served with `require-trusted-types-for 'script'`. Radix Select sets a `<style>` through `innerHTML`, which Chrome blocks, so the first preview (v0.1.3) showed a blank window. `src/lib/trusted-types.ts` installs a default policy that accepts only strings without `<` (plain CSS); fixed in v0.1.5.
+- Checked in a normal tab served with the same headers (`make dev-iwa`, cross-origin isolated): the UI renders, the language menu opens, the WASM engine loads ("Engine 0.1.0"), storage works, no CSP or Trusted Types violations. This does **not** replace the installed-IWA rows above: Direct Sockets only exist in the installed app.
 
 If unmanaged desktops cannot install it, report back for a product decision (PRD §2). Do not add a remote scanner.
