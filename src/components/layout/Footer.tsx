@@ -1,5 +1,6 @@
 import { publisher } from "@publisher";
 import { registry } from "@/core/registry";
+import { GitHubMark } from "@/components/github";
 import { useI18n } from "@/i18n";
 import { href } from "@/lib/router";
 import { LanguageSelect } from "./LanguageSelect";
@@ -16,7 +17,7 @@ export function Footer({ engineVersion }: { engineVersion: string }) {
             <a className={link} href={href("/about")}>{t("footer.about")}</a>
             <a className={link} href={href("/privacy")}>{t("footer.privacy")}</a>
             <a className={link} href={href("/contact")}>{t("footer.contact")}</a>
-            {__TARGET__ === "app" && <a className={link} href={href("/data")}>{t("nav.yourData")}</a>}
+            <a className={link} href={href("/data")}>{t("nav.yourData")}</a>
           </nav>
           <div className="flex items-center gap-2">
             <span className="text-muted-foreground">{t("footer.language")}</span>
@@ -29,7 +30,9 @@ export function Footer({ engineVersion }: { engineVersion: string }) {
             {publisher.sourceUrl && (
               <>
                 {" · "}
-                <a className={link} href={publisher.sourceUrl} rel="noopener noreferrer" target="_blank">{t("footer.source")}</a>
+                <a className={`${link} inline-flex items-center gap-1`} href={publisher.sourceUrl} rel="noopener noreferrer" target="_blank">
+                  <GitHubMark className="size-3.5" /> {t("footer.source")}
+                </a>
               </>
             )}
             {" · "}

@@ -3,7 +3,7 @@
     "nativeName": "English"
   },
   "app": {
-    "name": "PQC Check",
+    "name": "checkmypqc.com",
     "tagline": "Post-quantum readiness, checked on your device"
   },
   "nav": {
@@ -12,11 +12,12 @@
     "algorithms": "Algorithms",
     "learn": "Learn",
     "contact": "Contact",
-    "getApp": "Get the app",
+    "getApp": "Private app",
     "home": "Home",
     "menu": "Menu",
     "yourData": "Your data",
-    "skip": "Skip to content"
+    "skip": "Skip to content",
+    "github": "GitHub"
   },
   "learnMenu": {
     "overview": "All topics",
@@ -37,9 +38,9 @@
     "privacy": "Privacy",
     "contact": "Contact",
     "language": "Language",
-    "initiative": "An initiative by {publisher}",
+    "initiative": "A project by {publisher}",
     "openSource": "Open source · Apache-2.0",
-    "source": "Source code",
+    "source": "GitHub",
     "versions": "Engine {engine} · Registry v{registry}"
   },
   "check": {
@@ -57,16 +58,19 @@
     "port": "Port",
     "portDefault": "Default",
     "apply": "Apply",
-    "privacyStored": "Your saved assets and results stay in this browser.",
+    "privacyStored": "Your saved services and results stay in this browser.",
     "privacyLive": "Live checks connect directly from your device to the service you select.",
     "stripped": "We kept only {target}. Paths and parameters are never stored or sent.",
     "stepsTitle": "How it works",
     "step1Title": "Add",
     "step1Body": "Enter a website or SSH server.",
     "step2Title": "Check",
-    "step2Body": "Your device asks the server which key exchanges it accepts.",
+    "step2Body": "The server is asked which key exchanges it accepts.",
     "step3Title": "Remember",
-    "step3Body": "Keep it on this device and recheck after updates."
+    "step3Body": "Keep it on this device and recheck after updates.",
+    "privacyRemote": "To run a check, the service name and port are sent to the checkmypqc.com checker, which tests it and forgets it.",
+    "privateAppLink": "Need checks that never leave your device?",
+    "free": "Free, no account. A project by {publisher}, because organisations urgently need to know where they stand."
   },
   "input": {
     "error": {
@@ -79,14 +83,9 @@
     }
   },
   "capability": {
-    "website": {
-      "title": "Live checks run in the PQC Check app",
-      "body": "A normal web page cannot open the connections a check needs. The installable app can, and it runs entirely on your device.",
-      "action": "Get the app"
-    },
     "no-direct-sockets": {
       "title": "Live checks are not available here",
-      "body": "This copy of the app is running as an ordinary page, so the browser blocks direct connections. Install PQC Check as an app in Chrome to run checks.",
+      "body": "This copy of the app is running as an ordinary page, so the browser blocks direct connections. Install checkmypqc.com as an app in Chrome to run checks.",
       "action": "How to install"
     },
     "no-engine": {
@@ -108,13 +107,14 @@
       "not_tls13": "TLS 1.3 not offered",
       "malformed": "no clear answer",
       "error": "connection failed"
-    }
+    },
+    "remote": "The checkmypqc.com checker is testing the service…"
   },
   "verdict": {
     "pqc_used": {
       "label": "PQC used",
       "title": "PQC used in this checked connection",
-      "summary": "Your device completed a post-quantum hybrid key exchange with {target}.",
+      "summary": "A post-quantum hybrid key exchange completed with {target}.",
       "next": "Nothing to change for key exchange. Recheck after server or CDN updates."
     },
     "pqc_supported": {
@@ -158,7 +158,13 @@
     "pq_group_accepted": "The server accepted a hybrid group but the exchange was not completed.",
     "pq_kex_advertised": "The server lists a hybrid key exchange in its first message.",
     "classical_only": "Every post-quantum option was refused; a classical exchange worked.",
-    "draft_only": "Only a draft algorithm was accepted."
+    "draft_only": "Only a draft algorithm was accepted.",
+    "rate_limited": "Too many checks from your network in the last few minutes. Please wait and try again.",
+    "busy": "The checker is busy right now. Please try again in a moment.",
+    "port_not_allowed": "The online checker only tests common ports (443, 4443, 8443, 9443, 22, 2022, 2222). Use the private app for other ports.",
+    "not_public": "This name points to a private or internal address. The online checker only tests public services; the private app can check internal ones from your network.",
+    "invalid_host": "This doesn't look like a public server name.",
+    "network": "The checker could not be reached. Check your internet connection and try again."
   },
   "measurement": {
     "completed": "Completed connection",
@@ -196,7 +202,11 @@
     "checkAnother": "Check another",
     "retry": "Try again",
     "viewHistory": "View history",
-    "cdnNote": "A public website check may reach a CDN edge, not your origin server."
+    "cdnNote": "A public website check may reach a CDN edge, not your origin server.",
+    "checkedFrom": "Checked from",
+    "fromChecker": "checkmypqc.com checker",
+    "fromDevice": "This device (private app)",
+    "pqAlgorithms": "Post-quantum algorithms"
   },
   "watchlist": {
     "title": "Watchlist",
@@ -232,8 +242,8 @@
     "importDone_other": "Imported {count} services.",
     "importError": {
       "not_json": "This file is not valid JSON.",
-      "wrong_schema": "This is not a PQC Check export file.",
-      "unsupported_version": "This export was made by a newer version of PQC Check.",
+      "wrong_schema": "This is not a checkmypqc.com export file.",
+      "unsupported_version": "This export was made by a newer version of checkmypqc.com.",
       "invalid": "This file contains invalid entries and was not imported.",
       "too_large": "This file is too large."
     }
@@ -246,7 +256,7 @@
   },
   "registry": {
     "title": "Algorithm registry",
-    "description": "The exact identifiers PQC Check recognises. Anything else is reported as unknown, never as a pass.",
+    "description": "The exact identifiers checkmypqc.com recognises. Anything else is reported as unknown, never as a pass.",
     "version": "Registry v{version} · updated {date}",
     "search": "Search identifiers",
     "tabTls": "TLS groups",
@@ -286,7 +296,7 @@
   },
   "data": {
     "title": "Your data",
-    "subtitle": "Everything PQC Check keeps is stored in this browser only.",
+    "subtitle": "Everything checkmypqc.com keeps is stored in this browser only.",
     "statusTitle": "Storage on this device",
     "persistent": "Saved in this browser profile. It survives restarts but not clearing browser data.",
     "session": "Session only: this browser blocked storage, so the list disappears when you close the app.",
@@ -300,16 +310,16 @@
     "clearConfirm": "Remove all saved services and results?",
     "cleared": "Watchlist cleared.",
     "cleanTitle": "Clean all data from this browser",
-    "cleanBody": "Removes everything PQC Check stored in this browser, including settings and language, and returns the app to its first-run state.",
+    "cleanBody": "Removes everything checkmypqc.com stored in this browser, including settings and language, and returns the app to its first-run state.",
     "cleanAction": "Clean all data",
-    "cleanConfirmTitle": "Clean all PQC Check data from this browser?",
+    "cleanConfirmTitle": "Clean all checkmypqc.com data from this browser?",
     "cleanWill": "This will permanently delete:",
     "cleanItem1": "all saved services and their history",
     "cleanItem2": "settings, including your language choice",
     "cleanItem3": "any cached app files and background workers",
     "cleanExportHint": "Export first if you want to keep a copy. This cannot be undone.",
     "cleanOutside": "Browser history and your system's DNS cache are outside the app's control.",
-    "cleanDone": "All PQC Check data was removed from this browser."
+    "cleanDone": "All checkmypqc.com data was removed from this browser."
   },
   "contact": {
     "title": "Contact us",
@@ -347,27 +357,28 @@
   "how": {
     "title": "How it works",
     "step1": "Add a website or SSH service.",
-    "step2": "Run a local check from your device.",
+    "step2": "Run a check: online in one click, or from your own device with the private app.",
     "step3": "Read what was observed and what to change.",
     "step4": "Remember the service on this device and recheck after updates.",
     "detailTitle": "What a check does",
-    "detailTls": "For a website, your device opens a few short TLS 1.3 connections. Each one offers a single key-exchange method, such as X25519MLKEM768. If the server completes the exchange, we verify its Finished message, which proves the server really used that method. No web page is requested and no data is sent.",
-    "detailSsh": "For an SSH server, your device reads the server's identification and its list of key-exchange methods, then disconnects. It never logs in and never runs a command.",
+    "detailTls": "For a website, the checker opens a few short TLS 1.3 connections. Each one offers a single key-exchange method, such as X25519MLKEM768. If the server completes the exchange, we verify its Finished message, which proves the server really used that method. No web page is requested and no data is sent.",
+    "detailSsh": "For an SSH server, the checker reads the server's identification and its list of key-exchange methods, then disconnects. It never logs in and never runs a command.",
     "privateTitle": "Private by design",
-    "privateLead": "The check runs entirely in your browser. There is no PQC Check server in the path.",
-    "diagramDevice": "Your device",
+    "privateLead": "Two ways to check, both without accounts or tracking. You choose how much leaves your device.",
+    "diagramDevice": "Your browser",
     "diagramService": "The service you check",
-    "diagramDns": "Your usual DNS",
-    "diagramPublisher": "PQC Check publisher",
-    "diagramNotInPath": "not in the path",
-    "private1": "Your assets, results and history are stored only in this browser.",
-    "private2": "Nothing is sent to us: no account, no analytics, no telemetry, no crash reports.",
-    "private3": "The only network traffic is your device connecting to the service you chose, plus your normal DNS lookup.",
-    "private4": "The website host only sees ordinary requests for the app's files, like any website.",
-    "private5": "Clearing browser data, or Clean all data, removes everything.",
+    "private1": "Your watchlist, results and history are stored only in this browser. They are never uploaded.",
+    "private2": "No account, no analytics, no tracking, no crash reports.",
+    "private3": "Online check: the service name and port you enter are sent to our checker, which connects to that service and returns the result. We do not log or store the name, the address or the result.",
+    "private4": "Private app: the check runs entirely on your device and nothing reaches us. Use it for internal services, or when names must not leave your network.",
+    "private5": "Clearing browser data, or Clean all data, removes everything saved.",
     "verify": "Don't take our word for it: the code is open source, and your browser's network panel shows every connection.",
     "verifyCode": "Read the source code",
-    "verifyPrivacy": "Read the privacy notice"
+    "verifyPrivacy": "Read the privacy notice",
+    "diagramOnline": "Online check",
+    "diagramPrivate": "Private app",
+    "diagramChecker": "checkmypqc.com checker",
+    "diagramKeepsNothing": "keeps nothing"
   },
   "why": {
     "title": "Why post-quantum cryptography",
@@ -440,7 +451,7 @@
     "i1t": "Make a list",
     "i1": "Note the public websites, APIs and SSH servers you run, including those behind a CDN or load balancer.",
     "i2t": "Check each one",
-    "i2": "Use PQC Check to see which already accept hybrid key exchange.",
+    "i2": "Use checkmypqc.com to see which already accept hybrid key exchange.",
     "i3t": "Update the software",
     "i3": "Recent OpenSSL (3.5 or later) and OpenSSH (10 or later) enable hybrid key exchange by default. Many CDNs offer it with a setting.",
     "i4t": "Prefer standard hybrids",
@@ -453,57 +464,78 @@
   "scope": {
     "title": "What a check covers",
     "p1": "Supported means an endpoint accepts or advertises a PQ algorithm. Used means a completed connection selected it. A public website check may cover a CDN edge; it does not establish the protection of the origin server, other clients or every backend.",
-    "p2": "For SSH, PQC Check reads the list the server advertises. It does not complete the key exchange, so SSH results are reported as supported, not used.",
-    "p3": "Results describe what this device observed at that moment, over its own network path."
+    "p2": "For SSH, checkmypqc.com reads the list the server advertises. It does not complete the key exchange, so SSH results are reported as supported, not used.",
+    "p3": "Results describe what was observed at that moment from where the check ran: our checker for online checks, your device for the private app. A service may answer differently from inside your network."
   },
   "about": {
     "title": "About",
-    "p1": "Built by {publisher} to make post-quantum cryptography easier to inspect and understand. Our design keeps asset lists and analysis on the user's device and makes the evidence visible.",
-    "p2": "PQC Check is open source under the Apache 2.0 licence. The checking engine is written in Rust with RustCrypto libraries and runs as WebAssembly in your browser."
+    "p1": "checkmypqc.com is a free project by {publisher}, a venture studio in cybersecurity.",
+    "p2": "It is free because the need is urgent: organisations must understand where they stand on post-quantum cryptography before the deadlines arrive.",
+    "p3": "The project is open source under the Apache 2.0 licence. The checking engine is written in Rust with RustCrypto libraries; it runs on our checker and, in the private app, as WebAssembly on your device.",
+    "visit": "Visit {publisher}",
+    "source": "View the source code on GitHub"
   },
   "privacy": {
     "title": "Privacy",
-    "lead": "PQC Check is designed so that we never receive your asset names, target addresses, evidence or history.",
+    "lead": "checkmypqc.com keeps as little as possible: your list and results stay in your browser, and the online checker forgets what it tested.",
     "localTitle": "What stays on your device",
     "local": "Saved services, results, history and settings are stored in this browser profile. They are not encrypted by the app and can be lost when browser data is cleared.",
-    "networkTitle": "What the network sees",
-    "network": "A live check connects directly from your device to the service you select, using your device's normal name resolution. That service and your DNS resolver see the connection, as with any visit.",
+    "networkTitle": "What happens during a check",
+    "network": "Online check: the service name and port are sent over HTTPS to our checker, operated by {publisher}, which connects to the service from our server. The service sees a connection from our server, not from you. We keep no logs of names, addresses or results. Your IP address is held in memory for up to 10 minutes, only to limit abuse.",
     "hostTitle": "What the website host sees",
-    "host": "Loading the app's files is an ordinary web request. The files contain no information about what you check.",
+    "host": "Loading the website is an ordinary web request. Standard hosting logs may record that a page was loaded, never what you check.",
     "noneTitle": "What we don't do",
-    "none": "No account, no analytics, no tracking, no crash reports, no third-party scripts, no remote scanner and no cloud backup.",
+    "none": "No account, no analytics, no tracking, no crash reports, no third-party scripts and no cloud backup.",
     "contactTitle": "When you contact us",
     "contact": "If you use the contact form, we receive only what you type in it. The form is hosted by HubSpot.",
     "controlTitle": "Your control",
     "control": "Export, remove or clear your data at any time from Your data.",
-    "controlAction": "Go to Your data"
-  },
-  "site": {
-    "heroTitle": "Is your server ready for post-quantum cryptography?",
-    "heroBody": "PQC Check tests a website or SSH server from your own device, explains the result in plain language and remembers it privately.",
-    "secondary": "How it works",
-    "exampleCaption": "Example result, not a live check",
-    "v1t": "Local",
-    "v1": "Checks run on your device. Nothing is sent to us.",
-    "v2t": "Explained",
-    "v2": "One clear conclusion, one next step, and the evidence for experts.",
-    "v3t": "Remembered",
-    "v3": "Keep a private watchlist and recheck after changes."
+    "controlAction": "Go to Your data",
+    "privateApp": "Private app: the connection goes directly from your device to the service, using your device's name resolution. Nothing reaches us.",
+    "shareTitle": "Share links",
+    "share": "When you share a result, the service name and result are packed into the link itself, after the “#”. Browsers never send that part to a server, so the shared result is not stored or seen by us. Anyone you give the link to can read it."
   },
   "install": {
-    "title": "Get the PQC Check app",
-    "lead": "Live checks need direct network connections, which ordinary web pages are not allowed to open. PQC Check runs as an installable Isolated Web App in Chrome, so it can connect while keeping everything on your device.",
-    "supportedTitle": "Your browser can run PQC Check",
-    "chromeos": "On ChromeOS, your administrator can install PQC Check for managed devices from the signed app bundle.",
-    "desktop": "On Chrome for desktop, PQC Check installs from its signed app bundle. Availability depends on your Chrome version and on policies set by your organisation.",
+    "title": "Private app: checks that never leave your device",
+    "lead": "The online checker sends the service name to our server. When that is not acceptable, for internal services or sensitive names, the private app runs the same engine on your own device. It installs as an Isolated Web App in Chrome.",
+    "supportedTitle": "Your browser can run the private app",
+    "chromeos": "On ChromeOS, your administrator can install the private app for managed devices from the signed app bundle.",
+    "desktop": "On Chrome for desktop, the private app installs from its signed app bundle. Availability depends on your Chrome version and on policies set by your organisation.",
     "steps": "Installation steps",
     "step1": "Download the signed app bundle from the project's releases page.",
     "step2": "Install it in Chrome, or ask your administrator to deploy it.",
-    "step3": "Open PQC Check from your apps and enter a service.",
+    "step3": "Open checkmypqc.com from your apps and enter a service.",
     "releases": "Go to releases",
-    "status": "Installation without developer settings is still being validated per platform. We only list platforms that work.",
-    "otherTitle": "Not available in this browser yet",
-    "other": "Firefox, Safari and mobile browsers do not support the connections a check needs. You can still read how it works, browse the algorithm registry and plan your migration here.",
-    "otherAction": "Read how it works"
+    "status": "Installation without developer settings is still being validated per platform. Until then, use the online check.",
+    "otherTitle": "The private app needs Chrome on a computer",
+    "other": "Firefox, Safari and mobile browsers cannot run the private app. The online check works in every browser.",
+    "otherAction": "Use the online check"
+  },
+  "share": {
+    "button": "Share",
+    "image": "Save image",
+    "title": "Share this result",
+    "linkLabel": "Link to this result",
+    "copy": "Copy",
+    "copied": "Link copied",
+    "email": "Send by email",
+    "emailSubject": "Post-quantum check for {target}",
+    "emailBody": "Here is the post-quantum cryptography check for {target}, made with checkmypqc.com:",
+    "native": "Share…",
+    "imageTitle": "Image for emails and slides",
+    "download": "Download PNG",
+    "copyImage": "Copy image",
+    "imageCopied": "Image copied. Paste it into your email.",
+    "imageFailed": "This browser could not create the image.",
+    "privacy": "The result is carried inside the link itself and is not stored on our servers. Anyone with the link can see the service name and the result.",
+    "footer": "Free post-quantum check, a project by {publisher}"
+  },
+  "shared": {
+    "title": "Shared result",
+    "bannerTitle": "Snapshot shared with you",
+    "banner": "Observed on {date}. The service may have changed since; check it again for the current state.",
+    "checkNow": "Check it now",
+    "invalid": "This share link is incomplete or damaged.",
+    "invalidAction": "Run a new check"
   }
 }

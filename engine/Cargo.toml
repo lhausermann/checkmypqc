@@ -3,7 +3,7 @@ name = "pqc-engine"
 version = "0.1.0"
 edition = "2021"
 license = "Apache-2.0"
-description = "Sans-IO TLS/SSH post-quantum key-exchange probe and classifier for PQC Check"
+description = "Sans-IO TLS/SSH post-quantum key-exchange probe and classifier for checkmypqc.com"
 publish = false
 
 [lib]

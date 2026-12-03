@@ -1,12 +1,16 @@
 import { createLiveAdapter, directSocketsAvailable } from "./live";
+import { remoteAdapter } from "./remote";
 import type { Capability } from "./types";
 
 let cached: Promise<Capability> | null = null;
 
-/** Decide, before any traffic is sent, whether this build can run live checks. */
+/**
+ * Website: one-click checks through the checkmypqc.com checker.
+ * Private app: checks from this device only; it never falls back to the server.
+ */
 export function detectCapability(): Promise<Capability> {
   cached ??= (async (): Promise<Capability> => {
-    if (__TARGET__ === "site") return { status: "unavailable", reason: "website" };
+    if (__TARGET__ === "site") return { status: "remote", adapter: remoteAdapter };
     if (!directSocketsAvailable()) return { status: "unavailable", reason: "no-direct-sockets" };
     const adapter = await createLiveAdapter();
     return adapter ? { status: "live", adapter } : { status: "unavailable", reason: "no-engine" };
@@ -16,7 +20,7 @@ export function detectCapability(): Promise<Capability> {
 
 export type BrowserSupport = "chromium-desktop" | "chromeos" | "other";
 
-/** Coarse browser family for the install page; no fingerprinting beyond what is shown. */
+/** Coarse browser family for the private-app page; no fingerprinting beyond what is shown. */
 export function browserSupport(): BrowserSupport {
   const ua = navigator.userAgent;
   const brands = (navigator as Navigator & { userAgentData?: { brands: { brand: string }[]; mobile: boolean } }).userAgentData;

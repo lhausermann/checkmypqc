@@ -128,7 +128,7 @@ export function WatchlistPage() {
   const [editing, setEditing] = useState<Asset | null>(null);
   const abort = useRef<AbortController | null>(null);
   const { exportJson, exportCsv, openImport, importInput } = useDataActions();
-  const live = capability?.status === "live";
+  const live = !!capability && "adapter" in capability;
 
   const stale = assets.filter((a) => {
     const o = history.get(a.id)?.[0];
@@ -136,10 +136,10 @@ export function WatchlistPage() {
   });
 
   const recheck = async (list: Asset[]) => {
-    if (capability?.status !== "live" || !store || list.length === 0) return;
+    if (!(capability && "adapter" in capability) || !store || list.length === 0) return;
     const ctrl = new AbortController();
     abort.current = ctrl;
-    await recheckMany(capability.adapter, store, list, ctrl.signal, (id, s) => {
+    await recheckMany((capability as { adapter: import("@/core/adapters/types").CheckAdapter }).adapter, store, list, ctrl.signal, (id, s) => {
       setRunning((r) => { const n = new Set(r); if (s === "running") n.add(id); else n.delete(id); return n; });
       if (s === "done") refresh();
     });

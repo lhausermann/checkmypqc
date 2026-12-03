@@ -1,5 +1,7 @@
 import { Bookmark, BookmarkCheck, ChevronDown, Clock, RotateCcw, Server } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { publisher } from "@publisher";
+import { ShareActions } from "@/features/share/ShareActions";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
@@ -88,6 +90,7 @@ export function TechnicalDetails({ obs }: { obs: Observation }) {
         </dl>
       </section>
       <dl className="divide-y border-t">
+        {row(t("result.checkedFrom"), obs.method === "remote" ? t("result.fromChecker") : t("result.fromDevice"))}
         {obs.endpoint && row(t("result.endpoint"), <code>{obs.endpoint}</code>)}
         {row(t("result.measurement"), t(`measurement.${obs.classification.evidence_level ?? "none"}`))}
         {row("", <span className="text-xs text-muted-foreground">{t("result.versions", { engine: obs.engineVersion, registry: obs.registryVersion })}</span>)}
@@ -109,6 +112,8 @@ export function ResultCard({
   onRemember,
   onCheckAgain,
   onCheckAnother,
+  shareable,
+  banner,
 }: {
   asset: Asset | AssetInput;
   obs: Observation;
@@ -116,14 +121,22 @@ export function ResultCard({
   onRemember?: () => void;
   onCheckAgain?: () => void;
   onCheckAnother?: () => void;
+  /** Show Share / Image actions. */
+  shareable?: boolean;
+  /** Optional element above the card, included in the image (e.g. "shared result" notice). */
+  banner?: React.ReactNode;
 }) {
   const { t, formatDate } = useI18n();
   const [open, setOpen] = useState(false);
+  const [capturing, setCapturing] = useState(false);
+  const captureRef = useRef<HTMLDivElement>(null);
   const v = obs.classification.verdict;
   const target = formatTarget({ host: displayHost(asset.host), port: asset.port });
   const reason = obs.error?.code ?? obs.classification.reason;
 
   return (
+    <div ref={captureRef} className={capturing ? "flex w-[760px] flex-col gap-3 bg-background p-6 [&_[data-capture-exclude]]:hidden" : "flex flex-col gap-3"}>
+    {banner}
     <Card aria-live="polite">
       <CardHeader className="gap-4">
         <div className="flex items-start gap-4">
@@ -158,10 +171,16 @@ export function ResultCard({
             <dd className="mt-0.5">{t(`measurement.${obs.classification.evidence_level ?? "none"}`)}</dd>
           </div>
         </dl>
+        {obs.classification.pq_algorithms.length > 0 && (
+          <p className="text-sm">
+            <span className="text-muted-foreground">{t("result.pqAlgorithms")}: </span>
+            <span className="font-mono text-[13px]">{obs.classification.pq_algorithms.join(", ")}</span>
+          </p>
+        )}
         {asset.protocol === "tls" && v !== "unknown" && <p className="text-xs text-muted-foreground">{t("result.cdnNote")}</p>}
         <Collapsible open={open} onOpenChange={setOpen}>
           <CollapsibleTrigger asChild>
-            <Button variant="outline" className="w-full justify-between">
+            <Button variant="outline" className="w-full justify-between" data-capture-exclude={open ? undefined : ""}>
               {t("result.technicalDetails")}
               <ChevronDown className={open ? "rotate-180 transition-transform" : "transition-transform"} aria-hidden />
             </Button>
@@ -171,8 +190,8 @@ export function ResultCard({
           </CollapsibleContent>
         </Collapsible>
       </CardContent>
-      {(onRemember || onCheckAgain || onCheckAnother) && (
-        <CardFooter className="flex-col items-stretch gap-3 border-t pt-5 sm:flex-row sm:items-center sm:pt-6">
+      {(onRemember || onCheckAgain || onCheckAnother || shareable) && (
+        <CardFooter className="flex-col items-stretch gap-3 border-t pt-5 sm:flex-row sm:items-center sm:pt-6" data-capture-exclude>
           {onRemember &&
             (saved ? (
               <span className="inline-flex items-center gap-2 text-sm font-medium text-ok">
@@ -187,6 +206,7 @@ export function ResultCard({
               </div>
             ))}
           <div className="flex flex-wrap gap-2 sm:ml-auto">
+            {shareable && <ShareActions asset={asset} obs={obs} captureRef={captureRef} setCapturing={setCapturing} />}
             {onCheckAgain && (
               <Button variant="outline" onClick={onCheckAgain}>
                 <RotateCcw aria-hidden /> {obs.error ? t("result.retry") : t("result.checkAgain")}
@@ -201,5 +221,12 @@ export function ResultCard({
         </CardFooter>
       )}
     </Card>
+    {capturing && (
+      <p className="flex items-center justify-between px-1 text-xs text-muted-foreground">
+        <span className="font-medium text-foreground">checkmypqc.com</span>
+        <span>{t("share.footer", { publisher: publisher.name })}</span>
+      </p>
+    )}
+    </div>
   );
 }

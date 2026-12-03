@@ -1,5 +1,6 @@
-import { CheckCircle2, CircleDashed, Loader2, Lock, MonitorSmartphone, X } from "lucide-react";
+import { CheckCircle2, CircleAlert, CircleDashed, Loader2, Lock, MonitorSmartphone, X } from "lucide-react";
 import { useRef, useState } from "react";
+import { publisher } from "@publisher";
 import { toast } from "sonner";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -18,6 +19,7 @@ import { runCheck } from "./runner";
 
 type Phase =
   | { kind: "idle" }
+  | { kind: "refused"; asset: Asset; code: string }
   | { kind: "running"; asset: Asset; steps: ProgressEvent[] }
   | { kind: "result"; asset: Asset; obs: Observation; saved: boolean };
 
@@ -25,13 +27,14 @@ function Capability() {
   const { t } = useI18n();
   const { capability } = useApp();
   if (!capability || capability.status === "live") return null;
+  if (capability.status === "remote") return null;
   const r = capability.reason;
   const action =
     r === "no-engine" ? (
       <Button variant="outline" size="sm" onClick={() => location.reload()}>{t(`capability.${r}.action`)}</Button>
     ) : (
       <Button asChild variant="outline" size="sm">
-        <a href={r === "website" ? href("/install") : href("/install")}>{t(`capability.${r}.action`)}</a>
+        <a href={href("/install")}>{t(`capability.${r}.action`)}</a>
       </Button>
     );
   return (
@@ -46,7 +49,7 @@ function Capability() {
   );
 }
 
-function Progress({ asset, steps, onCancel }: { asset: Asset; steps: ProgressEvent[]; onCancel(): void }) {
+function Progress({ asset, steps, onCancel, remote }: { asset: Asset; steps: ProgressEvent[]; onCancel(): void; remote: boolean }) {
   const { t } = useI18n();
   const groups = steps.filter((s) => s.group);
   const byGroup = new Map<string, ProgressEvent>();
@@ -65,7 +68,7 @@ function Progress({ asset, steps, onCancel }: { asset: Asset; steps: ProgressEve
         <ul className="flex flex-col gap-2 text-sm">
           {byGroup.size === 0 && (
             <li className="flex items-center gap-2 text-muted-foreground">
-              <Loader2 className="size-4 animate-spin" aria-hidden /> {t("progress.connecting")}
+              <Loader2 className="size-4 animate-spin" aria-hidden /> {remote ? t("progress.remote") : t("progress.connecting")}
             </li>
           )}
           {[...byGroup.values()].map((s) => (
@@ -90,17 +93,24 @@ function Progress({ asset, steps, onCancel }: { asset: Asset; steps: ProgressEve
   );
 }
 
-export function CheckPage() {
+export function CheckPage({ initial }: { initial?: URLSearchParams } = {}) {
   const { t } = useI18n();
   const { capability, store, refresh } = useApp();
-  const [value, setValue] = useState("");
-  const [overrides, setOverrides] = useState<Overrides>({});
+  // "Check it now" from a shared result pre-fills the form; the visitor still presses Check.
+  const [value, setValue] = useState(() => initial?.get("target") ?? "");
+  const [overrides, setOverrides] = useState<Overrides>(() => {
+    const p = initial?.get("protocol");
+    const port = Number(initial?.get("port"));
+    return { protocol: p === "tls" || p === "ssh" ? p : undefined, port: Number.isInteger(port) && port > 0 && port < 65536 ? port : undefined };
+  });
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
   const abort = useRef<AbortController | null>(null);
   const live = capability?.status === "live";
+  const remote = capability?.status === "remote";
+  const canCheck = live || remote;
 
   const start = async (input: AssetInput, stripped: boolean) => {
-    if (capability?.status !== "live") return;
+    if (!capability || !("adapter" in capability)) return;
     if (stripped) toast(t("check.stripped", { target: formatTarget(input) }));
     const existing = store ? await store.findAssetByKey(input.key) : undefined;
     const asset: Asset = existing ?? { ...input, id: crypto.randomUUID(), createdAt: new Date().toISOString() };
@@ -119,6 +129,8 @@ export function CheckPage() {
       setPhase({ kind: "result", asset, obs, saved: !!existing });
     } catch (e) {
       if (e instanceof CheckError && e.code === "cancelled") setPhase({ kind: "idle" });
+      // Refusals (rate limit, port, private address…) are not observations of the service: not stored.
+      else if (e instanceof CheckError) setPhase({ kind: "refused", asset, code: e.code });
       else throw e;
     } finally {
       abort.current = null;
@@ -143,6 +155,7 @@ export function CheckPage() {
       <section className="flex flex-col gap-3 pt-4 sm:pt-10">
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{t("check.title")}</h1>
         <p className="text-lg text-muted-foreground">{t("check.subtitle")}</p>
+        <p className="text-sm text-muted-foreground">{t("check.free", { publisher: publisher.name })}</p>
       </section>
 
       <Capability />
@@ -151,7 +164,7 @@ export function CheckPage() {
         value={value}
         onChange={setValue}
         onSubmit={start}
-        disabled={!live || phase.kind === "running"}
+        disabled={!canCheck || phase.kind === "running"}
         submitLabel={t("check.submit")}
         overrides={overrides}
         onOverrides={setOverrides}
@@ -160,11 +173,35 @@ export function CheckPage() {
       <p className="-mt-4 flex items-start gap-2 text-sm text-muted-foreground">
         <Lock className="mt-0.5 size-4 shrink-0" aria-hidden />
         <span>
-          {t("check.privacyStored")} {live && t("check.privacyLive")}
+          {t("check.privacyStored")} {live && t("check.privacyLive")} {remote && t("check.privacyRemote")}
+          {remote && (
+            <>
+              {" "}
+              <a href={href("/install")} className="text-primary hover:underline">{t("check.privateAppLink")}</a>
+            </>
+          )}
         </span>
       </p>
 
-      {phase.kind === "running" && <Progress asset={phase.asset} steps={phase.steps} onCancel={() => abort.current?.abort()} />}
+      {phase.kind === "running" && <Progress asset={phase.asset} steps={phase.steps} remote={remote} onCancel={() => abort.current?.abort()} />}
+
+      {phase.kind === "refused" && (
+        <Alert variant="warn">
+          <CircleAlert aria-hidden />
+          <AlertTitle>{t("verdict.unknown.title")}</AlertTitle>
+          <AlertDescription className="flex flex-col items-start gap-3">
+            <p>{t(`reason.${phase.code}`)}</p>
+            <div className="flex flex-wrap gap-2">
+              <Button size="sm" variant="outline" onClick={() => start(phase.asset, false)}>{t("result.retry")}</Button>
+              {(phase.code === "port_not_allowed" || phase.code === "not_public") && (
+                <Button size="sm" variant="ghost" asChild>
+                  <a href={href("/install")}>{t("nav.getApp")}</a>
+                </Button>
+              )}
+            </div>
+          </AlertDescription>
+        </Alert>
+      )}
 
       {phase.kind === "result" && (
         <>
@@ -172,6 +209,7 @@ export function CheckPage() {
             asset={phase.asset}
             obs={phase.obs}
             saved={phase.saved}
+            shareable={!phase.obs.error}
             onRemember={store ? remember : undefined}
             onCheckAgain={() => start(phase.asset, false)}
             onCheckAnother={() => {

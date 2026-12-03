@@ -1,16 +1,10 @@
 import { ExternalLink, MessageCircle, ShieldCheck } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { publisher } from "@publisher";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Prose } from "@/features/content/pages";
 import { useI18n } from "@/i18n";
-
-declare global {
-  interface Window {
-    hbspt?: { forms: { create(o: { portalId: string; formId: string; region: string; target: string }): void } };
-  }
-}
 
 function Placeholder() {
   const { t } = useI18n();
@@ -23,24 +17,30 @@ function Placeholder() {
   );
 }
 
-/** HubSpot loads only on the website, only after an explicit click (PRD §9: no third-party runtime scripts by default). */
+const HS_SCRIPT_ID = "hs-form-embed";
+
+/**
+ * HubSpot loads only on the website, only after an explicit click (PRD §9: no third-party
+ * runtime scripts by default). HubSpot's embed script scans for `.hs-form-frame` elements when
+ * it runs, so the frame div is rendered first and the script is (re)inserted after it.
+ */
 function HubSpotEmbed() {
   const { t } = useI18n();
   const [load, setLoad] = useState(false);
-  const target = useRef<HTMLDivElement>(null);
   const { hubspotPortalId: portalId, hubspotFormId: formId, hubspotRegion: region } = publisher.contact;
   useEffect(() => {
     if (!load) return;
+    document.getElementById(HS_SCRIPT_ID)?.remove();
     const s = document.createElement("script");
-    s.src = `https://js-${region}.hsforms.net/forms/embed/v2.js`;
-    s.async = true;
-    s.referrerPolicy = "no-referrer";
-    s.onload = () => window.hbspt?.forms.create({ portalId, formId, region, target: "#hubspot-form" });
+    s.id = HS_SCRIPT_ID;
+    s.src = `https://js-${region}.hsforms.net/forms/embed/${portalId}.js`;
+    s.defer = true;
+    s.referrerPolicy = "strict-origin";
     document.body.appendChild(s);
-  }, [load, portalId, formId, region]);
+  }, [load, portalId, region]);
   if (!portalId || !formId) return <Placeholder />;
   return load ? (
-    <div id="hubspot-form" ref={target} className="min-h-64" />
+    <div className="hs-form-frame min-h-64" data-region={region} data-form-id={formId} data-portal-id={portalId} />
   ) : (
     <div className="flex flex-col items-start gap-3 rounded-xl border bg-background p-5">
       <p className="text-sm text-muted-foreground">{t("contact.embedNotice")}</p>

@@ -7,6 +7,7 @@ import { useI18n } from "@/i18n";
 import { href } from "@/lib/router";
 import { cn } from "@/lib/utils";
 import { useApp } from "@/state/app";
+import { GitHubMark, sourceUrl } from "@/components/github";
 import { LanguageSelect } from "./LanguageSelect";
 import { LEARN_ITEMS } from "./nav";
 
@@ -44,12 +45,10 @@ export function Header({ path }: { path: string }) {
   const { assets, openRegistry } = useApp();
   const [open, setOpen] = useState(false);
   const isApp = __TARGET__ === "app";
-  const primary = isApp
-    ? [
-        { to: "/", label: t("nav.check") },
-        { to: "/watchlist", label: t("nav.watchlist"), count: assets.length },
-      ]
-    : [{ to: "/", label: t("nav.home") }];
+  const primary = [
+    { to: "/", label: t("nav.check") },
+    { to: "/watchlist", label: t("nav.watchlist"), count: assets.length },
+  ];
   const learnActive = path.startsWith("/learn");
 
   return (
@@ -99,9 +98,16 @@ export function Header({ path }: { path: string }) {
           <NavLink to="/contact" current={path === "/contact"}>
             {t("nav.contact")}
           </NavLink>
+          {sourceUrl && (
+            <Button asChild variant="ghost" size="icon" className="size-9 text-muted-foreground" title={t("nav.github")}>
+              <a href={sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={t("nav.github")}>
+                <GitHubMark className="size-5" />
+              </a>
+            </Button>
+          )}
           <LanguageSelect compact />
           {!isApp && (
-            <Button asChild size="sm" className="ml-2 h-9">
+            <Button asChild size="sm" variant="outline" className="ml-2 h-9">
               <a href={href("/install")}>{t("nav.getApp")}</a>
             </Button>
           )}
@@ -134,13 +140,16 @@ export function Header({ path }: { path: string }) {
             <NavLink to="/contact" current={path === "/contact"} className="h-11 text-base">
               {t("nav.contact")}
             </NavLink>
-            {isApp && (
-              <NavLink to="/data" current={path === "/data"} className="h-11 text-base">
-                {t("nav.yourData")}
-              </NavLink>
+            <NavLink to="/data" current={path === "/data"} className="h-11 text-base">
+              {t("nav.yourData")}
+            </NavLink>
+            {sourceUrl && (
+              <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-2 rounded-lg px-3 text-base font-medium text-muted-foreground hover:bg-accent hover:text-foreground">
+                <GitHubMark /> {t("nav.github")}
+              </a>
             )}
             {!isApp && (
-              <Button asChild className="mt-2">
+              <Button asChild variant="outline" className="mt-2">
                 <a href={href("/install")}>{t("nav.getApp")}</a>
               </Button>
             )}

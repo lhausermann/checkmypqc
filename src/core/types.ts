@@ -53,13 +53,16 @@ export interface SshOutcome {
   detail?: string;
 }
 
-export type ErrorCode = "timeout" | "unreachable" | "refused" | "dns" | "cancelled" | "malformed" | "unavailable" | "internal";
+export type ErrorCode =
+  | "timeout" | "unreachable" | "refused" | "dns" | "cancelled" | "malformed" | "unavailable" | "internal"
+  // Online checker refusals
+  | "rate_limited" | "busy" | "port_not_allowed" | "not_public" | "invalid_host" | "network";
 
 export interface Observation {
   id: string;
   assetId: string;
   observedAt: string; // UTC ISO-8601
-  method: "live" | "imported";
+  method: "live" | "remote" | "imported";
   engineVersion: string;
   registryVersion: string;
   probeProfile: string;

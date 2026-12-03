@@ -39,19 +39,32 @@ function validAsset(a: unknown): a is Asset {
   );
 }
 
-function validObservation(o: unknown, ids: Set<string>): o is Observation {
+const isArr = (v: unknown, max = 200) => Array.isArray(v) && v.length <= max;
+const strArr = (v: unknown) => isArr(v) && (v as unknown[]).every(isStr);
+
+/** Structural check of an observation from an untrusted source (import file or share link). */
+export function validObservationShape(o: unknown): o is Observation {
   if (!o || typeof o !== "object") return false;
   const x = o as Record<string, unknown>;
   const c = x.classification as Record<string, unknown> | undefined;
+  const tls = x.tls as unknown[] | undefined;
+  const ssh = x.ssh as Record<string, unknown> | undefined;
   return (
     isStr(x.id) &&
     isStr(x.assetId) &&
-    ids.has(x.assetId) &&
     isStr(x.observedAt) &&
     !Number.isNaN(Date.parse(x.observedAt)) &&
     !!c &&
-    VERDICTS.includes(c.verdict as Verdict)
+    VERDICTS.includes(c.verdict as Verdict) &&
+    isStr(c.reason) &&
+    ["pq_algorithms", "draft_algorithms", "classical_algorithms", "unrecognised_algorithms"].every((k) => strArr(c[k])) &&
+    (tls === undefined || (isArr(tls, 20) && tls.every((p) => !!p && typeof p === "object" && isStr((p as Record<string, unknown>).group) && isStr((p as Record<string, unknown>).result)))) &&
+    (ssh === undefined || (!!ssh && typeof ssh === "object" && strArr(ssh.kex_algorithms) && strArr(ssh.host_key_algorithms)))
   );
+}
+
+function validObservation(o: unknown, ids: Set<string>): o is Observation {
+  return validObservationShape(o) && ids.has((o as Observation).assetId);
 }
 
 export function parseImport(text: string): { ok: true; data: ExportFile } | { ok: false; error: ImportError } {

@@ -19,10 +19,26 @@ const IWA_HEADERS = {
   "content-security-policy": IWA_CSP,
 };
 
-/** Website CSP. HubSpot domains are allowed only when the contact form is configured as "embed". */
-function siteCsp(): string {
-  const hs = publisher.contact.mode === "embed" ? " https://*.hsforms.net https://*.hsforms.com https://*.hubspot.com https://*.hs-scripts.com" : "";
-  return `default-src 'self'; img-src 'self' data:${hs}; style-src 'self' 'unsafe-inline'; script-src 'self'${hs}; connect-src 'self'${hs}; frame-src 'self'${hs}; base-uri 'none'; form-action 'self'${hs}; object-src 'none'`;
+/**
+ * Website CSP, the single source of truth: injected as <meta> and written to dist/site/csp.txt,
+ * which the check server sends as the header. HubSpot domains are added only in "embed" mode.
+ */
+export function siteCsp(): string {
+  const embed = publisher.contact.mode === "embed";
+  const hs = (list: string) => (embed ? " " + list : "");
+  const HS = "https://*.hsforms.net https://*.hsforms.com https://*.hubspot.com https://*.hubspot.net https://*.hsappstatic.net";
+  return [
+    "default-src 'self'",
+    `script-src 'self'${hs(HS)}`,
+    `style-src 'self' 'unsafe-inline'${hs("https://*.hsforms.net https://*.hsappstatic.net")}`,
+    `img-src 'self' data:${hs(HS)}`,
+    `font-src 'self'${hs("https://*.hsappstatic.net https://*.hsforms.net")}`,
+    `connect-src 'self'${hs(HS + " https://*.hscollectedforms.net")}`,
+    `frame-src ${embed ? HS : "'none'"}`,
+    `form-action 'self'${hs(HS)}`,
+    "base-uri 'none'",
+    "object-src 'none'",
+  ].join("; ");
 }
 
 function csp(target: "app" | "site", dev: boolean): Plugin {
@@ -32,6 +48,9 @@ function csp(target: "app" | "site", dev: boolean): Plugin {
       // The app gets its CSP from the signed bundle's headers; the dev server needs inline scripts for HMR.
       const tag = target === "site" && !dev ? `<meta http-equiv="Content-Security-Policy" content="${siteCsp()}" />` : "";
       return html.replace("<!--csp-->", tag);
+    },
+    generateBundle() {
+      if (target === "site" && !dev) this.emitFile({ type: "asset", fileName: "csp.txt", source: siteCsp() + "; frame-ancestors 'none'\n" });
     },
   };
 }
@@ -75,9 +94,18 @@ export default defineConfig(({ mode, command }) => {
     },
     publicDir: target === "app" ? "iwa/public" : "public",
     build: { outDir: `dist/${target}`, emptyOutDir: true, sourcemap: false, target: "es2022" },
-    server: { port: target === "app" ? 5173 : 5174 },
+    server: {
+      port: target === "app" ? 5173 : 5174,
+      proxy: target === "site" ? { "/api": "http://127.0.0.1:8787" } : undefined,
+    },
     // `make dev-iwa` serves the production app build with the headers an IWA requires.
-    preview: { port: target === "app" ? 5193 : 5194, headers: target === "app" ? IWA_HEADERS : { "Referrer-Policy": "no-referrer" } },
+    preview: {
+      port: target === "app" ? 5193 : 5194,
+      proxy: target === "site" ? { "/api": "http://127.0.0.1:8787" } : undefined,
+      headers: target === "app" ? IWA_HEADERS : { "Referrer-Policy": "no-referrer" },
+    },
     test: { environment: "node", include: ["tests/**/*.test.ts"] },
+    // Unit tests run as the website build.
+    ...(process.env.VITEST ? { define: { __TARGET__: JSON.stringify("site"), __APP_VERSION__: JSON.stringify(pkg.version) } } : {}),
   };
 });

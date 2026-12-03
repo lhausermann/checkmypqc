@@ -27,9 +27,9 @@ export function AssetPage({ id }: { id: string }) {
   const good = latestGood(list);
 
   const recheck = async () => {
-    if (capability?.status !== "live" || !store) return;
+    if (!(capability && "adapter" in capability) || !store) return;
     setBusy(true);
-    await recheckMany(capability.adapter, store, [asset], new AbortController().signal, () => {});
+    await recheckMany((capability as { adapter: import("@/core/adapters/types").CheckAdapter }).adapter, store, [asset], new AbortController().signal, () => {});
     await refresh();
     setBusy(false);
   };
@@ -38,7 +38,7 @@ export function AssetPage({ id }: { id: string }) {
     <div className="flex flex-col gap-6 pt-4 sm:pt-8">
       {back}
       <div className="flex flex-wrap gap-2">
-        <Button onClick={recheck} disabled={busy || capability?.status !== "live"}>
+        <Button onClick={recheck} disabled={busy || !(capability && "adapter" in capability)}>
           {busy ? <Loader2 className="animate-spin" aria-hidden /> : <RefreshCw aria-hidden />} {t("watchlist.recheck")}
         </Button>
         <Button variant="outline" onClick={() => setEditing(true)}>{t("watchlist.edit")}</Button>
@@ -51,7 +51,7 @@ export function AssetPage({ id }: { id: string }) {
         </Button>
       </div>
       {asset.label && <h1 className="text-2xl font-semibold">{asset.label}</h1>}
-      {good ? <ResultCard asset={asset} obs={good} saved /> : <p className="text-muted-foreground">{t("watchlist.never")}</p>}
+      {good ? <ResultCard asset={asset} obs={good} saved shareable /> : <p className="text-muted-foreground">{t("watchlist.never")}</p>}
       <Card>
         <CardHeader>
           <CardTitle>{t("asset.history")}</CardTitle>

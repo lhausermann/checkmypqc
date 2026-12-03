@@ -7,7 +7,8 @@ export interface CheckOptions {
 
 /** Protocol code is isolated from the UI behind this interface (PRD §7). */
 export interface CheckAdapter {
-  kind: "live";
+  /** "live": Direct Sockets on this device. "remote": the checkmypqc.com checker. */
+  kind: "live" | "remote";
   /** Evidence levels this adapter can produce. */
   evidenceLevels: EvidenceLevel[];
   check(asset: Asset, opts: CheckOptions): Promise<Observation>;
@@ -15,5 +16,6 @@ export interface CheckAdapter {
 
 export type Capability =
   | { status: "live"; adapter: CheckAdapter }
-  /** Running as the website, or in a browser without Direct Sockets. */
-  | { status: "unavailable"; reason: "website" | "no-direct-sockets" | "no-engine" };
+  | { status: "remote"; adapter: CheckAdapter }
+  /** The private app running somewhere without Direct Sockets. */
+  | { status: "unavailable"; reason: "no-direct-sockets" | "no-engine" };

@@ -1,0 +1,19 @@
+[package]
+name = "checkmypqc-server"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Stateless check server for checkmypqc.com: runs the pqc-engine probes, stores and logs nothing about targets"
+publish = false
+
+[dependencies]
+pqc-engine = { path = "../engine" }
+axum = "0.8"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "sync", "io-util", "signal"] }
+tower-http = { version = "0.7", features = ["fs", "set-header", "limit"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+futures = "0.3"
+
+[profile.release]
+lto = true

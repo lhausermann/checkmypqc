@@ -1,8 +1,9 @@
-import { ArrowRight, CircleAlert, ExternalLink, Laptop, Server, Building2, Globe2 } from "lucide-react";
+import { ArrowRight, CircleAlert, ExternalLink, Laptop, Server, Building2 } from "lucide-react";
 import type { ReactNode } from "react";
 import { publisher } from "@publisher";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { GitHubMark } from "@/components/github";
 import { LEARN_ITEMS } from "@/components/layout/nav";
 import { ContactCta } from "@/features/contact/ContactCta";
 import { RegistryTable } from "@/features/registry/RegistryTable";
@@ -53,35 +54,39 @@ export function LearnIndex() {
   );
 }
 
-/** Your device → service, with the publisher drawn outside the path. */
+/** Online check goes through the checker, which keeps nothing; the private app connects directly. */
 function PrivacyDiagram() {
   const { t } = useI18n();
-  const box = "flex flex-col items-center gap-2 rounded-xl border bg-card p-4 text-center text-sm font-medium";
+  const node = "flex items-center gap-2 rounded-lg border bg-card px-3 py-2 text-sm font-medium";
+  const arrow = (
+    <svg viewBox="0 0 40 12" className="h-3 w-8 shrink-0 rotate-90 text-primary sm:rotate-0" aria-hidden>
+      <path d="M2 6h32M28 1l6 5-6 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+  const Row = ({ label, children }: { label: string; children: ReactNode }) => (
+    <div className="flex flex-col gap-2">
+      <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{label}</p>
+      <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center">{children}</div>
+    </div>
+  );
   return (
-    <figure className="rounded-xl border bg-background p-4 sm:p-6">
-      <div className="grid items-center gap-3 sm:grid-cols-[1fr_auto_1fr]">
-        <div className={box}>
-          <Laptop className="size-6 text-primary" aria-hidden />
-          {t("how.diagramDevice")}
-        </div>
-        <div className="flex items-center justify-center text-primary" aria-hidden>
-          <svg viewBox="0 0 80 16" className="h-4 w-20 rotate-90 sm:rotate-0">
-            <path d="M2 8h72M66 2l8 6-8 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </div>
-        <div className={box}>
-          <Server className="size-6 text-primary" aria-hidden />
-          {t("how.diagramService")}
-        </div>
-      </div>
-      <div className="mt-4 flex flex-col items-center gap-2 sm:flex-row sm:justify-between">
-        <span className="inline-flex items-center gap-2 text-xs text-muted-foreground">
-          <Globe2 className="size-4" aria-hidden /> {t("how.diagramDns")}
+    <figure className="flex flex-col gap-5 rounded-xl border bg-background p-4 sm:p-6">
+      <Row label={t("how.diagramOnline")}>
+        <span className={node}><Laptop className="size-4 text-primary" aria-hidden />{t("how.diagramDevice")}</span>
+        {arrow}
+        <span className={node}>
+          <Building2 className="size-4 text-primary" aria-hidden />
+          {t("how.diagramChecker")}
+          <span className="rounded-full bg-ok-bg px-2 text-xs font-normal text-ok">{t("how.diagramKeepsNothing")}</span>
         </span>
-        <span className="inline-flex items-center gap-2 rounded-full border border-dashed px-3 py-1 text-xs text-muted-foreground">
-          <Building2 className="size-4" aria-hidden /> {t("how.diagramPublisher")} <span className="font-medium">— {t("how.diagramNotInPath")}</span>
-        </span>
-      </div>
+        {arrow}
+        <span className={node}><Server className="size-4 text-primary" aria-hidden />{t("how.diagramService")}</span>
+      </Row>
+      <Row label={t("how.diagramPrivate")}>
+        <span className={node}><Laptop className="size-4 text-primary" aria-hidden />{t("how.diagramDevice")}</span>
+        {arrow}
+        <span className={node}><Server className="size-4 text-primary" aria-hidden />{t("how.diagramService")}</span>
+      </Row>
     </figure>
   );
 }
@@ -121,7 +126,7 @@ export function HowItWorksPage() {
           <div className="flex flex-wrap gap-2">
             {publisher.sourceUrl && (
               <Button asChild variant="outline" size="sm">
-                <a href={publisher.sourceUrl} target="_blank" rel="noopener noreferrer">{t("how.verifyCode")} <ExternalLink aria-hidden /></a>
+                <a href={publisher.sourceUrl} target="_blank" rel="noopener noreferrer"><GitHubMark /> {t("how.verifyCode")}</a>
               </Button>
             )}
             <Button asChild variant="outline" size="sm">
@@ -210,31 +215,48 @@ export function ScopePage() {
 
 export function AboutPage() {
   const { t } = useI18n();
+  const name = publisherName(t);
   return (
     <Prose title={t("about.title")}>
-      <p>{t("about.p1", { publisher: publisherName(t) })}</p>
+      <p className="text-lg">{t("about.p1", { publisher: name })}</p>
       <p>{t("about.p2")}</p>
+      <p>{t("about.p3")}</p>
+      <div className="flex flex-wrap gap-2">
+        {publisher.sourceUrl && (
+          <Button asChild variant="outline">
+            <a href={publisher.sourceUrl} target="_blank" rel="noopener noreferrer">
+              <GitHubMark /> {t("about.source")}
+            </a>
+          </Button>
+        )}
+        {publisher.url && (
+          <Button asChild variant="outline">
+            <a href={publisher.url} target="_blank" rel="noopener noreferrer">
+              {t("about.visit", { publisher: name })} <ExternalLink aria-hidden />
+            </a>
+          </Button>
+        )}
+      </div>
     </Prose>
   );
 }
 
 export function PrivacyPage() {
   const { t } = useI18n();
-  const items = ["local", "network", "host", "none", "contact"] as const;
+  const items = ["local", "network", "share", "host", "none", "contact"] as const;
   return (
     <Prose title={t("privacy.title")} lead={t("privacy.lead")} cta={false}>
       {items.map((k) => (
         <Section key={k} title={t(`privacy.${k}Title`)}>
-          <p>{t(`privacy.${k}`)}</p>
+          <p>{t(`privacy.${k}`, { publisher: publisherName(t) })}</p>
+          {k === "network" && <p>{t("privacy.privateApp")}</p>}
         </Section>
       ))}
       <Section title={t("privacy.controlTitle")}>
         <p>{t("privacy.control")}</p>
-        {__TARGET__ === "app" && (
-          <Button asChild variant="outline" className="self-start">
-            <a href={href("/data")}>{t("privacy.controlAction")}</a>
-          </Button>
-        )}
+        <Button asChild variant="outline" className="self-start">
+          <a href={href("/data")}>{t("privacy.controlAction")}</a>
+        </Button>
       </Section>
     </Prose>
   );

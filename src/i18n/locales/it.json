@@ -3,7 +3,7 @@
     "nativeName": "Italiano"
   },
   "app": {
-    "name": "PQC Check",
+    "name": "checkmypqc.com",
     "tagline": "Preparazione post-quantistica, verificata sul Suo dispositivo"
   },
   "nav": {
@@ -12,11 +12,12 @@
     "algorithms": "Algoritmi",
     "learn": "Approfondimenti",
     "contact": "Contatti",
-    "getApp": "Ottieni l'app",
+    "getApp": "App privata",
     "home": "Home",
     "menu": "Menu",
     "yourData": "I Suoi dati",
-    "skip": "Vai al contenuto"
+    "skip": "Vai al contenuto",
+    "github": "GitHub"
   },
   "learnMenu": {
     "overview": "Tutti gli argomenti",
@@ -37,9 +38,9 @@
     "privacy": "Privacy",
     "contact": "Contatti",
     "language": "Lingua",
-    "initiative": "Un'iniziativa di {publisher}",
+    "initiative": "Un progetto di {publisher}",
     "openSource": "Open source · Apache-2.0",
-    "source": "Codice sorgente",
+    "source": "GitHub",
     "versions": "Motore {engine} · Registro v{registry}"
   },
   "check": {
@@ -64,9 +65,12 @@
     "step1Title": "Aggiunga",
     "step1Body": "Inserisca un sito web o un server SSH.",
     "step2Title": "Verifichi",
-    "step2Body": "Il dispositivo chiede al server quali scambi di chiavi accetta.",
+    "step2Body": "Al server viene chiesto quali scambi di chiavi accetta.",
     "step3Title": "Memorizzi",
-    "step3Body": "Lo conservi su questo dispositivo e ripeta la verifica dopo gli aggiornamenti."
+    "step3Body": "Lo conservi su questo dispositivo e ripeta la verifica dopo gli aggiornamenti.",
+    "privacyRemote": "Per eseguire una verifica, il nome del servizio e la porta vengono inviati al verificatore di checkmypqc.com, che lo verifica e poi lo dimentica.",
+    "privateAppLink": "Le servono verifiche che non lasciano mai il Suo dispositivo?",
+    "free": "Gratuito, senza account. Un progetto di {publisher}, perché le organizzazioni devono sapere con urgenza a che punto sono."
   },
   "input": {
     "error": {
@@ -79,14 +83,9 @@
     }
   },
   "capability": {
-    "website": {
-      "title": "Le verifiche dal vivo si eseguono nell'app PQC Check",
-      "body": "Una normale pagina web non può aprire le connessioni necessarie per una verifica. L'app installabile sì, e funziona interamente sul Suo dispositivo.",
-      "action": "Ottieni l'app"
-    },
     "no-direct-sockets": {
       "title": "Le verifiche dal vivo non sono disponibili qui",
-      "body": "Questa copia dell'app è in esecuzione come una normale pagina, quindi il browser blocca le connessioni dirette. Per eseguire le verifiche, installi PQC Check come app in Chrome.",
+      "body": "Questa copia dell'app è in esecuzione come una normale pagina, quindi il browser blocca le connessioni dirette. Per eseguire le verifiche, installi checkmypqc.com come app in Chrome.",
       "action": "Come installarla"
     },
     "no-engine": {
@@ -108,13 +107,14 @@
       "not_tls13": "TLS 1.3 non offerto",
       "malformed": "nessuna risposta chiara",
       "error": "connessione non riuscita"
-    }
+    },
+    "remote": "Il verificatore di checkmypqc.com sta testando il servizio…"
   },
   "verdict": {
     "pqc_used": {
       "label": "PQC utilizzata",
       "title": "PQC utilizzata nella connessione verificata",
-      "summary": "Il Suo dispositivo ha completato uno scambio di chiavi ibrido post-quantistico con {target}.",
+      "summary": "È stato completato uno scambio di chiavi ibrido post-quantistico con {target}.",
       "next": "Nessuna modifica necessaria per lo scambio di chiavi. Ripeta la verifica dopo aggiornamenti del server o della CDN."
     },
     "pqc_supported": {
@@ -158,7 +158,13 @@
     "pq_group_accepted": "Il server ha accettato un gruppo ibrido, ma lo scambio non è stato completato.",
     "pq_kex_advertised": "Il server elenca uno scambio di chiavi ibrido nel suo primo messaggio.",
     "classical_only": "Tutte le opzioni post-quantistiche sono state rifiutate; uno scambio classico è riuscito.",
-    "draft_only": "È stato accettato solo un algoritmo in bozza."
+    "draft_only": "È stato accettato solo un algoritmo in bozza.",
+    "rate_limited": "Troppe verifiche dalla Sua rete negli ultimi minuti. Attenda e riprovi.",
+    "busy": "Il verificatore è occupato in questo momento. Riprovi tra poco.",
+    "port_not_allowed": "Il verificatore online testa solo le porte comuni (443, 4443, 8443, 9443, 22, 2022, 2222). Per altre porte, usi l'app privata.",
+    "not_public": "Questo nome punta a un indirizzo privato o interno. Il verificatore online testa solo servizi pubblici; l'app privata può verificare quelli interni dalla Sua rete.",
+    "invalid_host": "Questo non sembra il nome di un server pubblico.",
+    "network": "Impossibile raggiungere il verificatore. Controlli la connessione a Internet e riprovi."
   },
   "measurement": {
     "completed": "Connessione completata",
@@ -196,7 +202,11 @@
     "checkAnother": "Verifica un altro",
     "retry": "Riprova",
     "viewHistory": "Visualizza cronologia",
-    "cdnNote": "La verifica di un sito web pubblico può raggiungere un nodo edge della CDN anziché il Suo server di origine."
+    "cdnNote": "La verifica di un sito web pubblico può raggiungere un nodo edge della CDN anziché il Suo server di origine.",
+    "checkedFrom": "Verificato da",
+    "fromChecker": "Verificatore di checkmypqc.com",
+    "fromDevice": "Questo dispositivo (app privata)",
+    "pqAlgorithms": "Algoritmi post-quantistici"
   },
   "watchlist": {
     "title": "Elenco monitorato",
@@ -224,21 +234,21 @@
     "editTitle": "Modifica {target}",
     "labelField": "Etichetta (facoltativa)",
     "staleTitle_one": "{count} risultato risale a più di un giorno fa",
-    "staleTitle_many": "{count} risultati risalgono a più di un giorno fa",
     "staleTitle_other": "{count} risultati risalgono a più di un giorno fa",
     "staleBody": "I risultati vengono aggiornati solo su Sua richiesta. Nulla viene eseguito mentre l'app è chiusa.",
     "staleAction": "Aggiorna ora",
     "full": "L'elenco monitorato è pieno ({max} servizi). Ne rimuova uno per aggiungerne un altro.",
     "importDone_one": "Importato {count} servizio.",
-    "importDone_many": "Importati {count} servizi.",
     "importDone_other": "Importati {count} servizi.",
     "importError": {
       "not_json": "Questo file non è un JSON valido.",
-      "wrong_schema": "Questo non è un file di esportazione di PQC Check.",
-      "unsupported_version": "Questa esportazione è stata creata da una versione più recente di PQC Check.",
+      "wrong_schema": "Questo non è un file di esportazione di checkmypqc.com.",
+      "unsupported_version": "Questa esportazione è stata creata da una versione più recente di checkmypqc.com.",
       "invalid": "Questo file contiene voci non valide e non è stato importato.",
       "too_large": "Questo file è troppo grande."
-    }
+    },
+    "staleTitle_many": "{count} risultati risalgono a più di un giorno fa",
+    "importDone_many": "Importati {count} servizi."
   },
   "asset": {
     "history": "Cronologia",
@@ -248,7 +258,7 @@
   },
   "registry": {
     "title": "Registro degli algoritmi",
-    "description": "Gli identificatori esatti riconosciuti da PQC Check. Qualsiasi altro viene segnalato come sconosciuto, mai come esito positivo.",
+    "description": "Gli identificatori esatti riconosciuti da checkmypqc.com. Qualsiasi altro viene segnalato come sconosciuto, mai come esito positivo.",
     "version": "Registro v{version} · aggiornato il {date}",
     "search": "Cerca identificatori",
     "tabTls": "Gruppi TLS",
@@ -288,7 +298,7 @@
   },
   "data": {
     "title": "I Suoi dati",
-    "subtitle": "Tutto ciò che PQC Check conserva è memorizzato solo in questo browser.",
+    "subtitle": "Tutto ciò che checkmypqc.com conserva è memorizzato solo in questo browser.",
     "statusTitle": "Archiviazione su questo dispositivo",
     "persistent": "Salvato in questo profilo del browser. Resta disponibile dopo i riavvii, ma non dopo la cancellazione dei dati del browser.",
     "session": "Solo per la sessione: questo browser ha bloccato l'archiviazione, quindi l'elenco scompare alla chiusura dell'app.",
@@ -302,16 +312,16 @@
     "clearConfirm": "Rimuovere tutti i servizi e i risultati salvati?",
     "cleared": "Elenco monitorato svuotato.",
     "cleanTitle": "Elimina tutti i dati da questo browser",
-    "cleanBody": "Rimuove tutto ciò che PQC Check ha memorizzato in questo browser, incluse impostazioni e lingua, e riporta l'app allo stato del primo avvio.",
+    "cleanBody": "Rimuove tutto ciò che checkmypqc.com ha memorizzato in questo browser, incluse impostazioni e lingua, e riporta l'app allo stato del primo avvio.",
     "cleanAction": "Elimina tutti i dati",
-    "cleanConfirmTitle": "Eliminare tutti i dati di PQC Check da questo browser?",
+    "cleanConfirmTitle": "Eliminare tutti i dati di checkmypqc.com da questo browser?",
     "cleanWill": "Verranno eliminati definitivamente:",
     "cleanItem1": "tutti i servizi salvati e la relativa cronologia",
     "cleanItem2": "le impostazioni, inclusa la lingua scelta",
     "cleanItem3": "eventuali file dell'app in cache e processi in background",
     "cleanExportHint": "Se desidera conservarne una copia, esporti prima i dati. L'operazione non può essere annullata.",
     "cleanOutside": "La cronologia del browser e la cache DNS del sistema non sono sotto il controllo dell'app.",
-    "cleanDone": "Tutti i dati di PQC Check sono stati rimossi da questo browser."
+    "cleanDone": "Tutti i dati di checkmypqc.com sono stati rimossi da questo browser."
   },
   "contact": {
     "title": "Contatti",
@@ -349,27 +359,28 @@
   "how": {
     "title": "Come funziona",
     "step1": "Aggiunga un sito web o un servizio SSH.",
-    "step2": "Esegua una verifica locale dal Suo dispositivo.",
+    "step2": "Esegua una verifica: online con un clic, oppure dal Suo dispositivo con l'app privata.",
     "step3": "Legga cosa è stato osservato e cosa modificare.",
     "step4": "Memorizzi il servizio su questo dispositivo e ripeta la verifica dopo gli aggiornamenti.",
     "detailTitle": "Cosa fa una verifica",
-    "detailTls": "Per un sito web, il dispositivo apre alcune brevi connessioni TLS 1.3. Ognuna offre un solo metodo di scambio di chiavi, ad esempio X25519MLKEM768. Se il server completa lo scambio, ne verifichiamo il messaggio Finished, che dimostra che il server ha effettivamente usato quel metodo. Non viene richiesta alcuna pagina web e non viene inviato alcun dato.",
-    "detailSsh": "Per un server SSH, il dispositivo legge l'identificazione del server e il suo elenco di metodi di scambio di chiavi, poi si disconnette. Non effettua mai l'accesso e non esegue mai comandi.",
+    "detailTls": "Per un sito web, il verificatore apre alcune brevi connessioni TLS 1.3. Ognuna offre un solo metodo di scambio di chiavi, ad esempio X25519MLKEM768. Se il server completa lo scambio, ne verifichiamo il messaggio Finished, che dimostra che il server ha effettivamente usato quel metodo. Non viene richiesta alcuna pagina web e non viene inviato alcun dato.",
+    "detailSsh": "Per un server SSH, il verificatore legge l'identificazione del server e il suo elenco di metodi di scambio di chiavi, poi si disconnette. Non effettua mai l'accesso e non esegue mai comandi.",
     "privateTitle": "Riservato per progettazione",
-    "privateLead": "La verifica avviene interamente nel browser. Nessun server di PQC Check si trova nel percorso.",
-    "diagramDevice": "Il Suo dispositivo",
+    "privateLead": "Due modi per verificare, entrambi senza account né tracciamento. È Lei a scegliere quanto esce dal Suo dispositivo.",
+    "diagramDevice": "Il Suo browser",
     "diagramService": "Il servizio verificato",
-    "diagramDns": "Il Suo DNS abituale",
-    "diagramPublisher": "Editore di PQC Check",
-    "diagramNotInPath": "fuori dal percorso",
-    "private1": "Servizi, risultati e cronologia sono memorizzati solo in questo browser.",
-    "private2": "Non ci viene inviato nulla: nessun account, nessuna analisi statistica, nessuna telemetria, nessun rapporto sugli arresti anomali.",
-    "private3": "L'unico traffico di rete è la connessione del Suo dispositivo al servizio scelto, più la normale risoluzione DNS.",
-    "private4": "L'host del sito web vede solo normali richieste dei file dell'app, come per qualsiasi sito.",
-    "private5": "La cancellazione dei dati del browser, o la funzione Elimina tutti i dati, rimuove tutto.",
+    "private1": "Elenco monitorato, risultati e cronologia sono memorizzati solo in questo browser. Non vengono mai caricati.",
+    "private2": "Nessun account, nessuna analisi statistica, nessun tracciamento, nessun rapporto sugli arresti anomali.",
+    "private3": "Verifica online: il nome del servizio e la porta che inserisce vengono inviati al nostro verificatore, che si collega a quel servizio e restituisce il risultato. Non registriamo né memorizziamo il nome, l'indirizzo o il risultato.",
+    "private4": "App privata: la verifica avviene interamente sul Suo dispositivo e nulla ci raggiunge. La usi per i servizi interni o quando i nomi non devono uscire dalla Sua rete.",
+    "private5": "La cancellazione dei dati del browser, o la funzione Elimina tutti i dati, rimuove tutto ciò che è salvato.",
     "verify": "Non deve fidarsi sulla parola: il codice è open source e il pannello di rete del browser mostra ogni connessione.",
     "verifyCode": "Leggi il codice sorgente",
-    "verifyPrivacy": "Leggi l'informativa sulla privacy"
+    "verifyPrivacy": "Leggi l'informativa sulla privacy",
+    "diagramOnline": "Verifica online",
+    "diagramPrivate": "App privata",
+    "diagramChecker": "Verificatore di checkmypqc.com",
+    "diagramKeepsNothing": "non conserva nulla"
   },
   "why": {
     "title": "Perché la crittografia post-quantistica",
@@ -442,7 +453,7 @@
     "i1t": "Compilare un elenco",
     "i1": "Annoti i siti web pubblici, le API e i server SSH che gestisce, compresi quelli dietro una CDN o un bilanciatore di carico.",
     "i2t": "Verificarli uno per uno",
-    "i2": "Usi PQC Check per vedere quali accettano già lo scambio di chiavi ibrido.",
+    "i2": "Usi checkmypqc.com per vedere quali accettano già lo scambio di chiavi ibrido.",
     "i3t": "Aggiornare il software",
     "i3": "Le versioni recenti di OpenSSL (3.5 o successive) e OpenSSH (10 o successive) abilitano per impostazione predefinita lo scambio di chiavi ibrido. Molte CDN lo offrono tramite un'impostazione.",
     "i4t": "Preferire gli ibridi standard",
@@ -455,57 +466,78 @@
   "scope": {
     "title": "Cosa copre una verifica",
     "p1": "Supportato significa che un endpoint accetta o annuncia un algoritmo PQ. Utilizzato significa che una connessione completata lo ha selezionato. La verifica di un sito web pubblico può riguardare un nodo edge della CDN; non attesta la protezione del server di origine, di altri client o di ogni backend.",
-    "p2": "Per SSH, PQC Check legge l'elenco annunciato dal server. Non completa lo scambio di chiavi, quindi i risultati SSH sono indicati come supportati, non come utilizzati.",
-    "p3": "I risultati descrivono ciò che questo dispositivo ha osservato in quel momento, attraverso il proprio percorso di rete."
+    "p2": "Per SSH, checkmypqc.com legge l'elenco annunciato dal server. Non completa lo scambio di chiavi, quindi i risultati SSH sono indicati come supportati, non come utilizzati.",
+    "p3": "I risultati descrivono ciò che è stato osservato in quel momento dal punto in cui è stata eseguita la verifica: il nostro verificatore per le verifiche online, il Suo dispositivo per l'app privata. Un servizio può rispondere in modo diverso dall'interno della Sua rete."
   },
   "about": {
     "title": "Informazioni",
-    "p1": "Realizzato da {publisher} per rendere la crittografia post-quantistica più facile da esaminare e comprendere. La nostra progettazione mantiene gli elenchi dei servizi e le analisi sul dispositivo dell'utente e rende visibili le evidenze.",
-    "p2": "PQC Check è open source con licenza Apache 2.0. Il motore di verifica è scritto in Rust con le librerie RustCrypto e viene eseguito come WebAssembly nel browser."
+    "p1": "checkmypqc.com è un progetto gratuito di {publisher}, un venture studio nella cybersicurezza.",
+    "p2": "È gratuito perché l'esigenza è urgente: le organizzazioni devono capire a che punto sono sulla crittografia post-quantistica prima che arrivino le scadenze.",
+    "p3": "Il progetto è open source con licenza Apache 2.0. Il motore di verifica è scritto in Rust con le librerie RustCrypto; viene eseguito sul nostro verificatore e, nell'app privata, come WebAssembly sul Suo dispositivo.",
+    "visit": "Visiti {publisher}",
+    "source": "Vedi il codice sorgente su GitHub"
   },
   "privacy": {
     "title": "Privacy",
-    "lead": "PQC Check è progettato in modo che non riceviamo mai i nomi dei Suoi servizi, gli indirizzi verificati, le evidenze o la cronologia.",
+    "lead": "checkmypqc.com conserva il meno possibile: il Suo elenco e i risultati restano nel Suo browser, e il verificatore online dimentica ciò che ha testato.",
     "localTitle": "Cosa resta sul Suo dispositivo",
     "local": "Servizi salvati, risultati, cronologia e impostazioni sono memorizzati in questo profilo del browser. L'app non li cifra e possono andare persi quando si cancellano i dati del browser.",
-    "networkTitle": "Cosa vede la rete",
-    "network": "Una verifica dal vivo si collega direttamente dal Suo dispositivo al servizio selezionato, usando la normale risoluzione dei nomi del dispositivo. Quel servizio e il Suo resolver DNS vedono la connessione, come per qualsiasi visita.",
+    "networkTitle": "Cosa succede durante una verifica",
+    "network": "Verifica online: il nome del servizio e la porta vengono inviati tramite HTTPS al nostro verificatore, gestito da {publisher}, che si collega al servizio dal nostro server. Il servizio vede una connessione dal nostro server, non da Lei. Non conserviamo log di nomi, indirizzi o risultati. Il Suo indirizzo IP viene mantenuto in memoria per un massimo di 10 minuti, solo per limitare gli abusi.",
     "hostTitle": "Cosa vede l'host del sito web",
-    "host": "Il caricamento dei file dell'app è una normale richiesta web. I file non contengono alcuna informazione su ciò che verifica.",
+    "host": "Il caricamento del sito web è una normale richiesta web. I log standard dell'hosting possono registrare che una pagina è stata caricata, mai ciò che verifica.",
     "noneTitle": "Cosa non facciamo",
-    "none": "Nessun account, nessuna analisi statistica, nessun tracciamento, nessun rapporto sugli arresti anomali, nessuno script di terze parti, nessuno scanner remoto e nessun backup nel cloud.",
+    "none": "Nessun account, nessuna analisi statistica, nessun tracciamento, nessun rapporto sugli arresti anomali, nessuno script di terze parti e nessun backup nel cloud.",
     "contactTitle": "Quando ci contatta",
     "contact": "Se usa il modulo di contatto, riceviamo solo ciò che vi scrive. Il modulo è ospitato da HubSpot.",
     "controlTitle": "Il Suo controllo",
     "control": "Può esportare, rimuovere o cancellare i Suoi dati in qualsiasi momento da I Suoi dati.",
-    "controlAction": "Vai a I Suoi dati"
-  },
-  "site": {
-    "heroTitle": "Il Suo server è pronto per la crittografia post-quantistica?",
-    "heroBody": "PQC Check verifica un sito web o un server SSH dal Suo dispositivo, spiega il risultato in parole semplici e lo memorizza in modo riservato.",
-    "secondary": "Come funziona",
-    "exampleCaption": "Risultato di esempio, non una verifica dal vivo",
-    "v1t": "Locale",
-    "v1": "Le verifiche avvengono sul Suo dispositivo. Non ci viene inviato nulla.",
-    "v2t": "Spiegato",
-    "v2": "Una conclusione chiara, un passo successivo e le evidenze per gli esperti.",
-    "v3t": "Memorizzato",
-    "v3": "Conservi un elenco monitorato privato e ripeta la verifica dopo le modifiche."
+    "controlAction": "Vai a I Suoi dati",
+    "privateApp": "App privata: la connessione va direttamente dal Suo dispositivo al servizio, usando la risoluzione dei nomi del dispositivo. Nulla ci raggiunge.",
+    "shareTitle": "Link di condivisione",
+    "share": "Quando condivide un risultato, il nome del servizio e il risultato sono inclusi nel link stesso, dopo il «#». I browser non inviano mai quella parte a un server: il risultato condiviso non viene memorizzato né visto da noi. Chiunque riceva il link può leggerlo."
   },
   "install": {
-    "title": "Ottenga l'app PQC Check",
-    "lead": "Le verifiche dal vivo richiedono connessioni di rete dirette, che le normali pagine web non possono aprire. PQC Check funziona come Isolated Web App installabile in Chrome, quindi può connettersi mantenendo tutto sul Suo dispositivo.",
-    "supportedTitle": "Il Suo browser può eseguire PQC Check",
-    "chromeos": "Su ChromeOS, l'amministratore può installare PQC Check sui dispositivi gestiti a partire dal pacchetto dell'app firmato.",
-    "desktop": "In Chrome per desktop, PQC Check si installa dal pacchetto dell'app firmato. La disponibilità dipende dalla versione di Chrome e dai criteri impostati dalla Sua organizzazione.",
+    "title": "App privata: verifiche che non lasciano mai il Suo dispositivo",
+    "lead": "Il verificatore online invia il nome del servizio al nostro server. Quando ciò non è accettabile, per servizi interni o nomi sensibili, l'app privata esegue lo stesso motore sul Suo dispositivo. Si installa come Isolated Web App in Chrome.",
+    "supportedTitle": "Il Suo browser può eseguire l'app privata",
+    "chromeos": "Su ChromeOS, l'amministratore può installare l'app privata sui dispositivi gestiti a partire dal pacchetto dell'app firmato.",
+    "desktop": "In Chrome per desktop, l'app privata si installa dal pacchetto dell'app firmato. La disponibilità dipende dalla versione di Chrome e dai criteri impostati dalla Sua organizzazione.",
     "steps": "Procedura di installazione",
     "step1": "Scarichi il pacchetto dell'app firmato dalla pagina delle release del progetto.",
     "step2": "Lo installi in Chrome o chieda all'amministratore di distribuirlo.",
-    "step3": "Apra PQC Check dalle app e inserisca un servizio.",
+    "step3": "Apra checkmypqc.com dalle app e inserisca un servizio.",
     "releases": "Vai alle release",
-    "status": "L'installazione senza impostazioni per sviluppatori è ancora in fase di convalida per ciascuna piattaforma. Elenchiamo solo le piattaforme funzionanti.",
-    "otherTitle": "Non ancora disponibile in questo browser",
-    "other": "Firefox, Safari e i browser per dispositivi mobili non supportano le connessioni necessarie per una verifica. Qui può comunque leggere come funziona, consultare il registro degli algoritmi e pianificare la migrazione.",
-    "otherAction": "Leggi come funziona"
+    "status": "L'installazione senza impostazioni per sviluppatori è ancora in fase di convalida per ciascuna piattaforma. Nel frattempo, usi la verifica online.",
+    "otherTitle": "L'app privata richiede Chrome su un computer",
+    "other": "Firefox, Safari e i browser per dispositivi mobili non possono eseguire l'app privata. La verifica online funziona in tutti i browser.",
+    "otherAction": "Usa la verifica online"
+  },
+  "share": {
+    "button": "Condividi",
+    "image": "Salva immagine",
+    "title": "Condividi questo risultato",
+    "linkLabel": "Link a questo risultato",
+    "copy": "Copia",
+    "copied": "Link copiato",
+    "email": "Invia per e-mail",
+    "emailSubject": "Verifica post-quantistica per {target}",
+    "emailBody": "Ecco la verifica della crittografia post-quantistica per {target}, effettuata con checkmypqc.com:",
+    "native": "Condividi…",
+    "imageTitle": "Immagine per e-mail e presentazioni",
+    "download": "Scarica PNG",
+    "copyImage": "Copia immagine",
+    "imageCopied": "Immagine copiata. La incolli nella Sua e-mail.",
+    "imageFailed": "Questo browser non è riuscito a creare l’immagine.",
+    "privacy": "Il risultato è contenuto nel link stesso e non viene memorizzato sui nostri server. Chiunque abbia il link può vedere il nome del servizio e il risultato.",
+    "footer": "Verifica post-quantistica gratuita, un progetto di {publisher}"
+  },
+  "shared": {
+    "title": "Risultato condiviso",
+    "bannerTitle": "Istantanea condivisa con Lei",
+    "banner": "Osservato il {date}. Il servizio potrebbe essere cambiato da allora; lo verifichi di nuovo per conoscerne lo stato attuale.",
+    "checkNow": "Verifica ora",
+    "invalid": "Questo link di condivisione è incompleto o danneggiato.",
+    "invalidAction": "Esegui una nuova verifica"
   }
 }

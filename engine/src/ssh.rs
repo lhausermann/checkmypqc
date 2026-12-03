@@ -11,7 +11,7 @@ const MAX_LINE: usize = 255;
 const MAX_PRE_BANNER_LINES: usize = 32;
 const MAX_PACKET: usize = 35_000;
 
-pub const CLIENT_ID: &str = concat!("SSH-2.0-PQCCheck_", env!("CARGO_PKG_VERSION"));
+pub const CLIENT_ID: &str = concat!("SSH-2.0-checkmypqc_", env!("CARGO_PKG_VERSION"));
 
 /// Ordered like a current OpenSSH client so "negotiated" reflects what a modern client gets.
 pub const CLIENT_KEX: &[&str] = &[

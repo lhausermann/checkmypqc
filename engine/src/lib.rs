@@ -1,4 +1,4 @@
-//! PQC Check engine: sans-IO TLS/SSH key-exchange probes, algorithm registry and classifier.
+//! checkmypqc.com engine: sans-IO TLS/SSH key-exchange probes, algorithm registry and classifier.
 //!
 //! The engine never touches the network. The host (the browser app, via Direct Sockets)
 //! owns the sockets: it sends the bytes the engine produces and feeds back what it receives.

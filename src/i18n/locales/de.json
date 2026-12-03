@@ -3,7 +3,7 @@
     "nativeName": "Deutsch"
   },
   "app": {
-    "name": "PQC Check",
+    "name": "checkmypqc.com",
     "tagline": "Post-Quanten-Bereitschaft, geprüft auf Ihrem Gerät"
   },
   "nav": {
@@ -12,11 +12,12 @@
     "algorithms": "Algorithmen",
     "learn": "Wissen",
     "contact": "Kontakt",
-    "getApp": "App herunterladen",
+    "getApp": "Private App",
     "home": "Startseite",
     "menu": "Menü",
     "yourData": "Ihre Daten",
-    "skip": "Zum Inhalt springen"
+    "skip": "Zum Inhalt springen",
+    "github": "GitHub"
   },
   "learnMenu": {
     "overview": "Alle Themen",
@@ -37,9 +38,9 @@
     "privacy": "Datenschutz",
     "contact": "Kontakt",
     "language": "Sprache",
-    "initiative": "Eine Initiative von {publisher}",
+    "initiative": "Ein Projekt von {publisher}",
     "openSource": "Open Source · Apache-2.0",
-    "source": "Quellcode",
+    "source": "GitHub",
     "versions": "Engine {engine} · Registry v{registry}"
   },
   "check": {
@@ -64,9 +65,12 @@
     "step1Title": "Hinzufügen",
     "step1Body": "Geben Sie eine Website oder einen SSH-Server ein.",
     "step2Title": "Prüfen",
-    "step2Body": "Ihr Gerät fragt den Server, welche Schlüsselaustauschverfahren er akzeptiert.",
+    "step2Body": "Der Server wird gefragt, welche Schlüsselaustauschverfahren er akzeptiert.",
     "step3Title": "Merken",
-    "step3Body": "Behalten Sie den Dienst auf diesem Gerät und prüfen Sie nach Updates erneut."
+    "step3Body": "Behalten Sie den Dienst auf diesem Gerät und prüfen Sie nach Updates erneut.",
+    "privacyRemote": "Für eine Prüfung werden Dienstname und Port an den Prüfdienst von checkmypqc.com gesendet, der den Dienst testet und die Angaben danach vergisst.",
+    "privateAppLink": "Sie brauchen Prüfungen, die Ihr Gerät nie verlassen?",
+    "free": "Kostenlos, ohne Konto. Ein Projekt von {publisher}, weil Organisationen dringend wissen müssen, wo sie stehen."
   },
   "input": {
     "error": {
@@ -79,14 +83,9 @@
     }
   },
   "capability": {
-    "website": {
-      "title": "Live-Prüfungen laufen in der PQC Check App",
-      "body": "Eine normale Webseite kann die Verbindungen, die eine Prüfung braucht, nicht aufbauen. Die installierbare App kann das, und sie läuft vollständig auf Ihrem Gerät.",
-      "action": "App herunterladen"
-    },
     "no-direct-sockets": {
       "title": "Live-Prüfungen sind hier nicht verfügbar",
-      "body": "Diese Kopie der App läuft als gewöhnliche Webseite, daher blockiert der Browser direkte Verbindungen. Installieren Sie PQC Check in Chrome als App, um Prüfungen durchzuführen.",
+      "body": "Diese Kopie der App läuft als gewöhnliche Webseite, daher blockiert der Browser direkte Verbindungen. Installieren Sie checkmypqc.com in Chrome als App, um Prüfungen durchzuführen.",
       "action": "Installationsanleitung"
     },
     "no-engine": {
@@ -108,13 +107,14 @@
       "not_tls13": "TLS 1.3 nicht angeboten",
       "malformed": "keine eindeutige Antwort",
       "error": "Verbindung fehlgeschlagen"
-    }
+    },
+    "remote": "Der Prüfdienst von checkmypqc.com testet den Dienst…"
   },
   "verdict": {
     "pqc_used": {
       "label": "PQC verwendet",
       "title": "PQC in dieser geprüften Verbindung verwendet",
-      "summary": "Ihr Gerät hat mit {target} einen hybriden Post-Quanten-Schlüsselaustausch abgeschlossen.",
+      "summary": "Mit {target} wurde ein hybrider Post-Quanten-Schlüsselaustausch abgeschlossen.",
       "next": "Beim Schlüsselaustausch ist nichts zu ändern. Prüfen Sie nach Server- oder CDN-Updates erneut."
     },
     "pqc_supported": {
@@ -158,7 +158,13 @@
     "pq_group_accepted": "Der Server hat eine hybride Gruppe akzeptiert, der Austausch wurde jedoch nicht abgeschlossen.",
     "pq_kex_advertised": "Der Server führt in seiner ersten Nachricht einen hybriden Schlüsselaustausch auf.",
     "classical_only": "Alle Post-Quanten-Optionen wurden abgelehnt; ein klassischer Austausch hat funktioniert.",
-    "draft_only": "Nur ein Entwurfsalgorithmus wurde akzeptiert."
+    "draft_only": "Nur ein Entwurfsalgorithmus wurde akzeptiert.",
+    "rate_limited": "Zu viele Prüfungen aus Ihrem Netzwerk in den letzten Minuten. Bitte warten Sie und versuchen Sie es dann erneut.",
+    "busy": "Der Prüfdienst ist gerade ausgelastet. Bitte versuchen Sie es gleich noch einmal.",
+    "port_not_allowed": "Die Online-Prüfung testet nur gängige Ports (443, 4443, 8443, 9443, 22, 2022, 2222). Verwenden Sie für andere Ports die private App.",
+    "not_public": "Dieser Name verweist auf eine private oder interne Adresse. Die Online-Prüfung testet nur öffentliche Dienste; die private App kann interne Dienste aus Ihrem Netzwerk prüfen.",
+    "invalid_host": "Dies sieht nicht nach einem öffentlichen Servernamen aus.",
+    "network": "Der Prüfdienst war nicht erreichbar. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut."
   },
   "measurement": {
     "completed": "Abgeschlossene Verbindung",
@@ -196,7 +202,11 @@
     "checkAnother": "Weiteren Dienst prüfen",
     "retry": "Erneut versuchen",
     "viewHistory": "Verlauf anzeigen",
-    "cdnNote": "Die Prüfung einer öffentlichen Website erreicht möglicherweise einen CDN-Edge und nicht Ihren Ursprungsserver."
+    "cdnNote": "Die Prüfung einer öffentlichen Website erreicht möglicherweise einen CDN-Edge und nicht Ihren Ursprungsserver.",
+    "checkedFrom": "Geprüft von",
+    "fromChecker": "Prüfdienst von checkmypqc.com",
+    "fromDevice": "Diesem Gerät (private App)",
+    "pqAlgorithms": "Post-Quanten-Algorithmen"
   },
   "watchlist": {
     "title": "Beobachtungsliste",
@@ -232,8 +242,8 @@
     "importDone_other": "{count} Dienste importiert.",
     "importError": {
       "not_json": "Diese Datei ist kein gültiges JSON.",
-      "wrong_schema": "Dies ist keine Exportdatei von PQC Check.",
-      "unsupported_version": "Dieser Export wurde mit einer neueren Version von PQC Check erstellt.",
+      "wrong_schema": "Dies ist keine Exportdatei von checkmypqc.com.",
+      "unsupported_version": "Dieser Export wurde mit einer neueren Version von checkmypqc.com erstellt.",
       "invalid": "Diese Datei enthält ungültige Einträge und wurde nicht importiert.",
       "too_large": "Diese Datei ist zu groß."
     }
@@ -246,7 +256,7 @@
   },
   "registry": {
     "title": "Algorithmen-Registry",
-    "description": "Die genauen Bezeichner, die PQC Check erkennt. Alles andere wird als unbekannt gemeldet, nie als bestanden.",
+    "description": "Die exakten Bezeichner, die checkmypqc.com erkennt. Alles andere wird als unbekannt gemeldet, nie als bestanden.",
     "version": "Registry v{version} · aktualisiert am {date}",
     "search": "Bezeichner suchen",
     "tabTls": "TLS-Gruppen",
@@ -286,7 +296,7 @@
   },
   "data": {
     "title": "Ihre Daten",
-    "subtitle": "Alles, was PQC Check speichert, liegt ausschließlich in diesem Browser.",
+    "subtitle": "Alles, was checkmypqc.com speichert, liegt ausschließlich in diesem Browser.",
     "statusTitle": "Speicher auf diesem Gerät",
     "persistent": "In diesem Browserprofil gespeichert. Bleibt nach einem Neustart erhalten, nicht aber nach dem Löschen der Browserdaten.",
     "session": "Nur für diese Sitzung: Dieser Browser blockiert die Speicherung, daher verschwindet die Liste, wenn Sie die App schließen.",
@@ -300,16 +310,16 @@
     "clearConfirm": "Alle gespeicherten Dienste und Ergebnisse entfernen?",
     "cleared": "Beobachtungsliste geleert.",
     "cleanTitle": "Alle Daten aus diesem Browser löschen",
-    "cleanBody": "Entfernt alles, was PQC Check in diesem Browser gespeichert hat, einschließlich Einstellungen und Sprache, und versetzt die App in den Zustand beim ersten Start zurück.",
+    "cleanBody": "Entfernt alles, was checkmypqc.com in diesem Browser gespeichert hat, einschließlich Einstellungen und Sprache, und versetzt die App in den Zustand beim ersten Start zurück.",
     "cleanAction": "Alle Daten löschen",
-    "cleanConfirmTitle": "Alle Daten von PQC Check aus diesem Browser löschen?",
+    "cleanConfirmTitle": "Alle Daten von checkmypqc.com aus diesem Browser löschen?",
     "cleanWill": "Folgendes wird dauerhaft gelöscht:",
     "cleanItem1": "alle gespeicherten Dienste und ihr Verlauf",
     "cleanItem2": "Einstellungen, einschließlich Ihrer Spracheinstellung",
     "cleanItem3": "zwischengespeicherte App-Dateien und Hintergrundprozesse",
     "cleanExportHint": "Exportieren Sie Ihre Daten vorher, wenn Sie eine Kopie behalten möchten. Dies kann nicht rückgängig gemacht werden.",
     "cleanOutside": "Der Browserverlauf und der DNS-Cache Ihres Systems liegen außerhalb der Kontrolle der App.",
-    "cleanDone": "Alle Daten von PQC Check wurden aus diesem Browser entfernt."
+    "cleanDone": "Alle Daten von checkmypqc.com wurden aus diesem Browser entfernt."
   },
   "contact": {
     "title": "Kontakt",
@@ -347,27 +357,28 @@
   "how": {
     "title": "So funktioniert es",
     "step1": "Fügen Sie eine Website oder einen SSH-Dienst hinzu.",
-    "step2": "Führen Sie eine lokale Prüfung von Ihrem Gerät aus durch.",
+    "step2": "Führen Sie eine Prüfung durch: online mit einem Klick oder mit der privaten App von Ihrem eigenen Gerät aus.",
     "step3": "Lesen Sie, was beobachtet wurde und was zu ändern ist.",
     "step4": "Merken Sie sich den Dienst auf diesem Gerät und prüfen Sie nach Updates erneut.",
     "detailTitle": "Was eine Prüfung macht",
-    "detailTls": "Bei einer Website öffnet Ihr Gerät einige kurze TLS-1.3-Verbindungen. Jede bietet genau ein Schlüsselaustauschverfahren an, etwa X25519MLKEM768. Schließt der Server den Austausch ab, verifizieren wir seine Finished-Nachricht. Sie belegt, dass der Server dieses Verfahren tatsächlich verwendet hat. Es wird keine Webseite abgerufen und es werden keine Daten gesendet.",
-    "detailSsh": "Bei einem SSH-Server liest Ihr Gerät die Kennung des Servers und seine Liste der Schlüsselaustauschverfahren und trennt dann die Verbindung. Es meldet sich nie an und führt nie einen Befehl aus.",
+    "detailTls": "Bei einer Website baut der Prüfdienst einige kurze TLS-1.3-Verbindungen auf. Jede bietet ein einzelnes Schlüsselaustauschverfahren an, etwa X25519MLKEM768. Schließt der Server den Austausch ab, prüfen wir seine Finished-Nachricht; sie belegt, dass der Server dieses Verfahren tatsächlich verwendet hat. Es wird keine Webseite abgerufen und es werden keine Daten gesendet.",
+    "detailSsh": "Bei einem SSH-Server liest der Prüfdienst die Kennung des Servers und seine Liste der Schlüsselaustauschverfahren und trennt dann die Verbindung. Er meldet sich nie an und führt nie einen Befehl aus.",
     "privateTitle": "Datenschutz durch Technikgestaltung",
-    "privateLead": "Die Prüfung läuft vollständig in Ihrem Browser. Kein Server von PQC Check ist dazwischengeschaltet.",
-    "diagramDevice": "Ihr Gerät",
+    "privateLead": "Zwei Wege zu prüfen, beide ohne Konto und ohne Tracking. Sie entscheiden, wie viel Ihr Gerät verlässt.",
+    "diagramDevice": "Ihr Browser",
     "diagramService": "Der geprüfte Dienst",
-    "diagramDns": "Ihr üblicher DNS",
-    "diagramPublisher": "Herausgeber von PQC Check",
-    "diagramNotInPath": "nicht im Verbindungsweg",
-    "private1": "Ihre Dienste, Ergebnisse und Ihr Verlauf werden ausschließlich in diesem Browser gespeichert.",
-    "private2": "Nichts wird an uns gesendet: kein Konto, keine Analyse, keine Telemetrie, keine Absturzberichte.",
-    "private3": "Der einzige Netzwerkverkehr ist die Verbindung Ihres Geräts mit dem gewählten Dienst sowie Ihre normale DNS-Abfrage.",
-    "private4": "Der Website-Host sieht nur gewöhnliche Anfragen nach den Dateien der App, wie bei jeder Website.",
-    "private5": "Das Löschen der Browserdaten oder „Alle Daten löschen“ entfernt alles.",
+    "private1": "Ihre Beobachtungsliste, Ergebnisse und Ihr Verlauf werden ausschließlich in diesem Browser gespeichert. Sie werden nie hochgeladen.",
+    "private2": "Kein Konto, keine Analyse, kein Tracking, keine Absturzberichte.",
+    "private3": "Online-Prüfung: Der eingegebene Dienstname und Port werden an unseren Prüfdienst gesendet, der sich mit diesem Dienst verbindet und das Ergebnis zurückgibt. Wir protokollieren oder speichern weder den Namen noch die Adresse noch das Ergebnis.",
+    "private4": "Private App: Die Prüfung läuft vollständig auf Ihrem Gerät, und nichts erreicht uns. Verwenden Sie sie für interne Dienste oder wenn Namen Ihr Netzwerk nicht verlassen dürfen.",
+    "private5": "Das Löschen der Browserdaten oder „Alle Daten löschen“ entfernt alles Gespeicherte.",
     "verify": "Verlassen Sie sich nicht auf unser Wort: Der Code ist Open Source, und die Netzwerkanalyse Ihres Browsers zeigt jede Verbindung.",
     "verifyCode": "Quellcode lesen",
-    "verifyPrivacy": "Datenschutzhinweis lesen"
+    "verifyPrivacy": "Datenschutzhinweis lesen",
+    "diagramOnline": "Online-Prüfung",
+    "diagramPrivate": "Private App",
+    "diagramChecker": "Prüfdienst von checkmypqc.com",
+    "diagramKeepsNothing": "speichert nichts"
   },
   "why": {
     "title": "Warum Post-Quanten-Kryptografie",
@@ -440,7 +451,7 @@
     "i1t": "Liste erstellen",
     "i1": "Erfassen Sie die öffentlichen Websites, APIs und SSH-Server, die Sie betreiben, einschließlich derer hinter einem CDN oder Load Balancer.",
     "i2t": "Jeden Dienst prüfen",
-    "i2": "Ermitteln Sie mit PQC Check, welche bereits hybriden Schlüsselaustausch akzeptieren.",
+    "i2": "Prüfen Sie mit checkmypqc.com, welche bereits hybriden Schlüsselaustausch akzeptieren.",
     "i3t": "Software aktualisieren",
     "i3": "Aktuelle Versionen von OpenSSL (ab 3.5) und OpenSSH (ab 10) aktivieren hybriden Schlüsselaustausch standardmäßig. Viele CDNs bieten ihn über eine Einstellung an.",
     "i4t": "Standardisierte Hybride bevorzugen",
@@ -453,57 +464,78 @@
   "scope": {
     "title": "Was eine Prüfung abdeckt",
     "p1": "„Unterstützt“ bedeutet, dass ein Endpunkt einen PQ-Algorithmus akzeptiert oder bewirbt. „Verwendet“ bedeutet, dass eine abgeschlossene Verbindung ihn ausgewählt hat. Die Prüfung einer öffentlichen Website erfasst möglicherweise einen CDN-Edge; sie belegt nicht den Schutz des Ursprungsservers, anderer Clients oder sämtlicher Backends.",
-    "p2": "Bei SSH liest PQC Check die vom Server beworbene Liste. Der Schlüsselaustausch wird nicht abgeschlossen, daher werden SSH-Ergebnisse als „unterstützt“ und nicht als „verwendet“ gemeldet.",
-    "p3": "Die Ergebnisse beschreiben, was dieses Gerät zu diesem Zeitpunkt über seinen eigenen Netzwerkpfad beobachtet hat."
+    "p2": "Bei SSH liest checkmypqc.com die Liste, die der Server bewirbt. Der Schlüsselaustausch wird nicht abgeschlossen, daher werden SSH-Ergebnisse als „unterstützt“ gemeldet, nicht als „verwendet“.",
+    "p3": "Ergebnisse beschreiben, was zu diesem Zeitpunkt von dem Ort aus beobachtet wurde, an dem die Prüfung lief: bei Online-Prüfungen von unserem Prüfdienst, bei der privaten App von Ihrem Gerät. Ein Dienst kann innerhalb Ihres Netzwerks anders antworten."
   },
   "about": {
     "title": "Über uns",
-    "p1": "Entwickelt von {publisher}, um Post-Quanten-Kryptografie leichter überprüfbar und verständlich zu machen. Unser Konzept hält Dienstlisten und Analysen auf dem Gerät des Nutzers und macht die Nachweise sichtbar.",
-    "p2": "PQC Check ist Open Source unter der Apache-2.0-Lizenz. Die Prüf-Engine ist in Rust mit RustCrypto-Bibliotheken geschrieben und läuft als WebAssembly in Ihrem Browser."
+    "p1": "checkmypqc.com ist ein kostenloses Projekt von {publisher}, einem Venture Studio für Cybersicherheit.",
+    "p2": "Es ist kostenlos, weil der Bedarf dringend ist: Organisationen müssen verstehen, wo sie bei Post-Quanten-Kryptografie stehen, bevor die Fristen ablaufen.",
+    "p3": "Das Projekt ist Open Source unter der Apache-2.0-Lizenz. Die Prüf-Engine ist in Rust mit RustCrypto-Bibliotheken geschrieben; sie läuft auf unserem Prüfdienst und, in der privaten App, als WebAssembly auf Ihrem Gerät.",
+    "visit": "{publisher} besuchen",
+    "source": "Quellcode auf GitHub ansehen"
   },
   "privacy": {
     "title": "Datenschutz",
-    "lead": "PQC Check ist so konzipiert, dass wir Ihre Dienstnamen, Zieladressen, Nachweise und Ihren Verlauf niemals erhalten.",
+    "lead": "checkmypqc.com speichert so wenig wie möglich: Ihre Liste und Ergebnisse bleiben in Ihrem Browser, und die Online-Prüfung vergisst, was sie getestet hat.",
     "localTitle": "Was auf Ihrem Gerät bleibt",
     "local": "Gespeicherte Dienste, Ergebnisse, Verlauf und Einstellungen liegen in diesem Browserprofil. Sie werden von der App nicht verschlüsselt und können verloren gehen, wenn die Browserdaten gelöscht werden.",
-    "networkTitle": "Was das Netzwerk sieht",
-    "network": "Eine Live-Prüfung verbindet sich direkt von Ihrem Gerät mit dem gewählten Dienst und nutzt dabei die normale Namensauflösung Ihres Geräts. Dieser Dienst und Ihr DNS-Resolver sehen die Verbindung, wie bei jedem Aufruf.",
+    "networkTitle": "Was bei einer Prüfung passiert",
+    "network": "Online-Prüfung: Dienstname und Port werden per HTTPS an unseren Prüfdienst gesendet, der von {publisher} betrieben wird und sich von unserem Server aus mit dem Dienst verbindet. Der Dienst sieht eine Verbindung von unserem Server, nicht von Ihnen. Wir führen keine Protokolle über Namen, Adressen oder Ergebnisse. Ihre IP-Adresse wird bis zu 10 Minuten im Arbeitsspeicher gehalten, ausschließlich um Missbrauch zu begrenzen.",
     "hostTitle": "Was der Website-Host sieht",
-    "host": "Das Laden der App-Dateien ist eine gewöhnliche Webanfrage. Die Dateien enthalten keine Informationen darüber, was Sie prüfen.",
+    "host": "Das Laden der Website ist eine gewöhnliche Webanfrage. Übliche Hosting-Protokolle können erfassen, dass eine Seite geladen wurde, aber nie, was Sie prüfen.",
     "noneTitle": "Was wir nicht tun",
-    "none": "Kein Konto, keine Analyse, kein Tracking, keine Absturzberichte, keine Skripte von Drittanbietern, kein entfernter Scanner und keine Cloud-Sicherung.",
+    "none": "Kein Konto, keine Analyse, kein Tracking, keine Absturzberichte, keine Skripte von Drittanbietern und keine Cloud-Sicherung.",
     "contactTitle": "Wenn Sie uns kontaktieren",
     "contact": "Wenn Sie das Kontaktformular nutzen, erhalten wir nur das, was Sie dort eingeben. Das Formular wird von HubSpot gehostet.",
     "controlTitle": "Ihre Kontrolle",
     "control": "Unter „Ihre Daten“ können Sie Ihre Daten jederzeit exportieren, entfernen oder löschen.",
-    "controlAction": "Zu „Ihre Daten“"
-  },
-  "site": {
-    "heroTitle": "Ist Ihr Server bereit für Post-Quanten-Kryptografie?",
-    "heroBody": "PQC Check testet eine Website oder einen SSH-Server von Ihrem eigenen Gerät aus, erklärt das Ergebnis verständlich und speichert es privat.",
-    "secondary": "So funktioniert es",
-    "exampleCaption": "Beispielergebnis, keine Live-Prüfung",
-    "v1t": "Lokal",
-    "v1": "Prüfungen laufen auf Ihrem Gerät. Nichts wird an uns gesendet.",
-    "v2t": "Erklärt",
-    "v2": "Eine klare Schlussfolgerung, ein nächster Schritt und die Nachweise für Fachleute.",
-    "v3t": "Gespeichert",
-    "v3": "Führen Sie eine private Beobachtungsliste und prüfen Sie nach Änderungen erneut."
+    "controlAction": "Zu „Ihre Daten“",
+    "privateApp": "Private App: Die Verbindung geht direkt von Ihrem Gerät zum Dienst und nutzt die Namensauflösung Ihres Geräts. Nichts erreicht uns.",
+    "shareTitle": "Links zum Teilen",
+    "share": "Wenn Sie ein Ergebnis teilen, stehen Dienstname und Ergebnis im Link selbst, nach dem „#“. Browser senden diesen Teil nie an einen Server; das geteilte Ergebnis wird von uns weder gespeichert noch gesehen. Jede Person, der Sie den Link geben, kann es lesen."
   },
   "install": {
-    "title": "PQC Check App herunterladen",
-    "lead": "Live-Prüfungen benötigen direkte Netzwerkverbindungen, die gewöhnliche Webseiten nicht aufbauen dürfen. PQC Check läuft als installierbare Isolated Web App in Chrome und kann so Verbindungen aufbauen, während alles auf Ihrem Gerät bleibt.",
-    "supportedTitle": "Ihr Browser kann PQC Check ausführen",
-    "chromeos": "Unter ChromeOS kann Ihr Administrator PQC Check aus dem signierten App-Paket auf verwalteten Geräten installieren.",
-    "desktop": "In Chrome für Desktop wird PQC Check aus seinem signierten App-Paket installiert. Die Verfügbarkeit hängt von Ihrer Chrome-Version und den Richtlinien Ihrer Organisation ab.",
+    "title": "Private App: Prüfungen, die Ihr Gerät nie verlassen",
+    "lead": "Die Online-Prüfung sendet den Dienstnamen an unseren Server. Wenn das nicht akzeptabel ist, etwa bei internen Diensten oder sensiblen Namen, führt die private App dieselbe Engine auf Ihrem eigenen Gerät aus. Sie wird in Chrome als Isolated Web App installiert.",
+    "supportedTitle": "Ihr Browser kann die private App ausführen",
+    "chromeos": "Unter ChromeOS kann Ihr Administrator die private App aus dem signierten App-Bundle auf verwalteten Geräten installieren.",
+    "desktop": "In Chrome für Desktop wird die private App aus ihrem signierten App-Bundle installiert. Die Verfügbarkeit hängt von Ihrer Chrome-Version und den Richtlinien Ihrer Organisation ab.",
     "steps": "Installationsschritte",
     "step1": "Laden Sie das signierte App-Paket von der Release-Seite des Projekts herunter.",
     "step2": "Installieren Sie es in Chrome oder bitten Sie Ihren Administrator, es bereitzustellen.",
-    "step3": "Öffnen Sie PQC Check über Ihre Apps und geben Sie einen Dienst ein.",
+    "step3": "Öffnen Sie checkmypqc.com über Ihre Apps und geben Sie einen Dienst ein.",
     "releases": "Zu den Releases",
-    "status": "Die Installation ohne Entwicklereinstellungen wird noch für jede Plattform validiert. Wir führen nur Plattformen auf, die funktionieren.",
-    "otherTitle": "In diesem Browser noch nicht verfügbar",
-    "other": "Firefox, Safari und mobile Browser unterstützen die Verbindungen nicht, die eine Prüfung benötigt. Sie können hier dennoch nachlesen, wie es funktioniert, die Algorithmen-Registry durchsuchen und Ihre Migration planen.",
-    "otherAction": "So funktioniert es"
+    "status": "Die Installation ohne Entwicklereinstellungen wird noch je Plattform validiert. Bis dahin verwenden Sie die Online-Prüfung.",
+    "otherTitle": "Die private App benötigt Chrome auf einem Computer",
+    "other": "Firefox, Safari und mobile Browser können die private App nicht ausführen. Die Online-Prüfung funktioniert in jedem Browser.",
+    "otherAction": "Online-Prüfung verwenden"
+  },
+  "share": {
+    "button": "Teilen",
+    "image": "Bild speichern",
+    "title": "Dieses Ergebnis teilen",
+    "linkLabel": "Link zu diesem Ergebnis",
+    "copy": "Kopieren",
+    "copied": "Link kopiert",
+    "email": "Per E-Mail senden",
+    "emailSubject": "Post-Quanten-Prüfung für {target}",
+    "emailBody": "Hier ist die Prüfung der Post-Quanten-Kryptografie für {target}, erstellt mit checkmypqc.com:",
+    "native": "Teilen…",
+    "imageTitle": "Bild für E-Mails und Präsentationen",
+    "download": "PNG herunterladen",
+    "copyImage": "Bild kopieren",
+    "imageCopied": "Bild kopiert. Fügen Sie es in Ihre E-Mail ein.",
+    "imageFailed": "Dieser Browser konnte das Bild nicht erstellen.",
+    "privacy": "Das Ergebnis steckt im Link selbst und wird nicht auf unseren Servern gespeichert. Jede Person mit dem Link sieht den Dienstnamen und das Ergebnis.",
+    "footer": "Kostenlose Post-Quanten-Prüfung, ein Projekt von {publisher}"
+  },
+  "shared": {
+    "title": "Geteiltes Ergebnis",
+    "bannerTitle": "Mit Ihnen geteilte Momentaufnahme",
+    "banner": "Beobachtet am {date}. Der Dienst kann sich seitdem geändert haben; prüfen Sie ihn erneut für den aktuellen Stand.",
+    "checkNow": "Jetzt prüfen",
+    "invalid": "Dieser Link ist unvollständig oder beschädigt.",
+    "invalidAction": "Neue Prüfung starten"
   }
 }

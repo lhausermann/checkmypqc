@@ -1,6 +1,6 @@
 {
-  "name": "PQC Check",
-  "short_name": "PQC Check",
+  "name": "checkmypqc.com",
+  "short_name": "checkmypqc",
   "description": "Check a website or SSH server for post-quantum cryptography, locally.",
   "id": "/",
   "start_url": "/",
@@ -9,7 +9,7 @@
   "background_color": "#FAFAF7",
   "theme_color": "#FAFAF7",
   "version": "0.1.0",
-  "update_manifest_url": "https://example.invalid/update.json",
+  "update_manifest_url": "https://checkmypqc.com/iwa/update.json",
   "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }],
   "isolated_web_app": true,
   "permissions_policy": {

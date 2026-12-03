@@ -1,21 +1,25 @@
-# PQC Check
+# checkmypqc.com
 
 Check whether a website or SSH server supports **post-quantum cryptography**, from your own device.
-PQC Check explains the result in plain language and keeps a private watchlist in your browser.
+checkmypqc.com explains the result in plain language and keeps a private watchlist in your browser.
 There is no account and no server, and nothing is sent to us.
 
-- **Local**: checks run on your device. Your list and results stay in this browser.
+- **Two modes**: one-click *online check* (our stateless checker runs the probe and forgets it), or the *private app* (the same engine on your device; nothing reaches us).
+- **Private by default**: no account, no analytics; the watchlist and history stay in your browser.
 - **Honest**: "PQC used" means a hybrid handshake completed and the server's Finished message verified. "Supported" and "advertised" are labelled as such. Errors are never shown as passes.
 - **Open**: the engine is written in Rust with [RustCrypto](https://github.com/RustCrypto), runs as WebAssembly, and has an algorithm registry anyone can review.
 
 ## How it works
 
-Ordinary web pages cannot open raw TCP connections. PQC Check therefore ships as two builds from one codebase:
+Ordinary web pages cannot open raw TCP connections, so the same codebase ships three pieces:
 
-| Build | What it is | Live checks |
+| Piece | What it is | Who connects to the target |
 | --- | --- | --- |
-| `app` | Chrome **Isolated Web App** using [Direct Sockets](https://developer.chrome.com/docs/iwa/direct-sockets) and the Rust/WASM engine | Yes |
-| `site` | Static public website: explanations, algorithm registry, install page, contact | No, and it never pretends to check |
+| `site` | Public website at checkmypqc.com: check, watchlist, Learn, registry, contact | The checker (via `POST /api/check`) |
+| `server/` | Stateless Rust check server; serves `dist/site` and `/api/check` with the native engine | Our server; no logs, no storage |
+| `app` | Private Chrome **Isolated Web App** using [Direct Sockets](https://developer.chrome.com/docs/iwa/direct-sockets) and the Rust/WASM engine | The user's own device |
+
+The check server only accepts public addresses (it resolves once, rejects private, loopback, link-local and metadata ranges, then connects to that exact IP). It only allows ports 443, 4443, 8443, 9443, 22, 2022 and 2222, rate-limits per IP in memory, and never logs targets or results.
 
 ```
 React UI (shadcn/ui, Tailwind)  ──check(asset)──▶  TS adapter (Direct Sockets: I/O, timeouts, cancel)
@@ -35,16 +39,39 @@ React UI (shadcn/ui, Tailwind)  ──check(asset)──▶  TS adapter (Direct 
 make doctor   # what's missing
 make setup    # npm deps, wasm target, dev signing key
 make test     # Rust + TypeScript tests
+make dev-server # check server on :8787 (website calls it through the dev proxy)
 make dev-site # website at http://localhost:5174
 make dev      # app UI at http://localhost:5173 (no live checks in a normal tab)
 make dev-iwa  # build engine + app, serve for Chrome's IWA dev-mode proxy
 make bundle   # signed dist/app/pqc-check.swbn
+make docker   # production image: website + check server on :8080
 make probe P=tls H=example.com   # native CLI probe around the same engine
 ```
 
 Run `make` to see every target.
 
 > **Rust toolchain:** building the WASM engine needs the `wasm32-unknown-unknown` target, which requires `rustup`. Homebrew's `rust` formula can run `cargo test` but cannot add targets; use `brew install rustup` or https://rustup.rs.
+
+## Deploying checkmypqc.com
+
+`make docker` builds one small image (distroless, non-root) that serves the website and `/api/check` on `PORT` (default 8080). Run it on any container host and put HTTPS in front.
+
+| Env var | Default | Purpose |
+| --- | --- | --- |
+| `PORT` | 8080 in the image | Listen port |
+| `ALLOWED_PORTS` | 443,4443,8443,9443,22,2022,2222 | Ports the checker may test |
+| `RATE_LIMIT` | 30 | Checks per client IP per 10 minutes |
+| `MAX_CONCURRENT` | 32 | Checks running at once |
+| `CLIENT_IP_HEADER` | unset | Trusted proxy header with the client IP (e.g. `fly-client-ip`, `cf-connecting-ip`) |
+| `SITE_CSP` | strict self-only | Override when embedding the HubSpot form |
+
+The host needs outbound TCP to the internet on the allowed ports.
+
+**Production** runs on Scaleway Serverless Containers in fr-par, from a private Container Registry. The `checkmypqc.com` DNS zone is on Scaleway too: the apex uses an `ALIAS` record and `www` a `CNAME` to the container, and Scaleway manages the certificates. Deployment identifiers are kept out of the repository: copy `.env.example` to `.env`, fill it in, then release with:
+
+```bash
+make deploy VERSION=0.1.2
+```
 
 ## Configuration
 
@@ -65,7 +92,8 @@ test-servers/      Docker targets: hybrid/classical TLS and SSH
 ## Status
 
 - The engine is verified live: TLS hybrid handshakes complete against real servers using SHA-256 and SHA-384 suites, and SSH KEXINIT parsing works.
-- The IWA distribution gate (PRD §2) is **open**; see `docs/IWA-GATE.md`.
+- The online check works end to end locally: the website calls the check server, which runs the native engine (cloudflare.com → PQC used, github.com SSH → supported, internal targets refused).
+- The private app's IWA distribution gate (PRD §2) is **open**; see `docs/IWA-GATE.md`.
 - The five translations are machine-drafted and need review by native, security-aware speakers before release.
 
 ## Licence

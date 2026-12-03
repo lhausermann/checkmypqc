@@ -39,7 +39,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let alive = true;
     (async () => {
-      const [s, c] = await Promise.all([__TARGET__ === "app" ? openStore() : Promise.resolve(null), detectCapability()]);
+      const [s, c] = await Promise.all([openStore(), detectCapability()]);
       if (!alive) return;
       setStore(s);
       setCapability(c);

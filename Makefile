@@ -1,4 +1,4 @@
-# PQC Check: one entry point for every key action. Run `make` to list targets.
+# checkmypqc.com: one entry point for every key action. Run `make` to list targets.
 SHELL := bash
 .SHELLFLAGS := -eu -o pipefail -c
 .DEFAULT_GOAL := help
@@ -6,14 +6,20 @@ MAKEFLAGS += --no-print-directory
 
 ENGINE_PKG := src/engine-pkg
 KEY ?= .keys/iwa-dev.pem
+# Deployment settings live in .env (git-ignored); see .env.example.
+-include .env
+export
+SCW_REGION ?= fr-par
+VERSION ?= $(shell node -p "require('./package.json').version")
 FUZZ_TIME ?= 60
 
 .PHONY: help doctor setup engine dev dev-site dev-iwa build build-app build-site bundle preview \
+        server dev-server docker docker-run test-server deploy \
         test test-engine test-web probe e2e fuzz lint fmt typecheck i18n-check \
         test-servers test-servers-down ci clean
 
 help: ## List targets
-	@awk 'BEGIN {FS = ":.*## "; printf "\nPQC Check\n\n"} /^[a-zA-Z_-]+:.*## / {printf "  \033[1m%-18s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST); echo
+	@awk 'BEGIN {FS = ":.*## "; printf "\ncheckmypqc.com\n\n"} /^[a-zA-Z_-]+:.*## / {printf "  \033[1m%-18s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST); echo
 
 doctor: ## Check the toolchain and say how to fix what is missing
 	@ok=1; \
@@ -41,8 +47,20 @@ dev: ## Run the app in dev mode (live checks only work once installed as an IWA)
 	@[ -f $(ENGINE_PKG)/pqc_engine.js ] || echo "Note: engine not built; run 'make engine' for live checks."
 	npx vite --mode app
 
-dev-site: ## Run the public website in dev mode
+dev-site: ## Run the website in dev mode (start 'make dev-server' too for online checks)
 	npx vite --mode site
+
+dev-server: ## Run the check server locally on :8787 (serves dist/site and /api/check)
+	cd server && SITE_DIR=../dist/site cargo run
+
+server: ## Build the check server (release)
+	cd server && cargo build --release
+
+docker: ## Build the production image (website + check server)
+	docker build -t checkmypqc .
+
+docker-run: docker ## Run the production image on http://localhost:8080
+	docker run --rm -p 8080:8080 checkmypqc
 
 dev-iwa: engine build-app ## Serve the app build with IWA headers for Chrome's IWA dev-mode proxy
 	@echo; echo "In Chrome: enable chrome://flags/#enable-isolated-web-app-dev-mode, then open"; \
@@ -64,13 +82,23 @@ bundle: engine ## Signed Isolated Web App bundle (dist/app/pqc-check.swbn); KEY=
 	IWA_KEY=$(KEY) npx vite build --mode app
 	@echo "Bundle: dist/app/pqc-check.swbn"
 
+deploy: ## Build amd64 image, push to Scaleway and roll out (VERSION=x.y.z; needs .env)
+	@[ -n "$(SCW_IMAGE)" ] && [ -n "$(SCW_CONTAINER_ID)" ] || { echo "Set SCW_IMAGE and SCW_CONTAINER_ID in .env (see .env.example)"; exit 1; }
+	scw registry login region=$(SCW_REGION)
+	docker buildx build --platform linux/amd64 -t $(SCW_IMAGE):$(VERSION) --push .
+	scw container container update $(SCW_CONTAINER_ID) region=$(SCW_REGION) image=$(SCW_IMAGE):$(VERSION)
+	@echo "Deploying $(VERSION) to https://checkmypqc.com"
+
 preview: build-site ## Serve the production website locally
 	npx vite preview --mode site
 
-test: test-engine test-web ## Run all unit tests
+test: test-engine test-server test-web ## Run all unit tests
 
 test-engine: ## Rust unit tests
 	cd engine && cargo test
+
+test-server: ## Check server tests (SSRF guard, validation)
+	cd server && cargo test
 
 test-web: ## TypeScript unit tests
 	npx vitest run
@@ -86,10 +114,12 @@ fuzz: ## Fuzz the TLS/SSH parsers (requires cargo-fuzz and a nightly toolchain)
 
 lint: ## Rust fmt/clippy and locale completeness
 	cd engine && cargo fmt --check && cargo clippy --all-targets -- -D warnings
+	cd server && cargo fmt --check && cargo clippy --all-targets -- -D warnings
 	node scripts/i18n-check.mjs
 
 fmt: ## Auto-format Rust
 	cd engine && cargo fmt
+	cd server && cargo fmt
 
 typecheck: ## TypeScript type check
 	npx tsc -b --noEmit
@@ -108,4 +138,4 @@ test-servers-down: ## Stop the local test targets
 ci: lint typecheck test build ## Everything CI runs
 
 clean: ## Remove build outputs (dist, engine package, Rust target)
-	rm -rf ./dist ./$(ENGINE_PKG) ./engine/target
+	rm -rf ./dist ./$(ENGINE_PKG) ./engine/target ./server/target

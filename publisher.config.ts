@@ -19,17 +19,17 @@ export interface PublisherConfig {
 }
 
 export const publisher: PublisherConfig = {
-  name: "",
-  url: "",
+  name: "CyGO Entrepreneurs",
+  url: "https://cygo-entrepreneurs.com",
   contactEmail: "",
-  siteUrl: "",
-  sourceUrl: "",
-  releasesUrl: "",
+  siteUrl: "https://checkmypqc.com",
+  sourceUrl: "https://github.com/lhausermann/checkmypqc",
+  releasesUrl: "https://github.com/lhausermann/checkmypqc/releases",
   contact: {
-    mode: "link",
+    mode: "embed",
     url: "",
-    hubspotPortalId: "",
-    hubspotFormId: "",
+    hubspotPortalId: "142773677",
+    hubspotFormId: "2b3448d5-5d8f-4719-942f-fb1e501fae94",
     hubspotRegion: "eu1",
   },
 };
