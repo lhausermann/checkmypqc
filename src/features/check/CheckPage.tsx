@@ -6,6 +6,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { CheckError } from "@/core/adapters/live";
+import { engineLoadError } from "@/core/engine";
 import { displayHost, formatTarget } from "@/core/asset";
 import type { Asset, AssetInput, Observation, ProgressEvent } from "@/core/types";
 import { ContactCta } from "@/features/contact/ContactCta";
@@ -43,6 +44,7 @@ function Capability() {
       <AlertTitle>{t(`capability.${r}.title`)}</AlertTitle>
       <AlertDescription className="flex flex-col items-start gap-3">
         <p>{t(`capability.${r}.body`)}</p>
+        {r === "no-engine" && engineLoadError() && <p className="font-mono text-xs break-all text-muted-foreground">{engineLoadError()}</p>}
         {action}
       </AlertDescription>
     </Alert>

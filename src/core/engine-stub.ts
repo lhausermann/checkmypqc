@@ -1,6 +1,7 @@
 // Used when the WASM engine has not been built (e.g. the public website build).
 export const available = false;
-export default async function init(): Promise<void> {}
+export const wasmUrl = "";
+export default async function init(_?: { module_or_path: BufferSource }): Promise<void> {}
 export function engineVersion(): string { return "unavailable"; }
 export function tlsProbePlan(): string[] { return []; }
 export function classify(_: string): string { throw new Error("engine unavailable"); }

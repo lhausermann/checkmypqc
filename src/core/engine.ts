@@ -23,13 +23,24 @@ export interface Engine {
 }
 
 let enginePromise: Promise<Engine | null> | null = null;
+let lastError: string | null = null;
+
+/** Why the engine failed to load, for display. Null while loading, on success, or when not built. */
+export function engineLoadError(): string | null {
+  return lastError;
+}
 
 export function loadEngine(): Promise<Engine | null> {
   enginePromise ??= (async () => {
     try {
       const mod = await import("@engine");
       if (!mod.available) return null;
-      await mod.default();
+      // Fetch the bytes and instantiate from a buffer rather than letting the wasm-bindgen glue call
+      // WebAssembly.instantiateStreaming: in an Isolated Web App the streaming path can fail on
+      // isolated-app:// responses, and the glue rethrows instead of falling back.
+      const res = await fetch(mod.wasmUrl);
+      if (!res.ok) throw new Error(`fetching the engine failed: ${res.status} ${res.statusText}`);
+      await mod.default({ module_or_path: await res.arrayBuffer() });
       return {
         version: mod.engineVersion(),
         tlsProbePlan: () => mod.tlsProbePlan(),
@@ -39,6 +50,7 @@ export function loadEngine(): Promise<Engine | null> {
       };
     } catch (e) {
       console.warn("PQC engine unavailable", e);
+      lastError = e instanceof Error ? `${e.name}: ${e.message}` : String(e);
       return null;
     }
   })();
