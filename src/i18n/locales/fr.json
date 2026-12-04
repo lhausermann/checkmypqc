@@ -516,7 +516,7 @@
     "controlTitle": "Vous gardez le contrôle",
     "control": "Exportez, retirez ou effacez vos données à tout moment depuis Vos données.",
     "controlAction": "Aller à Vos données",
-    "privateApp": "Application privée : la connexion va directement de votre appareil au service, en utilisant la résolution de noms de votre appareil. Rien ne nous parvient.",
+    "privateApp": "Application privée : la connexion va directement de votre appareil au service, en utilisant la résolution de noms de votre appareil. Rien ne nous parvient. Pour chercher les mises à jour, Chrome télécharge un petit fichier depuis GitHub Pages toutes les quelques heures ; GitHub voit votre adresse IP, jamais les services que vous vérifiez.",
     "shareTitle": "Liens de partage",
     "share": "Lorsque vous partagez un résultat, le nom du service et le résultat sont inclus dans le lien lui-même, après le « # ». Les navigateurs n’envoient jamais cette partie à un serveur : le résultat partagé n’est ni stocké ni vu par nous. Toute personne à qui vous donnez le lien peut le lire."
   },

@@ -516,7 +516,7 @@
     "controlTitle": "Uw controle",
     "control": "U kunt uw gegevens op elk moment exporteren, verwijderen of wissen via Uw gegevens.",
     "controlAction": "Naar Uw gegevens",
-    "privateApp": "Privé-app: de verbinding loopt rechtstreeks van uw apparaat naar de service, via de naamresolutie van uw apparaat. Er komt niets bij ons terecht.",
+    "privateApp": "Privé-app: de verbinding loopt rechtstreeks van uw apparaat naar de service, via de naamresolutie van uw apparaat. Er komt niets bij ons terecht. Om naar updates te zoeken, downloadt Chrome om de paar uur een klein bestand van GitHub Pages; GitHub ziet uw IP-adres, nooit de services die u controleert.",
     "shareTitle": "Deellinks",
     "share": "Als u een resultaat deelt, staan de servicenaam en het resultaat in de link zelf, na het ‘#’. Browsers sturen dat deel nooit naar een server, dus wij slaan het gedeelde resultaat niet op en zien het niet. Iedereen aan wie u de link geeft, kan het lezen."
   },

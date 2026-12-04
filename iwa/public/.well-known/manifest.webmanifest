@@ -8,8 +8,8 @@
   "display": "standalone",
   "background_color": "#FAFAF7",
   "theme_color": "#FAFAF7",
-  "version": "0.2.0",
-  "update_manifest_url": "https://checkmypqc.com/iwa/update.json",
+  "version": "0.2.1",
+  "update_manifest_url": "https://lhausermann.github.io/checkmypqc/iwa/update.json",
   "icons": [
     {
       "src": "/icon-192.png",

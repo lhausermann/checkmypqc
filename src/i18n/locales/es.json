@@ -518,7 +518,7 @@
     "controlTitle": "Usted tiene el control",
     "control": "Exporte, elimine o borre sus datos en cualquier momento desde Sus datos.",
     "controlAction": "Ir a Sus datos",
-    "privateApp": "Aplicación privada: la conexión va directamente desde su dispositivo al servicio, usando la resolución de nombres de su dispositivo. No nos llega nada.",
+    "privateApp": "Aplicación privada: la conexión va directamente desde su dispositivo al servicio, usando la resolución de nombres de su dispositivo. No nos llega nada. Para buscar actualizaciones, Chrome descarga un pequeño archivo de GitHub Pages cada pocas horas; GitHub ve su dirección IP, nunca los servicios que comprueba.",
     "shareTitle": "Enlaces para compartir",
     "share": "Cuando comparte un resultado, el nombre del servicio y el resultado van dentro del propio enlace, después de «#». Los navegadores nunca envían esa parte a un servidor, así que nosotros no almacenamos ni vemos el resultado compartido. Cualquier persona a la que dé el enlace puede leerlo."
   },

@@ -516,7 +516,7 @@
     "controlTitle": "Your control",
     "control": "Export, remove or clear your data at any time from Your data.",
     "controlAction": "Go to Your data",
-    "privateApp": "Private app: the connection goes directly from your device to the service, using your device's name resolution. Nothing reaches us.",
+    "privateApp": "Private app: the connection goes directly from your device to the service, using your device's name resolution. Nothing reaches us. To look for updates, Chrome downloads a small file from GitHub Pages every few hours; GitHub sees your IP address, never the services you check.",
     "shareTitle": "Share links",
     "share": "When you share a result, the service name and result are packed into the link itself, after the “#”. Browsers never send that part to a server, so the shared result is not stored or seen by us. Anyone you give the link to can read it."
   },

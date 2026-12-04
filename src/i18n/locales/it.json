@@ -518,7 +518,7 @@
     "controlTitle": "Il Suo controllo",
     "control": "Può esportare, rimuovere o cancellare i Suoi dati in qualsiasi momento da I Suoi dati.",
     "controlAction": "Vai a I Suoi dati",
-    "privateApp": "App privata: la connessione va direttamente dal Suo dispositivo al servizio, usando la risoluzione dei nomi del dispositivo. Nulla ci raggiunge.",
+    "privateApp": "App privata: la connessione va direttamente dal Suo dispositivo al servizio, usando la risoluzione dei nomi del dispositivo. Nulla ci raggiunge. Per cercare aggiornamenti, Chrome scarica ogni poche ore un piccolo file da GitHub Pages; GitHub vede il Suo indirizzo IP, mai i servizi che verifica.",
     "shareTitle": "Link di condivisione",
     "share": "Quando condivide un risultato, il nome del servizio e il risultato sono inclusi nel link stesso, dopo il «#». I browser non inviano mai quella parte a un server: il risultato condiviso non viene memorizzato né visto da noi. Chiunque riceva il link può leggerlo."
   },

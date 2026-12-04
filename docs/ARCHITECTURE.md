@@ -420,7 +420,8 @@ sees sockets or bytes.
 ## 8. The private app (Isolated Web App)
 
 - **Manifest**: `iwa/public/.well-known/manifest.webmanifest` declares `isolated_web_app`, grants
-  `direct-sockets` and `cross-origin-isolated` to itself, and points to an update manifest.
+  `direct-sockets` and `cross-origin-isolated` to itself, and points to an update manifest on GitHub Pages
+  (`https://lhausermann.github.io/checkmypqc/iwa/update.json`), so update checks never reach our server.
 - **Policy**: `IWA_HEADERS` in `vite.config.ts` applies a self-only CSP, `wasm-unsafe-eval` for the
   engine, Trusted Types, COOP/COEP/CORP. Because Radix sets `innerHTML` with static CSS,
   `lib/trusted-types.ts` installs a default policy that allows strings without `<` and rejects markup.
@@ -447,7 +448,10 @@ Internet ──443/tcp+udp──▶ Caddy 2.10 (TLS: X25519MLKEM768 by default, 
 - `make deploy-vm VERSION=x.y.z` builds the amd64 image, copies it over SSH (`docker save | ssh docker
   load`, so the VM has no registry credentials), uploads the compose file and Caddyfile, and restarts.
   Host names and IDs live in `.env`, which is git-ignored (see `.env.example`).
-- Private app releases are GitHub pre-releases carrying `pqc-check.swbn` and its SHA-256.
+- Private app releases are GitHub pre-releases tagged `v<version>` carrying `pqc-check.swbn` and its
+  SHA-256. Publishing one runs `.github/workflows/iwa-updates.yml`, which copies every release's bundle to
+  GitHub Pages (`iwa/<version>/pqc-check.swbn`) and rewrites `iwa/update.json`. The tag without its `v`
+  must equal `version` in the app's manifest, or Chrome rejects the update.
 
 ## 10. Testing
 

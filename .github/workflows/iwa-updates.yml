@@ -1,0 +1,53 @@
+# Publishes the private app's update manifest on GitHub Pages, so installed apps find new versions
+# without contacting checkmypqc.com:
+#   https://lhausermann.github.io/checkmypqc/iwa/update.json
+# Each published release that carries pqc-check.swbn becomes one version, copied next to the manifest
+# (iwa/<version>/pqc-check.swbn) so Chrome downloads it from the same host, without redirects.
+# The version is the tag without its "v"; it must equal "version" in the bundle's web app manifest.
+name: iwa-updates
+on:
+  release:
+    types: [published, edited, deleted]
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Collect release bundles and write update.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          mkdir -p site/iwa
+          gh api "repos/$REPO/releases" --paginate > releases.json
+          python3 - <<'EOF'
+          import json, os, re, subprocess
+          releases = json.load(open("releases.json"))
+          versions = []
+          for r in releases:
+              if r["draft"]:
+                  continue
+              m = re.fullmatch(r"v(\d+(?:\.\d+)*)", r["tag_name"])
+              if not m or not any(a["name"] == "pqc-check.swbn" for a in r["assets"]):
+                  continue
+              v = m.group(1)
+              subprocess.run(["gh", "release", "download", r["tag_name"], "--repo", os.environ["REPO"],
+                              "--pattern", "pqc-check.swbn", "--dir", f"site/iwa/{v}"], check=True)
+              versions.append({"version": v, "src": f"{v}/pqc-check.swbn"})
+          versions.sort(key=lambda e: [int(x) for x in e["version"].split(".")])
+          json.dump({"versions": versions}, open("site/iwa/update.json", "w"), indent=2)
+          print(json.dumps(versions, indent=2))
+          EOF
+          printf '<!doctype html><meta charset="utf-8"><title>checkmypqc private app updates</title><p>Update manifest for the checkmypqc.com private app: <a href="iwa/update.json">iwa/update.json</a>. Source: <a href="https://github.com/%s">github.com/%s</a>.</p>\n' "$REPO" "$REPO" > site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages, url: "${{ steps.deployment.outputs.page_url }}" }
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

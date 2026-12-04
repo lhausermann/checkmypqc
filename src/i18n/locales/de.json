@@ -516,7 +516,7 @@
     "controlTitle": "Ihre Kontrolle",
     "control": "Unter „Ihre Daten“ können Sie Ihre Daten jederzeit exportieren, entfernen oder löschen.",
     "controlAction": "Zu „Ihre Daten“",
-    "privateApp": "Private App: Die Verbindung geht direkt von Ihrem Gerät zum Dienst und nutzt die Namensauflösung Ihres Geräts. Nichts erreicht uns.",
+    "privateApp": "Private App: Die Verbindung geht direkt von Ihrem Gerät zum Dienst und nutzt die Namensauflösung Ihres Geräts. Nichts erreicht uns. Um nach Updates zu suchen, lädt Chrome alle paar Stunden eine kleine Datei von GitHub Pages; GitHub sieht Ihre IP-Adresse, nie die Dienste, die Sie prüfen.",
     "shareTitle": "Links zum Teilen",
     "share": "Wenn Sie ein Ergebnis teilen, stehen Dienstname und Ergebnis im Link selbst, nach dem „#“. Browser senden diesen Teil nie an einen Server; das geteilte Ergebnis wird von uns weder gespeichert noch gesehen. Jede Person, der Sie den Link geben, kann es lesen."
   },
