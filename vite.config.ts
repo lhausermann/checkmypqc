@@ -2,7 +2,8 @@ import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath, URL } from "node:url";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join, relative, resolve, sep } from "node:path";
 import webbundle from "rollup-plugin-webbundle";
 import * as wbnSign from "wbn-sign";
 import { publisher } from "./publisher.config";
@@ -79,20 +80,49 @@ function llms(): Plugin {
   };
 }
 
+/**
+ * Signed Isolated Web App bundle (only when IWA_KEY is set).
+ *
+ * The bundle is packed in `writeBundle`, after Vite has written the final files. Packing earlier, in
+ * `generateBundle` as rollup-plugin-webbundle does on its own, captures chunks whose
+ * `__VITE_PRELOAD__` placeholders Vite 8 has not replaced yet, and the installed app then fails with
+ * "ReferenceError: __VITE_PRELOAD__… is not defined". Packing from disk guarantees the bundle holds
+ * exactly the files a normal build serves (public files included, since Vite copies them to outDir).
+ */
 function signedBundle(): Plugin[] {
   const keyFile = process.env.IWA_KEY;
   if (!keyFile) return [];
   const key = wbnSign.parsePemKey(readFileSync(keyFile, "utf8"));
+  const output = "pqc-check.swbn";
+  let outDir = "";
+  const walk = (dir: string): string[] =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]));
   return [
     {
-      ...(webbundle({
-        baseURL: new wbnSign.WebBundleId(key).serializeWithIsolatedWebAppOrigin(),
-        static: { dir: "iwa/public" },
-        output: "pqc-check.swbn",
-        integrityBlockSign: { strategy: new wbnSign.NodeCryptoSigningStrategy(key) },
-        headerOverride: IWA_HEADERS,
-      }) as Plugin),
-      enforce: "post",
+      name: "pqc-signed-bundle",
+      apply: "build",
+      configResolved(c) {
+        outDir = resolve(c.root, c.build.outDir);
+      },
+      async writeBundle() {
+        const files = walk(outDir).filter((f) => !f.endsWith(".swbn"));
+        const bundle: Record<string, { type: "asset"; fileName: string; source: Uint8Array }> = {};
+        for (const f of files) {
+          const fileName = relative(outDir, f).split(sep).join("/");
+          bundle[fileName] = { type: "asset", fileName, source: readFileSync(f) };
+        }
+        const packer = webbundle({
+          baseURL: new wbnSign.WebBundleId(key).serializeWithIsolatedWebAppOrigin(),
+          output,
+          integrityBlockSign: { strategy: new wbnSign.NodeCryptoSigningStrategy(key) },
+          headerOverride: IWA_HEADERS,
+        }) as unknown as { generateBundle(this: unknown, o: unknown, b: unknown): Promise<void> };
+        let signed: Uint8Array | undefined;
+        await packer.generateBundle.call({ emitFile: (f: { source: Uint8Array }) => (signed = f.source) }, {}, bundle);
+        if (!signed) throw new Error("web bundle was not produced");
+        writeFileSync(join(outDir, output), signed);
+        console.log(`Signed bundle: ${join(outDir, output)} (${files.length} files)`);
+      },
     },
   ];
 }

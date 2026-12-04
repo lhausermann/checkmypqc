@@ -84,6 +84,7 @@ build-site: ## Production build of the website (dist/site)
 bundle: engine ## Signed Isolated Web App bundle (dist/app/pqc-check.swbn); KEY=path overrides the dev key
 	@[ -f $(KEY) ] || { echo "No key at $(KEY). Run 'make setup' or pass KEY=..."; exit 1; }
 	IWA_KEY=$(KEY) npx vite build --mode app
+	@! LC_ALL=C grep -aq __VITE_PRELOAD__ dist/app/pqc-check.swbn || { echo "Bundle contains unreplaced Vite placeholders: the app would fail to load its engine"; exit 1; }
 	@echo "Bundle: dist/app/pqc-check.swbn"
 
 deploy: ## Build amd64 image, push to Scaleway and roll out (VERSION=x.y.z; needs .env)
