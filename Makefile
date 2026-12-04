@@ -19,7 +19,7 @@ VM_DIR := /opt/checkmypqc
 .PHONY: help doctor setup engine dev dev-site dev-iwa build build-app build-site bundle preview \
         server dev-server docker docker-run test-server deploy deploy-vm vm-ssh vm-logs \
         test test-engine test-web probe e2e fuzz lint fmt typecheck i18n-check \
-        test-servers test-servers-down ci clean
+        test-servers test-servers-down bench-up bench-down bench ci clean
 
 help: ## List targets
 	@awk 'BEGIN {FS = ":.*## "; printf "\ncheckmypqc.com\n\n"} /^[a-zA-Z_-]+:.*## / {printf "  \033[1m%-18s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST); echo
@@ -153,6 +153,22 @@ test-servers: ## Start local classical/hybrid TLS and SSH targets (Docker)
 
 test-servers-down: ## Stop the local test targets
 	docker compose -f test-servers/compose.yaml down
+
+BENCH := docker compose -f bench/lab/compose.yaml
+bench-up: ## Start the benchmark lab (Docker): servers with known configurations, see bench/expected.json
+	./bench/lab/certs.sh
+	$(BENCH) up -d --build
+
+bench-down: ## Stop the benchmark lab
+	$(BENCH) --profile run down
+
+bench: bench-up ## Benchmark against KEMtrail on the lab and public services (Docker, about 20 min); writes bench/results/summary.md
+	$(BENCH) --profile run build runner
+	$(BENCH) --profile run run --rm --no-deps -T runner lab --runs 3 > bench/results/raw-lab.jsonl
+	$(BENCH) --profile run run --rm --no-deps -T runner public --runs 3 > bench/results/raw-public.jsonl
+	python3 bench/oracle.py
+	python3 bench/report.py > bench/results/summary.md
+	@echo "Results: bench/results/summary.md"
 
 ci: lint typecheck test build ## Everything CI runs
 

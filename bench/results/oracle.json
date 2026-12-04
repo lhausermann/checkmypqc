@@ -1,0 +1,21 @@
+{
+  "client": "OpenSSH_10.6p2, OpenSSL 3.5.9 29 Sep 2026",
+  "targets": {
+    "ssh-hybrid": {
+      "warned": false,
+      "output": "Warning: Permanently added 'ssh-hybrid' (ED25519) to the list of known hosts.\nroot@ssh-hybrid: Permission denied (publickey,keyboard-interactive)."
+    },
+    "ssh-sntrup-only": {
+      "warned": false,
+      "output": "Warning: Permanently added 'ssh-sntrup-only' (ED25519) to the list of known hosts.\nroot@ssh-sntrup-only: Permission denied (publickey,keyboard-interactive)."
+    },
+    "ssh-mlkem-only": {
+      "warned": false,
+      "output": "Warning: Permanently added 'ssh-mlkem-only' (ED25519) to the list of known hosts.\nroot@ssh-mlkem-only: Permission denied (publickey,keyboard-interactive)."
+    },
+    "ssh-classical": {
+      "warned": true,
+      "output": "Warning: Permanently added 'ssh-classical' (ED25519) to the list of known hosts.\n** WARNING: connection is not using a post-quantum key exchange algorithm.\n** This session may be vulnerable to \"store now, decrypt later\" attacks.\n** The server may need to be upgraded. See https://openssh.com/pq.html\nroot@ssh-classical: Permission denied (publickey,keyboard-interactive)."
+    }
+  }
+}

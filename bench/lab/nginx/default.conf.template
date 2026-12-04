@@ -1,0 +1,10 @@
+# One template, many servers: the compose file sets PROTOCOLS, CURVES and PREFER per service.
+server {
+  listen 443 ssl;
+  ssl_certificate /certs/cert.pem;
+  ssl_certificate_key /certs/key.pem;
+  ssl_protocols ${PROTOCOLS};
+  ssl_ecdh_curve ${CURVES};
+  ssl_prefer_server_ciphers ${PREFER};
+  location / { return 200 "ok\n"; }
+}

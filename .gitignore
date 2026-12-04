@@ -10,3 +10,6 @@ test-servers/certs/
 .claude/settings.local.json
 *.tsbuildinfo
 server/target/
+bench/lab/certs/
+bench/results/raw-*.jsonl
+bench/results/*.log
