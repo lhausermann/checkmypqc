@@ -19,7 +19,7 @@ VM_DIR := /opt/checkmypqc
 .PHONY: help doctor setup engine dev dev-site dev-iwa build build-app build-site bundle preview \
         server dev-server docker docker-run test-server deploy deploy-vm vm-ssh vm-logs \
         test test-engine test-web probe e2e fuzz lint fmt typecheck i18n-check \
-        test-servers test-servers-down bench-up bench-down bench ci clean
+        test-servers test-servers-down bench-up bench-down lab-check lab-probe bench ci clean
 
 help: ## List targets
 	@awk 'BEGIN {FS = ":.*## "; printf "\ncheckmypqc.com\n\n"} /^[a-zA-Z_-]+:.*## / {printf "  \033[1m%-18s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST); echo
@@ -162,6 +162,15 @@ bench-up: ## Start the benchmark lab (Docker): servers with known configurations
 
 bench-down: ## Stop the benchmark lab
 	$(BENCH) --profile run down
+
+lab-check: bench-up ## Check the working-tree engine against the lab's ground truth; fails on a wrong verdict (IDS=a,b narrows)
+	$(BENCH) --profile run build lab-probe
+	$(BENCH) --profile run run --rm --no-deps -T lab-probe lab --runs 1 --tools ours $(if $(IDS),--ids $(IDS)) | python3 bench/check.py
+
+lab-probe: bench-up ## Probe one lab server with the working-tree engine: make lab-probe P=tls H=tls-prefers-classical [PORT=443]
+	@[ -n "$(P)" ] && [ -n "$(H)" ] || { echo "usage: make lab-probe P=tls|ssh H=<lab server> [PORT=...]  (servers: bench/README.md)"; exit 1; }
+	$(BENCH) --profile run build lab-probe
+	$(BENCH) --profile run run --rm --no-deps -T --entrypoint pqc-probe lab-probe $(P) $(H) $(PORT)
 
 bench: bench-up ## Benchmark against KEMtrail on the lab and public services (Docker, about 20 min); writes bench/results/summary.md
 	$(BENCH) --profile run build runner

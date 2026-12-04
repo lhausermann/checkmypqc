@@ -2,10 +2,10 @@
 
 Check whether a website or SSH server supports **post-quantum cryptography**, from your own device.
 checkmypqc.com explains the result in plain language and keeps a private watchlist in your browser.
-There is no account and no server, and nothing is sent to us.
+There is no account, and the private app sends nothing to us.
 
 - **Two modes**: one-click *online check* (our stateless checker runs the probe and forgets it), or the *private app* (the same engine on your device; nothing reaches us).
-- **Private by default**: no account, no analytics; the watchlist and history stay in your browser.
+- **Private by default**: no account; the watchlist and history stay in your browser. The website counts visits with cookieless Matomo (section names only, never targets or results); the private app has no analytics at all.
 - **Honest**: "PQC used" means a hybrid handshake completed and the server's Finished message verified. "Supported" and "advertised" are labelled as such. Errors are never shown as passes.
 - **Open**: the engine is written in Rust with [RustCrypto](https://github.com/RustCrypto), runs as WebAssembly, and has an algorithm registry anyone can review.
 
@@ -29,9 +29,11 @@ React UI (shadcn/ui, Tailwind)  ──check(asset)──▶  TS adapter (Direct 
                                                  TLS 1.3 probe · SSH KEXINIT · registry · classifier
 ```
 
-- **TLS**: one short TLS 1.3 connection per group: X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024, the X25519Kyber768 draft (offer only), and an x25519 baseline. A connection that completes the handshake with a verified server Finished counts as *used*. No application data is sent, and the certificate is recorded but not authenticated.
-- **SSH**: the probe reads the server's identification and KEXINIT, then disconnects. It never logs in.
-- **Limits**: 10 s per attempt, at most 5 connections per asset, 2 assets at a time, and bounded parsers.
+- **TLS**: nine short connections in parallel: a browser-like probe (what a visitor actually gets), each post-quantum group alone (X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024, MLKEM768, MLKEM1024), the X25519Kyber768 draft (offer only), an x25519 baseline, and a TLS 1.2-only client. A connection that completes the handshake with a verified server Finished counts as *used*. No application data is sent; the certificate chain's algorithms are recorded but not validated.
+- **SSH**: the probe reads the server's identification and KEXINIT and, when ML-KEM is negotiated, checks the server's answer to the hybrid exchange (RFC 10042), then disconnects. It never logs in.
+- **Limits**: 10 s per connection (3 s once the server has answered another probe), 2 assets at a time, and bounded parsers.
+
+The full design, from the bytes on the wire to the result card, is in **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
 
 ## Quick start
 
@@ -46,6 +48,7 @@ make dev-iwa  # build engine + app, serve for Chrome's IWA dev proxy (see Privat
 make bundle   # signed dist/app/pqc-check.swbn
 make docker   # production image: website + check server on :8080
 make probe P=tls H=example.com   # native CLI probe around the same engine
+make lab-check  # engine against 13 lab servers with known answers (Docker)
 ```
 
 Run `make` to see every target.
@@ -104,6 +107,19 @@ The website publishes plain-text versions of its content for AI assistants and c
 
 They are generated at build time (`scripts/llms.ts`) from the same English text, algorithm registry and migration sources the pages use, so they cannot drift. `tests/llms.test.ts` checks the format. To serve them with the right encoding behind your own proxy, send `charset=utf-8` for these paths (see `deploy/vm/Caddyfile`).
 
+## Testing the engine: the lab
+
+`bench/` holds a Docker lab of TLS and SSH servers whose configuration, and so the correct verdict, is known in advance: hybrid with fallback, hybrid but preferring X25519, post-quantum only, pure ML-KEM, CNSA 2.0 style, classical, TLS 1.2 only, a silent tarpit, and OpenSSH 10 with each key-exchange mix.
+
+```bash
+make lab-check                                   # build the probe from your working tree, check all 13 servers, fail on a wrong verdict
+make lab-probe P=tls H=tls-prefers-classical     # everything the probe sees on one server
+make bench                                       # full comparison with KEMtrail (about 20 min)
+make bench-down
+```
+
+It only needs Docker and Python 3. See **[bench/README.md](bench/README.md)** for the servers, how to add one, and troubleshooting, and [docs/BENCHMARK-KEMTRAIL.md](docs/BENCHMARK-KEMTRAIL.md) for what the benchmark found.
+
 ## Configuration
 
 `publisher.config.ts` holds the publisher name, links, and the contact form (`mode: "link"` opens a hosted form; `"embed"` loads HubSpot on the website only, and only after the visitor clicks). Empty fields hide the related UI. Nothing is invented.
@@ -116,14 +132,17 @@ src/core/          asset normaliser, adapters (Direct Sockets), export/import, t
 src/store/         IndexedDB storage with session-only fallback
 src/features/      check, watchlist, asset, registry, data, content, contact, site
 src/i18n/locales/  en fr de es it nl
-docs/              PRD, IWA gate, evidence schema, sources
-test-servers/      Docker targets: hybrid/classical TLS and SSH
+server/            check server: HTTP API, SSRF guard, probe runner
+docs/              architecture, PRD, IWA gate, evidence schema, sources, benchmark
+bench/             the lab (servers with known answers) and the KEMtrail benchmark
+test-servers/      Docker targets on 127.0.0.1: hybrid/classical TLS and SSH
+deploy/vm/         production: Caddy and the check server on one VM
 ```
 
 ## Status
 
-- The engine is verified live: TLS hybrid handshakes complete against real servers using SHA-256 and SHA-384 suites, and SSH KEXINIT parsing works.
-- The online check works end to end locally: the website calls the check server, which runs the native engine (cloudflare.com → PQC used, github.com SSH → supported, internal targets refused).
+- checkmypqc.com runs website 0.1.9 with engine 0.3.0; the private app is a preview release (0.1.9).
+- The engine gets all 13 lab servers right, and agrees with KEMtrail and with an OpenSSH 10.6 client on every lab server ([benchmark](docs/BENCHMARK-KEMTRAIL.md)).
 - The private app's IWA distribution gate (PRD §2) is **open**; see `docs/IWA-GATE.md`.
 - The five translations are machine-drafted and need review by native, security-aware speakers before release.
 

@@ -49,8 +49,14 @@ services:
     image: alpine:edge
     command: ["sh", "-c", "apk add -q --no-cache openssh-client && sleep infinity"]
 
-  # Both tools run here, side by side, in the same Linux container. No host directories are mounted.
+  # Our native probe alone, built from the working tree (`make lab-check`, `make lab-probe`).
+  lab-probe:
+    profiles: ["run"]
+    build: { context: ../.., dockerfile: bench/runner/Dockerfile, target: lab }
+    cap_add: [NET_RAW]   # tcpdump counts the connections each check opens
+
+  # Both tools run here, side by side, in the same Linux container (`make bench`). No host directories are mounted.
   runner:
     profiles: ["run"]
-    build: { context: ../.., dockerfile: bench/runner/Dockerfile }
+    build: { context: ../.., dockerfile: bench/runner/Dockerfile, target: runner }
     cap_add: [NET_RAW]
