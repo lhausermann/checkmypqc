@@ -4,7 +4,19 @@ Run on 4 December 2026. checkmypqc engine 0.1.0 (website 0.1.6) and [KEMtrail](h
 
 KEMtrail is an excellent, deeper tool with a different job: an administrator's scanner with ~11 probes per target, findings and CI gates. checkmypqc is a one-click check for anyone. This benchmark exists to find where our answers are wrong or weaker, not to pick a winner. Thanks to Nextron Labs for publishing KEMtrail and its method under Apache-2.0.
 
-## Summary
+## Update after Phase A (engine 0.2.0, website 0.1.7, 4 December 2026)
+
+Both problems found below are fixed, and our lab rows were measured again with the new engine (KEMtrail's rows are unchanged):
+
+- `tls-prefers-classical` is now **PQC supported**, reason `pq_not_preferred` ("a browser gets x25519"), from a new browser-like probe that offers X25519MLKEM768 and X25519 like current browsers.
+- `tls-mlkem768-only` is now answered: pure MLKEM768 and MLKEM1024 are probed, and the result says the server refuses browser-like clients (`browser_refused`).
+- The tarpit is reported as `silent` (connected, no answer) instead of a generic timeout.
+- Lab score: **13 correct, 0 inconclusive, 0 wrong** (KEMtrail standard: 13/0/0; quick: 11/2/0).
+- Cost: 8 connections per TLS check instead of 5; median on the public set 0.14 s instead of 0.07 s. No public verdict changed.
+
+The tables below show the current lab results; the public table is from the original run.
+
+## Summary (original run, engine 0.1.0)
 
 - **One wrong answer, the one we expected (H1).** A server that supports X25519MLKEM768 but prefers X25519 gets "PQC used" from us, because each of our probes offers one group alone. Browsers negotiate classical there. KEMtrail reports it correctly as "supported, not preferred". This is the first fix in Phase A (a browser-like probe).
 - **One gap (H2).** A server offering only pure ML-KEM (MLKEM768) gets "could not check" from us, because we don't probe pure ML-KEM groups yet; KEMtrail's standard profile gets it right. Phase A2.
@@ -34,10 +46,10 @@ Reproduce with `make bench` (Docker, about 20 minutes). KEMtrail is cloned at th
 | Lab server | checkmypqc | KEMtrail quick | KEMtrail standard |
 |---|---|---|---|
 | `tls-hybrid-fallback` | ✅ pq_negotiated | ✅ pq_negotiated | ✅ pq_negotiated |
-| `tls-prefers-classical` | ❌ pq_negotiated | ✅ pq_supported | ✅ pq_supported |
+| `tls-prefers-classical` | ✅ pq_supported | ✅ pq_supported | ✅ pq_supported |
 | `tls-pq-only` | ✅ pq_negotiated | ✅ pq_negotiated | ✅ pq_negotiated |
 | `tls-mlkem-big` | ✅ pq_negotiated | ➖ unknown | ✅ pq_negotiated |
-| `tls-mlkem768-only` | ➖ unknown | ➖ unknown | ✅ pq_negotiated |
+| `tls-mlkem768-only` | ✅ pq_negotiated | ➖ unknown | ✅ pq_negotiated |
 | `tls-classical` | ✅ classical | ✅ classical | ✅ classical |
 | `tls-tls12-only` | ✅ classical | ✅ classical | ✅ classical |
 | `tarpit` | ✅ unknown | ✅ unknown | ✅ unknown |
@@ -49,9 +61,9 @@ Reproduce with `make bench` (Docker, about 20 minutes). KEMtrail is cloned at th
 
 | Totals | checkmypqc | KEMtrail quick | KEMtrail standard |
 |---|---|---|---|
-| correct | 11 | 11 | 13 |
-| inconclusive | 1 | 2 | 0 |
-| wrong | 1 | 0 | 0 |
+| correct | 13 | 11 | 13 |
+| inconclusive | 0 | 2 | 0 |
+| wrong | 0 | 0 | 0 |
 
 ### SSH: independent oracle (OpenSSH_10.6p2, OpenSSL 3.5.9 29 Sep 2026)
 
@@ -70,15 +82,15 @@ Wall time includes process start. Connections are TCP SYNs seen by tcpdump while
 
 | Lab server | checkmypqc s / conns | KEMtrail quick s / conns | KEMtrail standard s / conns |
 |---|---|---|---|
-| `tls-hybrid-fallback` | 0.01 / 5 | 0.04 / 4 | 0.04 / 11 |
-| `tls-prefers-classical` | 0.01 / 5 | 0.04 / 4 | 0.04 / 10 |
-| `tls-pq-only` | 0.01 / 5 | 0.04 / 4 | 0.04 / 10 |
-| `tls-mlkem-big` | 0.01 / 5 | 0.04 / 4 | 0.04 / 10 |
-| `tls-mlkem768-only` | 0.01 / 5 | 0.04 / 4 | 0.04 / 10 |
-| `tls-classical` | 0.01 / 5 | 0.04 / 4 | 0.04 / 9 |
-| `tls-tls12-only` | 0.01 / 5 | 0.04 / 4 | 0.04 / 9 |
-| `tarpit` | 10.34 / 5 | 32.53 / 4 | 32.53 / 4 |
-| `closed-port` | 0.01 / 5 | 0.27 / 2 | 0.27 / 2 |
+| `tls-hybrid-fallback` | 0.01 / 8 | 0.04 / 4 | 0.04 / 11 |
+| `tls-prefers-classical` | 0.00 / 8 | 0.04 / 4 | 0.04 / 10 |
+| `tls-pq-only` | 0.00 / 8 | 0.04 / 4 | 0.04 / 10 |
+| `tls-mlkem-big` | 0.01 / 8 | 0.04 / 4 | 0.04 / 10 |
+| `tls-mlkem768-only` | 0.01 / 8 | 0.04 / 4 | 0.04 / 10 |
+| `tls-classical` | 0.01 / 8 | 0.04 / 4 | 0.04 / 9 |
+| `tls-tls12-only` | 0.01 / 8 | 0.04 / 4 | 0.04 / 9 |
+| `tarpit` | 10.35 / 8 | 32.53 / 4 | 32.53 / 4 |
+| `closed-port` | 0.01 / 8 | 0.27 / 2 | 0.27 / 2 |
 | `ssh-hybrid` | 0.01 / 1 | 0.06 / 2 | 0.06 / 2 |
 | `ssh-sntrup-only` | 0.01 / 1 | 0.01 / 1 | 0.01 / 1 |
 | `ssh-mlkem-only` | 0.01 / 1 | 0.06 / 2 | 0.06 / 2 |
@@ -143,4 +155,3 @@ Agreement between checkmypqc and KEMtrail standard: 40 of 44.
 |---|---|---|---|
 | wall time (s) | 0.07 | 0.16 | 0.25 |
 | connections | 5 | 4 | 11 |
-
