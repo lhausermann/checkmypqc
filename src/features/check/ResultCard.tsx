@@ -46,10 +46,24 @@ export function TechnicalDetails({ obs }: { obs: Observation }) {
             <TableBody>
               {obs.tls.map((p) => (
                 <TableRow key={p.group}>
-                  <TableCell>{findAlgorithm(p.group) ? <AlgorithmChip id={p.group} /> : <code>{p.group}</code>}</TableCell>
+                  <TableCell>
+                    {p.group === "modern" ? (
+                      <span className="font-medium">{t("result.browserOffer")}</span>
+                    ) : findAlgorithm(p.group) ? (
+                      <AlgorithmChip id={p.group} />
+                    ) : (
+                      <code>{p.group}</code>
+                    )}
+                  </TableCell>
                   <TableCell className={RESULT_TONE[p.result]}>
                     {t(`progress.result.${p.result}`)}
+                    {p.group === "modern" && p.selected_group && (
+                      <span className="block font-mono text-xs text-muted-foreground">→ {p.selected_group}</span>
+                    )}
                     {p.alert && <span className="block font-mono text-xs text-muted-foreground">{p.alert}</span>}
+                    {p.result === "error" && p.detail && (
+                      <span className="block text-xs text-muted-foreground">{t(`reason.${p.detail}`)}</span>
+                    )}
                   </TableCell>
                 </TableRow>
               ))}
@@ -75,6 +89,7 @@ export function TechnicalDetails({ obs }: { obs: Observation }) {
       <section>
         <h4 className="mb-1 font-medium">{t("result.authentication")}</h4>
         <p className="mb-2 text-sm text-muted-foreground">{t("result.authenticationNote")}</p>
+        {obs.ssh && <p className="mb-2 text-sm text-muted-foreground">{t("result.hostKeyNote")}</p>}
         <dl className="divide-y">
           {first?.signature_scheme && row(t("result.signature"), <code>{first.signature_scheme}</code>)}
           {first?.certificates !== undefined && row(t("result.certificates"), first.certificates)}
@@ -154,6 +169,14 @@ export function ResultCard({
         <div className="rounded-xl border bg-background p-4">
           <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{t("result.whatNext")}</p>
           <p className="mt-1 font-medium">{t(`verdict.${v}.next`)}</p>
+          {asset.protocol === "ssh" && v === "classical" && (
+            <p className="mt-2 text-sm text-muted-foreground">
+              {t("result.sshWarning")}{" "}
+              <a className="text-primary hover:underline" href="https://www.openssh.org/pq.html" target="_blank" rel="noopener noreferrer">
+                openssh.org/pq.html
+              </a>
+            </p>
+          )}
         </div>
         <dl className="grid gap-3 text-sm sm:grid-cols-3">
           <div>
@@ -175,6 +198,12 @@ export function ResultCard({
           <p className="text-sm">
             <span className="text-muted-foreground">{t("result.pqAlgorithms")}: </span>
             <span className="font-mono text-[13px]">{obs.classification.pq_algorithms.join(", ")}</span>
+          </p>
+        )}
+        {obs.classification.browser_group && (
+          <p className="text-sm">
+            <span className="text-muted-foreground">{t("result.browserGroup")}: </span>
+            <span className="font-mono text-[13px]">{obs.classification.browser_group}</span>
           </p>
         )}
         {asset.protocol === "tls" && v !== "unknown" && <p className="text-xs text-muted-foreground">{t("result.cdnNote")}</p>}

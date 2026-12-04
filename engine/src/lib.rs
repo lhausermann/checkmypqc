@@ -38,13 +38,10 @@ mod wasm {
         registry::REGISTRY_JSON.into()
     }
 
-    /// Group ids the TLS probe should try, in order.
+    /// Probe ids to run, in order: the browser-like probe, then each group alone.
     #[wasm_bindgen(js_name = tlsProbePlan)]
     pub fn tls_probe_plan() -> Vec<String> {
-        registry::tls_probe_plan()
-            .into_iter()
-            .map(|g| g.id.clone())
-            .collect()
+        tls::probe_plan()
     }
 
     /// Classify an observation (JSON) and return a classification (JSON).

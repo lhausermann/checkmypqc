@@ -139,7 +139,6 @@ impl TlsOutcome {
 // Key shares
 
 enum Share {
-    None,
     X25519([u8; 32]),
     P256(p256::SecretKey),
     MlKem768(Box<ml_kem::DecapsulationKey768>),
@@ -193,7 +192,6 @@ impl Share {
     fn public(&self) -> Vec<u8> {
         let x = |s: &[u8; 32]| x25519_dalek::x25519(*s, x25519_dalek::X25519_BASEPOINT_BYTES);
         match self {
-            Share::None => vec![],
             Share::X25519(s) => x(s).to_vec(),
             Share::P256(k) => k.public_key().to_sec1_bytes().to_vec(),
             Share::MlKem768(d) => d.encapsulation_key().to_bytes().to_vec(),
@@ -240,7 +238,6 @@ impl Share {
             Ok(ss.raw_secret_bytes().to_vec())
         };
         match self {
-            Share::None => Err(bad()),
             Share::X25519(s) => x(s, server),
             Share::P256(k) => p256(k, server),
             Share::MlKem768(d) => Ok(d.decapsulate_slice(server).map_err(|_| bad())?.to_vec()),
@@ -389,10 +386,28 @@ enum Phase {
     },
 }
 
+/// Probe id of the browser-like probe: it offers what current browsers offer (X25519MLKEM768 and
+/// X25519 key shares, P-256 and P-384 listed), so the group the server selects is what a visitor's
+/// browser negotiates. The single-group probes then say what else the server accepts.
+pub const MODERN: &str = "modern";
+const MODERN_GROUPS: &[u16] = &[0x11EC, 0x001D, 0x0017, 0x0018];
+const MODERN_SHARES: &[u16] = &[0x11EC, 0x001D];
+
+/// Probe ids to run, in order: the browser-like probe first, then each registry group alone.
+pub fn probe_plan() -> Vec<String> {
+    std::iter::once(MODERN.to_string())
+        .chain(registry::tls_probe_plan().into_iter().map(|g| g.id.clone()))
+        .collect()
+}
+
 pub struct TlsProbe {
     group: &'static str,
     code: u16,
-    share: Share,
+    /// supported_groups, in preference order
+    offer: Vec<u16>,
+    /// key shares sent in the first ClientHello
+    shares: Vec<(u16, Share)>,
+    selected: Option<u16>,
     inbound: Vec<u8>,
     total_in: usize,
     hs_buf: Vec<u8>,
@@ -428,18 +443,35 @@ fn ext(v: &mut Vec<u8>, ty: u16, body: &[u8]) {
 }
 
 impl TlsProbe {
-    /// Build a probe for one registry group. `host` is used for SNI (omitted for IP literals).
+    /// Build a probe for one registry group, or the browser-like probe for [`MODERN`].
+    /// `host` is used for SNI (omitted for IP literals).
     pub fn new(host: &str, group_id: &str) -> Result<Self, String> {
-        let g = registry::tls_by_id(group_id).ok_or_else(|| format!("unknown group {group_id}"))?;
-        let share = match g.probe {
-            ProbeKind::Full => Share::generate(g.code).ok_or("group not implemented")?,
-            ProbeKind::Retry => Share::None,
-            ProbeKind::None => return Err("group is not probed".into()),
-        };
+        let (group, code, offer, shares): (&'static str, u16, Vec<u16>, Vec<(u16, Share)>) =
+            if group_id == MODERN {
+                let shares = MODERN_SHARES
+                    .iter()
+                    .map(|c| (*c, Share::generate(*c).expect("implemented")))
+                    .collect();
+                (MODERN, 0, MODERN_GROUPS.to_vec(), shares)
+            } else {
+                let g = registry::tls_by_id(group_id)
+                    .ok_or_else(|| format!("unknown group {group_id}"))?;
+                let shares = match g.probe {
+                    ProbeKind::Full => vec![(
+                        g.code,
+                        Share::generate(g.code).ok_or("group not implemented")?,
+                    )],
+                    ProbeKind::Retry => vec![],
+                    ProbeKind::None => return Err("group is not probed".into()),
+                };
+                (&g.id, g.code, vec![g.code], shares)
+            };
         let mut p = Self {
-            group: &g.id,
-            code: g.code,
-            share,
+            group,
+            code,
+            offer,
+            shares,
+            selected: None,
             inbound: Vec::new(),
             total_in: 0,
             hs_buf: Vec::new(),
@@ -471,11 +503,12 @@ impl TlsProbe {
             sni.extend_from_slice(name);
             ext(&mut exts, 0, &sni);
         }
-        ext(
-            &mut exts,
-            10,
-            &[0, 2, (self.code >> 8) as u8, self.code as u8],
-        );
+        let mut groups = Vec::new();
+        push_u16(&mut groups, (self.offer.len() * 2) as u16);
+        for c in &self.offer {
+            push_u16(&mut groups, *c);
+        }
+        ext(&mut exts, 10, &groups);
         let mut sigs = Vec::new();
         push_u16(&mut sigs, (SIG_SCHEMES.len() * 2) as u16);
         for (c, _) in SIG_SCHEMES {
@@ -485,16 +518,16 @@ impl TlsProbe {
         ext(&mut exts, 16, b"\x00\x0c\x02h2\x08http/1.1");
         ext(&mut exts, 43, &[2, 0x03, 0x04]);
         ext(&mut exts, 45, &[1, 1]);
-        let pk = self.share.public();
-        let mut ks = Vec::new();
-        if pk.is_empty() {
-            push_u16(&mut ks, 0);
-        } else {
-            push_u16(&mut ks, (pk.len() + 4) as u16);
-            push_u16(&mut ks, self.code);
-            push_u16(&mut ks, pk.len() as u16);
-            ks.extend_from_slice(&pk);
+        let mut entries = Vec::new();
+        for (c, share) in &self.shares {
+            let pk = share.public();
+            push_u16(&mut entries, *c);
+            push_u16(&mut entries, pk.len() as u16);
+            entries.extend_from_slice(&pk);
         }
+        let mut ks = Vec::new();
+        push_u16(&mut ks, entries.len() as u16);
+        ks.extend_from_slice(&entries);
         ext(&mut exts, 51, &ks);
 
         let mut body = vec![0x03, 0x03];
@@ -521,6 +554,7 @@ impl TlsProbe {
         o.cipher_suite = o.cipher_suite.or(self.cipher_suite.map(cipher_suite_name));
         o.signature_scheme = o.signature_scheme.or(self.sig_scheme.map(sig_scheme_name));
         o.certificates = o.certificates.or(self.certificates);
+        o.selected_group = o.selected_group.or(self.selected.map(group_name));
         self.done = Some(o.clone());
         Step::Done(o)
     }
@@ -692,7 +726,9 @@ impl TlsProbe {
         self.cipher_suite = Some(suite);
         if is_hrr {
             let g = hrr_group.ok_or(ParseError::Invalid("HelloRetryRequest without group"))?;
-            let r = if g == self.code {
+            // A retry for a group we offered: a client would now send that share. For the browser-like
+            // probe this is the group a browser ends up with; for a single-group probe, capability only.
+            let r = if self.offer.contains(&g) {
                 TlsResult::Retry
             } else {
                 TlsResult::Rejected
@@ -703,11 +739,12 @@ impl TlsProbe {
         }
         let (g, server_share) =
             key_share.ok_or(ParseError::Invalid("ServerHello without key share"))?;
-        if g != self.code {
+        if !self.shares.iter().any(|(c, _)| *c == g) {
             return Err(ParseError::Invalid(
                 "server picked a group that was not offered",
             ));
         }
+        self.selected = Some(g);
         let hash = match suite {
             0x1301 | 0x1303 => HashAlg::Sha256,
             0x1302 => HashAlg::Sha384,
@@ -717,7 +754,13 @@ impl TlsProbe {
                 ))
             }
         };
-        let shared = self.share.shared(server_share)?;
+        let shared = self
+            .shares
+            .iter()
+            .find(|(c, _)| *c == g)
+            .expect("checked above")
+            .1
+            .shared(server_share)?;
         self.transcript.extend_from_slice(msg);
 
         let zeros = vec![0u8; hash.len()];
@@ -821,6 +864,72 @@ mod tests {
             let ch = p.client_hello();
             assert_eq!(ch[0], 22);
             assert_eq!(u16::from_be_bytes([ch[3], ch[4]]) as usize, ch.len() - 5);
+        }
+    }
+
+    /// Find extension `ty` in a ClientHello record and return its body.
+    fn ch_ext(ch: &[u8], ty: u16) -> Vec<u8> {
+        let mut r = Reader::new(&ch[9..]); // record (5) + handshake header (4)
+        r.take(2 + 32).unwrap();
+        r.vec8().unwrap();
+        r.vec16().unwrap();
+        r.vec8().unwrap();
+        let mut exts = Reader::new(r.vec16().unwrap());
+        while !exts.is_empty() {
+            let t = exts.u16().unwrap();
+            let body = exts.vec16().unwrap();
+            if t == ty {
+                return body.to_vec();
+            }
+        }
+        panic!("extension {ty} missing");
+    }
+
+    #[test]
+    fn browser_like_probe_offers_two_shares_and_four_groups() {
+        let p = TlsProbe::new("example.com", MODERN).unwrap();
+        let groups = ch_ext(p.client_hello(), 10);
+        assert_eq!(
+            groups,
+            [0, 8, 0x11, 0xEC, 0x00, 0x1D, 0x00, 0x17, 0x00, 0x18]
+        );
+        let ks = ch_ext(p.client_hello(), 51);
+        let mut r = Reader::new(&ks[2..]);
+        let mut seen = vec![];
+        while !r.is_empty() {
+            let g = r.u16().unwrap();
+            let len = r.vec16().unwrap().len();
+            seen.push((g, len));
+        }
+        assert_eq!(seen, vec![(0x11EC, 1184 + 32), (0x001D, 32)]);
+        assert_eq!(probe_plan()[0], MODERN);
+    }
+
+    #[test]
+    fn browser_like_probe_records_the_selected_group() {
+        // ServerHello choosing X25519 with a bogus (all-zero) share: the probe must say which group
+        // was selected even though the exchange fails.
+        let mut p = TlsProbe::new("example.com", MODERN).unwrap();
+        let mut exts = Vec::new();
+        ext(&mut exts, 43, &[3, 4]);
+        let mut ks = vec![0x00, 0x1D, 0, 32];
+        ks.extend_from_slice(&[0; 32]);
+        ext(&mut exts, 51, &ks);
+        assert!(matches!(
+            p.feed(&server_hello([5; 32], &exts)),
+            Step::Done(_)
+        ));
+        // HelloRetryRequest towards P-384, a listed group without a share: retry, selected secp384r1.
+        let mut p = TlsProbe::new("example.com", MODERN).unwrap();
+        let mut exts = Vec::new();
+        ext(&mut exts, 43, &[3, 4]);
+        ext(&mut exts, 51, &[0x00, 0x18]);
+        match p.feed(&server_hello(HRR_RANDOM, &exts)) {
+            Step::Done(o) => {
+                assert_eq!(o.result, TlsResult::Retry);
+                assert_eq!(o.selected_group.as_deref(), Some("secp384r1"));
+            }
+            _ => panic!(),
         }
     }
 

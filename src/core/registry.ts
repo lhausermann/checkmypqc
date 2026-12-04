@@ -1,4 +1,4 @@
-import data from "../../engine/registry/registry.v1.json";
+import data from "../../engine/registry/registry.v2.json";
 
 export type AlgType = "hybrid" | "pq" | "classical" | "signal";
 export type Maturity = "current" | "draft" | "deprecated";

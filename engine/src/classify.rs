@@ -31,6 +31,9 @@ pub enum EvidenceLevel {
 pub struct TlsProbeInput {
     pub group: String,
     pub result: String,
+    /// Group the server selected (ServerHello or HelloRetryRequest). Needed for the browser-like probe.
+    #[serde(default)]
+    pub selected_group: Option<String>,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -68,6 +71,9 @@ pub struct Classification {
     pub draft_algorithms: Vec<String>,
     pub classical_algorithms: Vec<String>,
     pub unrecognised_algorithms: Vec<String>,
+    /// TLS: the group a browser-like client negotiated (the browser-like probe), when known.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub browser_group: Option<String>,
 }
 
 impl Classification {
@@ -80,6 +86,7 @@ impl Classification {
             draft_algorithms: vec![],
             classical_algorithms: vec![],
             unrecognised_algorithms: vec![],
+            browser_group: None,
         }
     }
 }
@@ -107,10 +114,35 @@ fn classify_tls(probes: &[TlsProbeInput], error: Option<&str>) -> Classification
             .map(|p| p.group.clone())
             .collect()
     };
-    let pq_completed = pick(Contribution::Pqc, &["completed"]);
+    let mut pq_completed = pick(Contribution::Pqc, &["completed"]);
     let pq_retry = pick(Contribution::Pqc, &["retry"]);
     let draft = pick(Contribution::Experimental, &["completed", "retry"]);
-    let classical_ok = pick(Contribution::Classical, &["completed"]);
+    let mut classical_ok = pick(Contribution::Classical, &["completed"]);
+
+    // The browser-like probe: what a visitor's browser negotiates. A retry to a listed group counts,
+    // because a browser would answer it and continue with that group.
+    let modern = probes.iter().find(|p| p.group == crate::tls::MODERN);
+    let browser_group = modern
+        .filter(|m| matches!(m.result.as_str(), "completed" | "retry"))
+        .and_then(|m| m.selected_group.clone());
+    let browser = browser_group
+        .as_deref()
+        .and_then(registry::tls_by_id)
+        .map(|g| g.verdict);
+    let browser_refused = modern.is_some_and(|m| m.result == "rejected");
+    if let (Some(g), Some(m)) = (&browser_group, modern) {
+        if m.result == "completed" {
+            match browser {
+                Some(Contribution::Pqc) if !pq_completed.contains(g) => {
+                    pq_completed.push(g.clone())
+                }
+                Some(Contribution::Classical) if !classical_ok.contains(g) => {
+                    classical_ok.push(g.clone())
+                }
+                _ => {}
+            }
+        }
+    }
     let pq_probes: Vec<_> = probes
         .iter()
         .filter(|p| contrib(p) == Some(Contribution::Pqc))
@@ -122,11 +154,15 @@ fn classify_tls(probes: &[TlsProbeInput], error: Option<&str>) -> Classification
     let any_not13 = probes.iter().any(|p| p.result == "not_tls13");
 
     let mut c = if !pq_completed.is_empty() {
-        let mut c = Classification::new(
-            Verdict::PqcUsed,
-            "pq_exchange_completed",
-            Some(EvidenceLevel::Completed),
-        );
+        // PQ completed when offered alone. Whether visitors get it depends on the browser-like probe.
+        let (verdict, reason) = if browser == Some(Contribution::Classical) {
+            (Verdict::PqcSupported, "pq_not_preferred")
+        } else if browser_refused {
+            (Verdict::PqcUsed, "browser_refused")
+        } else {
+            (Verdict::PqcUsed, "pq_exchange_completed")
+        };
+        let mut c = Classification::new(verdict, reason, Some(EvidenceLevel::Completed));
         c.pq_algorithms = pq_completed;
         c.pq_algorithms.extend(pq_retry);
         c
@@ -165,6 +201,7 @@ fn classify_tls(probes: &[TlsProbeInput], error: Option<&str>) -> Classification
     };
     c.draft_algorithms = draft;
     c.classical_algorithms = classical_ok;
+    c.browser_group = browser_group;
     c
 }
 
@@ -243,10 +280,100 @@ mod tests {
                 .map(|(g, r)| TlsProbeInput {
                     group: g.to_string(),
                     result: r.to_string(),
+                    selected_group: None,
                 })
                 .collect(),
             error: None,
         })
+    }
+
+    /// Probes with the selected group, as the browser-like probe reports it.
+    fn tls_sel(probes: &[(&str, &str, Option<&str>)]) -> Classification {
+        classify(&ObservationInput::Tls {
+            probes: probes
+                .iter()
+                .map(|(g, r, sel)| TlsProbeInput {
+                    group: g.to_string(),
+                    result: r.to_string(),
+                    selected_group: sel.map(str::to_string),
+                })
+                .collect(),
+            error: None,
+        })
+    }
+
+    #[test]
+    fn browser_gets_classical_although_hybrid_works_alone() {
+        // Benchmark H1: the server accepts X25519MLKEM768 alone but prefers X25519.
+        let c = tls_sel(&[
+            ("modern", "completed", Some("x25519")),
+            ("X25519MLKEM768", "completed", Some("X25519MLKEM768")),
+            ("x25519", "completed", Some("x25519")),
+        ]);
+        assert_eq!(c.verdict, Verdict::PqcSupported);
+        assert_eq!(c.reason, "pq_not_preferred");
+        assert_eq!(c.browser_group.as_deref(), Some("x25519"));
+        // A HelloRetryRequest towards P-384 also means the browser ends up classical.
+        let c = tls_sel(&[
+            ("modern", "retry", Some("secp384r1")),
+            ("X25519MLKEM768", "completed", None),
+        ]);
+        assert_eq!(c.reason, "pq_not_preferred");
+    }
+
+    #[test]
+    fn browser_gets_pq() {
+        let c = tls_sel(&[
+            ("modern", "completed", Some("X25519MLKEM768")),
+            ("X25519MLKEM768", "completed", None),
+            ("x25519", "completed", None),
+        ]);
+        assert_eq!(c.verdict, Verdict::PqcUsed);
+        assert_eq!(c.reason, "pq_exchange_completed");
+        assert_eq!(c.browser_group.as_deref(), Some("X25519MLKEM768"));
+    }
+
+    #[test]
+    fn browser_probe_counts_when_the_single_probe_failed() {
+        let c = tls_sel(&[
+            ("modern", "completed", Some("X25519MLKEM768")),
+            ("x25519", "rejected", None),
+        ]);
+        assert_eq!(c.verdict, Verdict::PqcUsed);
+        assert_eq!(c.pq_algorithms, vec!["X25519MLKEM768".to_string()]);
+    }
+
+    #[test]
+    fn pq_only_server_refusing_browsers() {
+        // Pure ML-KEM or CNSA-style servers: PQ completes alone, browser-like offers are refused.
+        let c = tls_sel(&[
+            ("modern", "rejected", None),
+            ("MLKEM768", "completed", Some("MLKEM768")),
+            ("X25519MLKEM768", "rejected", None),
+            ("x25519", "rejected", None),
+        ]);
+        assert_eq!(c.verdict, Verdict::PqcUsed);
+        assert_eq!(c.reason, "browser_refused");
+    }
+
+    #[test]
+    fn stored_observations_without_browser_probe_keep_their_verdict() {
+        let c = tls(&[("X25519MLKEM768", "completed"), ("x25519", "completed")]);
+        assert_eq!(c.verdict, Verdict::PqcUsed);
+        assert_eq!(c.reason, "pq_exchange_completed");
+        assert_eq!(c.browser_group, None);
+    }
+
+    #[test]
+    fn rfc10042_ssh_names_are_pqc() {
+        assert_eq!(
+            ssh(&["mlkem768nistp256-sha256", "curve25519-sha256"]).verdict,
+            Verdict::PqcSupported
+        );
+        assert_eq!(
+            ssh(&["mlkem1024nistp384-sha384"]).verdict,
+            Verdict::PqcSupported
+        );
     }
 
     fn ssh(kex: &[&str]) -> Classification {

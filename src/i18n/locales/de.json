@@ -108,7 +108,8 @@
       "malformed": "keine eindeutige Antwort",
       "error": "Verbindung fehlgeschlagen"
     },
-    "remote": "Der Prüfdienst von checkmypqc.com testet den Dienst…"
+    "remote": "Der Prüfdienst von checkmypqc.com testet den Dienst…",
+    "browser": "Was ein Browser bekäme"
   },
   "verdict": {
     "pqc_used": {
@@ -121,13 +122,13 @@
       "label": "PQC unterstützt",
       "title": "PQC unterstützt – Verwendung in einer echten Verbindung nicht verifiziert",
       "summary": "{target} akzeptiert oder bewirbt einen hybriden Post-Quanten-Schlüsselaustausch.",
-      "next": "Stellen Sie sicher, dass auch die für Sie relevanten Clients ihn anbieten (aktuelle Browser und OpenSSH 10 tun das)."
+      "next": "Stellen Sie sicher, dass die für Sie wichtigen Clients es ebenfalls anbieten: Aktuelle Browser tun das, und OpenSSH bietet seit Version 9.0 standardmäßig einen Post-Quanten-Schlüsselaustausch an."
     },
     "classical": {
       "label": "Nur klassisch",
       "title": "Klassischer Schlüsselaustausch festgestellt – Umstellung auf PQC erwägen",
       "summary": "{target} hat eindeutig geantwortet, aber nur mit klassischem Schlüsselaustausch.",
-      "next": "Aktivieren Sie eine hybride Gruppe wie X25519MLKEM768 (TLS) oder mlkem768x25519-sha256 (SSH). Siehe „Nächste Schritte“."
+      "next": "Aktivieren Sie einen hybriden Schlüsselaustausch: X25519MLKEM768 für TLS; für SSH mlkem768x25519-sha256 (OpenSSH 9.9 und neuer) oder sntrup761x25519-sha512 (OpenSSH 9.0 und neuer). Siehe Nächste Schritte."
     },
     "experimental": {
       "label": "Experimentell",
@@ -143,7 +144,7 @@
     }
   },
   "reason": {
-    "timeout": "Der Server hat nicht innerhalb von 10 Sekunden geantwortet.",
+    "timeout": "Die Verbindung konnte nicht innerhalb von 10 Sekunden aufgebaut werden.",
     "unreachable": "Der Server war von diesem Gerät aus nicht erreichbar.",
     "refused": "Die Verbindung wurde abgelehnt. Ist der Port richtig?",
     "dns": "Der Name konnte nicht aufgelöst werden.",
@@ -164,7 +165,10 @@
     "port_not_allowed": "Die Online-Prüfung testet nur gängige Ports (443, 4443, 8443, 9443, 22, 2022, 2222). Verwenden Sie für andere Ports die private App.",
     "not_public": "Dieser Name verweist auf eine private oder interne Adresse. Die Online-Prüfung testet nur öffentliche Dienste; die private App kann interne Dienste aus Ihrem Netzwerk prüfen.",
     "invalid_host": "Dies sieht nicht nach einem öffentlichen Servernamen aus.",
-    "network": "Der Prüfdienst war nicht erreichbar. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut."
+    "network": "Der Prüfdienst war nicht erreichbar. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
+    "silent": "Der Server hat die Verbindung angenommen, aber nicht innerhalb von 10 Sekunden geantwortet. Manche Server schweigen, wenn ihnen ein Verfahren angeboten wird, das sie nicht unterstützen.",
+    "pq_not_preferred": "Der Server akzeptiert den Post-Quanten-Schlüsselaustausch, wenn er die einzige Option ist, wählt aber eine klassische Gruppe, wenn ein Browser beides anbietet. Setzen Sie X25519MLKEM768 an die erste Stelle der Gruppenliste des Servers, damit Besucher ihn erhalten.",
+    "browser_refused": "Ein Post-Quanten-Schlüsselaustausch wurde abgeschlossen, aber der Server hat ein browser-ähnliches Angebot (X25519MLKEM768 und X25519) abgelehnt. Aktuelle Browser können sich daher möglicherweise nicht verbinden."
   },
   "measurement": {
     "completed": "Abgeschlossene Verbindung",
@@ -206,7 +210,11 @@
     "checkedFrom": "Geprüft von",
     "fromChecker": "Prüfdienst von checkmypqc.com",
     "fromDevice": "Diesem Gerät (private App)",
-    "pqAlgorithms": "Post-Quanten-Algorithmen"
+    "pqAlgorithms": "Post-Quanten-Algorithmen",
+    "browserOffer": "Browser-ähnliches Angebot",
+    "browserGroup": "Was ein Browser aushandelt",
+    "hostKeyNote": "OpenSSH hat noch keine Post-Quanten-Hostschlüsselverfahren, klassische Hostschlüssel sind heute also normal. Anders als beim Schlüsselaustausch lassen sich damit aufgezeichnete Sitzungen später nicht entschlüsseln.",
+    "sshWarning": "Nutzer von OpenSSH 10.1 und neuer sehen beim Verbinden mit diesem Server jetzt eine Warnung: \"connection is not using a post-quantum key exchange algorithm\"."
   },
   "watchlist": {
     "title": "Beobachtungsliste",
@@ -453,9 +461,9 @@
     "i2t": "Jeden Dienst prüfen",
     "i2": "Prüfen Sie mit checkmypqc.com, welche bereits hybriden Schlüsselaustausch akzeptieren.",
     "i3t": "Software aktualisieren",
-    "i3": "Aktuelle Versionen von OpenSSL (ab 3.5) und OpenSSH (ab 10) aktivieren hybriden Schlüsselaustausch standardmäßig. Viele CDNs bieten ihn über eine Einstellung an.",
+    "i3": "OpenSSL ab 3.5 aktiviert den hybriden Schlüsselaustausch standardmäßig. OpenSSH bietet seit 9.0 standardmäßig einen Post-Quanten-Austausch an (sntrup761), hat ML-KEM in 9.9 ergänzt und bevorzugt es seit 10.0. Viele CDNs bieten es per Einstellung an.",
     "i4t": "Standardisierte Hybride bevorzugen",
-    "i4": "Verwenden Sie X25519MLKEM768 für TLS und mlkem768x25519-sha256 für SSH. Entfernen Sie Kyber-Gruppen aus Entwurfsständen.",
+    "i4": "Verwenden Sie X25519MLKEM768 für TLS und mlkem768x25519-sha256 für SSH und entfernen Sie experimentelle Kyber-Gruppen. Handelt ein aktuelles OpenSSH trotzdem klassisch aus, prüfen Sie, ob die Einstellung KexAlgorithms sie entfernt.",
     "i5t": "Als Nächstes die Authentifizierung planen",
     "i5": "Post-Quanten-Zertifikate und -Host-Schlüssel sind ein separater, späterer Schritt. Fragen Sie Ihre Zertifizierungsstelle und Ihre Anbieter nach deren Plänen.",
     "i6t": "Nach Änderungen erneut prüfen",

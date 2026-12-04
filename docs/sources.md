@@ -18,3 +18,15 @@ Recheck before each release and update `src/features/content/migration.ts`.
 | German national PQC guideline (12 Oct 2026) | https://www.it-daily.net/shortnews/post-quanten-kryptografie-leitlinie | **No.** Secondary source only; the BSI original was not found. |
 
 Not used, could not verify: NSA CNSA 2.0 per-category dates (media.defense.gov returned 403), OMB M-23-02, NSM-10 text, BSI TR-02102-1 dates.
+
+## Protocol and registry sources (algorithm registry v2, checked on 2026-12-04)
+
+| Topic | Source | Original? |
+| --- | --- | --- |
+| TLS supported-groups code points, recommended flags, obsolete Kyber drafts | https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-parameters-8 | Yes (CSV export) |
+| Hybrid ECDHE-MLKEM for TLS 1.3 (X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024), Standards Track | https://www.rfc-editor.org/rfc/rfc10024 | Yes |
+| Pure ML-KEM for TLS 1.3 (MLKEM512/768/1024), approved, in the RFC Editor queue | https://datatracker.ietf.org/doc/draft-ietf-tls-mlkem/ | Yes |
+| TLS 1.3, obsoletes RFC 8446 (July 2026) | https://www.rfc-editor.org/rfc/rfc9846 | Yes |
+| ML-KEM hybrids for SSH: mlkem768x25519-sha256, mlkem768nistp256-sha256, mlkem1024nistp384-sha384 (August 2026, Informational) | https://www.rfc-editor.org/rfc/rfc10042 | Yes |
+| OpenSSH post-quantum page: PQ default since 9.0 (sntrup761), ML-KEM in 9.9, default in 10.0, 10.1 warning (`WarnWeakCrypto`), no PQ signatures yet | https://www.openssh.org/pq.html | Yes |
+| OpenSSH release notes 9.9, 10.0, 10.1 | https://www.openssh.org/txt/release-9.9 · https://www.openssh.org/txt/release-10.0 · https://www.openssh.org/txt/release-10.1 | Yes |

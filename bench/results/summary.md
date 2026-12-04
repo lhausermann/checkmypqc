@@ -5,10 +5,10 @@
 | Lab server | checkmypqc | KEMtrail quick | KEMtrail standard |
 |---|---|---|---|
 | `tls-hybrid-fallback` | ✅ pq_negotiated | ✅ pq_negotiated | ✅ pq_negotiated |
-| `tls-prefers-classical` | ❌ pq_negotiated | ✅ pq_supported | ✅ pq_supported |
+| `tls-prefers-classical` | ✅ pq_supported | ✅ pq_supported | ✅ pq_supported |
 | `tls-pq-only` | ✅ pq_negotiated | ✅ pq_negotiated | ✅ pq_negotiated |
 | `tls-mlkem-big` | ✅ pq_negotiated | ➖ unknown | ✅ pq_negotiated |
-| `tls-mlkem768-only` | ➖ unknown | ➖ unknown | ✅ pq_negotiated |
+| `tls-mlkem768-only` | ✅ pq_negotiated | ➖ unknown | ✅ pq_negotiated |
 | `tls-classical` | ✅ classical | ✅ classical | ✅ classical |
 | `tls-tls12-only` | ✅ classical | ✅ classical | ✅ classical |
 | `tarpit` | ✅ unknown | ✅ unknown | ✅ unknown |
@@ -20,9 +20,9 @@
 
 | Totals | checkmypqc | KEMtrail quick | KEMtrail standard |
 |---|---|---|---|
-| correct | 11 | 11 | 13 |
-| inconclusive | 1 | 2 | 0 |
-| wrong | 1 | 0 | 0 |
+| correct | 13 | 11 | 13 |
+| inconclusive | 0 | 2 | 0 |
+| wrong | 0 | 0 | 0 |
 
 ## SSH: independent oracle (OpenSSH_10.6p2, OpenSSL 3.5.9 29 Sep 2026)
 
@@ -41,15 +41,15 @@ Wall time includes process start. Connections are TCP SYNs seen by tcpdump while
 
 | Lab server | checkmypqc s / conns | KEMtrail quick s / conns | KEMtrail standard s / conns |
 |---|---|---|---|
-| `tls-hybrid-fallback` | 0.01 / 5 | 0.04 / 4 | 0.04 / 11 |
-| `tls-prefers-classical` | 0.01 / 5 | 0.04 / 4 | 0.04 / 10 |
-| `tls-pq-only` | 0.01 / 5 | 0.04 / 4 | 0.04 / 10 |
-| `tls-mlkem-big` | 0.01 / 5 | 0.04 / 4 | 0.04 / 10 |
-| `tls-mlkem768-only` | 0.01 / 5 | 0.04 / 4 | 0.04 / 10 |
-| `tls-classical` | 0.01 / 5 | 0.04 / 4 | 0.04 / 9 |
-| `tls-tls12-only` | 0.01 / 5 | 0.04 / 4 | 0.04 / 9 |
-| `tarpit` | 10.34 / 5 | 32.53 / 4 | 32.53 / 4 |
-| `closed-port` | 0.01 / 5 | 0.27 / 2 | 0.27 / 2 |
+| `tls-hybrid-fallback` | 0.01 / 8 | 0.04 / 4 | 0.04 / 11 |
+| `tls-prefers-classical` | 0.00 / 8 | 0.04 / 4 | 0.04 / 10 |
+| `tls-pq-only` | 0.00 / 8 | 0.04 / 4 | 0.04 / 10 |
+| `tls-mlkem-big` | 0.01 / 8 | 0.04 / 4 | 0.04 / 10 |
+| `tls-mlkem768-only` | 0.01 / 8 | 0.04 / 4 | 0.04 / 10 |
+| `tls-classical` | 0.01 / 8 | 0.04 / 4 | 0.04 / 9 |
+| `tls-tls12-only` | 0.01 / 8 | 0.04 / 4 | 0.04 / 9 |
+| `tarpit` | 10.35 / 8 | 32.53 / 4 | 32.53 / 4 |
+| `closed-port` | 0.01 / 8 | 0.27 / 2 | 0.27 / 2 |
 | `ssh-hybrid` | 0.01 / 1 | 0.06 / 2 | 0.06 / 2 |
 | `ssh-sntrup-only` | 0.01 / 1 | 0.01 / 1 | 0.01 / 1 |
 | `ssh-mlkem-only` | 0.01 / 1 | 0.06 / 2 | 0.06 / 2 |

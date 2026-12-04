@@ -108,7 +108,8 @@
       "malformed": "sin respuesta clara",
       "error": "error de conexión"
     },
-    "remote": "El comprobador de checkmypqc.com está probando el servicio…"
+    "remote": "El comprobador de checkmypqc.com está probando el servicio…",
+    "browser": "Lo que obtendría un navegador"
   },
   "verdict": {
     "pqc_used": {
@@ -121,13 +122,13 @@
       "label": "PQC compatible",
       "title": "PQC compatible: su uso en una conexión real no se ha verificado",
       "summary": "{target} acepta o anuncia un intercambio de claves híbrido poscuántico.",
-      "next": "Asegúrese de que los clientes que le importan también lo ofrecen (los navegadores actuales y OpenSSH 10 lo hacen)."
+      "next": "Asegúrese de que los clientes que le importan también lo ofrezcan: los navegadores actuales lo hacen, y OpenSSH ofrece intercambio de claves poscuántico por defecto desde la versión 9.0."
     },
     "classical": {
       "label": "Solo clásico",
       "title": "Se observó un intercambio de claves clásico: considere migrar a PQC",
       "summary": "{target} respondió con claridad, pero solo con intercambio de claves clásico.",
-      "next": "Habilite un grupo híbrido como X25519MLKEM768 (TLS) o mlkem768x25519-sha256 (SSH). Consulte Qué hacer a continuación."
+      "next": "Active un intercambio de claves híbrido: X25519MLKEM768 para TLS; para SSH, mlkem768x25519-sha256 (OpenSSH 9.9 y posteriores) o sntrup761x25519-sha512 (OpenSSH 9.0 y posteriores). Consulte Qué hacer a continuación."
     },
     "experimental": {
       "label": "Experimental",
@@ -143,7 +144,7 @@
     }
   },
   "reason": {
-    "timeout": "El servidor no respondió en 10 segundos.",
+    "timeout": "No se pudo abrir la conexión en 10 segundos.",
     "unreachable": "No se pudo acceder al servidor desde este dispositivo.",
     "refused": "Se rechazó la conexión. ¿Es correcto el puerto?",
     "dns": "No se pudo resolver el nombre.",
@@ -164,7 +165,10 @@
     "port_not_allowed": "El comprobador en línea solo prueba puertos habituales (443, 4443, 8443, 9443, 22, 2022, 2222). Use la aplicación privada para otros puertos.",
     "not_public": "Este nombre apunta a una dirección privada o interna. El comprobador en línea solo prueba servicios públicos; la aplicación privada puede comprobar servicios internos desde su red.",
     "invalid_host": "No parece un nombre de servidor público.",
-    "network": "No se pudo contactar con el comprobador. Revise su conexión a internet e inténtelo de nuevo."
+    "network": "No se pudo contactar con el comprobador. Revise su conexión a internet e inténtelo de nuevo.",
+    "silent": "El servidor aceptó la conexión pero no respondió en 10 segundos. Algunos servidores no responden cuando se les ofrece un método que no admiten.",
+    "pq_not_preferred": "El servidor acepta el intercambio de claves poscuántico cuando es la única opción, pero elige un grupo clásico cuando un navegador ofrece ambos. Ponga X25519MLKEM768 en primer lugar en la lista de grupos del servidor para que los visitantes lo obtengan.",
+    "browser_refused": "Se completó un intercambio de claves poscuántico, pero el servidor rechazó una oferta tipo navegador (X25519MLKEM768 y X25519), por lo que los navegadores actuales podrían no conectarse."
   },
   "measurement": {
     "completed": "Conexión completada",
@@ -206,7 +210,11 @@
     "checkedFrom": "Comprobado desde",
     "fromChecker": "Comprobador de checkmypqc.com",
     "fromDevice": "Este dispositivo (aplicación privada)",
-    "pqAlgorithms": "Algoritmos poscuánticos"
+    "pqAlgorithms": "Algoritmos poscuánticos",
+    "browserOffer": "Oferta tipo navegador",
+    "browserGroup": "Lo que negocia un navegador",
+    "hostKeyNote": "OpenSSH aún no tiene algoritmos de clave de host poscuánticos, así que hoy lo normal son claves de host clásicas. A diferencia del intercambio de claves, no permiten descifrar más tarde sesiones grabadas.",
+    "sshWarning": "Los usuarios de OpenSSH 10.1 y posteriores ven ahora una advertencia al conectarse a este servidor: \"connection is not using a post-quantum key exchange algorithm\"."
   },
   "watchlist": {
     "title": "Lista de seguimiento",
@@ -455,9 +463,9 @@
     "i2t": "Compruebe cada uno",
     "i2": "Use checkmypqc.com para ver cuáles aceptan ya el intercambio de claves híbrido.",
     "i3t": "Actualice el software",
-    "i3": "Las versiones recientes de OpenSSL (3.5 o posterior) y OpenSSH (10 o posterior) habilitan por defecto el intercambio de claves híbrido. Muchas CDN lo ofrecen mediante una opción de configuración.",
+    "i3": "OpenSSL 3.5 y posteriores activan el intercambio de claves híbrido por defecto. OpenSSH ofrece intercambio poscuántico por defecto desde la 9.0 (sntrup761), añadió ML-KEM en la 9.9 y lo prefiere desde la 10.0. Muchas CDN lo ofrecen con un ajuste.",
     "i4t": "Prefiera los híbridos estándar",
-    "i4": "Use X25519MLKEM768 para TLS y mlkem768x25519-sha256 para SSH. Elimine los grupos Kyber en borrador.",
+    "i4": "Use X25519MLKEM768 para TLS y mlkem768x25519-sha256 para SSH, y elimine los grupos Kyber experimentales. Si un OpenSSH reciente sigue negociando un intercambio clásico, compruebe que el ajuste KexAlgorithms no los elimina.",
     "i5t": "Planifique después la autenticación",
     "i5": "Los certificados y las claves de host poscuánticos son un paso independiente y posterior. Pregunte a su autoridad de certificación y a sus proveedores por sus planes.",
     "i6t": "Vuelva a comprobar tras los cambios",

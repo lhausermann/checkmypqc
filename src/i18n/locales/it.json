@@ -108,7 +108,8 @@
       "malformed": "nessuna risposta chiara",
       "error": "connessione non riuscita"
     },
-    "remote": "Il verificatore di checkmypqc.com sta testando il servizio…"
+    "remote": "Il verificatore di checkmypqc.com sta testando il servizio…",
+    "browser": "Cosa otterrebbe un browser"
   },
   "verdict": {
     "pqc_used": {
@@ -121,13 +122,13 @@
       "label": "PQC supportata",
       "title": "PQC supportata — utilizzo in una connessione reale non verificato",
       "summary": "{target} accetta o annuncia uno scambio di chiavi ibrido post-quantistico.",
-      "next": "Si assicuri che anche i client rilevanti per Lei lo offrano (i browser attuali e OpenSSH 10 lo fanno)."
+      "next": "Verifica che anche i client che contano per te lo offrano: i browser attuali lo fanno e OpenSSH offre lo scambio di chiavi post-quantistico per impostazione predefinita dalla versione 9.0."
     },
     "classical": {
       "label": "Solo classica",
       "title": "Rilevato scambio di chiavi classico — valuti un aggiornamento alla PQC",
       "summary": "{target} ha risposto in modo chiaro, ma solo con uno scambio di chiavi classico.",
-      "next": "Abiliti un gruppo ibrido come X25519MLKEM768 (TLS) o mlkem768x25519-sha256 (SSH). Veda Cosa fare ora."
+      "next": "Attiva uno scambio di chiavi ibrido: X25519MLKEM768 per TLS; per SSH, mlkem768x25519-sha256 (OpenSSH 9.9 e successivi) o sntrup761x25519-sha512 (OpenSSH 9.0 e successivi). Vedi Cosa fare ora."
     },
     "experimental": {
       "label": "Sperimentale",
@@ -143,7 +144,7 @@
     }
   },
   "reason": {
-    "timeout": "Il server non ha risposto entro 10 secondi.",
+    "timeout": "Non è stato possibile aprire la connessione entro 10 secondi.",
     "unreachable": "Il server non è raggiungibile da questo dispositivo.",
     "refused": "La connessione è stata rifiutata. La porta è corretta?",
     "dns": "Il nome non è stato risolto.",
@@ -164,7 +165,10 @@
     "port_not_allowed": "Il verificatore online testa solo le porte comuni (443, 4443, 8443, 9443, 22, 2022, 2222). Per altre porte, usi l'app privata.",
     "not_public": "Questo nome punta a un indirizzo privato o interno. Il verificatore online testa solo servizi pubblici; l'app privata può verificare quelli interni dalla Sua rete.",
     "invalid_host": "Questo non sembra il nome di un server pubblico.",
-    "network": "Impossibile raggiungere il verificatore. Controlli la connessione a Internet e riprovi."
+    "network": "Impossibile raggiungere il verificatore. Controlli la connessione a Internet e riprovi.",
+    "silent": "Il server ha accettato la connessione ma non ha risposto entro 10 secondi. Alcuni server restano in silenzio quando viene offerto un metodo che non supportano.",
+    "pq_not_preferred": "Il server accetta lo scambio di chiavi post-quantistico quando è l'unica opzione, ma sceglie un gruppo classico quando un browser offre entrambi. Metti X25519MLKEM768 al primo posto nell'elenco dei gruppi del server perché i visitatori lo ottengano.",
+    "browser_refused": "Uno scambio di chiavi post-quantistico è stato completato, ma il server ha rifiutato un'offerta tipo browser (X25519MLKEM768 e X25519): i browser attuali potrebbero non riuscire a connettersi."
   },
   "measurement": {
     "completed": "Connessione completata",
@@ -206,7 +210,11 @@
     "checkedFrom": "Verificato da",
     "fromChecker": "Verificatore di checkmypqc.com",
     "fromDevice": "Questo dispositivo (app privata)",
-    "pqAlgorithms": "Algoritmi post-quantistici"
+    "pqAlgorithms": "Algoritmi post-quantistici",
+    "browserOffer": "Offerta tipo browser",
+    "browserGroup": "Cosa negozia un browser",
+    "hostKeyNote": "OpenSSH non ha ancora algoritmi di chiave host post-quantistici, quindi oggi sono normali chiavi host classiche. A differenza dello scambio di chiavi, non permettono di decifrare in seguito sessioni registrate.",
+    "sshWarning": "Gli utenti di OpenSSH 10.1 e successivi ora vedono un avviso quando si collegano a questo server: \"connection is not using a post-quantum key exchange algorithm\"."
   },
   "watchlist": {
     "title": "Elenco monitorato",
@@ -455,9 +463,9 @@
     "i2t": "Verificarli uno per uno",
     "i2": "Usi checkmypqc.com per vedere quali accettano già lo scambio di chiavi ibrido.",
     "i3t": "Aggiornare il software",
-    "i3": "Le versioni recenti di OpenSSL (3.5 o successive) e OpenSSH (10 o successive) abilitano per impostazione predefinita lo scambio di chiavi ibrido. Molte CDN lo offrono tramite un'impostazione.",
+    "i3": "OpenSSL 3.5 e successivi attivano lo scambio di chiavi ibrido per impostazione predefinita. OpenSSH offre lo scambio post-quantistico per impostazione predefinita dalla 9.0 (sntrup761), ha aggiunto ML-KEM nella 9.9 e lo preferisce dalla 10.0. Molte CDN lo offrono con un'impostazione.",
     "i4t": "Preferire gli ibridi standard",
-    "i4": "Usi X25519MLKEM768 per TLS e mlkem768x25519-sha256 per SSH. Rimuova i gruppi Kyber in bozza.",
+    "i4": "Usa X25519MLKEM768 per TLS e mlkem768x25519-sha256 per SSH e rimuovi i gruppi Kyber sperimentali. Se un OpenSSH recente negozia ancora uno scambio classico, controlla che l'impostazione KexAlgorithms non li rimuova.",
     "i5t": "Pianificare poi l'autenticazione",
     "i5": "Certificati e chiavi host post-quantistici sono un passaggio separato e successivo. Chieda alla Sua autorità di certificazione e ai fornitori quali sono i loro piani.",
     "i6t": "Ripetere la verifica dopo le modifiche",

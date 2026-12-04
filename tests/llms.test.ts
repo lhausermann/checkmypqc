@@ -6,7 +6,7 @@ import { buildLlms, type Registry } from "../scripts/llms";
 const read = (p: string) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const out = buildLlms({
   en: read("../src/i18n/locales/en.json"),
-  registry: read("../engine/registry/registry.v1.json") as Registry,
+  registry: read("../engine/registry/registry.v2.json") as Registry,
   site: publisher,
   version: "0.0.0-test",
 });

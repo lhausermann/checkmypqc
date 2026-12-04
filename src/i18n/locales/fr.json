@@ -108,7 +108,8 @@
       "malformed": "pas de réponse claire",
       "error": "échec de la connexion"
     },
-    "remote": "Le vérificateur checkmypqc.com teste le service…"
+    "remote": "Le vérificateur checkmypqc.com teste le service…",
+    "browser": "Ce qu'obtiendrait un navigateur"
   },
   "verdict": {
     "pqc_used": {
@@ -121,13 +122,13 @@
       "label": "PQC prise en charge",
       "title": "PQC prise en charge — utilisation dans une connexion réelle non vérifiée",
       "summary": "{target} accepte ou annonce un échange de clés hybride post-quantique.",
-      "next": "Assurez-vous que les clients qui comptent pour vous le proposent aussi (c'est le cas des navigateurs récents et d'OpenSSH 10)."
+      "next": "Vérifiez que les clients qui comptent pour vous le proposent aussi : c'est le cas des navigateurs actuels, et OpenSSH propose un échange de clés post-quantique par défaut depuis la version 9.0."
     },
     "classical": {
       "label": "Classique uniquement",
       "title": "Échange de clés classique observé — envisagez une mise à niveau PQC",
       "summary": "{target} a répondu clairement, mais uniquement avec un échange de clés classique.",
-      "next": "Activez un groupe hybride tel que X25519MLKEM768 (TLS) ou mlkem768x25519-sha256 (SSH). Voir Que faire ensuite."
+      "next": "Activez un échange de clés hybride : X25519MLKEM768 pour TLS ; pour SSH, mlkem768x25519-sha256 (OpenSSH 9.9 et plus) ou sntrup761x25519-sha512 (OpenSSH 9.0 et plus). Voir Que faire ensuite."
     },
     "experimental": {
       "label": "Expérimental",
@@ -143,7 +144,7 @@
     }
   },
   "reason": {
-    "timeout": "Le serveur n'a pas répondu dans les 10 secondes.",
+    "timeout": "La connexion n'a pas pu être ouverte en 10 secondes.",
     "unreachable": "Le serveur est injoignable depuis cet appareil.",
     "refused": "La connexion a été refusée. Le port est-il correct ?",
     "dns": "Le nom n'a pas pu être résolu.",
@@ -164,7 +165,10 @@
     "port_not_allowed": "Le vérificateur en ligne ne teste que les ports courants (443, 4443, 8443, 9443, 22, 2022, 2222). Utilisez l'application privée pour les autres ports.",
     "not_public": "Ce nom pointe vers une adresse privée ou interne. Le vérificateur en ligne ne teste que les services publics ; l'application privée peut vérifier les services internes depuis votre réseau.",
     "invalid_host": "Ceci ne ressemble pas à un nom de serveur public.",
-    "network": "Impossible de joindre le vérificateur. Vérifiez votre connexion Internet, puis réessayez."
+    "network": "Impossible de joindre le vérificateur. Vérifiez votre connexion Internet, puis réessayez.",
+    "silent": "Le serveur a accepté la connexion mais n'a pas répondu en 10 secondes. Certains serveurs restent muets quand on leur propose une méthode qu'ils ne prennent pas en charge.",
+    "pq_not_preferred": "Le serveur accepte l'échange de clés post-quantique quand c'est la seule option, mais choisit un groupe classique quand un navigateur propose les deux. Placez X25519MLKEM768 en premier dans la liste des groupes du serveur pour que les visiteurs en bénéficient.",
+    "browser_refused": "Un échange de clés post-quantique a abouti, mais le serveur a refusé une offre de type navigateur (X25519MLKEM768 et X25519) : les navigateurs actuels risquent de ne pas pouvoir se connecter."
   },
   "measurement": {
     "completed": "Connexion menée à terme",
@@ -206,7 +210,11 @@
     "checkedFrom": "Vérifié depuis",
     "fromChecker": "Vérificateur checkmypqc.com",
     "fromDevice": "Cet appareil (application privée)",
-    "pqAlgorithms": "Algorithmes post-quantiques"
+    "pqAlgorithms": "Algorithmes post-quantiques",
+    "browserOffer": "Offre type navigateur",
+    "browserGroup": "Ce qu'un navigateur négocie",
+    "hostKeyNote": "OpenSSH n'a pas encore d'algorithmes de clé d'hôte post-quantiques : des clés d'hôte classiques sont donc normales aujourd'hui. Contrairement à l'échange de clés, elles ne permettent pas de déchiffrer plus tard des sessions enregistrées.",
+    "sshWarning": "Les utilisateurs d'OpenSSH 10.1 et plus voient désormais un avertissement en se connectant à ce serveur : \"connection is not using a post-quantum key exchange algorithm\"."
   },
   "watchlist": {
     "title": "Liste de suivi",
@@ -453,9 +461,9 @@
     "i2t": "Vérifier chacun",
     "i2": "Utilisez checkmypqc.com pour voir lesquels acceptent déjà l'échange de clés hybride.",
     "i3t": "Mettre à jour les logiciels",
-    "i3": "Les versions récentes d'OpenSSL (3.5 ou ultérieure) et d'OpenSSH (10 ou ultérieure) activent l'échange de clés hybride par défaut. De nombreux CDN le proposent via un simple réglage.",
+    "i3": "OpenSSL 3.5 et plus active l'échange de clés hybride par défaut. OpenSSH propose un échange post-quantique par défaut depuis la 9.0 (sntrup761), a ajouté ML-KEM en 9.9 et le privilégie depuis la 10.0. Beaucoup de CDN le proposent via un réglage.",
     "i4t": "Privilégier les hybrides normalisés",
-    "i4": "Utilisez X25519MLKEM768 pour TLS et mlkem768x25519-sha256 pour SSH. Supprimez les groupes Kyber provisoires.",
+    "i4": "Utilisez X25519MLKEM768 pour TLS et mlkem768x25519-sha256 pour SSH, et retirez les groupes Kyber expérimentaux. Si un OpenSSH récent négocie encore un échange classique, vérifiez que le réglage KexAlgorithms ne les retire pas.",
     "i5t": "Préparer ensuite l'authentification",
     "i5": "Les certificats et clés d'hôte post-quantiques constituent une étape distincte et ultérieure. Interrogez votre autorité de certification et vos fournisseurs sur leurs plans.",
     "i6t": "Revérifier après chaque changement",

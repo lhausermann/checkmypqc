@@ -82,8 +82,14 @@ function Progress({ asset, steps, onCancel, remote }: { asset: Asset; steps: Pro
               ) : (
                 <Loader2 className="size-4 animate-spin text-primary" aria-hidden />
               )}
-              <span>{s.group === "KEXINIT" ? t("progress.readingSsh") : t("progress.trying", { group: "" })}</span>
-              {s.group !== "KEXINIT" && <code className="text-[13px]">{s.group}</code>}
+              <span>
+                {s.group === "KEXINIT"
+                  ? t("progress.readingSsh")
+                  : s.group === "modern"
+                    ? t("progress.browser")
+                    : t("progress.trying", { group: "" })}
+              </span>
+              {s.group !== "KEXINIT" && s.group !== "modern" && <code className="text-[13px]">{s.group}</code>}
               {s.result && <span className="text-muted-foreground">— {t(`progress.result.${s.result}`)}</span>}
             </li>
           ))}

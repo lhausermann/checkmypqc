@@ -7,7 +7,6 @@ use std::net::SocketAddr;
 use std::time::Duration;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpStream;
-use tokio::time::timeout;
 
 pub const ATTEMPT_TIMEOUT: Duration = Duration::from_secs(10);
 const EXCERPT_BYTES_PER_PROBE: usize = 1024;
@@ -16,6 +15,8 @@ const MAX_EXCERPT_HEX: usize = 16 * 1024;
 #[derive(Debug)]
 enum ConnError {
     Timeout,
+    /// Connected, then the server never answered before the deadline.
+    Silent,
     Refused,
     Unreachable,
 }
@@ -24,6 +25,7 @@ impl ConnError {
     fn code(&self) -> &'static str {
         match self {
             ConnError::Timeout => "timeout",
+            ConnError::Silent => "silent",
             ConnError::Refused => "refused",
             ConnError::Unreachable => "unreachable",
         }
@@ -68,11 +70,15 @@ impl Probe for ssh::SshProbe {
 }
 
 async fn converse<P: Probe>(addr: SocketAddr, mut probe: P) -> Result<(Value, Vec<u8>), ConnError> {
-    let run = async {
-        let mut s = TcpStream::connect(addr).await.map_err(|e| match e.kind() {
+    let deadline = tokio::time::Instant::now() + ATTEMPT_TIMEOUT;
+    let mut s = tokio::time::timeout_at(deadline, TcpStream::connect(addr))
+        .await
+        .map_err(|_| ConnError::Timeout)?
+        .map_err(|e| match e.kind() {
             std::io::ErrorKind::ConnectionRefused => ConnError::Refused,
             _ => ConnError::Unreachable,
         })?;
+    let run = async {
         let _ = s.set_nodelay(true);
         s.write_all(&probe.hello())
             .await
@@ -93,10 +99,10 @@ async fn converse<P: Probe>(addr: SocketAddr, mut probe: P) -> Result<(Value, Ve
             }
         }
     };
-    // Dropping the stream on timeout closes the socket.
-    timeout(ATTEMPT_TIMEOUT, run)
+    // Connected: running out of time now means the server stayed silent. Dropping the stream closes it.
+    tokio::time::timeout_at(deadline, run)
         .await
-        .map_err(|_| ConnError::Timeout)?
+        .map_err(|_| ConnError::Silent)?
 }
 
 fn hex(b: &[u8]) -> String {
@@ -134,10 +140,9 @@ fn classify_value(v: Value) -> Value {
 pub async fn run(protocol: Protocol, addr: SocketAddr, sni: Option<&str>) -> Value {
     match protocol {
         Protocol::Tls => {
-            let plan = registry::tls_probe_plan();
-            // One connection per group, in parallel (≤ 5 connections per asset).
-            let tasks = plan.iter().map(|g| {
-                let id = g.id.clone();
+            let plan = tls::probe_plan();
+            // One connection per probe, in parallel: the browser-like probe, then each group alone.
+            let tasks = plan.into_iter().map(|id| {
                 let host = sni.unwrap_or("").to_string();
                 async move {
                     let probe =
@@ -153,7 +158,7 @@ pub async fn run(protocol: Protocol, addr: SocketAddr, sni: Option<&str>) -> Val
             for (id, r) in results {
                 match r {
                     Ok((o, bytes)) => {
-                        ok.push(json!({ "group": o["group"], "result": o["result"] }));
+                        ok.push(json!({ "group": o["group"], "result": o["result"], "selected_group": o["selected_group"] }));
                         if excerpt.len() < MAX_EXCERPT_HEX {
                             excerpt.push_str(&format!("# {id}\n{}\n", hex(&bytes)));
                         }
@@ -166,7 +171,7 @@ pub async fn run(protocol: Protocol, addr: SocketAddr, sni: Option<&str>) -> Val
                 }
             }
             let error = if ok.is_empty() { last_err } else { None };
-            let mut m = base("tls-v1-single-group", addr);
+            let mut m = base("tls-v2-browser-and-groups", addr);
             m.insert(
                 "classification".into(),
                 classify_value(json!({ "protocol": "tls", "probes": ok, "error": error })),

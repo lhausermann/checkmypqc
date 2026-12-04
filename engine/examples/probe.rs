@@ -5,7 +5,7 @@
 //!
 //! Like the hosted checker, the TLS probes run in parallel, one connection per group, and each
 //! connection has an overall deadline of ATTEMPT_TIMEOUT.
-use pqc_engine::{classify, registry, ssh, tls};
+use pqc_engine::{classify, ssh, tls};
 use serde_json::{json, Value};
 use std::io::{ErrorKind, Read, Write};
 use std::net::{SocketAddr, TcpStream, ToSocketAddrs};
@@ -42,7 +42,7 @@ fn converse<T>(
     loop {
         let left = deadline.saturating_duration_since(Instant::now());
         if left.is_zero() {
-            return Err("timeout");
+            return Err("silent");
         }
         s.set_read_timeout(Some(left)).map_err(|_| "unreachable")?;
         match s.read(&mut buf) {
@@ -52,8 +52,9 @@ fn converse<T>(
                     return Ok(o);
                 }
             }
+            // Connected, but no answer before the deadline.
             Err(e) if matches!(e.kind(), ErrorKind::TimedOut | ErrorKind::WouldBlock) => {
-                return Err("timeout")
+                return Err("silent")
             }
             Err(_) => return Ok(eof()),
         }
@@ -61,12 +62,11 @@ fn converse<T>(
 }
 
 fn tls_probes(host: &str, addr: SocketAddr) -> Vec<Value> {
-    let plan = registry::tls_probe_plan();
+    let plan = tls::probe_plan();
     std::thread::scope(|sc| {
         let handles: Vec<_> = plan
-            .iter()
-            .map(|g| {
-                let id = g.id.clone();
+            .into_iter()
+            .map(|id| {
                 sc.spawn(move || {
                     let mut p = tls::TlsProbe::new(host, &id).expect("registry group is probeable");
                     let hello = p.client_hello().to_vec();
@@ -132,7 +132,7 @@ fn main() {
             let ok: Vec<Value> = probes
                 .iter()
                 .filter(|p| p["result"] != "error")
-                .map(|p| json!({"group": p["group"], "result": p["result"]}))
+                .map(|p| json!({"group": p["group"], "result": p["result"], "selected_group": p["selected_group"]}))
                 .collect();
             let error = if ok.is_empty() {
                 probes

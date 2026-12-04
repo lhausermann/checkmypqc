@@ -108,7 +108,8 @@
       "malformed": "no clear answer",
       "error": "connection failed"
     },
-    "remote": "The checkmypqc.com checker is testing the service…"
+    "remote": "The checkmypqc.com checker is testing the service…",
+    "browser": "Asking what a browser would get"
   },
   "verdict": {
     "pqc_used": {
@@ -121,13 +122,13 @@
       "label": "PQC supported",
       "title": "PQC supported — use in a real connection not verified",
       "summary": "{target} accepts or advertises a post-quantum hybrid key exchange.",
-      "next": "Make sure the clients that matter to you offer it too (current browsers and OpenSSH 10 do)."
+      "next": "Make sure the clients that matter to you offer it too: current browsers do, and OpenSSH has offered post-quantum key exchange by default since version 9.0."
     },
     "classical": {
       "label": "Classical only",
       "title": "Classical key exchange observed — consider a PQC upgrade",
       "summary": "{target} answered clearly, but only with classical key exchange.",
-      "next": "Enable a hybrid group such as X25519MLKEM768 (TLS) or mlkem768x25519-sha256 (SSH). See What to do next."
+      "next": "Enable a hybrid key exchange: X25519MLKEM768 for TLS; for SSH, mlkem768x25519-sha256 (OpenSSH 9.9 and later) or sntrup761x25519-sha512 (OpenSSH 9.0 and later). See What to do next."
     },
     "experimental": {
       "label": "Experimental",
@@ -143,7 +144,7 @@
     }
   },
   "reason": {
-    "timeout": "The server did not answer within 10 seconds.",
+    "timeout": "The connection could not be opened within 10 seconds.",
     "unreachable": "The server could not be reached from this device.",
     "refused": "The connection was refused. Is the port correct?",
     "dns": "The name could not be resolved.",
@@ -164,7 +165,10 @@
     "port_not_allowed": "The online checker only tests common ports (443, 4443, 8443, 9443, 22, 2022, 2222). Use the private app for other ports.",
     "not_public": "This name points to a private or internal address. The online checker only tests public services; the private app can check internal ones from your network.",
     "invalid_host": "This doesn't look like a public server name.",
-    "network": "The checker could not be reached. Check your internet connection and try again."
+    "network": "The checker could not be reached. Check your internet connection and try again.",
+    "silent": "The server accepted the connection but did not answer within 10 seconds. Some servers stay silent when offered a method they don't support.",
+    "pq_not_preferred": "The server accepts post-quantum key exchange when it is the only option, but picks a classical group when a browser offers both. Put X25519MLKEM768 first in the server's group list so visitors get it.",
+    "browser_refused": "Post-quantum key exchange completed, but the server refused a browser-like offer (X25519MLKEM768 and X25519), so current browsers may not be able to connect."
   },
   "measurement": {
     "completed": "Completed connection",
@@ -206,7 +210,11 @@
     "checkedFrom": "Checked from",
     "fromChecker": "checkmypqc.com checker",
     "fromDevice": "This device (private app)",
-    "pqAlgorithms": "Post-quantum algorithms"
+    "pqAlgorithms": "Post-quantum algorithms",
+    "browserOffer": "Browser-like offer",
+    "browserGroup": "What a browser negotiates",
+    "hostKeyNote": "OpenSSH has no post-quantum host key algorithms yet, so classical host keys are expected today. Unlike key exchange, they cannot be broken later to read recorded sessions.",
+    "sshWarning": "Users of OpenSSH 10.1 and later now see a warning when they connect to this server: \"connection is not using a post-quantum key exchange algorithm\"."
   },
   "watchlist": {
     "title": "Watchlist",
@@ -453,9 +461,9 @@
     "i2t": "Check each one",
     "i2": "Use checkmypqc.com to see which already accept hybrid key exchange.",
     "i3t": "Update the software",
-    "i3": "Recent OpenSSL (3.5 or later) and OpenSSH (10 or later) enable hybrid key exchange by default. Many CDNs offer it with a setting.",
+    "i3": "OpenSSL 3.5 and later enables hybrid key exchange by default. OpenSSH has offered post-quantum key exchange by default since 9.0 (sntrup761), added ML-KEM in 9.9 and prefers it since 10.0. Many CDNs offer it with a setting.",
     "i4t": "Prefer standard hybrids",
-    "i4": "Use X25519MLKEM768 for TLS and mlkem768x25519-sha256 for SSH. Remove draft Kyber groups.",
+    "i4": "Use X25519MLKEM768 for TLS and mlkem768x25519-sha256 for SSH, and remove draft Kyber groups. If a recent OpenSSH still negotiates classical key exchange, check that the KexAlgorithms setting does not remove them.",
     "i5t": "Plan authentication next",
     "i5": "Post-quantum certificates and host keys are a separate, later step. Ask your certificate authority and vendors about their plans.",
     "i6t": "Recheck after changes",

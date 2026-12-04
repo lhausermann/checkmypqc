@@ -4,7 +4,7 @@
 use serde::{Deserialize, Serialize};
 use std::sync::OnceLock;
 
-pub const REGISTRY_JSON: &str = include_str!("../registry/registry.v1.json");
+pub const REGISTRY_JSON: &str = include_str!("../registry/registry.v2.json");
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]

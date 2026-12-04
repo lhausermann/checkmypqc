@@ -69,7 +69,7 @@ function llms(): Plugin {
     name: "pqc-llms",
     generateBundle() {
       const en = JSON.parse(readFileSync(new URL("./src/i18n/locales/en.json", import.meta.url), "utf8"));
-      const registry = JSON.parse(readFileSync(new URL("./engine/registry/registry.v1.json", import.meta.url), "utf8")) as Registry;
+      const registry = JSON.parse(readFileSync(new URL("./engine/registry/registry.v2.json", import.meta.url), "utf8")) as Registry;
       const out = buildLlms({ en, registry, site: publisher, version: pkg.version });
       const emit = (fileName: string, source: string) => this.emitFile({ type: "asset", fileName, source });
       emit("llms.txt", out.index);

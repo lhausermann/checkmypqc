@@ -28,6 +28,8 @@ export interface Classification {
   draft_algorithms: string[];
   classical_algorithms: string[];
   unrecognised_algorithms: string[];
+  /** TLS: group a browser-like client negotiated (from the browser-like probe), when known. */
+  browser_group?: string;
 }
 
 export type TlsResult = "completed" | "retry" | "rejected" | "not_tls13" | "malformed" | "error";
@@ -54,7 +56,7 @@ export interface SshOutcome {
 }
 
 export type ErrorCode =
-  | "timeout" | "unreachable" | "refused" | "dns" | "cancelled" | "malformed" | "unavailable" | "internal"
+  | "timeout" | "silent" | "unreachable" | "refused" | "dns" | "cancelled" | "malformed" | "unavailable" | "internal"
   // Online checker refusals
   | "rate_limited" | "busy" | "port_not_allowed" | "not_public" | "invalid_host" | "network";
 

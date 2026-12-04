@@ -108,7 +108,8 @@
       "malformed": "geen duidelijk antwoord",
       "error": "verbinding mislukt"
     },
-    "remote": "De checker van checkmypqc.com test de service…"
+    "remote": "De checker van checkmypqc.com test de service…",
+    "browser": "Wat een browser zou krijgen"
   },
   "verdict": {
     "pqc_used": {
@@ -121,13 +122,13 @@
       "label": "PQC ondersteund",
       "title": "PQC ondersteund — gebruik in een echte verbinding niet geverifieerd",
       "summary": "{target} accepteert of adverteert een hybride post-quantumsleuteluitwisseling.",
-      "next": "Zorg dat de clients die voor u belangrijk zijn het ook aanbieden (actuele browsers en OpenSSH 10 doen dat)."
+      "next": "Zorg dat de clients die voor u belangrijk zijn het ook aanbieden: huidige browsers doen dat, en OpenSSH biedt sinds versie 9.0 standaard post-kwantum sleuteluitwisseling aan."
     },
     "classical": {
       "label": "Alleen klassiek",
       "title": "Klassieke sleuteluitwisseling waargenomen — overweeg een PQC-upgrade",
       "summary": "{target} antwoordde duidelijk, maar alleen met klassieke sleuteluitwisseling.",
-      "next": "Schakel een hybride groep in, zoals X25519MLKEM768 (TLS) of mlkem768x25519-sha256 (SSH). Zie Wat nu te doen."
+      "next": "Schakel een hybride sleuteluitwisseling in: X25519MLKEM768 voor TLS; voor SSH mlkem768x25519-sha256 (OpenSSH 9.9 en nieuwer) of sntrup761x25519-sha512 (OpenSSH 9.0 en nieuwer). Zie Wat nu te doen."
     },
     "experimental": {
       "label": "Experimenteel",
@@ -143,7 +144,7 @@
     }
   },
   "reason": {
-    "timeout": "De server antwoordde niet binnen 10 seconden.",
+    "timeout": "De verbinding kon niet binnen 10 seconden worden geopend.",
     "unreachable": "De server was vanaf dit apparaat niet bereikbaar.",
     "refused": "De verbinding werd geweigerd. Klopt de poort?",
     "dns": "De naam kon niet worden opgezocht.",
@@ -164,7 +165,10 @@
     "port_not_allowed": "De online checker test alleen gangbare poorten (443, 4443, 8443, 9443, 22, 2022, 2222). Gebruik de privé-app voor andere poorten.",
     "not_public": "Deze naam verwijst naar een privé- of intern adres. De online checker test alleen publieke services; de privé-app kan interne services vanuit uw netwerk controleren.",
     "invalid_host": "Dit lijkt geen publieke servernaam.",
-    "network": "De checker is niet bereikbaar. Controleer uw internetverbinding en probeer het opnieuw."
+    "network": "De checker is niet bereikbaar. Controleer uw internetverbinding en probeer het opnieuw.",
+    "silent": "De server accepteerde de verbinding maar antwoordde niet binnen 10 seconden. Sommige servers blijven stil als hun een methode wordt aangeboden die ze niet ondersteunen.",
+    "pq_not_preferred": "De server accepteert post-kwantum sleuteluitwisseling als dat de enige optie is, maar kiest een klassieke groep als een browser beide aanbiedt. Zet X25519MLKEM768 bovenaan de groepenlijst van de server, zodat bezoekers het krijgen.",
+    "browser_refused": "Een post-kwantum sleuteluitwisseling is voltooid, maar de server weigerde een browserachtig aanbod (X25519MLKEM768 en X25519), dus huidige browsers kunnen mogelijk geen verbinding maken."
   },
   "measurement": {
     "completed": "Voltooide verbinding",
@@ -206,7 +210,11 @@
     "checkedFrom": "Gecontroleerd vanaf",
     "fromChecker": "checker van checkmypqc.com",
     "fromDevice": "Dit apparaat (privé-app)",
-    "pqAlgorithms": "Post-quantumalgoritmen"
+    "pqAlgorithms": "Post-quantumalgoritmen",
+    "browserOffer": "Browserachtig aanbod",
+    "browserGroup": "Wat een browser onderhandelt",
+    "hostKeyNote": "OpenSSH heeft nog geen post-kwantum hostsleutelalgoritmen, dus klassieke hostsleutels zijn vandaag normaal. Anders dan bij sleuteluitwisseling kunnen ze later niet worden gebruikt om opgenomen sessies te ontsleutelen.",
+    "sshWarning": "Gebruikers van OpenSSH 10.1 en nieuwer zien nu een waarschuwing wanneer ze met deze server verbinden: \"connection is not using a post-quantum key exchange algorithm\"."
   },
   "watchlist": {
     "title": "Volglijst",
@@ -453,9 +461,9 @@
     "i2t": "Controleer ze stuk voor stuk",
     "i2": "Gebruik checkmypqc.com om te zien welke al hybride sleuteluitwisseling accepteren.",
     "i3t": "Werk de software bij",
-    "i3": "Recente versies van OpenSSL (3.5 of later) en OpenSSH (10 of later) schakelen hybride sleuteluitwisseling standaard in. Veel CDN's bieden het aan via een instelling.",
+    "i3": "OpenSSL 3.5 en nieuwer schakelt hybride sleuteluitwisseling standaard in. OpenSSH biedt sinds 9.0 standaard post-kwantum uitwisseling (sntrup761), voegde ML-KEM toe in 9.9 en geeft er sinds 10.0 de voorkeur aan. Veel CDN's bieden het aan via een instelling.",
     "i4t": "Kies voor standaard hybride methoden",
-    "i4": "Gebruik X25519MLKEM768 voor TLS en mlkem768x25519-sha256 voor SSH. Verwijder Kyber-conceptgroepen.",
+    "i4": "Gebruik X25519MLKEM768 voor TLS en mlkem768x25519-sha256 voor SSH, en verwijder experimentele Kyber-groepen. Onderhandelt een recente OpenSSH toch klassiek, controleer dan of de instelling KexAlgorithms ze niet verwijdert.",
     "i5t": "Plan daarna de authenticatie",
     "i5": "Post-quantumcertificaten en -hostsleutels zijn een aparte, latere stap. Vraag uw certificaatautoriteit en leveranciers naar hun plannen.",
     "i6t": "Controleer opnieuw na wijzigingen",

@@ -111,7 +111,7 @@ They are generated at build time (`scripts/llms.ts`) from the same English text,
 ## Repository
 
 ```
-engine/            Rust engine (tls.rs, ssh.rs, classify.rs, registry/registry.v1.json, examples/probe.rs)
+engine/            Rust engine (tls.rs, ssh.rs, classify.rs, registry/registry.v2.json, examples/probe.rs)
 src/core/          asset normaliser, adapters (Direct Sockets), export/import, types
 src/store/         IndexedDB storage with session-only fallback
 src/features/      check, watchlist, asset, registry, data, content, contact, site

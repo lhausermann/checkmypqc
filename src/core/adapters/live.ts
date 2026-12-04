@@ -52,14 +52,17 @@ async function converse(
     socket.close().catch(() => {});
   };
   let rejectRun: (e: CheckError) => void = () => {};
+  let connected = false;
   const onAbort = () => rejectRun(new CheckError("cancelled"));
   signal.addEventListener("abort", onAbort);
 
   const run = new Promise<{ outcome: unknown; endpoint: string; received: Uint8Array }>((resolve, reject) => {
     rejectRun = reject;
-    timer = setTimeout(() => reject(new CheckError("timeout")), ATTEMPT_TIMEOUT_MS);
+    // Connected but no answer by the deadline: the server stayed silent (not the same as unreachable).
+    timer = setTimeout(() => reject(new CheckError(connected ? "silent" : "timeout")), ATTEMPT_TIMEOUT_MS);
     (async () => {
       const { readable, writable, remoteAddress, remotePort } = await socket.opened;
+      connected = true;
       const endpoint = `${remoteAddress.includes(":") ? `[${remoteAddress}]` : remoteAddress}:${remotePort}`;
       const writer = writable.getWriter();
       await writer.write(probe.hello);
@@ -112,7 +115,7 @@ function baseObservation(engine: Engine, asset: Asset): Omit<Observation, "class
     method: "live",
     engineVersion: engine.version,
     registryVersion: registry.version,
-    probeProfile: asset.protocol === "tls" ? "tls-v1-single-group" : "ssh-v1-kexinit",
+    probeProfile: asset.protocol === "tls" ? "tls-v2-browser-and-groups" : "ssh-v1-kexinit",
   };
 }
 
@@ -146,7 +149,11 @@ async function checkTls(engine: Engine, asset: Asset, opts: CheckOptions): Promi
   const ok = probes.filter((p) => p.result !== "error");
   const error = ok.length === 0 && lastError ? { code: lastError.code, message: lastError.message } : undefined;
   const classification = engine.classify(
-    JSON.stringify({ protocol: "tls", probes: ok.map(({ group, result }) => ({ group, result })), error: error?.code }),
+    JSON.stringify({
+      protocol: "tls",
+      probes: ok.map(({ group, result, selected_group }) => ({ group, result, selected_group })),
+      error: error?.code,
+    }),
   );
   return {
     ...baseObservation(engine, asset),

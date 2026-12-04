@@ -58,6 +58,7 @@ export function validObservationShape(o: unknown): o is Observation {
     VERDICTS.includes(c.verdict as Verdict) &&
     isStr(c.reason) &&
     ["pq_algorithms", "draft_algorithms", "classical_algorithms", "unrecognised_algorithms"].every((k) => strArr(c[k])) &&
+    (c.browser_group === undefined || isStr(c.browser_group)) &&
     (tls === undefined || (isArr(tls, 20) && tls.every((p) => !!p && typeof p === "object" && isStr((p as Record<string, unknown>).group) && isStr((p as Record<string, unknown>).result)))) &&
     (ssh === undefined || (!!ssh && typeof ssh === "object" && strArr(ssh.kex_algorithms) && strArr(ssh.host_key_algorithms)))
   );
