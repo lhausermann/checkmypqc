@@ -4,15 +4,24 @@
 # Each published release that carries pqc-check.swbn becomes one version, copied next to the manifest
 # (iwa/<version>/pqc-check.swbn) so Chrome downloads it from the same host, without redirects.
 # The version is the tag without its "v"; it must equal "version" in the bundle's web app manifest.
+# The github-pages environment only deploys from main, and a release event runs on its tag, so a release
+# only starts a run of this workflow on main; that run builds and deploys.
 name: iwa-updates
 on:
   release:
     types: [published, edited, deleted]
   workflow_dispatch:
 permissions: { contents: read }
-concurrency: { group: pages, cancel-in-progress: false }
 jobs:
+  dispatch:
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions: { actions: write }
+    steps:
+      - run: gh workflow run iwa-updates.yml --repo "${{ github.repository }}" --ref main
+        env: { GH_TOKEN: "${{ github.token }}" }
   build:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - name: Collect release bundles and write update.json
@@ -45,6 +54,7 @@ jobs:
         with: { path: site }
   deploy:
     needs: build
+    concurrency: { group: pages, cancel-in-progress: false }
     runs-on: ubuntu-latest
     permissions: { pages: write, id-token: write }
     environment: { name: github-pages, url: "${{ steps.deployment.outputs.page_url }}" }
