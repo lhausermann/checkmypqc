@@ -106,7 +106,8 @@
       "rejected": "non accepté",
       "not_tls13": "TLS 1.3 non proposé",
       "malformed": "pas de réponse claire",
-      "error": "échec de la connexion"
+      "error": "échec de la connexion",
+      "accepted": "accepté (TLS 1.2)"
     },
     "remote": "Le vérificateur checkmypqc.com teste le service…",
     "browser": "Ce qu'obtiendrait un navigateur"
@@ -168,7 +169,8 @@
     "network": "Impossible de joindre le vérificateur. Vérifiez votre connexion Internet, puis réessayez.",
     "silent": "Le serveur a accepté la connexion mais n'a pas répondu en 10 secondes. Certains serveurs restent muets quand on leur propose une méthode qu'ils ne prennent pas en charge.",
     "pq_not_preferred": "Le serveur accepte l'échange de clés post-quantique quand c'est la seule option, mais choisit un groupe classique quand un navigateur propose les deux. Placez X25519MLKEM768 en premier dans la liste des groupes du serveur pour que les visiteurs en bénéficient.",
-    "browser_refused": "Un échange de clés post-quantique a abouti, mais le serveur a refusé une offre de type navigateur (X25519MLKEM768 et X25519) : les navigateurs actuels risquent de ne pas pouvoir se connecter."
+    "browser_refused": "Un échange de clés post-quantique a abouti, mais le serveur a refusé une offre de type navigateur (X25519MLKEM768 et X25519) : les navigateurs actuels risquent de ne pas pouvoir se connecter.",
+    "pq_kex_answered": "Le serveur a répondu à un échange de clés post-quantique (ML-KEM) par une réponse bien formée. L'échange n'a pas été terminé : cela montre une prise en charge, pas une utilisation."
   },
   "measurement": {
     "completed": "Connexion menée à terme",
@@ -214,7 +216,18 @@
     "browserOffer": "Offre type navigateur",
     "browserGroup": "Ce qu'un navigateur négocie",
     "hostKeyNote": "OpenSSH n'a pas encore d'algorithmes de clé d'hôte post-quantiques : des clés d'hôte classiques sont donc normales aujourd'hui. Contrairement à l'échange de clés, elles ne permettent pas de déchiffrer plus tard des sessions enregistrées.",
-    "sshWarning": "Les utilisateurs d'OpenSSH 10.1 et plus voient désormais un avertissement en se connectant à ce serveur : \"connection is not using a post-quantum key exchange algorithm\"."
+    "sshWarning": "Les utilisateurs d'OpenSSH 10.1 et plus voient désormais un avertissement en se connectant à ce serveur : \"connection is not using a post-quantum key exchange algorithm\".",
+    "tls12Offer": "Client TLS 1.2 (pas de post-quantique possible)",
+    "tls12Accepted": "TLS 1.2 est encore accepté : les clients qui ne savent pas faire TLS 1.3 se connectent sans échange de clés post-quantique. C'est normal pendant la transition ; désactivez TLS 1.2 quand vos clients n'en ont plus besoin.",
+    "chain": "Chaîne de certificats (serveur en premier)",
+    "signedWith": "signé avec {alg}",
+    "sshExchange": "Échange post-quantique",
+    "sshExchangeDone": "Le serveur a répondu à notre échange mlkem768x25519-sha256 par une réponse bien formée (clé d'hôte {hostKey}). L'échange n'a pas été terminé.",
+    "sshClients": "Ce que négocient les clients",
+    "sshNoCommon": "aucune méthode commune",
+    "sshVersion": "Version du serveur (d'après sa bannière)",
+    "opensshBefore90": "La bannière indique OpenSSH {version}, antérieur à 9.0 : pas d'échange de clés post-quantique par défaut. La solution est de mettre à jour (les distributions rétroportent parfois des changements : vérifiez aussi la configuration).",
+    "openssh90to98": "La bannière indique OpenSSH {version} : échange post-quantique uniquement via sntrup761. OpenSSH 9.9 et plus ajoutent ML-KEM (mlkem768x25519-sha256)."
   },
   "watchlist": {
     "title": "Liste de suivi",
@@ -472,7 +485,7 @@
   "scope": {
     "title": "Ce que couvre une vérification",
     "p1": "« Pris en charge » signifie qu'un point de terminaison accepte ou annonce un algorithme PQ. « Utilisé » signifie qu'une connexion menée à terme l'a sélectionné. La vérification d'un site web public peut porter sur un nœud CDN ; elle ne permet pas d'établir la protection du serveur d'origine, des autres clients ou de chaque serveur dorsal.",
-    "p2": "Pour SSH, checkmypqc.com lit la liste annoncée par le serveur. Il ne mène pas l'échange de clés à terme : les résultats SSH sont donc indiqués comme « pris en charge », et non « utilisé ».",
+    "p2": "Pour SSH, checkmypqc.com lit les méthodes annoncées par le serveur et, quand ML-KEM est proposé, lance cet échange et vérifie la réponse du serveur. Il ne termine pas l'échange : les résultats SSH indiquent une prise en charge, pas une utilisation.",
     "p3": "Les résultats décrivent ce qui a été observé à ce moment-là depuis l'endroit où la vérification a été effectuée : notre vérificateur pour les vérifications en ligne, votre appareil pour l'application privée. Un service peut répondre différemment depuis l'intérieur de votre réseau."
   },
   "about": {
@@ -547,5 +560,11 @@
     "checkNow": "Vérifier maintenant",
     "invalid": "Ce lien de partage est incomplet ou endommagé.",
     "invalidAction": "Lancer une nouvelle vérification"
+  },
+  "sshClient": {
+    "openssh_10": "OpenSSH 10.0 et plus",
+    "openssh_9_9": "OpenSSH 9.9",
+    "openssh_9_0": "OpenSSH 9.0 à 9.8",
+    "classical_client": "Client sans prise en charge post-quantique"
   }
 }

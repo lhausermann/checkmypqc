@@ -3,15 +3,17 @@
 //!   cargo run --example probe -- ssh example.com 22
 //!   cargo run --example probe -- --json tls example.com 443   (one JSON line, for scripts)
 //!
-//! Like the hosted checker, the TLS probes run in parallel, one connection per group, and each
-//! connection has an overall deadline of ATTEMPT_TIMEOUT.
+//! Like the hosted checker, the TLS probes run in parallel, one connection per probe, each with an
+//! overall deadline of ATTEMPT_TIMEOUT, shortened to GRACE_AFTER_ANSWER once any probe has an answer.
 use pqc_engine::{classify, ssh, tls};
 use serde_json::{json, Value};
 use std::io::{ErrorKind, Read, Write};
 use std::net::{SocketAddr, TcpStream, ToSocketAddrs};
+use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
 const ATTEMPT_TIMEOUT: Duration = Duration::from_secs(10);
+const GRACE_AFTER_ANSWER: Duration = Duration::from_secs(3);
 
 fn resolve(host: &str, port: u16) -> std::io::Result<SocketAddr> {
     let addrs: Vec<SocketAddr> = (host, port).to_socket_addrs()?.collect();
@@ -23,13 +25,65 @@ fn resolve(host: &str, port: u16) -> std::io::Result<SocketAddr> {
         .ok_or_else(|| std::io::Error::new(ErrorKind::NotFound, "no address"))
 }
 
+/// What the CLI needs from a probe; mirrors the hosted checker (server/src/check.rs).
+trait Conv {
+    fn hello(&self) -> Vec<u8>;
+    fn feed(&mut self, d: &[u8]) -> Option<Value>;
+    fn eof(&mut self) -> Value;
+    fn outgoing(&mut self) -> Vec<u8> {
+        Vec::new()
+    }
+    fn partial(&mut self) -> Option<Value> {
+        None
+    }
+}
+
+impl Conv for tls::TlsProbe {
+    fn hello(&self) -> Vec<u8> {
+        self.client_hello().to_vec()
+    }
+    fn feed(&mut self, d: &[u8]) -> Option<Value> {
+        match tls::TlsProbe::feed(self, d) {
+            tls::Step::Done(o) => Some(serde_json::to_value(o).unwrap()),
+            tls::Step::NeedMore => None,
+        }
+    }
+    fn eof(&mut self) -> Value {
+        serde_json::to_value(tls::TlsProbe::eof(self)).unwrap()
+    }
+}
+
+impl Conv for ssh::SshProbe {
+    fn hello(&self) -> Vec<u8> {
+        self.client_hello()
+    }
+    fn feed(&mut self, d: &[u8]) -> Option<Value> {
+        match ssh::SshProbe::feed(self, d) {
+            ssh::Step::Done(o) => Some(serde_json::to_value(o).unwrap()),
+            ssh::Step::NeedMore => None,
+        }
+    }
+    fn eof(&mut self) -> Value {
+        serde_json::to_value(ssh::SshProbe::eof(self)).unwrap()
+    }
+    fn outgoing(&mut self) -> Vec<u8> {
+        ssh::SshProbe::outgoing(self)
+    }
+    fn partial(&mut self) -> Option<Value> {
+        self.has_result().then(|| Conv::eof(self))
+    }
+}
+
+/// Shared by the probes of one check: when the first one got an answer.
+type FirstAnswer = Mutex<Option<Instant>>;
+
 /// Drive one probe over one TCP connection. Err = connection-level failure (code like the server's).
-fn converse<T>(
+/// After any probe of the same check has had an answer, this one gets GRACE_AFTER_ANSWER more.
+fn converse(
     addr: SocketAddr,
-    hello: &[u8],
-    mut feed: impl FnMut(&[u8]) -> Option<T>,
-    eof: impl FnOnce() -> T,
-) -> Result<T, &'static str> {
+    probe: &mut dyn Conv,
+    first: Option<&FirstAnswer>,
+) -> Result<Value, &'static str> {
     let deadline = Instant::now() + ATTEMPT_TIMEOUT;
     let mut s = TcpStream::connect_timeout(&addr, ATTEMPT_TIMEOUT).map_err(|e| match e.kind() {
         ErrorKind::ConnectionRefused => "refused",
@@ -37,53 +91,53 @@ fn converse<T>(
         _ => "unreachable",
     })?;
     let _ = s.set_nodelay(true);
-    s.write_all(hello).map_err(|_| "unreachable")?;
+    s.write_all(&probe.hello()).map_err(|_| "unreachable")?;
     let mut buf = [0u8; 16 * 1024];
+    let silent = |probe: &mut dyn Conv| probe.partial().ok_or("silent");
     loop {
-        let left = deadline.saturating_duration_since(Instant::now());
+        let grace_end = first
+            .and_then(|f| *f.lock().unwrap())
+            .map(|t| t + GRACE_AFTER_ANSWER);
+        let end = grace_end.map_or(deadline, |g| g.min(deadline));
+        let left = end.saturating_duration_since(Instant::now());
         if left.is_zero() {
-            return Err("silent");
+            return silent(probe);
         }
-        s.set_read_timeout(Some(left)).map_err(|_| "unreachable")?;
+        // Short reads so a grace period that starts while we wait is noticed.
+        s.set_read_timeout(Some(left.min(Duration::from_millis(200))))
+            .map_err(|_| "unreachable")?;
         match s.read(&mut buf) {
-            Ok(0) => return Ok(eof()),
+            Ok(0) => return Ok(probe.eof()),
             Ok(n) => {
-                if let Some(o) = feed(&buf[..n]) {
+                if let Some(f) = first {
+                    f.lock().unwrap().get_or_insert_with(Instant::now);
+                }
+                if let Some(o) = probe.feed(&buf[..n]) {
                     return Ok(o);
                 }
+                let out = probe.outgoing();
+                if !out.is_empty() {
+                    s.write_all(&out).map_err(|_| "unreachable")?;
+                }
             }
-            // Connected, but no answer before the deadline.
-            Err(e) if matches!(e.kind(), ErrorKind::TimedOut | ErrorKind::WouldBlock) => {
-                return Err("silent")
-            }
-            Err(_) => return Ok(eof()),
+            Err(e) if matches!(e.kind(), ErrorKind::TimedOut | ErrorKind::WouldBlock) => continue,
+            Err(_) => return Ok(probe.eof()),
         }
     }
 }
 
 fn tls_probes(host: &str, addr: SocketAddr) -> Vec<Value> {
     let plan = tls::probe_plan();
+    let first: FirstAnswer = Mutex::new(None);
+    let first = &first;
     std::thread::scope(|sc| {
         let handles: Vec<_> = plan
             .into_iter()
             .map(|id| {
                 sc.spawn(move || {
                     let mut p = tls::TlsProbe::new(host, &id).expect("registry group is probeable");
-                    let hello = p.client_hello().to_vec();
-                    let res = {
-                        let pp = std::cell::RefCell::new(&mut p);
-                        converse(
-                            addr,
-                            &hello,
-                            |d| match pp.borrow_mut().feed(d) {
-                                tls::Step::Done(o) => Some(o),
-                                tls::Step::NeedMore => None,
-                            },
-                            || pp.borrow_mut().eof(),
-                        )
-                    };
-                    match res {
-                        Ok(o) => serde_json::to_value(o).unwrap(),
+                    match converse(addr, &mut p, Some(first)) {
+                        Ok(o) => o,
                         Err(code) => json!({"group": id, "result": "error", "detail": code}),
                     }
                 })
@@ -94,18 +148,7 @@ fn tls_probes(host: &str, addr: SocketAddr) -> Vec<Value> {
 }
 
 fn ssh_probe(addr: SocketAddr) -> Result<Value, &'static str> {
-    let mut p = ssh::SshProbe::new();
-    let hello = p.client_hello();
-    let pp = std::cell::RefCell::new(&mut p);
-    converse(
-        addr,
-        &hello,
-        |d| match pp.borrow_mut().feed(d) {
-            ssh::Step::Done(o) => Some(serde_json::to_value(o).unwrap()),
-            ssh::Step::NeedMore => None,
-        },
-        || serde_json::to_value(pp.borrow_mut().eof()).unwrap(),
-    )
+    converse(addr, &mut ssh::SshProbe::new(), None)
 }
 
 fn main() {

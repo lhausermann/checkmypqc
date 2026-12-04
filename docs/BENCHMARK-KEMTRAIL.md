@@ -4,6 +4,15 @@ Run on 4 December 2026. checkmypqc engine 0.1.0 (website 0.1.6) and [KEMtrail](h
 
 KEMtrail is an excellent, deeper tool with a different job: an administrator's scanner with ~11 probes per target, findings and CI gates. checkmypqc is a one-click check for anyone. This benchmark exists to find where our answers are wrong or weaker, not to pick a winner. Thanks to Nextron Labs for publishing KEMtrail and its method under Apache-2.0.
 
+## Update after Phase B (engine 0.3.0, website 0.1.9)
+
+New facts per check, measured again on the lab (all 13 verdicts still correct) and the public set (no verdict changed):
+
+- **TLS 1.2 fallback:** reported on the two lab servers configured to accept it and on all 39 public TLS services, matching KEMtrail's own public result. It never changes the verdict.
+- **Certificate chain:** key and signature algorithm per certificate. No public service in the set uses a post-quantum (ML-DSA) certificate.
+- **SSH:** when ML-KEM is negotiated, the server's answer to an mlkem768x25519-sha256 exchange (RFC 10042) is checked. Both lab OpenSSH 10 servers offering it and 4 of 5 public SSH hosts answered correctly; sntrup761-only servers are not sent an exchange. The result also shows what OpenSSH 10.0, 9.9, 9.0 and a classical client would negotiate (from OpenSSH's own default lists).
+- **Silent servers:** once any probe has an answer, the rest get 3 more seconds. www.amazon.com went from 10.3 s to 3.1 s and aws.amazon.com from 10.5 s to 3.7 s. Cost: 9 connections per TLS check, median 0.13 s on the public set.
+
 ## Update after Phase A (engine 0.2.0, website 0.1.7, 4 December 2026)
 
 Both problems found below are fixed, and our lab rows were measured again with the new engine (KEMtrail's rows are unchanged):
@@ -82,18 +91,18 @@ Wall time includes process start. Connections are TCP SYNs seen by tcpdump while
 
 | Lab server | checkmypqc s / conns | KEMtrail quick s / conns | KEMtrail standard s / conns |
 |---|---|---|---|
-| `tls-hybrid-fallback` | 0.01 / 8 | 0.04 / 4 | 0.04 / 11 |
-| `tls-prefers-classical` | 0.00 / 8 | 0.04 / 4 | 0.04 / 10 |
-| `tls-pq-only` | 0.00 / 8 | 0.04 / 4 | 0.04 / 10 |
-| `tls-mlkem-big` | 0.01 / 8 | 0.04 / 4 | 0.04 / 10 |
-| `tls-mlkem768-only` | 0.01 / 8 | 0.04 / 4 | 0.04 / 10 |
-| `tls-classical` | 0.01 / 8 | 0.04 / 4 | 0.04 / 9 |
-| `tls-tls12-only` | 0.01 / 8 | 0.04 / 4 | 0.04 / 9 |
-| `tarpit` | 10.35 / 8 | 32.53 / 4 | 32.53 / 4 |
-| `closed-port` | 0.01 / 8 | 0.27 / 2 | 0.27 / 2 |
-| `ssh-hybrid` | 0.01 / 1 | 0.06 / 2 | 0.06 / 2 |
+| `tls-hybrid-fallback` | 0.01 / 9 | 0.04 / 4 | 0.04 / 11 |
+| `tls-prefers-classical` | 0.01 / 9 | 0.04 / 4 | 0.04 / 10 |
+| `tls-pq-only` | 0.01 / 9 | 0.04 / 4 | 0.04 / 10 |
+| `tls-mlkem-big` | 0.01 / 9 | 0.04 / 4 | 0.04 / 10 |
+| `tls-mlkem768-only` | 0.01 / 9 | 0.04 / 4 | 0.04 / 10 |
+| `tls-classical` | 0.01 / 9 | 0.04 / 4 | 0.04 / 9 |
+| `tls-tls12-only` | 0.01 / 9 | 0.04 / 4 | 0.04 / 9 |
+| `tarpit` | 10.01 / 10 | 32.53 / 4 | 32.53 / 4 |
+| `closed-port` | 0.01 / 9 | 0.27 / 2 | 0.27 / 2 |
+| `ssh-hybrid` | 0.02 / 1 | 0.06 / 2 | 0.06 / 2 |
 | `ssh-sntrup-only` | 0.01 / 1 | 0.01 / 1 | 0.01 / 1 |
-| `ssh-mlkem-only` | 0.01 / 1 | 0.06 / 2 | 0.06 / 2 |
+| `ssh-mlkem-only` | 0.02 / 1 | 0.06 / 2 | 0.06 / 2 |
 | `ssh-classical` | 0.01 / 1 | 0.01 / 1 | 0.01 / 1 |
 
 ### Public services

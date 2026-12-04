@@ -4,6 +4,7 @@
 //! owns the sockets: it sends the bytes the engine produces and feeds back what it receives.
 #![forbid(unsafe_code)]
 
+pub mod cert;
 pub mod classify;
 pub mod reader;
 pub mod registry;
@@ -96,6 +97,15 @@ mod wasm {
         #[wasm_bindgen(js_name = clientHello)]
         pub fn client_hello(&self) -> Vec<u8> {
             self.0.client_hello()
+        }
+        /// Bytes to send after a feed (the ML-KEM exchange once the KEXINIT is read).
+        pub fn outgoing(&mut self) -> Vec<u8> {
+            self.0.outgoing()
+        }
+        /// True once the KEXINIT is read: `eof` then returns a usable result.
+        #[wasm_bindgen(js_name = hasResult)]
+        pub fn has_result(&self) -> bool {
+            self.0.has_result()
         }
         pub fn feed(&mut self, data: &[u8]) -> String {
             match self.0.feed(data) {

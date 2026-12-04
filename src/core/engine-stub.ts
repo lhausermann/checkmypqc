@@ -17,5 +17,7 @@ export class SshProbe {
   clientHello(): Uint8Array { return new Uint8Array(); }
   feed(_: Uint8Array): string { return ""; }
   eof(): string { return ""; }
+  outgoing(): Uint8Array { return new Uint8Array(); }
+  hasResult(): boolean { return false; }
   free(): void {}
 }

@@ -33,6 +33,23 @@ interface Conversation {
   hello: Uint8Array;
   feed(data: Uint8Array): string;
   eof(): string;
+  /** Bytes to send after a feed (SSH: the ML-KEM exchange). */
+  outgoing?(): Uint8Array;
+  /** True when eof() would give a usable result if the server goes quiet (SSH, after KEXINIT). */
+  hasResult?(): boolean;
+}
+
+/** Once any probe of a check has had an answer, the others get this much longer before they count
+ * as silent (some servers never answer an offer they don't support). Same as the hosted checker. */
+export const GRACE_AFTER_ANSWER_MS = 3_000;
+
+/** Shared by the probes of one check. */
+export class AnswerSignal {
+  private resolve!: () => void;
+  readonly answered = new Promise<void>((r) => (this.resolve = r));
+  mark() {
+    this.resolve();
+  }
 }
 
 /** One TCP connection: send the probe's first flight, feed replies until it is done. */
@@ -40,33 +57,50 @@ async function converse(
   asset: Asset,
   probe: Conversation,
   signal: AbortSignal,
+  answers?: AnswerSignal,
 ): Promise<{ outcome: unknown; endpoint: string; received: Uint8Array }> {
   if (signal.aborted) throw new CheckError("cancelled");
   const socket = new TCPSocket(asset.host, asset.port, { noDelay: true });
   let timer: ReturnType<typeof setTimeout> | undefined;
+  let graceTimer: ReturnType<typeof setTimeout> | undefined;
   const received: Uint8Array[] = [];
   let receivedLen = 0;
   const cleanup = () => {
     clearTimeout(timer);
+    clearTimeout(graceTimer);
     signal.removeEventListener("abort", onAbort);
     socket.close().catch(() => {});
   };
   let rejectRun: (e: CheckError) => void = () => {};
+  let resolveRun: (v: { outcome: unknown; endpoint: string; received: Uint8Array }) => void = () => {};
   let connected = false;
+  let endpoint = "";
   const onAbort = () => rejectRun(new CheckError("cancelled"));
   signal.addEventListener("abort", onAbort);
 
+  // Out of time: before connecting it is a timeout; after, the server stayed silent. An SSH probe that
+  // already read the KEXINIT still has a result.
+  const giveUp = () => {
+    if (connected && probe.hasResult?.()) {
+      resolveRun({ outcome: JSON.parse(probe.eof()).outcome, endpoint, received: concat(received) });
+    } else {
+      rejectRun(new CheckError(connected ? "silent" : "timeout"));
+    }
+  };
+
   const run = new Promise<{ outcome: unknown; endpoint: string; received: Uint8Array }>((resolve, reject) => {
     rejectRun = reject;
-    // Connected but no answer by the deadline: the server stayed silent (not the same as unreachable).
-    timer = setTimeout(() => reject(new CheckError(connected ? "silent" : "timeout")), ATTEMPT_TIMEOUT_MS);
+    resolveRun = resolve;
+    timer = setTimeout(giveUp, ATTEMPT_TIMEOUT_MS);
+    answers?.answered.then(() => {
+      graceTimer = setTimeout(giveUp, GRACE_AFTER_ANSWER_MS);
+    });
     (async () => {
       const { readable, writable, remoteAddress, remotePort } = await socket.opened;
       connected = true;
-      const endpoint = `${remoteAddress.includes(":") ? `[${remoteAddress}]` : remoteAddress}:${remotePort}`;
+      endpoint = `${remoteAddress.includes(":") ? `[${remoteAddress}]` : remoteAddress}:${remotePort}`;
       const writer = writable.getWriter();
       await writer.write(probe.hello);
-      writer.releaseLock();
       const reader = readable.getReader();
       try {
         for (;;) {
@@ -75,6 +109,7 @@ async function converse(
             resolve({ outcome: JSON.parse(probe.eof()).outcome, endpoint, received: concat(received) });
             return;
           }
+          answers?.mark();
           if (receivedLen < PER_PROBE_EXCERPT_BYTES) {
             received.push(value.slice(0, PER_PROBE_EXCERPT_BYTES - receivedLen));
             receivedLen += value.length;
@@ -84,9 +119,12 @@ async function converse(
             resolve({ outcome: step.outcome, endpoint, received: concat(received) });
             return;
           }
+          const out = probe.outgoing?.();
+          if (out && out.length > 0) await writer.write(out);
         }
       } finally {
         reader.releaseLock();
+        writer.releaseLock();
       }
     })().catch((e) => reject(mapSocketError(e)));
   });
@@ -115,36 +153,41 @@ function baseObservation(engine: Engine, asset: Asset): Omit<Observation, "class
     method: "live",
     engineVersion: engine.version,
     registryVersion: registry.version,
-    probeProfile: asset.protocol === "tls" ? "tls-v2-browser-and-groups" : "ssh-v1-kexinit",
+    probeProfile: asset.protocol === "tls" ? "tls-v3-browser-groups-tls12" : "ssh-v2-kexinit-mlkem",
   };
 }
 
 async function checkTls(engine: Engine, asset: Asset, opts: CheckOptions): Promise<Observation> {
-  const probes: TlsOutcome[] = [];
   let endpoint: string | undefined;
-  let excerpt = "";
   let lastError: CheckError | undefined;
-  for (const group of engine.tlsProbePlan()) {
-    opts.onProgress?.({ step: "probing", group });
-    const p = engine.newTlsProbe(asset.sni ?? "", group);
-    try {
-      const r = await converse(asset, { hello: p.clientHello(), feed: (d) => p.feed(d), eof: () => p.eof() }, opts.signal);
-      const outcome = r.outcome as TlsOutcome;
-      probes.push(outcome);
-      endpoint ??= r.endpoint;
-      if (excerpt.length < MAX_EXCERPT_HEX) excerpt += `# ${group}\n${hex(r.received)}\n`;
-      opts.onProgress?.({ step: "probing", group, result: outcome.result });
-    } catch (e) {
-      const err = mapSocketError(e);
-      if (err.code === "cancelled") throw err;
-      lastError = err;
-      probes.push({ group, result: "error", detail: err.code });
-      opts.onProgress?.({ step: "probing", group, result: "error" });
-      // Unreachable on the first attempt: further attempts would only repeat the failure.
-      if (probes.length === 1 && (err.code === "dns" || err.code === "refused" || err.code === "unreachable")) break;
-    } finally {
-      p.free();
-    }
+  const answers = new AnswerSignal();
+  // One connection per probe, in parallel, like the hosted checker: the browser-like probe, each
+  // group alone, then TLS 1.2. Silent probes stop GRACE_AFTER_ANSWER_MS after the first answer.
+  const results = await Promise.all(
+    engine.tlsProbePlan().map(async (group) => {
+      opts.onProgress?.({ step: "probing", group });
+      const p = engine.newTlsProbe(asset.sni ?? "", group);
+      try {
+        const r = await converse(asset, { hello: p.clientHello(), feed: (d) => p.feed(d), eof: () => p.eof() }, opts.signal, answers);
+        const outcome = r.outcome as TlsOutcome;
+        endpoint ??= r.endpoint;
+        opts.onProgress?.({ step: "probing", group, result: outcome.result });
+        return { group, outcome, received: r.received };
+      } catch (e) {
+        const err = mapSocketError(e);
+        if (err.code === "cancelled") throw err;
+        lastError = err;
+        opts.onProgress?.({ step: "probing", group, result: "error" });
+        return { group, outcome: { group, result: "error", detail: err.code } as TlsOutcome, received: new Uint8Array() };
+      } finally {
+        p.free();
+      }
+    }),
+  );
+  const probes = results.map((r) => r.outcome);
+  let excerpt = "";
+  for (const r of results) {
+    if (r.received.length && excerpt.length < MAX_EXCERPT_HEX) excerpt += `# ${r.group}\n${hex(r.received)}\n`;
   }
   const ok = probes.filter((p) => p.result !== "error");
   const error = ok.length === 0 && lastError ? { code: lastError.code, message: lastError.message } : undefined;
@@ -169,7 +212,11 @@ async function checkSsh(engine: Engine, asset: Asset, opts: CheckOptions): Promi
   opts.onProgress?.({ step: "probing", group: "KEXINIT" });
   const p = engine.newSshProbe();
   try {
-    const r = await converse(asset, { hello: p.clientHello(), feed: (d) => p.feed(d), eof: () => p.eof() }, opts.signal);
+    const r = await converse(
+      asset,
+      { hello: p.clientHello(), feed: (d) => p.feed(d), eof: () => p.eof(), outgoing: () => p.outgoing(), hasResult: () => p.hasResult() },
+      opts.signal,
+    );
     const ssh = r.outcome as SshOutcome;
     const classification = engine.classify(JSON.stringify({ protocol: "ssh", ssh }));
     return {

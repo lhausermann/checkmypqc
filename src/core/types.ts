@@ -30,9 +30,18 @@ export interface Classification {
   unrecognised_algorithms: string[];
   /** TLS: group a browser-like client negotiated (from the browser-like probe), when known. */
   browser_group?: string;
+  /** TLS: whether a TLS 1.2-only client is still accepted (classical fallback), when tested. */
+  tls12_accepted?: boolean;
 }
 
-export type TlsResult = "completed" | "retry" | "rejected" | "not_tls13" | "malformed" | "error";
+export type TlsResult = "completed" | "retry" | "rejected" | "not_tls13" | "accepted" | "malformed" | "error";
+
+/** One certificate the server sent: key and signature algorithm, as read by the engine. */
+export interface CertInfo {
+  key: string;
+  signature: string;
+  pq?: boolean;
+}
 
 export interface TlsOutcome {
   group: string;
@@ -42,16 +51,23 @@ export interface TlsOutcome {
   cipher_suite?: string;
   signature_scheme?: string;
   certificates?: number;
+  certificate_chain?: CertInfo[];
   alert?: string;
   detail?: string;
 }
 
 export interface SshOutcome {
-  result: "advertised" | "not_ssh" | "malformed";
+  result: "advertised" | "exchanged" | "not_ssh" | "malformed";
   banner?: string;
   kex_algorithms: string[];
   host_key_algorithms: string[];
   negotiated_kex?: string;
+  /** What each OpenSSH generation and a classical-only client would negotiate. */
+  client_outcomes?: { client: string; kex?: string }[];
+  /** OpenSSH version from the banner (a hint only). */
+  openssh_version?: string;
+  /** Host key type the server used when it answered the ML-KEM exchange. */
+  exchange_host_key?: string;
   detail?: string;
 }
 

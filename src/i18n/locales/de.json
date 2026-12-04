@@ -106,7 +106,8 @@
       "rejected": "nicht akzeptiert",
       "not_tls13": "TLS 1.3 nicht angeboten",
       "malformed": "keine eindeutige Antwort",
-      "error": "Verbindung fehlgeschlagen"
+      "error": "Verbindung fehlgeschlagen",
+      "accepted": "akzeptiert (TLS 1.2)"
     },
     "remote": "Der Prüfdienst von checkmypqc.com testet den Dienst…",
     "browser": "Was ein Browser bekäme"
@@ -168,7 +169,8 @@
     "network": "Der Prüfdienst war nicht erreichbar. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
     "silent": "Der Server hat die Verbindung angenommen, aber nicht innerhalb von 10 Sekunden geantwortet. Manche Server schweigen, wenn ihnen ein Verfahren angeboten wird, das sie nicht unterstützen.",
     "pq_not_preferred": "Der Server akzeptiert den Post-Quanten-Schlüsselaustausch, wenn er die einzige Option ist, wählt aber eine klassische Gruppe, wenn ein Browser beides anbietet. Setzen Sie X25519MLKEM768 an die erste Stelle der Gruppenliste des Servers, damit Besucher ihn erhalten.",
-    "browser_refused": "Ein Post-Quanten-Schlüsselaustausch wurde abgeschlossen, aber der Server hat ein browser-ähnliches Angebot (X25519MLKEM768 und X25519) abgelehnt. Aktuelle Browser können sich daher möglicherweise nicht verbinden."
+    "browser_refused": "Ein Post-Quanten-Schlüsselaustausch wurde abgeschlossen, aber der Server hat ein browser-ähnliches Angebot (X25519MLKEM768 und X25519) abgelehnt. Aktuelle Browser können sich daher möglicherweise nicht verbinden.",
+    "pq_kex_answered": "Der Server hat einen Post-Quanten-Schlüsselaustausch (ML-KEM) mit einer gültig aufgebauten Antwort beantwortet. Der Austausch wurde nicht abgeschlossen; das zeigt Unterstützung, nicht Nutzung."
   },
   "measurement": {
     "completed": "Abgeschlossene Verbindung",
@@ -214,7 +216,18 @@
     "browserOffer": "Browser-ähnliches Angebot",
     "browserGroup": "Was ein Browser aushandelt",
     "hostKeyNote": "OpenSSH hat noch keine Post-Quanten-Hostschlüsselverfahren, klassische Hostschlüssel sind heute also normal. Anders als beim Schlüsselaustausch lassen sich damit aufgezeichnete Sitzungen später nicht entschlüsseln.",
-    "sshWarning": "Nutzer von OpenSSH 10.1 und neuer sehen beim Verbinden mit diesem Server jetzt eine Warnung: \"connection is not using a post-quantum key exchange algorithm\"."
+    "sshWarning": "Nutzer von OpenSSH 10.1 und neuer sehen beim Verbinden mit diesem Server jetzt eine Warnung: \"connection is not using a post-quantum key exchange algorithm\".",
+    "tls12Offer": "TLS-1.2-Client (kein Post-Quanten-Verfahren möglich)",
+    "tls12Accepted": "TLS 1.2 wird noch akzeptiert, Clients ohne TLS 1.3 verbinden sich also ohne Post-Quanten-Schlüsselaustausch. Das ist während der Umstellung normal; schalten Sie TLS 1.2 ab, sobald Ihre Clients es nicht mehr brauchen.",
+    "chain": "Zertifikatskette (Server zuerst)",
+    "signedWith": "signiert mit {alg}",
+    "sshExchange": "Post-Quanten-Austausch",
+    "sshExchangeDone": "Der Server hat unseren mlkem768x25519-sha256-Austausch mit einer gültig aufgebauten Antwort beantwortet (Hostschlüssel {hostKey}). Der Austausch wurde nicht abgeschlossen.",
+    "sshClients": "Was Clients aushandeln",
+    "sshNoCommon": "kein gemeinsames Verfahren",
+    "sshVersion": "Serverversion (laut Banner)",
+    "opensshBefore90": "Das Banner nennt OpenSSH {version}, älter als 9.0: standardmäßig kein Post-Quanten-Schlüsselaustausch. Ein Update behebt das (Distributionen portieren manchmal Änderungen zurück, prüfen Sie also auch die Konfiguration).",
+    "openssh90to98": "Das Banner nennt OpenSSH {version}: Post-Quanten-Austausch nur über sntrup761. OpenSSH ab 9.9 bietet zusätzlich ML-KEM (mlkem768x25519-sha256)."
   },
   "watchlist": {
     "title": "Beobachtungsliste",
@@ -472,7 +485,7 @@
   "scope": {
     "title": "Was eine Prüfung abdeckt",
     "p1": "„Unterstützt“ bedeutet, dass ein Endpunkt einen PQ-Algorithmus akzeptiert oder bewirbt. „Verwendet“ bedeutet, dass eine abgeschlossene Verbindung ihn ausgewählt hat. Die Prüfung einer öffentlichen Website erfasst möglicherweise einen CDN-Edge; sie belegt nicht den Schutz des Ursprungsservers, anderer Clients oder sämtlicher Backends.",
-    "p2": "Bei SSH liest checkmypqc.com die Liste, die der Server bewirbt. Der Schlüsselaustausch wird nicht abgeschlossen, daher werden SSH-Ergebnisse als „unterstützt“ gemeldet, nicht als „verwendet“.",
+    "p2": "Für SSH liest checkmypqc.com die vom Server angebotenen Verfahren und startet, wenn ML-KEM angeboten wird, diesen Austausch und prüft die Antwort des Servers. Er wird nicht abgeschlossen, daher lauten SSH-Ergebnisse „unterstützt“, nicht „verwendet“.",
     "p3": "Ergebnisse beschreiben, was zu diesem Zeitpunkt von dem Ort aus beobachtet wurde, an dem die Prüfung lief: bei Online-Prüfungen von unserem Prüfdienst, bei der privaten App von Ihrem Gerät. Ein Dienst kann innerhalb Ihres Netzwerks anders antworten."
   },
   "about": {
@@ -547,5 +560,11 @@
     "checkNow": "Jetzt prüfen",
     "invalid": "Dieser Link ist unvollständig oder beschädigt.",
     "invalidAction": "Neue Prüfung starten"
+  },
+  "sshClient": {
+    "openssh_10": "OpenSSH 10.0 und neuer",
+    "openssh_9_9": "OpenSSH 9.9",
+    "openssh_9_0": "OpenSSH 9.0 bis 9.8",
+    "classical_client": "Client ohne Post-Quanten-Unterstützung"
   }
 }

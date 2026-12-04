@@ -106,7 +106,8 @@
       "rejected": "niet geaccepteerd",
       "not_tls13": "TLS 1.3 niet aangeboden",
       "malformed": "geen duidelijk antwoord",
-      "error": "verbinding mislukt"
+      "error": "verbinding mislukt",
+      "accepted": "geaccepteerd (TLS 1.2)"
     },
     "remote": "De checker van checkmypqc.com test de service…",
     "browser": "Wat een browser zou krijgen"
@@ -168,7 +169,8 @@
     "network": "De checker is niet bereikbaar. Controleer uw internetverbinding en probeer het opnieuw.",
     "silent": "De server accepteerde de verbinding maar antwoordde niet binnen 10 seconden. Sommige servers blijven stil als hun een methode wordt aangeboden die ze niet ondersteunen.",
     "pq_not_preferred": "De server accepteert post-kwantum sleuteluitwisseling als dat de enige optie is, maar kiest een klassieke groep als een browser beide aanbiedt. Zet X25519MLKEM768 bovenaan de groepenlijst van de server, zodat bezoekers het krijgen.",
-    "browser_refused": "Een post-kwantum sleuteluitwisseling is voltooid, maar de server weigerde een browserachtig aanbod (X25519MLKEM768 en X25519), dus huidige browsers kunnen mogelijk geen verbinding maken."
+    "browser_refused": "Een post-kwantum sleuteluitwisseling is voltooid, maar de server weigerde een browserachtig aanbod (X25519MLKEM768 en X25519), dus huidige browsers kunnen mogelijk geen verbinding maken.",
+    "pq_kex_answered": "De server beantwoordde een post-kwantum (ML-KEM) sleuteluitwisseling met een correct opgebouwd antwoord. De uitwisseling is niet voltooid; dit toont ondersteuning, geen gebruik."
   },
   "measurement": {
     "completed": "Voltooide verbinding",
@@ -214,7 +216,18 @@
     "browserOffer": "Browserachtig aanbod",
     "browserGroup": "Wat een browser onderhandelt",
     "hostKeyNote": "OpenSSH heeft nog geen post-kwantum hostsleutelalgoritmen, dus klassieke hostsleutels zijn vandaag normaal. Anders dan bij sleuteluitwisseling kunnen ze later niet worden gebruikt om opgenomen sessies te ontsleutelen.",
-    "sshWarning": "Gebruikers van OpenSSH 10.1 en nieuwer zien nu een waarschuwing wanneer ze met deze server verbinden: \"connection is not using a post-quantum key exchange algorithm\"."
+    "sshWarning": "Gebruikers van OpenSSH 10.1 en nieuwer zien nu een waarschuwing wanneer ze met deze server verbinden: \"connection is not using a post-quantum key exchange algorithm\".",
+    "tls12Offer": "TLS 1.2-client (geen post-kwantum mogelijk)",
+    "tls12Accepted": "TLS 1.2 wordt nog geaccepteerd, dus clients zonder TLS 1.3 verbinden zonder post-kwantum sleuteluitwisseling. Dat is normaal tijdens de overgang; schakel TLS 1.2 uit zodra uw clients het niet meer nodig hebben.",
+    "chain": "Certificaatketen (server eerst)",
+    "signedWith": "ondertekend met {alg}",
+    "sshExchange": "Post-kwantum uitwisseling",
+    "sshExchangeDone": "De server beantwoordde onze mlkem768x25519-sha256-uitwisseling met een correct opgebouwd antwoord (hostsleutel {hostKey}). De uitwisseling is niet voltooid.",
+    "sshClients": "Wat clients onderhandelen",
+    "sshNoCommon": "geen gemeenschappelijke methode",
+    "sshVersion": "Serverversie (volgens de banner)",
+    "opensshBefore90": "De banner meldt OpenSSH {version}, ouder dan 9.0: standaard geen post-kwantum sleuteluitwisseling. Bijwerken lost dit op (distributies passen soms wijzigingen achteraf toe, controleer dus ook de configuratie).",
+    "openssh90to98": "De banner meldt OpenSSH {version}: post-kwantum uitwisseling alleen via sntrup761. OpenSSH 9.9 en nieuwer voegen ML-KEM toe (mlkem768x25519-sha256)."
   },
   "watchlist": {
     "title": "Volglijst",
@@ -472,7 +485,7 @@
   "scope": {
     "title": "Wat een controle omvat",
     "p1": "Ondersteund betekent dat een endpoint een PQ-algoritme accepteert of adverteert. Gebruikt betekent dat een voltooide verbinding het heeft geselecteerd. Een controle van een publieke website kan een CDN-edge betreffen; daarmee is de bescherming van de oorspronkelijke server, van andere clients of van elke backend niet vastgesteld.",
-    "p2": "Voor SSH leest checkmypqc.com de lijst die de server adverteert. De sleuteluitwisseling wordt niet voltooid, dus SSH-resultaten worden gerapporteerd als ondersteund, niet als gebruikt.",
+    "p2": "Voor SSH leest checkmypqc.com de methoden die de server aanbiedt en start, als ML-KEM wordt aangeboden, die uitwisseling en controleert het antwoord van de server. De uitwisseling wordt niet voltooid, dus SSH-resultaten melden ondersteuning, geen gebruik.",
     "p3": "Resultaten beschrijven wat op dat moment is waargenomen vanaf de plek waar de controle draaide: onze checker bij online controles, uw apparaat bij de privé-app. Een service kan vanuit uw netwerk anders reageren."
   },
   "about": {
@@ -547,5 +560,11 @@
     "checkNow": "Nu controleren",
     "invalid": "Deze deellink is onvolledig of beschadigd.",
     "invalidAction": "Nieuwe controle uitvoeren"
+  },
+  "sshClient": {
+    "openssh_10": "OpenSSH 10.0 en nieuwer",
+    "openssh_9_9": "OpenSSH 9.9",
+    "openssh_9_0": "OpenSSH 9.0 tot 9.8",
+    "classical_client": "Client zonder post-kwantum ondersteuning"
   }
 }

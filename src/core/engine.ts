@@ -12,6 +12,10 @@ export interface WasmSshProbe {
   clientHello(): Uint8Array;
   feed(data: Uint8Array): string;
   eof(): string;
+  /** Bytes to send after a feed (the ML-KEM exchange once the KEXINIT is read). */
+  outgoing(): Uint8Array;
+  /** True once the KEXINIT is read: eof() then returns a usable result. */
+  hasResult(): boolean;
   free(): void;
 }
 export interface Engine {

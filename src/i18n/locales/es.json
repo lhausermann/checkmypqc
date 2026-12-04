@@ -106,7 +106,8 @@
       "rejected": "no aceptado",
       "not_tls13": "TLS 1.3 no ofrecido",
       "malformed": "sin respuesta clara",
-      "error": "error de conexión"
+      "error": "error de conexión",
+      "accepted": "aceptado (TLS 1.2)"
     },
     "remote": "El comprobador de checkmypqc.com está probando el servicio…",
     "browser": "Lo que obtendría un navegador"
@@ -168,7 +169,8 @@
     "network": "No se pudo contactar con el comprobador. Revise su conexión a internet e inténtelo de nuevo.",
     "silent": "El servidor aceptó la conexión pero no respondió en 10 segundos. Algunos servidores no responden cuando se les ofrece un método que no admiten.",
     "pq_not_preferred": "El servidor acepta el intercambio de claves poscuántico cuando es la única opción, pero elige un grupo clásico cuando un navegador ofrece ambos. Ponga X25519MLKEM768 en primer lugar en la lista de grupos del servidor para que los visitantes lo obtengan.",
-    "browser_refused": "Se completó un intercambio de claves poscuántico, pero el servidor rechazó una oferta tipo navegador (X25519MLKEM768 y X25519), por lo que los navegadores actuales podrían no conectarse."
+    "browser_refused": "Se completó un intercambio de claves poscuántico, pero el servidor rechazó una oferta tipo navegador (X25519MLKEM768 y X25519), por lo que los navegadores actuales podrían no conectarse.",
+    "pq_kex_answered": "El servidor respondió a un intercambio de claves poscuántico (ML-KEM) con una respuesta bien formada. El intercambio no se completó, así que esto muestra soporte, no uso."
   },
   "measurement": {
     "completed": "Conexión completada",
@@ -214,7 +216,18 @@
     "browserOffer": "Oferta tipo navegador",
     "browserGroup": "Lo que negocia un navegador",
     "hostKeyNote": "OpenSSH aún no tiene algoritmos de clave de host poscuánticos, así que hoy lo normal son claves de host clásicas. A diferencia del intercambio de claves, no permiten descifrar más tarde sesiones grabadas.",
-    "sshWarning": "Los usuarios de OpenSSH 10.1 y posteriores ven ahora una advertencia al conectarse a este servidor: \"connection is not using a post-quantum key exchange algorithm\"."
+    "sshWarning": "Los usuarios de OpenSSH 10.1 y posteriores ven ahora una advertencia al conectarse a este servidor: \"connection is not using a post-quantum key exchange algorithm\".",
+    "tls12Offer": "Cliente TLS 1.2 (sin poscuántica posible)",
+    "tls12Accepted": "TLS 1.2 sigue aceptado, así que los clientes que no admiten TLS 1.3 se conectan sin intercambio de claves poscuántico. Es normal durante la transición; desactive TLS 1.2 cuando sus clientes ya no lo necesiten.",
+    "chain": "Cadena de certificados (servidor primero)",
+    "signedWith": "firmado con {alg}",
+    "sshExchange": "Intercambio poscuántico",
+    "sshExchangeDone": "El servidor respondió a nuestro intercambio mlkem768x25519-sha256 con una respuesta bien formada (clave de host {hostKey}). El intercambio no se completó.",
+    "sshClients": "Lo que negocian los clientes",
+    "sshNoCommon": "ningún método en común",
+    "sshVersion": "Versión del servidor (según su banner)",
+    "opensshBefore90": "El banner indica OpenSSH {version}, anterior a 9.0: sin intercambio de claves poscuántico por defecto. La solución es actualizar (las distribuciones a veces aplican cambios hacia atrás, así que revise también la configuración).",
+    "openssh90to98": "El banner indica OpenSSH {version}: intercambio poscuántico solo mediante sntrup761. OpenSSH 9.9 y posteriores añaden ML-KEM (mlkem768x25519-sha256)."
   },
   "watchlist": {
     "title": "Lista de seguimiento",
@@ -474,7 +487,7 @@
   "scope": {
     "title": "Qué abarca una comprobación",
     "p1": "Compatible significa que un punto de conexión acepta o anuncia un algoritmo PQ. Utilizado significa que una conexión completada lo seleccionó. La comprobación de un sitio web público puede abarcar un nodo perimetral de una CDN; no acredita la protección del servidor de origen, de otros clientes ni de todos los sistemas de backend.",
-    "p2": "Para SSH, checkmypqc.com lee la lista que anuncia el servidor. No completa el intercambio de claves, por lo que los resultados SSH se indican como compatibles, no como utilizados.",
+    "p2": "Para SSH, checkmypqc.com lee los métodos que anuncia el servidor y, cuando ofrece ML-KEM, inicia ese intercambio y comprueba la respuesta del servidor. No completa el intercambio, así que los resultados SSH indican soporte, no uso.",
     "p3": "Los resultados describen lo que se observó en ese momento desde donde se ejecutó la comprobación: nuestro comprobador en las comprobaciones en línea, su dispositivo en la aplicación privada. Un servicio puede responder de otra forma desde dentro de su red."
   },
   "about": {
@@ -549,5 +562,11 @@
     "checkNow": "Comprobar ahora",
     "invalid": "Este enlace está incompleto o dañado.",
     "invalidAction": "Hacer una nueva comprobación"
+  },
+  "sshClient": {
+    "openssh_10": "OpenSSH 10.0 y posteriores",
+    "openssh_9_9": "OpenSSH 9.9",
+    "openssh_9_0": "OpenSSH 9.0 a 9.8",
+    "classical_client": "Cliente sin soporte poscuántico"
   }
 }

@@ -56,10 +56,34 @@ pub fn sig_scheme_name(code: u16) -> String {
 
 fn cipher_suite_name(code: u16) -> String {
     match code {
-        0x1301 => "TLS_AES_128_GCM_SHA256".into(),
-        0x1302 => "TLS_AES_256_GCM_SHA384".into(),
-        0x1303 => "TLS_CHACHA20_POLY1305_SHA256".into(),
-        c => format!("0x{c:04x}"),
+        0x1301 => "TLS_AES_128_GCM_SHA256",
+        0x1302 => "TLS_AES_256_GCM_SHA384",
+        0x1303 => "TLS_CHACHA20_POLY1305_SHA256",
+        0xC02B => "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+        0xC02F => "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+        0xC02C => "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+        0xC030 => "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+        0xCCA9 => "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+        0xCCA8 => "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+        0xC009 => "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA",
+        0xC013 => "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA",
+        0xC00A => "TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA",
+        0xC014 => "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA",
+        0x009C => "TLS_RSA_WITH_AES_128_GCM_SHA256",
+        0x009D => "TLS_RSA_WITH_AES_256_GCM_SHA384",
+        0x002F => "TLS_RSA_WITH_AES_128_CBC_SHA",
+        0x0035 => "TLS_RSA_WITH_AES_256_CBC_SHA",
+        c => return format!("0x{c:04x}"),
+    }
+    .into()
+}
+
+fn version_name(v: u16) -> String {
+    match v {
+        0x0303 => "TLS 1.2".into(),
+        0x0302 => "TLS 1.1".into(),
+        0x0301 => "TLS 1.0".into(),
+        v => format!("version 0x{v:04x}"),
     }
 }
 
@@ -96,6 +120,9 @@ pub enum TlsResult {
     Rejected,
     /// Server negotiated TLS 1.2 or older: no TLS 1.3 key exchange possible.
     NotTls13,
+    /// TLS 1.2 probe only: the server answered a TLS 1.2-only ClientHello with a TLS 1.2 (or older)
+    /// ServerHello, so clients without TLS 1.3, and therefore without PQ key exchange, can connect.
+    Accepted,
     /// Data was invalid or truncated; nothing can be concluded.
     Malformed,
 }
@@ -113,6 +140,9 @@ pub struct TlsOutcome {
     pub signature_scheme: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub certificates: Option<u32>,
+    /// Key and signature algorithm of each certificate the server sent, leaf first.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub certificate_chain: Option<Vec<crate::cert::CertInfo>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub alert: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -129,6 +159,7 @@ impl TlsOutcome {
             cipher_suite: None,
             signature_scheme: None,
             certificates: None,
+            certificate_chain: None,
             alert: None,
             detail: None,
         }
@@ -390,6 +421,14 @@ enum Phase {
 /// X25519 key shares, P-256 and P-384 listed), so the group the server selects is what a visitor's
 /// browser negotiates. The single-group probes then say what else the server accepts.
 pub const MODERN: &str = "modern";
+/// Probe id of the TLS 1.2 probe: does the server still accept a client that cannot do TLS 1.3?
+/// TLS 1.2 has no standardised post-quantum key exchange.
+pub const TLS12: &str = "tls12";
+// ECDHE first, then static RSA, so any server that still speaks TLS 1.2 finds a suite it accepts.
+const TLS12_SUITES: &[u16] = &[
+    0xC02B, 0xC02F, 0xC02C, 0xC030, 0xCCA9, 0xCCA8, 0xC009, 0xC013, 0xC00A, 0xC014, 0x009C, 0x009D,
+    0x002F, 0x0035,
+];
 const MODERN_GROUPS: &[u16] = &[0x11EC, 0x001D, 0x0017, 0x0018];
 const MODERN_SHARES: &[u16] = &[0x11EC, 0x001D];
 
@@ -397,6 +436,7 @@ const MODERN_SHARES: &[u16] = &[0x11EC, 0x001D];
 pub fn probe_plan() -> Vec<String> {
     std::iter::once(MODERN.to_string())
         .chain(registry::tls_probe_plan().into_iter().map(|g| g.id.clone()))
+        .chain(std::iter::once(TLS12.to_string()))
         .collect()
 }
 
@@ -416,6 +456,8 @@ pub struct TlsProbe {
     cipher_suite: Option<u16>,
     sig_scheme: Option<u16>,
     certificates: Option<u32>,
+    chain: Option<Vec<crate::cert::CertInfo>>,
+    tls12: bool,
     done: Option<TlsOutcome>,
     client_hello: Vec<u8>,
 }
@@ -447,7 +489,9 @@ impl TlsProbe {
     /// `host` is used for SNI (omitted for IP literals).
     pub fn new(host: &str, group_id: &str) -> Result<Self, String> {
         let (group, code, offer, shares): (&'static str, u16, Vec<u16>, Vec<(u16, Share)>) =
-            if group_id == MODERN {
+            if group_id == TLS12 {
+                (TLS12, 0, vec![0x001D, 0x0017, 0x0018], vec![])
+            } else if group_id == MODERN {
                 let shares = MODERN_SHARES
                     .iter()
                     .map(|c| (*c, Share::generate(*c).expect("implemented")))
@@ -480,6 +524,8 @@ impl TlsProbe {
             cipher_suite: None,
             sig_scheme: None,
             certificates: None,
+            chain: None,
+            tls12: group_id == TLS12,
             done: None,
             client_hello: Vec::new(),
         };
@@ -503,6 +549,11 @@ impl TlsProbe {
             sni.extend_from_slice(name);
             ext(&mut exts, 0, &sni);
         }
+        if self.tls12 {
+            ext(&mut exts, 11, &[1, 0]); // ec_point_formats: uncompressed
+            ext(&mut exts, 23, &[]); // extended_master_secret
+            ext(&mut exts, 0xff01, &[0]); // renegotiation_info
+        }
         let mut groups = Vec::new();
         push_u16(&mut groups, (self.offer.len() * 2) as u16);
         for c in &self.offer {
@@ -516,8 +567,10 @@ impl TlsProbe {
         }
         ext(&mut exts, 13, &sigs);
         ext(&mut exts, 16, b"\x00\x0c\x02h2\x08http/1.1");
-        ext(&mut exts, 43, &[2, 0x03, 0x04]);
-        ext(&mut exts, 45, &[1, 1]);
+        if !self.tls12 {
+            ext(&mut exts, 43, &[2, 0x03, 0x04]);
+            ext(&mut exts, 45, &[1, 1]);
+        }
         let mut entries = Vec::new();
         for (c, share) in &self.shares {
             let pk = share.public();
@@ -525,16 +578,25 @@ impl TlsProbe {
             push_u16(&mut entries, pk.len() as u16);
             entries.extend_from_slice(&pk);
         }
-        let mut ks = Vec::new();
-        push_u16(&mut ks, entries.len() as u16);
-        ks.extend_from_slice(&entries);
-        ext(&mut exts, 51, &ks);
+        if !self.tls12 {
+            let mut ks = Vec::new();
+            push_u16(&mut ks, entries.len() as u16);
+            ks.extend_from_slice(&entries);
+            ext(&mut exts, 51, &ks);
+        }
 
         let mut body = vec![0x03, 0x03];
         body.extend_from_slice(&rand::<32>());
         body.push(32);
         body.extend_from_slice(&rand::<32>());
-        body.extend_from_slice(&[0, 6, 0x13, 0x01, 0x13, 0x02, 0x13, 0x03]);
+        if self.tls12 {
+            push_u16(&mut body, (TLS12_SUITES.len() * 2) as u16);
+            for c in TLS12_SUITES {
+                push_u16(&mut body, *c);
+            }
+        } else {
+            body.extend_from_slice(&[0, 6, 0x13, 0x01, 0x13, 0x02, 0x13, 0x03]);
+        }
         body.extend_from_slice(&[1, 0]);
         push_u16(&mut body, exts.len() as u16);
         body.extend_from_slice(&exts);
@@ -554,6 +616,7 @@ impl TlsProbe {
         o.cipher_suite = o.cipher_suite.or(self.cipher_suite.map(cipher_suite_name));
         o.signature_scheme = o.signature_scheme.or(self.sig_scheme.map(sig_scheme_name));
         o.certificates = o.certificates.or(self.certificates);
+        o.certificate_chain = o.certificate_chain.or_else(|| self.chain.clone());
         o.selected_group = o.selected_group.or(self.selected.map(group_name));
         self.done = Some(o.clone());
         Step::Done(o)
@@ -652,6 +715,8 @@ impl TlsProbe {
         // handshake_failure or illegal_parameter). protocol_version means no TLS 1.3.
         let r = if encrypted {
             TlsResult::Malformed
+        } else if self.tls12 {
+            TlsResult::Rejected
         } else if body[1] == 70 {
             TlsResult::NotTls13
         } else {
@@ -717,6 +782,17 @@ impl TlsProbe {
                     _ => {}
                 }
             }
+        }
+        if self.tls12 {
+            if version > 0x0303 {
+                return Err(ParseError::Invalid(
+                    "server chose TLS 1.3, which was not offered",
+                ));
+            }
+            self.cipher_suite = Some(suite);
+            let mut o = self.outcome(TlsResult::Accepted);
+            o.detail = Some(format!("server selected {}", version_name(version)));
+            return Ok(Some(self.finish(o)));
         }
         if version != 0x0304 {
             let mut o = self.outcome(TlsResult::NotTls13);
@@ -811,12 +887,14 @@ impl TlsProbe {
                 let _ctx = r.vec8()?;
                 let mut list = Reader::new(r.vec24()?);
                 let mut n = 0;
+                let mut ders = Vec::new();
                 while !list.is_empty() {
-                    let _cert = list.vec24()?;
+                    ders.push(list.vec24()?);
                     let _exts = list.vec16()?;
                     n += 1;
                 }
                 self.certificates = Some(n);
+                self.chain = Some(crate::cert::parse_chain(ders));
             }
             15 => {
                 let mut r = Reader::new(&msg[4..]);
@@ -931,6 +1009,45 @@ mod tests {
             }
             _ => panic!(),
         }
+    }
+
+    #[test]
+    fn tls12_probe_offers_only_tls12_and_reads_the_answer() {
+        let p = TlsProbe::new("example.com", TLS12).unwrap();
+        let ch = p.client_hello();
+        // legacy_version 1.2, no supported_versions and no key_share: a client without TLS 1.3.
+        assert_eq!(&ch[9..11], &[3, 3]);
+        let has = |ty: u16| std::panic::catch_unwind(|| ch_ext(ch, ty)).is_ok();
+        assert!(!has(43) && !has(51) && has(10) && has(11));
+        // ServerHello for TLS 1.2 with ECDHE-RSA-AES128-GCM.
+        let mut b = vec![3, 3];
+        b.extend_from_slice(&[9; 32]);
+        b.push(0);
+        b.extend_from_slice(&[0xC0, 0x2F, 0]);
+        let mut hs = vec![2];
+        push_u24(&mut hs, b.len());
+        hs.extend_from_slice(&b);
+        let mut rec = vec![22, 3, 3];
+        push_u16(&mut rec, hs.len() as u16);
+        rec.extend_from_slice(&hs);
+        let mut p = TlsProbe::new("example.com", TLS12).unwrap();
+        match p.feed(&rec) {
+            Step::Done(o) => {
+                assert_eq!(o.result, TlsResult::Accepted);
+                assert_eq!(
+                    o.cipher_suite.as_deref(),
+                    Some("TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256")
+                );
+            }
+            _ => panic!(),
+        }
+        // A TLS 1.3-only server answers with protocol_version: not accepted.
+        let mut p = TlsProbe::new("example.com", TLS12).unwrap();
+        match p.feed(&[21, 3, 3, 0, 2, 2, 70]) {
+            Step::Done(o) => assert_eq!(o.result, TlsResult::Rejected),
+            _ => panic!(),
+        }
+        assert_eq!(probe_plan().last().map(String::as_str), Some(TLS12));
     }
 
     #[test]

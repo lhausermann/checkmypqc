@@ -42,6 +42,18 @@ function validAsset(a: unknown): a is Asset {
 const isArr = (v: unknown, max = 200) => Array.isArray(v) && v.length <= max;
 const strArr = (v: unknown) => isArr(v) && (v as unknown[]).every(isStr);
 
+const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
+
+function validTlsOutcome(p: unknown): boolean {
+  if (!isObj(p) || !isStr(p.group) || !isStr(p.result)) return false;
+  const chain = p.certificate_chain;
+  return chain === undefined || (isArr(chain, 10) && (chain as unknown[]).every((c) => isObj(c) && isStr(c.key) && isStr(c.signature)));
+}
+
+function validClientOutcomes(v: unknown): boolean {
+  return v === undefined || (isArr(v, 10) && (v as unknown[]).every((c) => isObj(c) && isStr(c.client) && (c.kex === undefined || isStr(c.kex))));
+}
+
 /** Structural check of an observation from an untrusted source (import file or share link). */
 export function validObservationShape(o: unknown): o is Observation {
   if (!o || typeof o !== "object") return false;
@@ -59,8 +71,8 @@ export function validObservationShape(o: unknown): o is Observation {
     isStr(c.reason) &&
     ["pq_algorithms", "draft_algorithms", "classical_algorithms", "unrecognised_algorithms"].every((k) => strArr(c[k])) &&
     (c.browser_group === undefined || isStr(c.browser_group)) &&
-    (tls === undefined || (isArr(tls, 20) && tls.every((p) => !!p && typeof p === "object" && isStr((p as Record<string, unknown>).group) && isStr((p as Record<string, unknown>).result)))) &&
-    (ssh === undefined || (!!ssh && typeof ssh === "object" && strArr(ssh.kex_algorithms) && strArr(ssh.host_key_algorithms)))
+    (tls === undefined || (isArr(tls, 20) && tls.every(validTlsOutcome))) &&
+    (ssh === undefined || (!!ssh && typeof ssh === "object" && strArr(ssh.kex_algorithms) && strArr(ssh.host_key_algorithms) && validClientOutcomes(ssh.client_outcomes)))
   );
 }
 

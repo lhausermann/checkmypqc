@@ -18,13 +18,29 @@ const RESULT_TONE: Record<string, string> = {
   retry: "text-ok",
   rejected: "text-muted-foreground",
   not_tls13: "text-warn",
+  accepted: "text-warn",
   malformed: "text-neutral",
   error: "text-neutral",
 };
 
+/** Hint from the OpenSSH version in the banner (openssh.org/pq.html): no PQ by default before 9.0,
+ * sntrup761 only before 9.9. A hint only: distributions backport and banners can be changed. */
+function opensshHint(version?: string): "opensshBefore90" | "openssh90to98" | null {
+  const m = version?.match(/^(\d+)\.(\d+)/);
+  if (!m) return null;
+  const v = Number(m[1]) * 100 + Number(m[2]);
+  if (v < 900) return "opensshBefore90";
+  if (v < 909) return "openssh90to98";
+  return null;
+}
+
 export function TechnicalDetails({ obs }: { obs: Observation }) {
   const { t } = useI18n();
   const first = obs.tls?.find((p) => p.signature_scheme);
+  // Certificates as a browser would see them: from the browser-like probe, else any probe that got them.
+  const chain = (obs.tls?.find((p) => p.group === "modern" && p.certificate_chain?.length) ?? obs.tls?.find((p) => p.certificate_chain?.length))
+    ?.certificate_chain;
+  const sshHint = opensshHint(obs.ssh?.openssh_version);
   const row = (label: string, value: React.ReactNode) => (
     <div className="grid gap-1 py-2 sm:grid-cols-[14rem_1fr]">
       <dt className="text-sm text-muted-foreground">{label}</dt>
@@ -49,6 +65,8 @@ export function TechnicalDetails({ obs }: { obs: Observation }) {
                   <TableCell>
                     {p.group === "modern" ? (
                       <span className="font-medium">{t("result.browserOffer")}</span>
+                    ) : p.group === "tls12" ? (
+                      <span className="font-medium">{t("result.tls12Offer")}</span>
                     ) : findAlgorithm(p.group) ? (
                       <AlgorithmChip id={p.group} />
                     ) : (
@@ -59,6 +77,9 @@ export function TechnicalDetails({ obs }: { obs: Observation }) {
                     {t(`progress.result.${p.result}`)}
                     {p.group === "modern" && p.selected_group && (
                       <span className="block font-mono text-xs text-muted-foreground">→ {p.selected_group}</span>
+                    )}
+                    {p.group === "tls12" && p.result === "accepted" && p.cipher_suite && (
+                      <span className="block font-mono text-xs text-muted-foreground">{p.cipher_suite}</span>
                     )}
                     {p.alert && <span className="block font-mono text-xs text-muted-foreground">{p.alert}</span>}
                     {p.result === "error" && p.detail && (
@@ -77,6 +98,21 @@ export function TechnicalDetails({ obs }: { obs: Observation }) {
           <dl className="divide-y">
             {obs.ssh.banner && row(t("result.banner"), <code className="break-all">{obs.ssh.banner}</code>)}
             {obs.ssh.negotiated_kex && row(t("result.negotiated"), <AlgorithmChip id={obs.ssh.negotiated_kex} />)}
+            {obs.ssh.result === "exchanged" &&
+              row(t("result.sshExchange"), <span>{t("result.sshExchangeDone", { hostKey: obs.ssh.exchange_host_key ?? "?" })}</span>)}
+            {obs.ssh.client_outcomes && obs.ssh.client_outcomes.length > 0 &&
+              row(
+                t("result.sshClients"),
+                <ul className="flex flex-col gap-1">
+                  {obs.ssh.client_outcomes.map((c) => (
+                    <li key={c.client} className="flex flex-wrap items-center gap-2">
+                      <span className="text-muted-foreground">{t(`sshClient.${c.client}`)}</span>
+                      {c.kex ? <AlgorithmChip id={c.kex} /> : <span>{t("result.sshNoCommon")}</span>}
+                    </li>
+                  ))}
+                </ul>,
+              )}
+            {sshHint && row(t("result.sshVersion"), <span>{t(`result.${sshHint}`, { version: obs.ssh.openssh_version ?? "" })}</span>)}
             {row(
               t("result.advertisedKex"),
               <span className="flex flex-wrap gap-1.5">
@@ -93,6 +129,18 @@ export function TechnicalDetails({ obs }: { obs: Observation }) {
         <dl className="divide-y">
           {first?.signature_scheme && row(t("result.signature"), <code>{first.signature_scheme}</code>)}
           {first?.certificates !== undefined && row(t("result.certificates"), first.certificates)}
+          {chain &&
+            row(
+              t("result.chain"),
+              <ol className="flex flex-col gap-1">
+                {chain.map((c, i) => (
+                  <li key={i}>
+                    <span className={c.pq ? "font-medium text-ok" : undefined}>{c.key}</span>
+                    <span className="text-muted-foreground"> · {t("result.signedWith", { alg: c.signature })}</span>
+                  </li>
+                ))}
+              </ol>,
+            )}
           {obs.ssh && obs.ssh.host_key_algorithms.length > 0 && row(t("result.hostKeys"), <code className="break-all">{obs.ssh.host_key_algorithms.join(", ")}</code>)}
           {first?.cipher_suite &&
             row(
@@ -200,6 +248,7 @@ export function ResultCard({
             <span className="font-mono text-[13px]">{obs.classification.pq_algorithms.join(", ")}</span>
           </p>
         )}
+        {obs.classification.tls12_accepted && <p className="text-sm text-muted-foreground">{t("result.tls12Accepted")}</p>}
         {obs.classification.browser_group && (
           <p className="text-sm">
             <span className="text-muted-foreground">{t("result.browserGroup")}: </span>

@@ -74,6 +74,9 @@ pub struct Classification {
     /// TLS: the group a browser-like client negotiated (the browser-like probe), when known.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub browser_group: Option<String>,
+    /// TLS: whether a TLS 1.2-only client is still accepted (classical fallback), when tested.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tls12_accepted: Option<bool>,
 }
 
 impl Classification {
@@ -87,6 +90,7 @@ impl Classification {
             classical_algorithms: vec![],
             unrecognised_algorithms: vec![],
             browser_group: None,
+            tls12_accepted: None,
         }
     }
 }
@@ -202,6 +206,14 @@ fn classify_tls(probes: &[TlsProbeInput], error: Option<&str>) -> Classification
     c.draft_algorithms = draft;
     c.classical_algorithms = classical_ok;
     c.browser_group = browser_group;
+    c.tls12_accepted = probes
+        .iter()
+        .find(|p| p.group == crate::tls::TLS12)
+        .and_then(|p| match p.result.as_str() {
+            "accepted" => Some(true),
+            "rejected" => Some(false),
+            _ => None,
+        });
     c
 }
 
@@ -209,7 +221,8 @@ fn classify_ssh(ssh: Option<&SshInput>, error: Option<&str>) -> Classification {
     let Some(ssh) = ssh else {
         return Classification::new(Verdict::Unknown, error.unwrap_or("no_data"), None);
     };
-    if ssh.result != "advertised" {
+    let exchanged = ssh.result == "exchanged";
+    if ssh.result != "advertised" && !exchanged {
         let reason = if ssh.result == "not_ssh" {
             "not_ssh"
         } else {
@@ -231,7 +244,14 @@ fn classify_ssh(ssh: Option<&SshInput>, error: Option<&str>) -> Classification {
         let l = n.to_ascii_lowercase();
         PQ_HINTS.iter().any(|h| l.contains(h))
     });
-    let mut c = if !pq.is_empty() {
+    let mut c = if !pq.is_empty() && exchanged {
+        // The server answered our mlkem768x25519-sha256 exchange with a well-formed reply.
+        Classification::new(
+            Verdict::PqcSupported,
+            "pq_kex_answered",
+            Some(EvidenceLevel::Capability),
+        )
+    } else if !pq.is_empty() {
         Classification::new(
             Verdict::PqcSupported,
             "pq_kex_advertised",
@@ -357,11 +377,46 @@ mod tests {
     }
 
     #[test]
+    fn tls12_fallback_is_reported_separately_from_the_verdict() {
+        let c = tls_sel(&[
+            ("modern", "completed", Some("X25519MLKEM768")),
+            ("X25519MLKEM768", "completed", None),
+            ("tls12", "accepted", None),
+        ]);
+        assert_eq!(c.verdict, Verdict::PqcUsed);
+        assert_eq!(c.tls12_accepted, Some(true));
+        let c = tls_sel(&[
+            ("modern", "completed", Some("X25519MLKEM768")),
+            ("tls12", "rejected", None),
+        ]);
+        assert_eq!(c.tls12_accepted, Some(false));
+        let c = tls_sel(&[
+            ("modern", "completed", Some("X25519MLKEM768")),
+            ("tls12", "malformed", None),
+        ]);
+        assert_eq!(c.tls12_accepted, None);
+    }
+
+    #[test]
     fn stored_observations_without_browser_probe_keep_their_verdict() {
         let c = tls(&[("X25519MLKEM768", "completed"), ("x25519", "completed")]);
         assert_eq!(c.verdict, Verdict::PqcUsed);
         assert_eq!(c.reason, "pq_exchange_completed");
         assert_eq!(c.browser_group, None);
+    }
+
+    #[test]
+    fn answered_ssh_exchange_is_capability_not_used() {
+        let c = classify(&ObservationInput::Ssh {
+            ssh: Some(SshInput {
+                result: "exchanged".into(),
+                kex_algorithms: vec!["mlkem768x25519-sha256".into(), "curve25519-sha256".into()],
+            }),
+            error: None,
+        });
+        assert_eq!(c.verdict, Verdict::PqcSupported);
+        assert_eq!(c.reason, "pq_kex_answered");
+        assert_eq!(c.evidence_level, Some(EvidenceLevel::Capability));
     }
 
     #[test]

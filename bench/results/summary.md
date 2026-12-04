@@ -41,18 +41,18 @@ Wall time includes process start. Connections are TCP SYNs seen by tcpdump while
 
 | Lab server | checkmypqc s / conns | KEMtrail quick s / conns | KEMtrail standard s / conns |
 |---|---|---|---|
-| `tls-hybrid-fallback` | 0.01 / 8 | 0.04 / 4 | 0.04 / 11 |
-| `tls-prefers-classical` | 0.00 / 8 | 0.04 / 4 | 0.04 / 10 |
-| `tls-pq-only` | 0.00 / 8 | 0.04 / 4 | 0.04 / 10 |
-| `tls-mlkem-big` | 0.01 / 8 | 0.04 / 4 | 0.04 / 10 |
-| `tls-mlkem768-only` | 0.01 / 8 | 0.04 / 4 | 0.04 / 10 |
-| `tls-classical` | 0.01 / 8 | 0.04 / 4 | 0.04 / 9 |
-| `tls-tls12-only` | 0.01 / 8 | 0.04 / 4 | 0.04 / 9 |
-| `tarpit` | 10.35 / 8 | 32.53 / 4 | 32.53 / 4 |
-| `closed-port` | 0.01 / 8 | 0.27 / 2 | 0.27 / 2 |
-| `ssh-hybrid` | 0.01 / 1 | 0.06 / 2 | 0.06 / 2 |
+| `tls-hybrid-fallback` | 0.01 / 9 | 0.04 / 4 | 0.04 / 11 |
+| `tls-prefers-classical` | 0.01 / 9 | 0.04 / 4 | 0.04 / 10 |
+| `tls-pq-only` | 0.01 / 9 | 0.04 / 4 | 0.04 / 10 |
+| `tls-mlkem-big` | 0.01 / 9 | 0.04 / 4 | 0.04 / 10 |
+| `tls-mlkem768-only` | 0.01 / 9 | 0.04 / 4 | 0.04 / 10 |
+| `tls-classical` | 0.01 / 9 | 0.04 / 4 | 0.04 / 9 |
+| `tls-tls12-only` | 0.01 / 9 | 0.04 / 4 | 0.04 / 9 |
+| `tarpit` | 10.01 / 10 | 32.53 / 4 | 32.53 / 4 |
+| `closed-port` | 0.01 / 9 | 0.27 / 2 | 0.27 / 2 |
+| `ssh-hybrid` | 0.02 / 1 | 0.06 / 2 | 0.06 / 2 |
 | `ssh-sntrup-only` | 0.01 / 1 | 0.01 / 1 | 0.01 / 1 |
-| `ssh-mlkem-only` | 0.01 / 1 | 0.06 / 2 | 0.06 / 2 |
+| `ssh-mlkem-only` | 0.02 / 1 | 0.06 / 2 | 0.06 / 2 |
 | `ssh-classical` | 0.01 / 1 | 0.01 / 1 | 0.01 / 1 |
 
 ## Public services

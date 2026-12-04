@@ -33,6 +33,9 @@ The Isolated Web App developer tool is at `chrome://iwa-dev/`.
 
 ## Findings
 
+- 4 December 2026: v0.1.8 installed in developer mode on Chrome desktop (macOS) by the maintainer, who reported it working. The installed-app rows in the table above still need the formal check (without developer flags, per platform).
+- v0.1.3 to v0.1.7 bundles were packed before Vite replaced its `__VITE_PRELOAD__` placeholders, so the installed app could not load its engine. Since v0.1.8 the bundle is packed from the final build files and `make bundle` refuses a bundle that still contains a placeholder.
+
 - The IWA is served with `require-trusted-types-for 'script'`. Radix Select sets a `<style>` through `innerHTML`, which Chrome blocks, so the first preview (v0.1.3) showed a blank window. `src/lib/trusted-types.ts` installs a default policy that accepts only strings without `<` (plain CSS); fixed in v0.1.5.
 - Checked in a normal tab served with the same headers (`make dev-iwa`, cross-origin isolated): the UI renders, the language menu opens, the WASM engine loads ("Engine 0.1.0"), storage works, no CSP or Trusted Types violations. This does **not** replace the installed-IWA rows above: Direct Sockets only exist in the installed app.
 

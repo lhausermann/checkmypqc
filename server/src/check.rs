@@ -4,11 +4,17 @@ use crate::guard::Protocol;
 use pqc_engine::{classify, registry, ssh, tls};
 use serde_json::{json, Value};
 use std::net::SocketAddr;
+use std::sync::Arc;
 use std::time::Duration;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpStream;
+use tokio::sync::watch;
 
 pub const ATTEMPT_TIMEOUT: Duration = Duration::from_secs(10);
+/// Once any probe of a check has had an answer, the others get this much longer before they count as
+/// silent. Some servers never answer an offer they don't support; waiting the full timeout for each
+/// of those probes only makes visitors wait.
+pub const GRACE_AFTER_ANSWER: Duration = Duration::from_secs(3);
 const EXCERPT_BYTES_PER_PROBE: usize = 1024;
 const MAX_EXCERPT_HEX: usize = 16 * 1024;
 
@@ -37,6 +43,14 @@ trait Probe {
     /// Some(outcome json) when done.
     fn feed(&mut self, data: &[u8]) -> Option<Value>;
     fn eof(&mut self) -> Value;
+    /// Bytes the probe wants sent after reading (SSH: the ML-KEM exchange).
+    fn outgoing(&mut self) -> Vec<u8> {
+        Vec::new()
+    }
+    /// A usable result if the server goes quiet midway (SSH: the lists read before the exchange).
+    fn partial(&mut self) -> Option<Value> {
+        None
+    }
 }
 
 impl Probe for tls::TlsProbe {
@@ -67,9 +81,22 @@ impl Probe for ssh::SshProbe {
     fn eof(&mut self) -> Value {
         serde_json::to_value(ssh::SshProbe::eof(self)).expect("serialisable")
     }
+    fn outgoing(&mut self) -> Vec<u8> {
+        ssh::SshProbe::outgoing(self)
+    }
+    fn partial(&mut self) -> Option<Value> {
+        self.has_result().then(|| Probe::eof(self))
+    }
 }
 
-async fn converse<P: Probe>(addr: SocketAddr, mut probe: P) -> Result<(Value, Vec<u8>), ConnError> {
+/// One TCP connection for one probe. `answered` is shared by the probes of one check: the first probe
+/// that receives any bytes sets it, and the others then get `GRACE_AFTER_ANSWER` more before they are
+/// counted as silent.
+async fn converse<P: Probe>(
+    addr: SocketAddr,
+    mut probe: P,
+    answered: Option<Arc<watch::Sender<bool>>>,
+) -> Result<(Value, Vec<u8>), ConnError> {
     let deadline = tokio::time::Instant::now() + ATTEMPT_TIMEOUT;
     let mut s = tokio::time::timeout_at(deadline, TcpStream::connect(addr))
         .await
@@ -78,6 +105,7 @@ async fn converse<P: Probe>(addr: SocketAddr, mut probe: P) -> Result<(Value, Ve
             std::io::ErrorKind::ConnectionRefused => ConnError::Refused,
             _ => ConnError::Unreachable,
         })?;
+    let mut rx = answered.as_ref().map(|tx| tx.subscribe());
     let run = async {
         let _ = s.set_nodelay(true);
         s.write_all(&probe.hello())
@@ -85,10 +113,26 @@ async fn converse<P: Probe>(addr: SocketAddr, mut probe: P) -> Result<(Value, Ve
             .map_err(|_| ConnError::Unreachable)?;
         let mut buf = vec![0u8; 16 * 1024];
         let mut excerpt = Vec::new();
+        let cutoff = async {
+            match rx.as_mut() {
+                Some(rx) => {
+                    let _ = rx.wait_for(|v| *v).await;
+                    tokio::time::sleep(GRACE_AFTER_ANSWER).await;
+                }
+                None => std::future::pending::<()>().await,
+            }
+        };
+        tokio::pin!(cutoff);
         loop {
-            let n = s.read(&mut buf).await.unwrap_or(0);
+            let n = tokio::select! {
+                r = s.read(&mut buf) => r.unwrap_or(0),
+                _ = &mut cutoff => return Err(ConnError::Silent),
+            };
             if n == 0 {
                 return Ok((probe.eof(), excerpt));
+            }
+            if let Some(tx) = &answered {
+                tx.send_replace(true);
             }
             if excerpt.len() < EXCERPT_BYTES_PER_PROBE {
                 let take = n.min(EXCERPT_BYTES_PER_PROBE - excerpt.len());
@@ -97,12 +141,23 @@ async fn converse<P: Probe>(addr: SocketAddr, mut probe: P) -> Result<(Value, Ve
             if let Some(o) = probe.feed(&buf[..n]) {
                 return Ok((o, excerpt));
             }
+            let out = probe.outgoing();
+            if !out.is_empty() {
+                s.write_all(&out)
+                    .await
+                    .map_err(|_| ConnError::Unreachable)?;
+            }
         }
     };
     // Connected: running out of time now means the server stayed silent. Dropping the stream closes it.
-    tokio::time::timeout_at(deadline, run)
-        .await
-        .map_err(|_| ConnError::Silent)?
+    let r = match tokio::time::timeout_at(deadline, run).await {
+        Ok(r) => r,
+        Err(_) => Err(ConnError::Silent),
+    };
+    match r {
+        Err(ConnError::Silent) => probe.partial().map(|o| (o, Vec::new())).ok_or(ConnError::Silent),
+        r => r,
+    }
 }
 
 fn hex(b: &[u8]) -> String {
@@ -141,13 +196,15 @@ pub async fn run(protocol: Protocol, addr: SocketAddr, sni: Option<&str>) -> Val
     match protocol {
         Protocol::Tls => {
             let plan = tls::probe_plan();
-            // One connection per probe, in parallel: the browser-like probe, then each group alone.
+            let answered = Arc::new(watch::channel(false).0);
+            // One connection per probe, in parallel: the browser-like probe, each group alone, TLS 1.2.
             let tasks = plan.into_iter().map(|id| {
                 let host = sni.unwrap_or("").to_string();
+                let answered = answered.clone();
                 async move {
                     let probe =
                         tls::TlsProbe::new(&host, &id).expect("registry group is probeable");
-                    (id, converse(addr, probe).await)
+                    (id, converse(addr, probe, Some(answered)).await)
                 }
             });
             let results = futures::future::join_all(tasks).await;
@@ -171,7 +228,7 @@ pub async fn run(protocol: Protocol, addr: SocketAddr, sni: Option<&str>) -> Val
                 }
             }
             let error = if ok.is_empty() { last_err } else { None };
-            let mut m = base("tls-v2-browser-and-groups", addr);
+            let mut m = base("tls-v3-browser-groups-tls12", addr);
             m.insert(
                 "classification".into(),
                 classify_value(json!({ "protocol": "tls", "probes": ok, "error": error })),
@@ -187,8 +244,8 @@ pub async fn run(protocol: Protocol, addr: SocketAddr, sni: Option<&str>) -> Val
             Value::Object(m)
         }
         Protocol::Ssh => {
-            let mut m = base("ssh-v1-kexinit", addr);
-            match converse(addr, ssh::SshProbe::new()).await {
+            let mut m = base("ssh-v2-kexinit-mlkem", addr);
+            match converse(addr, ssh::SshProbe::new(), None).await {
                 Ok((o, bytes)) => {
                     m.insert(
                         "classification".into(),
