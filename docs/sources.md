@@ -30,3 +30,35 @@ Not used, could not verify: NSA CNSA 2.0 per-category dates (media.defense.gov r
 | ML-KEM hybrids for SSH: mlkem768x25519-sha256, mlkem768nistp256-sha256, mlkem1024nistp384-sha384 (August 2026, Informational) | https://www.rfc-editor.org/rfc/rfc10042 | Yes |
 | OpenSSH post-quantum page: PQ default since 9.0 (sntrup761), ML-KEM in 9.9, default in 10.0, 10.1 warning (`WarnWeakCrypto`), no PQ signatures yet | https://www.openssh.org/pq.html | Yes |
 | OpenSSH release notes 9.9, 10.0, 10.1 | https://www.openssh.org/txt/release-9.9 · https://www.openssh.org/txt/release-10.0 · https://www.openssh.org/txt/release-10.1 | Yes |
+
+## Fix guides (checked on 2026-12-04)
+
+Each entry in `src/features/fix/guides.ts` links its vendor source and the date it was read. Main sources:
+
+| Stack | Source |
+| --- | --- |
+| OpenSSL 3.5 defaults (X25519MLKEM768 preferred, group tuples) | https://openssl-library.org/news/openssl-3.5-notes/ · https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/ |
+| nginx `ssl_ecdh_curve` | https://nginx.org/en/docs/http/ngx_http_ssl_module.html#ssl_ecdh_curve · https://blog.nginx.org/blog/pqc-nginx |
+| Apache `SSLOpenSSLConfCmd` | https://httpd.apache.org/docs/2.4/mod/mod_ssl.html#sslopensslconfcmd |
+| HAProxy | https://www.haproxy.com/blog/how-to-enable-post-quantum-cryptography-and-tls-termination-with-haproxy |
+| Caddy 2.10 | https://github.com/caddyserver/caddy/releases/tag/v2.10.0 · https://caddyserver.com/docs/caddyfile/directives/tls |
+| Traefik | https://raw.githubusercontent.com/traefik/traefik/master/CHANGELOG.md |
+| Envoy 1.40 | https://raw.githubusercontent.com/envoyproxy/envoy/main/changelogs/1.40.0.yaml |
+| ingress-nginx (retired) | https://kubernetes.github.io/ingress-nginx/user-guide/nginx-configuration/configmap/ · https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/ |
+| Go 1.24 / 1.26 | https://go.dev/doc/go1.24 · https://go.dev/doc/go1.26 |
+| Java JEP 527 (JDK 27) | https://inside.java/2026/02/17/tls-post-quantum-hybrid-key-exchange/ |
+| Node.js 24.5 / 22.20 (OpenSSL 3.5) | https://nodejs.org/en/blog/release/v24.5.0 · https://nodejs.org/en/blog/release/v22.20.0 · https://nodejs.org/api/tls.html |
+| Windows Schannel | https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/windows-tls-1-3-and-post-quantum-crypto-faq/4556389 |
+| rustls | https://docs.rs/rustls/latest/rustls/manual/_05_defaults/index.html |
+| OpenSSH | https://www.openssh.org/pq.html · https://www.openssh.org/releasenotes.html |
+| Dropbear, x/crypto/ssh, libssh | https://matt.ucc.asn.au/dropbear/CHANGES · https://go.googlesource.com/crypto/+/refs/heads/master/ssh/common.go · https://www.libssh.org/author/jjelen/page/3/ |
+| AWS ELB / CloudFront / API Gateway | https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html · https://aws.amazon.com/about-aws/whats-new/2025/09/amazon-cloudfront-TLS-policy-post-quantum-support/ · https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-security-policies-list.html |
+| Google Cloud Load Balancing | https://docs.cloud.google.com/load-balancing/docs/ssl-policies-concepts |
+| Cloudflare | https://developers.cloudflare.com/ssl/post-quantum-cryptography/ |
+| Azure Front Door, App Service | https://learn.microsoft.com/en-us/azure/frontdoor/tls-key-exchange-policy · https://learn.microsoft.com/en-us/azure/app-service/overview-tls |
+| Akamai, Fastly | https://techdocs.akamai.com/terraform/docs/pqc-client-to-edge · https://www.fastly.com/documentation/guides/getting-started/domains/securing-domains/tls-prerequisites-and-limitations/ |
+| Scaleway (no post-quantum TLS documented) | https://www.scaleway.com/en/docs/changelog/ |
+
+Not verified at the source and therefore not stated on the site: the JDK 27 GA date, whether `Enable-TlsEccCurve` needs a reboot, Akamai Standard TLS coverage (Akamai's blog and its Terraform docs disagree), and post-quantum support on Azure Application Gateway.
+
+The OpenSSL tuple syntax recommended for nginx (`X25519MLKEM768/X25519:prime256v1`) is tested in the lab (`tls-tuple-prefer`). With OpenSSL 3.5.10, a client that sends only an X25519 key share gets X25519 from the plain list `X25519MLKEM768:X25519:prime256v1` (even with server preference on) and X25519MLKEM768 from the tuple.

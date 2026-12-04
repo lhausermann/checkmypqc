@@ -54,6 +54,13 @@ function validClientOutcomes(v: unknown): boolean {
   return v === undefined || (isArr(v, 10) && (v as unknown[]).every((c) => isObj(c) && isStr(c.client) && (c.kex === undefined || isStr(c.kex))));
 }
 
+const SEVERITIES = ["high", "medium", "low", "info"];
+const FINDING_ID = /^CMP-[A-Z0-9-]{3,36}$/;
+
+function validFindings(v: unknown): boolean {
+  return v === undefined || (isArr(v, 20) && (v as unknown[]).every((f) => isObj(f) && typeof f.id === "string" && FINDING_ID.test(f.id) && SEVERITIES.includes(f.severity as string)));
+}
+
 /** Structural check of an observation from an untrusted source (import file or share link). */
 export function validObservationShape(o: unknown): o is Observation {
   if (!o || typeof o !== "object") return false;
@@ -71,6 +78,7 @@ export function validObservationShape(o: unknown): o is Observation {
     isStr(c.reason) &&
     ["pq_algorithms", "draft_algorithms", "classical_algorithms", "unrecognised_algorithms"].every((k) => strArr(c[k])) &&
     (c.browser_group === undefined || isStr(c.browser_group)) &&
+    validFindings(c.findings) &&
     (tls === undefined || (isArr(tls, 20) && tls.every(validTlsOutcome))) &&
     (ssh === undefined || (!!ssh && typeof ssh === "object" && strArr(ssh.kex_algorithms) && strArr(ssh.host_key_algorithms) && validClientOutcomes(ssh.client_outcomes)))
   );

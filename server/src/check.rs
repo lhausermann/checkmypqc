@@ -155,7 +155,10 @@ async fn converse<P: Probe>(
         Err(_) => Err(ConnError::Silent),
     };
     match r {
-        Err(ConnError::Silent) => probe.partial().map(|o| (o, Vec::new())).ok_or(ConnError::Silent),
+        Err(ConnError::Silent) => probe
+            .partial()
+            .map(|o| (o, Vec::new()))
+            .ok_or(ConnError::Silent),
         r => r,
     }
 }

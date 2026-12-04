@@ -20,6 +20,14 @@ export type AssetInput = Omit<Asset, "id" | "createdAt">;
 export type Verdict = "pqc_used" | "pqc_supported" | "classical" | "experimental" | "unknown";
 export type EvidenceLevel = "imported" | "advertised" | "capability" | "completed";
 
+export type Severity = "high" | "medium" | "low" | "info";
+
+/** Something to fix, with a stable identifier (engine/src/findings.rs). */
+export interface Finding {
+  id: string;
+  severity: Severity;
+}
+
 export interface Classification {
   verdict: Verdict;
   reason: string;
@@ -32,6 +40,8 @@ export interface Classification {
   browser_group?: string;
   /** TLS: whether a TLS 1.2-only client is still accepted (classical fallback), when tested. */
   tls12_accepted?: boolean;
+  /** Most severe first. Absent on observations made before engine 0.4. */
+  findings?: Finding[];
 }
 
 export type TlsResult = "completed" | "retry" | "rejected" | "not_tls13" | "accepted" | "malformed" | "error";

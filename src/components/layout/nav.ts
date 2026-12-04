@@ -3,5 +3,6 @@ export const LEARN_ITEMS = [
   { path: "/learn/why-pqc", key: "whyPqc" },
   { path: "/learn/migration", key: "migration" },
   { path: "/learn/next-steps", key: "nextSteps" },
+  { path: "/learn/fix", key: "fix" },
   { path: "/learn/scope", key: "scope" },
 ] as const;

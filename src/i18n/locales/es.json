@@ -30,7 +30,9 @@
     "nextSteps": "Qué hacer a continuación",
     "nextStepsDesc": "Una lista de tareas práctica para administradores.",
     "scope": "Qué abarca una comprobación",
-    "scopeDesc": "Compatible frente a utilizado, y por qué un nodo perimetral de CDN no es el servidor de origen."
+    "scopeDesc": "Compatible frente a utilizado, y por qué un nodo perimetral de CDN no es el servidor de origen.",
+    "fix": "Guías de corrección",
+    "fixDesc": "Cada hallazgo y cómo activar el intercambio de claves poscuántico en su servidor, entorno de ejecución o proveedor."
   },
   "footer": {
     "howItWorks": "Cómo funciona",
@@ -381,11 +383,11 @@
     "title": "Cómo funciona",
     "step1": "Añada un sitio web o un servicio SSH.",
     "step2": "Ejecute una comprobación: en línea con un clic, o desde su propio dispositivo con la aplicación privada.",
-    "step3": "Lea lo que se observó y qué conviene cambiar.",
+    "step3": "Lea lo que se observó, qué corregir y cómo hacerlo en su plataforma.",
     "step4": "Guarde el servicio en este dispositivo y vuelva a comprobarlo tras las actualizaciones.",
     "detailTitle": "Qué hace una comprobación",
-    "detailTls": "Para un sitio web, el comprobador abre unas pocas conexiones TLS 1.3 breves. Cada una ofrece un único método de intercambio de claves, como X25519MLKEM768. Si el servidor completa el intercambio, verificamos su mensaje Finished, lo que demuestra que el servidor realmente usó ese método. No se solicita ninguna página web ni se envía ningún dato.",
-    "detailSsh": "Para un servidor SSH, el comprobador lee la identificación del servidor y su lista de métodos de intercambio de claves, y después se desconecta. Nunca inicia sesión ni ejecuta comandos.",
+    "detailTls": "Para un sitio web, el comprobador abre nueve conexiones breves a la vez. La primera ofrece lo que ofrece un navegador actual, lo que muestra lo que obtienen realmente los visitantes. Cada una de las demás ofrece un solo grupo de intercambio de claves, como X25519MLKEM768, y una se comporta como un cliente antiguo limitado a TLS 1.2. Cuando el servidor completa un intercambio, verificamos su mensaje Finished, lo que demuestra que realmente usó ese grupo. No se solicita ninguna página web ni se envían datos.",
+    "detailSsh": "Para un servidor SSH, el comprobador lee la identificación del servidor y su lista de métodos de intercambio de claves. Si se ofrece ML-KEM, inicia ese intercambio, comprueba la respuesta del servidor y se desconecta. Nunca inicia sesión ni ejecuta comandos.",
     "privateTitle": "Privado desde el diseño",
     "privateLead": "Dos formas de comprobar, ninguna necesita cuenta. Usted decide cuánto sale de su dispositivo.",
     "diagramDevice": "Su navegador",
@@ -476,9 +478,9 @@
     "i2t": "Compruebe cada uno",
     "i2": "Use checkmypqc.com para ver cuáles aceptan ya el intercambio de claves híbrido.",
     "i3t": "Actualice el software",
-    "i3": "OpenSSL 3.5 y posteriores activan el intercambio de claves híbrido por defecto. OpenSSH ofrece intercambio poscuántico por defecto desde la 9.0 (sntrup761), añadió ML-KEM en la 9.9 y lo prefiere desde la 10.0. Muchas CDN lo ofrecen con un ajuste.",
+    "i3": "OpenSSL 3.5 (abril de 2025, con soporte hasta 2030) ofrece y prefiere X25519MLKEM768 por defecto, igual que Go 1.24+, Caddy 2.10+, rustls y las grandes CDN. En Windows hay que activarlo en Schannel, y Java lo incluye desde el JDK 27. OpenSSH ofrece intercambio de claves poscuántico por defecto desde la 9.0 y usa ML-KEM por defecto desde la 10.0.",
     "i4t": "Prefiera los híbridos estándar",
-    "i4": "Use X25519MLKEM768 para TLS y mlkem768x25519-sha256 para SSH, y elimine los grupos Kyber experimentales. Si un OpenSSH reciente sigue negociando un intercambio clásico, compruebe que el ajuste KexAlgorithms no los elimina.",
+    "i4": "Use X25519MLKEM768 para TLS y mlkem768x25519-sha256 para SSH, y elimine los grupos Kyber en borrador. Una antigua línea de endurecimiento que fija una lista de grupos o KexAlgorithms es la causa más frecuente de que un servidor actualizado siga siendo clásico. Las guías de corrección dan la configuración para cada servidor, entorno y proveedor.",
     "i5t": "Planifique después la autenticación",
     "i5": "Los certificados y las claves de host poscuánticos son un paso independiente y posterior. Pregunte a su autoridad de certificación y a sus proveedores por sus planes.",
     "i6t": "Vuelva a comprobar tras los cambios",
@@ -568,5 +570,185 @@
     "openssh_9_9": "OpenSSH 9.9",
     "openssh_9_0": "OpenSSH 9.0 a 9.8",
     "classical_client": "Cliente sin soporte poscuántico"
+  },
+  "finding": {
+    "CMP-TLS-KX-CLASSICAL": {
+      "title": "Sin intercambio de claves poscuántico",
+      "body": "El servidor completa los handshakes TLS 1.3 solo con grupos clásicos, así que el tráfico grabado hoy podría descifrarse más tarde con un ordenador cuántico. Active el grupo híbrido X25519MLKEM768 y póngalo en primer lugar."
+    },
+    "CMP-TLS-NO-TLS13": {
+      "title": "TLS 1.3 no está activado",
+      "body": "El intercambio de claves poscuántico solo existe en TLS 1.3, y este servidor responde con TLS 1.2 o anterior. Active TLS 1.3 y luego el grupo híbrido X25519MLKEM768."
+    },
+    "CMP-TLS-KX-DRAFT-ONLY": {
+      "title": "Solo un grupo poscuántico preestándar",
+      "body": "El servidor solo acepta X25519Kyber768Draft00, un borrador que los navegadores han retirado. Sustitúyalo por X25519MLKEM768, su sucesor estandarizado."
+    },
+    "CMP-TLS-KX-NOT-PREFERRED": {
+      "title": "Los navegadores obtienen intercambio clásico",
+      "body": "El servidor admite X25519MLKEM768, pero cuando un navegador ofrece ese grupo y X25519, elige X25519. Ponga X25519MLKEM768 primero en la lista de grupos del servidor y haga que prevalezca el orden del servidor."
+    },
+    "CMP-TLS-KX-BROWSER-REFUSED": {
+      "title": "Se rechazan los navegadores actuales",
+      "body": "El servidor solo acepta grupos poscuánticos que los navegadores no ofrecen hoy (como SecP384r1MLKEM1024 o ML-KEM puro), así que un navegador no puede conectarse. Si es intencionado, por ejemplo en un sistema CNSA 2.0, no hay nada que cambiar. Si no, añada X25519MLKEM768."
+    },
+    "CMP-TLS-KX-DRAFT-ENABLED": {
+      "title": "Aún se acepta un grupo en borrador",
+      "body": "Además del híbrido estándar, el servidor sigue aceptando X25519Kyber768Draft00. Los clientes ya no lo ofrecen; fije una lista de grupos explícita para eliminarlo."
+    },
+    "CMP-TLS-TLS12-ACCEPTED": {
+      "title": "TLS 1.2 sigue aceptado",
+      "body": "Los clientes que no admiten TLS 1.3 siguen conectándose, y TLS 1.2 no tiene intercambio de claves poscuántico estándar. Es normal durante la transición. Cuando todos sus clientes admitan TLS 1.3 y X25519MLKEM768, podrá exigirlo."
+    },
+    "CMP-TLS-KX-NOT-COMPLETED": {
+      "title": "Poscuántico aceptado, no confirmado",
+      "body": "El servidor pidió una parte de clave poscuántica, pero ningún handshake se completó, así que no pudimos confirmar el intercambio. Vuelva a comprobar; si persiste, busque un proxy o un equipo de inspección delante del servidor."
+    },
+    "CMP-SSH-KX-CLASSICAL": {
+      "title": "Sin intercambio de claves poscuántico",
+      "body": "El servidor solo ofrece intercambio de claves clásico, y OpenSSH 10.1 y posteriores avisan a los usuarios en cada conexión. Actualice a OpenSSH 10, que ofrece mlkem768x25519-sha256 por defecto, o añádalo a KexAlgorithms."
+    },
+    "CMP-SSH-KX-DRAFT-ONLY": {
+      "title": "Solo un método poscuántico preestándar",
+      "body": "El único método poscuántico ofrecido es uno experimental antiguo. Ofrezca en su lugar mlkem768x25519-sha256 (o sntrup761x25519-sha512)."
+    },
+    "CMP-SSH-KX-NO-MLKEM": {
+      "title": "Poscuántico solo mediante sntrup761",
+      "body": "El servidor es poscuántico con sntrup761x25519-sha512, lo que protege las conexiones hoy. mlkem768x25519-sha256 usa el estándar del NIST y es el predeterminado de OpenSSH desde la 10.0: añádalo en su próxima actualización."
+    },
+    "CMP-SSH-KX-UNRECOGNISED": {
+      "title": "Intercambio de claves no reconocido",
+      "body": "El servidor ofrece un método que no conocemos y que podría ser poscuántico. No adivinamos: consulte la documentación del software del servidor."
+    }
+  },
+  "fix": {
+    "title": "Qué corregir",
+    "severity": {
+      "high": "Alta",
+      "medium": "Media",
+      "low": "Baja",
+      "info": "Info"
+    },
+    "howTo": "Cómo corregirlo en",
+    "stack": "Su servidor, entorno de ejecución o proveedor",
+    "group": {
+      "server": "Servidores web y proxies",
+      "runtime": "Lenguajes y bibliotecas",
+      "cloud": "Nube y CDN",
+      "ssh": "Servidores SSH"
+    },
+    "needs": "Requiere",
+    "source": "Documentación del fabricante",
+    "checked": "comprobado el {date}",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "mode": {
+      "transition": "Recomendado ahora: poscuántico primero, clásico conservado",
+      "require": "Más adelante: exigir poscuántico"
+    },
+    "requireWarning": {
+      "tls": "Esto rechaza a todo cliente sin TLS 1.3 y X25519MLKEM768: navegadores, sistemas, bibliotecas y dispositivos antiguos. Revise sus registros antes de cambiar.",
+      "ssh": "Esto rechaza a todo cliente sin ML-KEM, como OpenSSH anterior a 9.9 y muchas bibliotecas. Compruebe quién se conecta antes de cambiar."
+    },
+    "noRequire": "Este producto aún no permite exigir el intercambio de claves poscuántico.",
+    "allGuides": "Todos los hallazgos y plataformas:",
+    "olderResult": "Este resultado se guardó antes de que existieran las guías de corrección. Vuelva a comprobar para ver qué corregir."
+  },
+  "fixPage": {
+    "title": "Guías de corrección",
+    "lead": "Cada hallazgo que checkmypqc.com puede señalar y cómo activar el intercambio de claves poscuántico en servidores, entornos de ejecución y proveedores habituales.",
+    "modesTitle": "Primero la transición, después la exigencia",
+    "transition": "Recomendado ahora: ofrezca primero el grupo híbrido X25519MLKEM768 y mantenga los grupos clásicos y TLS 1.2 para clientes antiguos. Los navegadores y clientes actuales obtienen así intercambio de claves poscuántico, y nadie queda bloqueado. Para SSH, ofrezca primero mlkem768x25519-sha256 y mantenga un método clásico.",
+    "require": "Más adelante, cuando sus registros muestren que todos los clientes lo admiten: acepte solo TLS 1.3 con grupos híbridos (o solo intercambio de claves SSH poscuántico). Los clientes sin soporte poscuántico se rechazan, así que hágalo solo donde controle los clientes o cuando la normativa lo exija.",
+    "check": "Tras cada cambio, vuelva a comprobar el servicio. Un cambio que nunca llega al servidor (un balanceador o CDN delante, un archivo de configuración que no se carga) es la causa más frecuente de que una corrección no se vea.",
+    "findingsTitle": "Hallazgos",
+    "findingsLead": "Cada hallazgo tiene un identificador estable que puede usar en tickets, exportaciones y comprobaciones de CI.",
+    "disclaimer": "Las configuraciones proceden de la documentación de cada fabricante, en la fecha indicada. Los productos cambian: pruebe primero en preproducción y avísenos si algo está desactualizado."
+  },
+  "guide": {
+    "nginx": {
+      "transition": "Con una lista simple (X25519MLKEM768:X25519), un cliente que solo envía una parte de clave X25519 obtiene X25519, incluso con ssl_prefer_server_ciphers on. La «/» pone X25519MLKEM768 solo en primer lugar, así que el servidor lo pide. Probamos exactamente esta configuración en nuestro laboratorio. Líneas de endurecimiento antiguas como ssl_ecdh_curve X25519:prime256v1 desactivan el poscuántico."
+    },
+    "apache": {
+      "transition": "Groups usa la sintaxis de OpenSSL: la «/» hace que el servidor pida X25519MLKEM768 incluso a clientes que solo enviaron una parte de clave X25519. SSLHonorCipherOrder por sí solo no lo hace."
+    },
+    "haproxy": {
+      "transition": "HAProxy usa por defecto el orden del servidor. Los grupos híbridos vienen con las compilaciones AWS-LC propias de HAProxy (compruébelo con haproxy -vv) o con una compilación enlazada con OpenSSL 3.5.",
+      "require": "SecP384r1MLKEM1024 requiere AWS-LC 4.0+ (paquetes de rendimiento de Community 3.2+ o Enterprise 3.4r1+): si no, quítelo de la lista."
+    },
+    "caddy": {
+      "transition": "Caddy ofrece x25519mlkem768 por defecto desde la 2.10.0; no hay nada que ajustar. Su documentación recomienda no cambiar las curvas. Una línea curves sin x25519mlkem768 lo elimina."
+    },
+    "traefik": {
+      "transition": "Traefik 3.5+ usa los valores por defecto de Go, que prefieren X25519MLKEM768 si curvePreferences no está definido. Una lista curvePreferences sin él lo elimina."
+    },
+    "envoy": {
+      "transition": "Desde la 1.40.0, la lista por defecto del servidor es X25519MLKEM768, X25519, P-256 (X25519MLKEM768, P-256 en compilaciones FIPS); la opción de ejecución envoy.reloadable_features.pqc_default_ecdh_curves=false lo desactiva."
+    },
+    "ingress-nginx": {
+      "transition": "La clave del ConfigMap corresponde al ssl_ecdh_curve de nginx (por defecto «auto», que sigue a OpenSSL). ingress-nginx está retirado y ya no recibe correcciones de seguridad: planifique el paso a una implementación de Gateway API."
+    },
+    "go": {
+      "transition": "Definir CurvePreferences con una lista sin X25519MLKEM768, o GODEBUG=tlsmlkem=0, lo elimina sin aviso. Go ignora el orden de CurvePreferences."
+    },
+    "java": {
+      "transition": "El JDK 27 activa X25519MLKEM768 por defecto. Una aplicación que define jdk.tls.namedGroups o SSLParameters.setNamedGroups mantiene su propia lista: añada X25519MLKEM768."
+    },
+    "node": {
+      "transition": "Con OpenSSL 3.5, el valor por defecto (ecdhCurve «auto») ya ofrece y prefiere X25519MLKEM768. Las compilaciones de Node.js que usan un OpenSSL del sistema más antiguo no lo hacen: compruebe process.versions.openssl."
+    },
+    "windows": {
+      "transition": "El intercambio de claves híbrido está desactivado por defecto en Schannel: actívelo como arriba o con la directiva de grupo «Orden de curvas ECC» (Configuración del equipo > Plantillas administrativas > Red > Opciones de configuración SSL), que prevalece sobre el cmdlet. IIS y SslStream de .NET usan Schannel. Windows no documenta ninguna forma de exigirlo."
+    },
+    "rustls": {
+      "transition": "X25519MLKEM768 está activo y preferido por defecto con el proveedor aws-lc-rs. El proveedor ring no lo ofrece."
+    },
+    "openssh": {
+      "transition": "Los clientes OpenSSH 10.1+ avisan en cada conexión que no es poscuántica. Desde la 10.6, sshd también puede registrar los clientes que se conectan sin ella (WarnWeakCrypto en sshd_config).",
+      "require": "Se rechazan los clientes anteriores a OpenSSH 9.0; de 9.0 a 9.8 se conectan solo mediante sntrup761x25519-sha512@openssh.com."
+    },
+    "dropbear": {
+      "transition": "Dropbear 2025.87 añadió intercambio de claves poscuántico (sntrup761 y ML-KEM), activado en las opciones de compilación por defecto. Actualice y compruebe que sus opciones mantienen DROPBEAR_MLKEM768 y DROPBEAR_SNTRUP761."
+    },
+    "go-ssh": {
+      "transition": "mlkem768x25519-sha256 es el primero de la lista por defecto. Un servidor que define Config.KeyExchanges mantiene su propia lista: añada ssh.KeyExchangeMLKEM768X25519."
+    },
+    "libssh": {
+      "transition": "libssh 0.12.0 ofrece y prefiere el intercambio de claves híbrido poscuántico (sntrup761 y ML-KEM) con todos los motores criptográficos. La 0.11 y anteriores no lo tienen."
+    },
+    "aws-elb": {
+      "transition": "Recomendado por AWS: híbridos poscuánticos (X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024) en TLS 1.3, con TLS 1.2 conservado. La consola propone esta política para nuevos agentes de escucha, pero la CLI, CloudFormation y CDK usan por defecto ELBSecurityPolicy-2016-08, que no es poscuántica: los agentes creados como código suelen necesitar este cambio.",
+      "require": "Solo TLS 1.3. Las políticas de AWS no rechazan clientes TLS 1.3 sin ML-KEM: siguen conectándose con un grupo clásico."
+    },
+    "aws-cloudfront": {
+      "transition": "El intercambio de claves poscuántico está activo por defecto para los espectadores en todas las políticas de seguridad de CloudFront desde septiembre de 2025; no hay nada que configurar. Si un nombre de host de CloudFront aparece clásico, revise qué hay delante. Las conexiones de CloudFront a su origen aún no son poscuánticas.",
+      "require": "La política de seguridad TLS1.3_2025 elimina TLS 1.2. CloudFront no puede rechazar clientes TLS 1.3 sin ML-KEM."
+    },
+    "aws-apigw": {
+      "transition": "Debe activarse, para dominios personalizados de API REST (regionales o privados). SecurityPolicy_TLS13_1_3_2025_09 es solo TLS 1.3 pero no es poscuántica."
+    },
+    "gcp-lb": {
+      "transition": "X25519MLKEM768 está activo por defecto desde octubre de 2026 en los balanceadores con políticas SSL, del lado del cliente. Si la comprobación indica clásico, la política SSL probablemente está en DEFERRED: póngala en ENABLED."
+    },
+    "cloudflare": {
+      "transition": "El intercambio de claves híbrido poscuántico está activo en todo nombre de host con proxy que tenga TLS 1.3 activado; no hay interruptor. Para las conexiones a su origen, vea SSL/TLS > Overview > Origin connection & post-quantum encryption: Cloudflare usa X25519MLKEM768 cuando su origen lo admite.",
+      "require": "No se puede exigir a los visitantes. En el lado del origen, el requisito de cumplimiento «Post-quantum hybrid» rechaza los orígenes que no lo tienen (error 525)."
+    },
+    "azure-frontdoor": {
+      "transition": "El intercambio de claves híbrido está activo por defecto con la política de intercambio de claves TLS Standard (por dominio personalizado). La política Enhanced elimina los grupos basados en X25519, así que los navegadores pierden X25519MLKEM768: vuelva a Standard.",
+      "require": "Una política de intercambio de claves Custom solo con grupos híbridos (X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024). Los clientes TLS 1.2 fallarán: mantenga un grupo clásico si permite TLS 1.2. Esto cubre cliente a Front Door, no Front Door a origen."
+    },
+    "azure-appservice": {
+      "transition": "X25519MLKEM768 se negocia automáticamente con clientes TLS 1.3 en Azure público; no hay ajuste. Fijar el mínimo en TLS 1.3 no impone el intercambio de claves poscuántico."
+    },
+    "akamai": {
+      "transition": "El intercambio de claves poscuántico entre cliente y edge está activo por defecto (comportamiento pqcClientToEdge de Property Manager, Enhanced TLS). Asegúrese de que TLS 1.3 está activado y de que el comportamiento no está desactivado. De edge a origen se necesita el comportamiento «Post Quantum Cryptography (PQC) to Origin»."
+    },
+    "fastly": {
+      "transition": "X25519MLKEM768 se ofrece a los clientes en TLS 1.3 sin ninguna acción. Para los orígenes de servicios VCL, active «post-quantum key exchange» en cada backend (ssl_enable_pq_kex)."
+    },
+    "scaleway": {
+      "transition": "Scaleway no documenta intercambio de claves poscuántico ni ajuste alguno para estos productos; solo observamos X25519 en Serverless Containers. Termine TLS usted mismo (por ejemplo Caddy 2.10+ o nginx con OpenSSL 3.5 en una Instance) o ponga delante una CDN poscuántica. Por esa razón checkmypqc.com funciona con Caddy en una Instance."
+    }
   }
 }

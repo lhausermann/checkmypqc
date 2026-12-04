@@ -31,4 +31,15 @@ describe("untrusted observations (imports and share links)", () => {
     expect(validObservationShape({ ...base, ssh: { kex_algorithms: [], host_key_algorithms: [], client_outcomes: [{ client: "x", kex: 5 }] } })).toBe(false);
     expect(validObservationShape({ ...base, classification: { ...base.classification, browser_group: { evil: true } } })).toBe(false);
   });
+
+  it("accepts findings with stable ids and rejects anything else", () => {
+    const withFindings = (findings: unknown) => ({ ...base, classification: { ...base.classification, findings } });
+    expect(validObservationShape(withFindings([{ id: "CMP-TLS-TLS12-ACCEPTED", severity: "low" }]))).toBe(true);
+    expect(validObservationShape(withFindings([]))).toBe(true);
+    expect(validObservationShape(withFindings([{ id: "CMP-TLS-X", severity: "critical" }]))).toBe(false);
+    expect(validObservationShape(withFindings([{ id: "<img src=x>", severity: "high" }]))).toBe(false);
+    expect(validObservationShape(withFindings([{ id: "cmp-tls-kx-classical", severity: "high" }]))).toBe(false);
+    expect(validObservationShape(withFindings({ id: "CMP-TLS-KX-CLASSICAL" }))).toBe(false);
+    expect(validObservationShape(withFindings(Array(21).fill({ id: "CMP-TLS-KX-CLASSICAL", severity: "high" })))).toBe(false);
+  });
 });

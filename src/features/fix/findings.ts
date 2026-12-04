@@ -1,0 +1,30 @@
+// What the UI needs to know about each finding id the engine emits (engine/src/findings.rs).
+// Texts are in the locale files under `finding.<ID>.title` and `finding.<ID>.body`.
+import type { Finding, Protocol, Severity } from "@/core/types";
+
+/** Which configuration fixes a finding: "transition" (post-quantum preferred, classical kept) or
+ * "require" (post-quantum only). null: nothing to configure. */
+export type FixMode = "transition" | "require" | null;
+
+export const FINDINGS: Record<string, { protocol: Protocol; severity: Severity; fix: FixMode }> = {
+  "CMP-TLS-KX-CLASSICAL": { protocol: "tls", severity: "high", fix: "transition" },
+  "CMP-TLS-NO-TLS13": { protocol: "tls", severity: "high", fix: "transition" },
+  "CMP-TLS-KX-DRAFT-ONLY": { protocol: "tls", severity: "high", fix: "transition" },
+  "CMP-TLS-KX-NOT-PREFERRED": { protocol: "tls", severity: "high", fix: "transition" },
+  "CMP-TLS-KX-BROWSER-REFUSED": { protocol: "tls", severity: "medium", fix: "transition" },
+  "CMP-TLS-KX-DRAFT-ENABLED": { protocol: "tls", severity: "low", fix: "transition" },
+  "CMP-TLS-TLS12-ACCEPTED": { protocol: "tls", severity: "low", fix: "require" },
+  "CMP-TLS-KX-NOT-COMPLETED": { protocol: "tls", severity: "info", fix: null },
+  "CMP-SSH-KX-CLASSICAL": { protocol: "ssh", severity: "high", fix: "transition" },
+  "CMP-SSH-KX-DRAFT-ONLY": { protocol: "ssh", severity: "high", fix: "transition" },
+  "CMP-SSH-KX-NO-MLKEM": { protocol: "ssh", severity: "low", fix: "transition" },
+  "CMP-SSH-KX-UNRECOGNISED": { protocol: "ssh", severity: "info", fix: null },
+};
+
+export const FINDING_IDS = Object.keys(FINDINGS);
+
+/** Which configurations to show for a set of findings, in order. */
+export function fixModes(findings: Finding[]): ("transition" | "require")[] {
+  const modes = new Set(findings.map((f) => FINDINGS[f.id]?.fix).filter((m): m is "transition" | "require" => !!m));
+  return (["transition", "require"] as const).filter((m) => modes.has(m));
+}

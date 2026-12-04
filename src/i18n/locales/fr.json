@@ -30,7 +30,9 @@
     "nextSteps": "Que faire ensuite",
     "nextStepsDesc": "Une liste d'actions concrètes pour les administrateurs.",
     "scope": "Ce que couvre une vérification",
-    "scopeDesc": "Pris en charge ou utilisé, et pourquoi un nœud CDN n'est pas le serveur d'origine."
+    "scopeDesc": "Pris en charge ou utilisé, et pourquoi un nœud CDN n'est pas le serveur d'origine.",
+    "fix": "Guides de correction",
+    "fixDesc": "Chaque constat, et comment activer l'échange de clés post-quantique sur votre serveur, votre langage ou votre fournisseur."
   },
   "footer": {
     "howItWorks": "Fonctionnement",
@@ -379,11 +381,11 @@
     "title": "Fonctionnement",
     "step1": "Ajoutez un site web ou un service SSH.",
     "step2": "Lancez une vérification : en ligne en un clic, ou depuis votre propre appareil avec l'application privée.",
-    "step3": "Lisez ce qui a été observé et ce qu'il faut changer.",
+    "step3": "Lisez ce qui a été observé, ce qu'il faut corriger et comment le faire sur votre plateforme.",
     "step4": "Mémorisez le service sur cet appareil et vérifiez de nouveau après les mises à jour.",
     "detailTitle": "Ce que fait une vérification",
-    "detailTls": "Pour un site web, le vérificateur ouvre quelques connexions TLS 1.3 brèves. Chacune propose une seule méthode d'échange de clés, par exemple X25519MLKEM768. Si le serveur mène l'échange à terme, nous vérifions son message Finished, qui prouve que le serveur a réellement utilisé cette méthode. Aucune page web n'est demandée et aucune donnée n'est envoyée.",
-    "detailSsh": "Pour un serveur SSH, le vérificateur lit l'identification du serveur et sa liste de méthodes d'échange de clés, puis se déconnecte. Il ne s'authentifie jamais et n'exécute jamais de commande.",
+    "detailTls": "Pour un site web, le vérificateur ouvre neuf connexions courtes en même temps. La première propose ce que propose un navigateur actuel, ce qui montre ce que les visiteurs obtiennent réellement. Chacune des autres propose un seul groupe d'échange de clés, comme X25519MLKEM768, et l'une se comporte comme un ancien client limité à TLS 1.2. Quand le serveur termine un échange, nous vérifions son message Finished, ce qui prouve qu'il a réellement utilisé ce groupe. Aucune page web n'est demandée et aucune donnée n'est envoyée.",
+    "detailSsh": "Pour un serveur SSH, le vérificateur lit l'identification du serveur et sa liste de méthodes d'échange de clés. Si ML-KEM est proposé, il commence cet échange et vérifie la réponse du serveur, puis se déconnecte. Il ne se connecte jamais à un compte et n'exécute aucune commande.",
     "privateTitle": "Confidentiel par conception",
     "privateLead": "Deux façons de vérifier, sans compte. Vous choisissez ce qui quitte votre appareil.",
     "diagramDevice": "Votre navigateur",
@@ -474,9 +476,9 @@
     "i2t": "Vérifier chacun",
     "i2": "Utilisez checkmypqc.com pour voir lesquels acceptent déjà l'échange de clés hybride.",
     "i3t": "Mettre à jour les logiciels",
-    "i3": "OpenSSL 3.5 et plus active l'échange de clés hybride par défaut. OpenSSH propose un échange post-quantique par défaut depuis la 9.0 (sntrup761), a ajouté ML-KEM en 9.9 et le privilégie depuis la 10.0. Beaucoup de CDN le proposent via un réglage.",
+    "i3": "OpenSSL 3.5 (avril 2025, maintenu jusqu'en 2030) propose et préfère X25519MLKEM768 par défaut, tout comme Go 1.24+, Caddy 2.10+, rustls et les grands CDN. Schannel sous Windows doit être activé, et Java le prend en charge à partir du JDK 27. OpenSSH propose un échange de clés post-quantique par défaut depuis la 9.0 et utilise ML-KEM par défaut depuis la 10.0.",
     "i4t": "Privilégier les hybrides normalisés",
-    "i4": "Utilisez X25519MLKEM768 pour TLS et mlkem768x25519-sha256 pour SSH, et retirez les groupes Kyber expérimentaux. Si un OpenSSH récent négocie encore un échange classique, vérifiez que le réglage KexAlgorithms ne les retire pas.",
+    "i4": "Utilisez X25519MLKEM768 pour TLS et mlkem768x25519-sha256 pour SSH, et retirez les groupes Kyber brouillons. Une ancienne ligne de durcissement qui fixe une liste de groupes ou KexAlgorithms est la cause la plus fréquente d'un serveur à jour qui reste classique. Les guides de correction donnent la configuration pour chaque serveur, langage et fournisseur.",
     "i5t": "Préparer ensuite l'authentification",
     "i5": "Les certificats et clés d'hôte post-quantiques constituent une étape distincte et ultérieure. Interrogez votre autorité de certification et vos fournisseurs sur leurs plans.",
     "i6t": "Revérifier après chaque changement",
@@ -566,5 +568,185 @@
     "openssh_9_9": "OpenSSH 9.9",
     "openssh_9_0": "OpenSSH 9.0 à 9.8",
     "classical_client": "Client sans prise en charge post-quantique"
+  },
+  "finding": {
+    "CMP-TLS-KX-CLASSICAL": {
+      "title": "Aucun échange de clés post-quantique",
+      "body": "Le serveur ne termine les poignées de main TLS 1.3 qu'avec des groupes classiques : le trafic enregistré aujourd'hui pourrait être déchiffré plus tard par un ordinateur quantique. Activez le groupe hybride X25519MLKEM768 et placez-le en premier."
+    },
+    "CMP-TLS-NO-TLS13": {
+      "title": "TLS 1.3 n'est pas activé",
+      "body": "L'échange de clés post-quantique n'existe qu'en TLS 1.3, et ce serveur répond en TLS 1.2 ou plus ancien. Activez TLS 1.3, puis le groupe hybride X25519MLKEM768."
+    },
+    "CMP-TLS-KX-DRAFT-ONLY": {
+      "title": "Seulement un groupe post-quantique pré-standard",
+      "body": "Le serveur n'accepte que X25519Kyber768Draft00, un brouillon que les navigateurs ont retiré. Remplacez-le par X25519MLKEM768, son successeur normalisé."
+    },
+    "CMP-TLS-KX-NOT-PREFERRED": {
+      "title": "Les navigateurs obtiennent un échange classique",
+      "body": "Le serveur sait faire X25519MLKEM768, mais quand un navigateur propose à la fois ce groupe et X25519, il choisit X25519. Placez X25519MLKEM768 en tête de la liste de groupes du serveur et faites primer l'ordre du serveur."
+    },
+    "CMP-TLS-KX-BROWSER-REFUSED": {
+      "title": "Les navigateurs actuels sont refusés",
+      "body": "Le serveur n'accepte que des groupes post-quantiques que les navigateurs ne proposent pas aujourd'hui (comme SecP384r1MLKEM1024 ou ML-KEM pur) : un navigateur ne peut donc pas se connecter. Si c'est voulu, par exemple sur un système CNSA 2.0, rien à changer. Sinon, ajoutez X25519MLKEM768."
+    },
+    "CMP-TLS-KX-DRAFT-ENABLED": {
+      "title": "Un groupe brouillon est encore accepté",
+      "body": "En plus de l'hybride standard, le serveur accepte encore X25519Kyber768Draft00. Les clients ne le proposent plus : fixez une liste de groupes explicite pour le retirer."
+    },
+    "CMP-TLS-TLS12-ACCEPTED": {
+      "title": "TLS 1.2 est encore accepté",
+      "body": "Les clients incapables de faire TLS 1.3 se connectent encore, et TLS 1.2 n'a pas d'échange de clés post-quantique standard. C'est normal pendant la transition. Quand tous vos clients prennent en charge TLS 1.3 et X25519MLKEM768, vous pouvez l'exiger."
+    },
+    "CMP-TLS-KX-NOT-COMPLETED": {
+      "title": "Post-quantique accepté, non confirmé",
+      "body": "Le serveur a demandé une part de clé post-quantique, mais aucune poignée de main n'a abouti : nous n'avons pas pu confirmer l'échange. Vérifiez à nouveau ; si cela persiste, cherchez un proxy ou un équipement d'inspection devant le serveur."
+    },
+    "CMP-SSH-KX-CLASSICAL": {
+      "title": "Aucun échange de clés post-quantique",
+      "body": "Le serveur ne propose qu'un échange de clés classique, et OpenSSH 10.1 et suivants avertissent les utilisateurs à chaque connexion. Passez à OpenSSH 10, qui propose mlkem768x25519-sha256 par défaut, ou ajoutez-le à KexAlgorithms."
+    },
+    "CMP-SSH-KX-DRAFT-ONLY": {
+      "title": "Seulement une méthode post-quantique pré-standard",
+      "body": "La seule méthode post-quantique proposée est une ancienne méthode expérimentale. Proposez plutôt mlkem768x25519-sha256 (ou sntrup761x25519-sha512)."
+    },
+    "CMP-SSH-KX-NO-MLKEM": {
+      "title": "Post-quantique via sntrup761 uniquement",
+      "body": "Le serveur est post-quantique avec sntrup761x25519-sha512, ce qui protège les connexions aujourd'hui. mlkem768x25519-sha256 utilise la norme du NIST et est la méthode par défaut d'OpenSSH depuis la 10.0 : ajoutez-la lors de votre prochaine mise à jour."
+    },
+    "CMP-SSH-KX-UNRECOGNISED": {
+      "title": "Échange de clés non reconnu",
+      "body": "Le serveur propose une méthode que nous ne connaissons pas et qui pourrait être post-quantique. Nous ne devinons pas : consultez la documentation du logiciel serveur."
+    }
+  },
+  "fix": {
+    "title": "À corriger",
+    "severity": {
+      "high": "Élevée",
+      "medium": "Moyenne",
+      "low": "Faible",
+      "info": "Info"
+    },
+    "howTo": "Comment corriger sur",
+    "stack": "Votre serveur, langage ou fournisseur",
+    "group": {
+      "server": "Serveurs web et proxys",
+      "runtime": "Langages et bibliothèques",
+      "cloud": "Cloud et CDN",
+      "ssh": "Serveurs SSH"
+    },
+    "needs": "Nécessite",
+    "source": "Documentation de l'éditeur",
+    "checked": "vérifié le {date}",
+    "copy": "Copier",
+    "copied": "Copié",
+    "mode": {
+      "transition": "Recommandé dès maintenant : post-quantique d'abord, classique conservé",
+      "require": "Plus tard : exiger le post-quantique"
+    },
+    "requireWarning": {
+      "tls": "Cela refuse tout client sans TLS 1.3 et X25519MLKEM768 : anciens navigateurs, systèmes, bibliothèques et appareils. Consultez vos journaux avant de basculer.",
+      "ssh": "Cela refuse tout client sans ML-KEM, comme OpenSSH avant 9.9 et de nombreuses bibliothèques. Vérifiez qui se connecte avant de basculer."
+    },
+    "noRequire": "Ce produit ne permet pas encore d'exiger l'échange de clés post-quantique.",
+    "allGuides": "Tous les constats et toutes les plateformes :",
+    "olderResult": "Ce résultat a été enregistré avant l'arrivée des guides de correction. Vérifiez à nouveau pour voir quoi corriger."
+  },
+  "fixPage": {
+    "title": "Guides de correction",
+    "lead": "Chaque constat que checkmypqc.com peut signaler, et comment activer l'échange de clés post-quantique sur les serveurs, langages et fournisseurs courants.",
+    "modesTitle": "D'abord la transition, ensuite l'exigence",
+    "transition": "Recommandé dès maintenant : proposez le groupe hybride X25519MLKEM768 en premier et gardez les groupes classiques et TLS 1.2 pour les clients plus anciens. Les navigateurs actuels et les clients à jour obtiennent alors un échange post-quantique, et personne n'est bloqué. Pour SSH, proposez mlkem768x25519-sha256 en premier et gardez une méthode classique.",
+    "require": "Plus tard, quand vos journaux montrent que tous les clients le prennent en charge : n'acceptez que TLS 1.3 avec des groupes hybrides (ou seulement un échange de clés SSH post-quantique). Les clients sans post-quantique sont alors refusés : ne le faites que là où vous maîtrisez les clients, ou quand la réglementation l'exige.",
+    "check": "Après chaque modification, vérifiez à nouveau le service. Une modification qui n'atteint jamais le serveur (un répartiteur de charge ou un CDN devant, un fichier de configuration non chargé) est la raison la plus fréquente pour laquelle une correction n'apparaît pas.",
+    "findingsTitle": "Constats",
+    "findingsLead": "Chaque constat a un identifiant stable, utilisable dans vos tickets, exports et contrôles CI.",
+    "disclaimer": "Les configurations proviennent de la documentation de chaque éditeur, à la date indiquée. Les produits évoluent : testez d'abord en préproduction, et signalez-nous ce qui n'est plus à jour."
+  },
+  "guide": {
+    "nginx": {
+      "transition": "Avec une liste simple (X25519MLKEM768:X25519), un client qui n'envoie qu'une part de clé X25519 obtient X25519, même avec ssl_prefer_server_ciphers on. Le « / » place X25519MLKEM768 seul en premier, donc le serveur le demande. Nous testons exactement cette configuration dans notre laboratoire. D'anciennes lignes de durcissement comme ssl_ecdh_curve X25519:prime256v1 désactivent le post-quantique."
+    },
+    "apache": {
+      "transition": "Groups utilise la syntaxe d'OpenSSL : le « / » fait demander X25519MLKEM768 par le serveur même aux clients qui n'ont envoyé qu'une part de clé X25519. SSLHonorCipherOrder seul ne le fait pas."
+    },
+    "haproxy": {
+      "transition": "HAProxy utilise l'ordre du serveur par défaut. Les groupes hybrides sont fournis par les builds AWS-LC d'HAProxy (vérifiez avec haproxy -vv) ou par un build lié à OpenSSL 3.5.",
+      "require": "SecP384r1MLKEM1024 nécessite AWS-LC 4.0+ (paquets performance de Community 3.2+ ou Enterprise 3.4r1+) : sinon, retirez-le de la liste."
+    },
+    "caddy": {
+      "transition": "Caddy propose x25519mlkem768 par défaut depuis la 2.10.0 : rien à régler. Sa documentation recommande de ne pas changer les courbes. Une ligne curves sans x25519mlkem768 le retire."
+    },
+    "traefik": {
+      "transition": "Traefik 3.5+ utilise les valeurs par défaut de Go, qui préfèrent X25519MLKEM768 quand curvePreferences n'est pas défini. Une liste curvePreferences sans lui le retire."
+    },
+    "envoy": {
+      "transition": "Depuis la 1.40.0, la liste par défaut côté serveur est X25519MLKEM768, X25519, P-256 (X25519MLKEM768, P-256 dans les builds FIPS) ; l'option d'exécution envoy.reloadable_features.pqc_default_ecdh_curves=false la désactive."
+    },
+    "ingress-nginx": {
+      "transition": "La clé de ConfigMap correspond au ssl_ecdh_curve de nginx (par défaut « auto », qui suit OpenSSL). ingress-nginx est abandonné et ne reçoit plus de correctifs de sécurité : prévoyez de passer à une implémentation de Gateway API."
+    },
+    "go": {
+      "transition": "Définir CurvePreferences avec une liste sans X25519MLKEM768, ou GODEBUG=tlsmlkem=0, le retire sans prévenir. Go ignore l'ordre de CurvePreferences."
+    },
+    "java": {
+      "transition": "Le JDK 27 active X25519MLKEM768 par défaut. Une application qui définit jdk.tls.namedGroups ou SSLParameters.setNamedGroups garde sa propre liste : ajoutez-y X25519MLKEM768."
+    },
+    "node": {
+      "transition": "Avec OpenSSL 3.5, la valeur par défaut (ecdhCurve « auto ») propose et préfère déjà X25519MLKEM768. Les builds de Node.js qui utilisent un OpenSSL système plus ancien ne le font pas : vérifiez process.versions.openssl."
+    },
+    "windows": {
+      "transition": "L'échange de clés hybride est désactivé par défaut dans Schannel : activez-le comme ci-dessus, ou avec la stratégie de groupe « Ordre des courbes ECC » (Configuration ordinateur > Modèles d'administration > Réseau > Paramètres de configuration SSL), qui prime sur l'applet de commande. IIS et SslStream de .NET utilisent Schannel. Windows ne documente aucun moyen de l'exiger."
+    },
+    "rustls": {
+      "transition": "X25519MLKEM768 est activé et préféré par défaut avec le fournisseur aws-lc-rs. Le fournisseur ring ne le propose pas."
+    },
+    "openssh": {
+      "transition": "Les clients OpenSSH 10.1+ avertissent à chaque connexion qui n'est pas post-quantique. Depuis la 10.6, sshd peut aussi journaliser les clients qui se connectent sans (WarnWeakCrypto dans sshd_config).",
+      "require": "Les clients antérieurs à OpenSSH 9.0 sont refusés ; de 9.0 à 9.8, ils se connectent uniquement via sntrup761x25519-sha512@openssh.com."
+    },
+    "dropbear": {
+      "transition": "Dropbear 2025.87 a ajouté l'échange de clés post-quantique (sntrup761 et ML-KEM), activé dans les options de compilation par défaut. Mettez à jour et vérifiez que vos options gardent DROPBEAR_MLKEM768 et DROPBEAR_SNTRUP761."
+    },
+    "go-ssh": {
+      "transition": "mlkem768x25519-sha256 est en tête de la liste d'échange de clés par défaut. Un serveur qui définit Config.KeyExchanges garde sa propre liste : ajoutez-y ssh.KeyExchangeMLKEM768X25519."
+    },
+    "libssh": {
+      "transition": "libssh 0.12.0 propose et préfère l'échange de clés hybride post-quantique (sntrup761 et ML-KEM) avec tous les moteurs cryptographiques. Les versions 0.11 et antérieures n'en ont pas."
+    },
+    "aws-elb": {
+      "transition": "Recommandé par AWS : hybrides post-quantiques (X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024) en TLS 1.3, TLS 1.2 conservé. La console propose cette politique pour les nouveaux écouteurs, mais la CLI, CloudFormation et CDK utilisent par défaut ELBSecurityPolicy-2016-08, qui n'est pas post-quantique : les écouteurs créés par code ont généralement besoin de ce changement.",
+      "require": "TLS 1.3 uniquement. Les politiques AWS ne refusent pas les clients TLS 1.3 sans ML-KEM : ils se connectent encore avec un groupe classique."
+    },
+    "aws-cloudfront": {
+      "transition": "L'échange de clés post-quantique est activé par défaut pour les visiteurs sur toutes les politiques de sécurité CloudFront depuis septembre 2025 : rien à configurer. Si un nom d'hôte CloudFront apparaît classique, vérifiez ce qui se trouve devant. Les connexions de CloudFront vers votre origine ne sont pas encore post-quantiques.",
+      "require": "La politique de sécurité TLS1.3_2025 retire TLS 1.2. CloudFront ne peut pas refuser les clients TLS 1.3 sans ML-KEM."
+    },
+    "aws-apigw": {
+      "transition": "À activer, pour les domaines personnalisés d'API REST (régionaux ou privés). SecurityPolicy_TLS13_1_3_2025_09 est en TLS 1.3 uniquement mais n'est pas post-quantique."
+    },
+    "gcp-lb": {
+      "transition": "X25519MLKEM768 est activé par défaut depuis octobre 2026 pour les répartiteurs de charge avec politiques SSL, côté client. Si la vérification indique classique, la politique SSL est probablement réglée sur DEFERRED : passez-la à ENABLED."
+    },
+    "cloudflare": {
+      "transition": "L'échange de clés hybride post-quantique est actif sur tout nom d'hôte proxifié avec TLS 1.3 activé ; il n'y a pas d'interrupteur. Pour les connexions vers votre origine, voyez SSL/TLS > Overview > Origin connection & post-quantum encryption : Cloudflare utilise X25519MLKEM768 quand votre origine le prend en charge.",
+      "require": "On ne peut pas l'imposer aux visiteurs. Côté origine, l'exigence de conformité « Post-quantum hybrid » refuse les origines qui ne l'ont pas (erreur 525)."
+    },
+    "azure-frontdoor": {
+      "transition": "L'échange de clés hybride est actif par défaut avec la politique d'échange de clés TLS Standard (par domaine personnalisé). La politique Enhanced retire les groupes à base de X25519, donc les navigateurs perdent X25519MLKEM768 : revenez à Standard.",
+      "require": "Une politique d'échange de clés Custom avec uniquement des groupes hybrides (X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024). Les clients TLS 1.2 échouent alors : gardez un groupe classique si vous autorisez TLS 1.2. Cela couvre le lien client vers Front Door, pas Front Door vers l'origine."
+    },
+    "azure-appservice": {
+      "transition": "X25519MLKEM768 est négocié automatiquement avec les clients TLS 1.3 dans Azure public ; il n'y a pas de réglage. Fixer le minimum à TLS 1.3 n'impose pas l'échange de clés post-quantique."
+    },
+    "akamai": {
+      "transition": "L'échange de clés post-quantique client vers edge est actif par défaut (comportement Property Manager pqcClientToEdge, Enhanced TLS). Vérifiez que TLS 1.3 est activé et que le comportement n'est pas désactivé. Le lien edge vers origine nécessite le comportement « Post Quantum Cryptography (PQC) to Origin »."
+    },
+    "fastly": {
+      "transition": "X25519MLKEM768 est proposé aux clients en TLS 1.3 sans action. Pour les origines des services VCL, activez « post-quantum key exchange » sur chaque backend (ssl_enable_pq_kex)."
+    },
+    "scaleway": {
+      "transition": "Scaleway ne documente ni échange de clés post-quantique ni réglage pour ces produits ; nous n'avons observé que X25519 sur Serverless Containers. Terminez TLS vous-même (par exemple Caddy 2.10+ ou nginx avec OpenSSL 3.5 sur une Instance), ou placez un CDN post-quantique devant. C'est pour cette raison que checkmypqc.com tourne avec Caddy sur une Instance."
+    }
   }
 }

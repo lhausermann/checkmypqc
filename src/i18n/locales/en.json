@@ -30,7 +30,9 @@
     "nextSteps": "What to do next",
     "nextStepsDesc": "A practical checklist for administrators.",
     "scope": "What a check covers",
-    "scopeDesc": "Supported versus used, and why a CDN edge is not the origin."
+    "scopeDesc": "Supported versus used, and why a CDN edge is not the origin.",
+    "fix": "Fix guides",
+    "fixDesc": "Every finding, and how to enable post-quantum key exchange on your server, runtime or provider."
   },
   "footer": {
     "howItWorks": "How it works",
@@ -379,11 +381,11 @@
     "title": "How it works",
     "step1": "Add a website or SSH service.",
     "step2": "Run a check: online in one click, or from your own device with the private app.",
-    "step3": "Read what was observed and what to change.",
+    "step3": "Read what was observed, what to fix and how to fix it on your stack.",
     "step4": "Remember the service on this device and recheck after updates.",
     "detailTitle": "What a check does",
-    "detailTls": "For a website, the checker opens a few short TLS 1.3 connections. Each one offers a single key-exchange method, such as X25519MLKEM768. If the server completes the exchange, we verify its Finished message, which proves the server really used that method. No web page is requested and no data is sent.",
-    "detailSsh": "For an SSH server, the checker reads the server's identification and its list of key-exchange methods, then disconnects. It never logs in and never runs a command.",
+    "detailTls": "For a website, the checker opens nine short connections at once. The first offers what a current browser offers, which shows what visitors actually get. Each of the others offers one key-exchange group, such as X25519MLKEM768, and one acts like an older client limited to TLS 1.2. When the server completes an exchange, we verify its Finished message, which proves it really used that group. No web page is requested and no data is sent.",
+    "detailSsh": "For an SSH server, the checker reads the server's identification and its list of key-exchange methods. When ML-KEM is offered, it starts that exchange and checks the server's reply, then disconnects. It never logs in and never runs a command.",
     "privateTitle": "Private by design",
     "privateLead": "Two ways to check, neither needs an account. You choose how much leaves your device.",
     "diagramDevice": "Your browser",
@@ -474,9 +476,9 @@
     "i2t": "Check each one",
     "i2": "Use checkmypqc.com to see which already accept hybrid key exchange.",
     "i3t": "Update the software",
-    "i3": "OpenSSL 3.5 and later enables hybrid key exchange by default. OpenSSH has offered post-quantum key exchange by default since 9.0 (sntrup761), added ML-KEM in 9.9 and prefers it since 10.0. Many CDNs offer it with a setting.",
+    "i3": "OpenSSL 3.5 (April 2025, supported until 2030) offers and prefers X25519MLKEM768 by default, and so do Go 1.24+, Caddy 2.10+, rustls and the major CDNs. Windows Schannel needs it switched on, and Java has it from JDK 27. OpenSSH has offered post-quantum key exchange by default since 9.0 and uses ML-KEM by default since 10.0.",
     "i4t": "Prefer standard hybrids",
-    "i4": "Use X25519MLKEM768 for TLS and mlkem768x25519-sha256 for SSH, and remove draft Kyber groups. If a recent OpenSSH still negotiates classical key exchange, check that the KexAlgorithms setting does not remove them.",
+    "i4": "Use X25519MLKEM768 for TLS and mlkem768x25519-sha256 for SSH, and remove draft Kyber groups. An old hardening line that sets an explicit group list or KexAlgorithms is the most common reason an up-to-date server stays classical. The Fix guides give the configuration for each server, runtime and provider.",
     "i5t": "Plan authentication next",
     "i5": "Post-quantum certificates and host keys are a separate, later step. Ask your certificate authority and vendors about their plans.",
     "i6t": "Recheck after changes",
@@ -566,5 +568,185 @@
     "openssh_9_9": "OpenSSH 9.9",
     "openssh_9_0": "OpenSSH 9.0 to 9.8",
     "classical_client": "Client without post-quantum support"
+  },
+  "finding": {
+    "CMP-TLS-KX-CLASSICAL": {
+      "title": "No post-quantum key exchange",
+      "body": "The server completes TLS 1.3 handshakes only with classical groups, so traffic recorded today could be decrypted later by a quantum computer. Enable the hybrid group X25519MLKEM768 and list it first."
+    },
+    "CMP-TLS-NO-TLS13": {
+      "title": "TLS 1.3 is not enabled",
+      "body": "Post-quantum key exchange exists only in TLS 1.3, and this server answers with TLS 1.2 or older. Enable TLS 1.3, then the hybrid group X25519MLKEM768."
+    },
+    "CMP-TLS-KX-DRAFT-ONLY": {
+      "title": "Only a pre-standard post-quantum group",
+      "body": "The server accepts only X25519Kyber768Draft00, a draft that browsers have removed. Replace it with X25519MLKEM768, its standardised successor."
+    },
+    "CMP-TLS-KX-NOT-PREFERRED": {
+      "title": "Browsers get classical key exchange",
+      "body": "The server can do X25519MLKEM768, but when a browser offers both it and X25519, the server picks X25519. Put X25519MLKEM768 first in the server's group list and make the server's order win."
+    },
+    "CMP-TLS-KX-BROWSER-REFUSED": {
+      "title": "Current browsers are refused",
+      "body": "The server accepts only post-quantum groups that browsers do not offer today (such as SecP384r1MLKEM1024 or pure ML-KEM), so a browser cannot connect. If that is intended, for example on a CNSA 2.0 system, there is nothing to change. Otherwise add X25519MLKEM768."
+    },
+    "CMP-TLS-KX-DRAFT-ENABLED": {
+      "title": "A draft group is still accepted",
+      "body": "Besides the standard hybrid, the server still accepts X25519Kyber768Draft00. Clients no longer offer it; set an explicit group list to remove it."
+    },
+    "CMP-TLS-TLS12-ACCEPTED": {
+      "title": "TLS 1.2 is still accepted",
+      "body": "Clients that cannot do TLS 1.3 still connect, and TLS 1.2 has no standard post-quantum key exchange. That is normal during the transition. Once your clients all support TLS 1.3 and X25519MLKEM768, you can require them."
+    },
+    "CMP-TLS-KX-NOT-COMPLETED": {
+      "title": "Post-quantum accepted, not confirmed",
+      "body": "The server asked for a post-quantum key share, but no handshake completed, so we could not confirm the exchange. Check again; if this persists, look for a proxy or inspection device in front of the server."
+    },
+    "CMP-SSH-KX-CLASSICAL": {
+      "title": "No post-quantum key exchange",
+      "body": "The server offers only classical key exchange, and OpenSSH 10.1 and later warn users at every connection. Upgrade to OpenSSH 10, which offers mlkem768x25519-sha256 by default, or add it to KexAlgorithms."
+    },
+    "CMP-SSH-KX-DRAFT-ONLY": {
+      "title": "Only a pre-standard post-quantum method",
+      "body": "The only post-quantum method offered is an old experimental one. Offer mlkem768x25519-sha256 (or sntrup761x25519-sha512) instead."
+    },
+    "CMP-SSH-KX-NO-MLKEM": {
+      "title": "Post-quantum through sntrup761 only",
+      "body": "The server is post-quantum with sntrup761x25519-sha512, which protects connections today. mlkem768x25519-sha256 uses the NIST standard and has been OpenSSH's default since 10.0: add it at your next upgrade."
+    },
+    "CMP-SSH-KX-UNRECOGNISED": {
+      "title": "Unrecognised key exchange",
+      "body": "The server offers a method we do not know that may be post-quantum. We do not guess: check the server software's documentation."
+    }
+  },
+  "fix": {
+    "title": "What to fix",
+    "severity": {
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low",
+      "info": "Info"
+    },
+    "howTo": "How to fix it on",
+    "stack": "Your server, runtime or provider",
+    "group": {
+      "server": "Web servers and proxies",
+      "runtime": "Languages and libraries",
+      "cloud": "Cloud and CDN",
+      "ssh": "SSH servers"
+    },
+    "needs": "Needs",
+    "source": "Vendor documentation",
+    "checked": "checked {date}",
+    "copy": "Copy",
+    "copied": "Copied",
+    "mode": {
+      "transition": "Recommended now: post-quantum first, classical kept",
+      "require": "Later: require post-quantum"
+    },
+    "requireWarning": {
+      "tls": "This refuses every client without TLS 1.3 and X25519MLKEM768: older browsers, operating systems, libraries and devices. Check your logs before you switch.",
+      "ssh": "This refuses every client without ML-KEM, such as OpenSSH before 9.9 and many libraries. Check who connects before you switch."
+    },
+    "noRequire": "This product cannot require post-quantum key exchange yet.",
+    "allGuides": "All findings and stacks:",
+    "olderResult": "This result was saved before fix guidance existed. Check again to see what to fix."
+  },
+  "fixPage": {
+    "title": "Fix guides",
+    "lead": "Every finding checkmypqc.com can report, and how to enable post-quantum key exchange on common servers, runtimes and providers.",
+    "modesTitle": "Transition first, then require",
+    "transition": "Recommended now: offer the hybrid group X25519MLKEM768 first and keep classical groups and TLS 1.2 for older clients. Current browsers and up-to-date clients then get post-quantum key exchange, and nobody is locked out. For SSH, offer mlkem768x25519-sha256 first and keep a classical method.",
+    "require": "Later, once your logs show that every client supports it: accept only TLS 1.3 with hybrid groups (or only post-quantum SSH key exchange). Clients without post-quantum support are then refused, so do this only where you control the clients, or when regulation requires it.",
+    "check": "After any change, check the service again. A change that never reaches the server (a load balancer or CDN in front, a configuration file that is not loaded) is the most common reason a fix does not show.",
+    "findingsTitle": "Findings",
+    "findingsLead": "Each finding has a stable identifier, which you can use in tickets, exports and CI checks.",
+    "disclaimer": "Configurations come from each vendor's documentation, on the date shown. Products change: test in staging first, and tell us if something is out of date."
+  },
+  "guide": {
+    "aws-elb": {
+      "transition": "Recommended by AWS: post-quantum hybrids (X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024) on TLS 1.3, TLS 1.2 kept. The console proposes this policy for new listeners, but the CLI, CloudFormation and CDK default to ELBSecurityPolicy-2016-08, which is not post-quantum: listeners created as code usually need this change.",
+      "require": "TLS 1.3 only. AWS policies do not refuse TLS 1.3 clients without ML-KEM: they still connect with a classical group."
+    },
+    "aws-cloudfront": {
+      "transition": "Post-quantum key exchange has been on by default for viewers on every CloudFront security policy since September 2025; nothing to configure. If a CloudFront hostname shows classical, check what is in front of it. Connections from CloudFront to your origin are not post-quantum yet.",
+      "require": "The TLS1.3_2025 security policy removes TLS 1.2. CloudFront cannot refuse TLS 1.3 clients without ML-KEM."
+    },
+    "aws-apigw": {
+      "transition": "Opt-in, for REST API custom domains (regional or private). SecurityPolicy_TLS13_1_3_2025_09 is TLS 1.3 only but not post-quantum."
+    },
+    "gcp-lb": {
+      "transition": "X25519MLKEM768 is on by default since October 2026 for load balancers with SSL policies, on the client side. If a check shows classical, the SSL policy is probably set to DEFERRED: set it to ENABLED."
+    },
+    "cloudflare": {
+      "transition": "Hybrid post-quantum key exchange is on for every proxied hostname that has TLS 1.3 enabled; there is no switch. For connections to your origin, see SSL/TLS > Overview > Origin connection & post-quantum encryption: Cloudflare uses X25519MLKEM768 when your origin supports it.",
+      "require": "Visitors cannot be required to use it. For the origin side, the \"Post-quantum hybrid\" compliance requirement refuses origins without it (error 525)."
+    },
+    "azure-frontdoor": {
+      "transition": "Hybrid key exchange is on by default with the Standard TLS key exchange policy (per custom domain). The Enhanced policy drops X25519-based groups, so browsers lose X25519MLKEM768: switch back to Standard.",
+      "require": "A Custom key exchange policy with only hybrid groups (X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024). TLS 1.2 clients then fail: keep a classical group if you allow TLS 1.2. This covers client to Front Door, not Front Door to origin."
+    },
+    "azure-appservice": {
+      "transition": "X25519MLKEM768 is negotiated automatically with TLS 1.3 clients in public Azure; there is no setting. Setting the minimum to TLS 1.3 does not force post-quantum key exchange."
+    },
+    "akamai": {
+      "transition": "Client-to-edge post-quantum key exchange is on by default (Property Manager behavior pqcClientToEdge, Enhanced TLS). Make sure TLS 1.3 is enabled and the behavior is not turned off. Edge-to-origin needs the \"Post Quantum Cryptography (PQC) to Origin\" behavior."
+    },
+    "fastly": {
+      "transition": "X25519MLKEM768 is offered to clients on TLS 1.3 without any action. For origins on VCL services, enable \"post-quantum key exchange\" on each backend (ssl_enable_pq_kex)."
+    },
+    "scaleway": {
+      "transition": "Scaleway documents no post-quantum key exchange and no setting for it on these products; we observed only X25519 on Serverless Containers. Terminate TLS yourself (for example Caddy 2.10+ or nginx with OpenSSL 3.5 on an Instance), or put a post-quantum CDN in front. checkmypqc.com runs Caddy on an Instance for this reason."
+    },
+    "go": {
+      "transition": "Setting CurvePreferences to a list without X25519MLKEM768, or GODEBUG=tlsmlkem=0, silently removes it. Go ignores the order of CurvePreferences."
+    },
+    "java": {
+      "transition": "JDK 27 enables X25519MLKEM768 by default. An application that sets jdk.tls.namedGroups or SSLParameters.setNamedGroups keeps its own list: add X25519MLKEM768 to it."
+    },
+    "node": {
+      "transition": "With OpenSSL 3.5, the default (ecdhCurve \"auto\") already offers and prefers X25519MLKEM768. Node.js builds that use an older system OpenSSL do not: check process.versions.openssl."
+    },
+    "windows": {
+      "transition": "Hybrid key exchange is off by default in Schannel: enable it as above, or with the Group Policy \"ECC Curve Order\" (Computer Configuration > Administrative Templates > Network > SSL Configuration Settings), which overrides the cmdlet. IIS and .NET SslStream use Schannel. Windows documents no way to require it."
+    },
+    "rustls": {
+      "transition": "X25519MLKEM768 is on and preferred by default with the aws-lc-rs provider. The ring provider does not offer it."
+    },
+    "openssh": {
+      "transition": "OpenSSH 10.1+ clients warn at every connection that is not post-quantum. Since 10.6, sshd can also log clients that connect without it (WarnWeakCrypto in sshd_config).",
+      "require": "Clients before OpenSSH 9.0 are refused; 9.0 to 9.8 connect through sntrup761x25519-sha512@openssh.com only."
+    },
+    "dropbear": {
+      "transition": "Dropbear 2025.87 added post-quantum key exchange (sntrup761 and ML-KEM), enabled in the default build options. Upgrade, and check that your build options keep DROPBEAR_MLKEM768 and DROPBEAR_SNTRUP761."
+    },
+    "go-ssh": {
+      "transition": "mlkem768x25519-sha256 is first in the default key exchange list. A server that sets Config.KeyExchanges keeps its own list: add ssh.KeyExchangeMLKEM768X25519."
+    },
+    "libssh": {
+      "transition": "libssh 0.12.0 offers and prefers hybrid post-quantum key exchange (sntrup761 and ML-KEM) with every crypto backend. 0.11 and older have none."
+    },
+    "nginx": {
+      "transition": "With a plain list (X25519MLKEM768:X25519), a client that sends only an X25519 key share gets X25519, even with ssl_prefer_server_ciphers on. The \"/\" groups X25519MLKEM768 alone first, so the server asks for it. We test this exact configuration in our lab. Older hardening snippets such as ssl_ecdh_curve X25519:prime256v1 turn post-quantum off."
+    },
+    "apache": {
+      "transition": "Groups takes OpenSSL's syntax: the \"/\" makes the server ask for X25519MLKEM768 even from clients that sent only an X25519 key share. SSLHonorCipherOrder alone does not do that."
+    },
+    "haproxy": {
+      "transition": "HAProxy uses the server's order by default. The hybrid groups come with HAProxy's own AWS-LC builds (check haproxy -vv) or a build linked with OpenSSL 3.5.",
+      "require": "SecP384r1MLKEM1024 needs AWS-LC 4.0+ (Community 3.2+ performance packages or Enterprise 3.4r1+): drop it from the list otherwise."
+    },
+    "caddy": {
+      "transition": "Caddy offers x25519mlkem768 by default since 2.10.0; nothing to set. Its documentation recommends not changing the curves. A curves line without x25519mlkem768 removes it."
+    },
+    "traefik": {
+      "transition": "Traefik 3.5+ uses Go's defaults, which prefer X25519MLKEM768 when curvePreferences is not set. A curvePreferences list without it removes it."
+    },
+    "envoy": {
+      "transition": "Since 1.40.0 the default server list is X25519MLKEM768, X25519, P-256 (X25519MLKEM768, P-256 in FIPS builds); the runtime flag envoy.reloadable_features.pqc_default_ecdh_curves=false turns it off."
+    },
+    "ingress-nginx": {
+      "transition": "The ConfigMap key maps to nginx's ssl_ecdh_curve (default \"auto\", which follows OpenSSL). ingress-nginx is retired and gets no more security fixes: plan a move to a Gateway API implementation."
+    }
   }
 }

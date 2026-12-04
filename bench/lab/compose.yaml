@@ -11,6 +11,9 @@ services:
   tls-hybrid-fallback:   # what most upgraded sites look like: hybrid first, classical and TLS 1.2 still accepted
     <<: *tls
     environment: { PROTOCOLS: "TLSv1.2 TLSv1.3", CURVES: "X25519MLKEM768:X25519:prime256v1", PREFER: "on" }
+  tls-tuple-prefer:      # the fix guide's nginx config: OpenSSL 3.5 tuple syntax, hybrid strictly preferred, TLS 1.2 kept
+    <<: *tls
+    environment: { PROTOCOLS: "TLSv1.2 TLSv1.3", CURVES: "X25519MLKEM768/X25519:prime256v1", PREFER: "off" }
   tls-prefers-classical: # supports the hybrid, but picks X25519 when a client offers both
     <<: *tls
     environment: { PROTOCOLS: "TLSv1.3", CURVES: "X25519:X25519MLKEM768", PREFER: "on" }

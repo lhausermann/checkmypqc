@@ -1,7 +1,7 @@
 # Architecture
 
 This document explains how checkmypqc.com works, from the bytes on the wire to the result card, for
-anyone who wants to read, review or change the code. It describes engine 0.3.0 and website 0.1.9. When
+anyone who wants to read, review or change the code. It describes engine 0.4.0 and website 0.2.0. When
 the code and this document disagree, the code is right, and a pull request fixing this document is welcome.
 
 Related documents:
@@ -75,6 +75,7 @@ engine/                  Rust engine (crate pqc-engine)
   src/ssh.rs             SSH probe: identification, KEXINIT, ML-KEM exchange, client outcomes
   src/cert.rs            Minimal X.509 reader: key and signature algorithm per certificate
   src/classify.rs        Verdict rules: a pure function of the observation
+  src/findings.rs        What to fix: stable finding identifiers and severities
   src/registry.rs        Loads registry/registry.v2.json (embedded at build time)
   src/reader.rs          Bounds-checked byte reader used by every parser
   src/lib.rs             Public modules and the wasm-bindgen API
@@ -86,7 +87,8 @@ server/                  Check server (crate checkmypqc-server)
   src/check.rs           Runs the probes over TCP and builds the observation
 src/                     React front end, shared by the website and the app
   core/                  Engine loader, adapters (live, remote), types, asset parsing, export, share
-  features/              Pages: check, watchlist, asset, registry, data, content (Learn), contact, share
+  features/              Pages: check, fix (findings and per-stack guides), watchlist, asset, registry,
+                         data, content (Learn), contact, share
   store/db.ts            IndexedDB storage with a session-only fallback
   i18n/locales/          en, fr, de, es, it, nl
   lib/                   Router, analytics (website only), Trusted Types policy
@@ -245,7 +247,36 @@ SSH is never "PQC used", because the probe does not complete a key exchange.
 The `reason` is a stable machine code. The UI translates it into a sentence (`reason.*` keys in the
 locale files).
 
-### 4.6 Versions and profiles
+### 4.6 Findings (`findings.rs`)
+
+The classifier also attaches **findings**: what to fix, each with a stable identifier and a severity
+(`high`: clients do not get post-quantum key exchange; `medium`: some ordinary clients are refused;
+`low`: hardening for the transition; `info`). They are derived from the classification only, so they
+are recomputed with it.
+
+| Identifier | Severity | When |
+|---|---|---|
+| `CMP-TLS-KX-CLASSICAL` | high | `classical_only` |
+| `CMP-TLS-NO-TLS13` | high | `tls13_unavailable` |
+| `CMP-TLS-KX-DRAFT-ONLY` | high | verdict experimental |
+| `CMP-TLS-KX-NOT-PREFERRED` | high | `pq_not_preferred` |
+| `CMP-TLS-KX-BROWSER-REFUSED` | medium | `browser_refused` |
+| `CMP-TLS-KX-DRAFT-ENABLED` | low | PQ verdict, and a draft group still answered |
+| `CMP-TLS-TLS12-ACCEPTED` | low | `tls12_accepted`, unless TLS 1.3 is missing altogether |
+| `CMP-TLS-KX-NOT-COMPLETED` | info | `pq_group_accepted` (HelloRetryRequest only) |
+| `CMP-SSH-KX-CLASSICAL` | high | verdict classical |
+| `CMP-SSH-KX-DRAFT-ONLY` | high | verdict experimental |
+| `CMP-SSH-KX-NO-MLKEM` | low | post-quantum through sntrup761 only |
+| `CMP-SSH-KX-UNRECOGNISED` | info | `unrecognised_algorithm` |
+
+Identifiers are a public interface (result cards, exports, share links, CI): never rename or reuse one.
+The front end maps each identifier to its texts (`finding.<ID>` in the locales) and to the configuration
+that fixes it (`src/features/fix/findings.ts`). Per-stack configurations live in
+`src/features/fix/guides.ts`, each with its vendor source and the date it was checked. The result card
+shows them (`FixPanel`), and so do the Learn page "Fix guides" and `/llms/fix.md`. Observations made
+before engine 0.4 have no `findings` field, and the card asks the user to check again.
+
+### 4.7 Versions and profiles
 
 Every observation carries three versions, so results stay interpretable after the code changes:
 
@@ -256,7 +287,7 @@ Every observation carries three versions, so results stay interpretable after th
 
 Change the profile name whenever the bytes a probe sends change in a way that could change a verdict.
 
-### 4.7 WebAssembly build
+### 4.8 WebAssembly build
 
 `make engine` runs `wasm-pack build --target web` into `src/engine-pkg/`, which is git-ignored.
 `lib.rs` exposes `engineVersion`, `registryJson`, `tlsProbePlan`, `classify`, and the `TlsProbe` and
@@ -426,7 +457,7 @@ Internet ──443/tcp+udp──▶ Caddy 2.10 (TLS: X25519MLKEM768 by default, 
 | Server tests | `make test-server` | SSRF guard ranges, host and port validation |
 | Front-end tests | `make test-web` | Asset parsing, export and import validation, share links, storage, analytics privacy, llms format |
 | Lint | `make lint` | `cargo fmt`, `clippy -D warnings`, locale completeness |
-| Lab | `make lab-check` | The real engine against 13 servers with known answers ([bench/README.md](../bench/README.md)) |
+| Lab | `make lab-check` | The real engine against 14 servers with known answers ([bench/README.md](../bench/README.md)) |
 | Benchmark | `make bench` | Side by side with KEMtrail, plus an OpenSSH client as an independent SSH oracle |
 | CI | `.github/workflows/ci.yml` | `make engine` then `make ci` (lint, typecheck, tests, both builds) on every push |
 
@@ -438,6 +469,11 @@ The lab is not in CI yet, because it needs Docker and takes minutes. Run it loca
 maturity, `probe` and a primary source. If `probe` is `full`, the TLS probe must know how to compute its
 key share and shared secret (`tls.rs`, key share functions). Add a classifier test, a lab server that
 offers it if OpenSSL or OpenSSH can, and run `make lab-check`.
+
+**Add a finding or a stack guide.** A finding: add it to `CATALOG` in `findings.rs` with a test, to
+`FINDINGS` in `src/features/fix/findings.ts`, and its texts to every locale. A stack: add an entry to
+`GUIDES` in `src/features/fix/guides.ts` from the vendor's own documentation, with the URL and the date you
+checked it, and its notes to every locale.
 
 **Change a verdict rule.** Edit `classify.rs`, update or add the test for the rule, and update the tables
 in section 4.5 and in the Learn text if visitors would see the difference. Old observations are

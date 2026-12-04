@@ -5,6 +5,8 @@
 //   /llms/<slug>.md        one clean markdown page per topic (the site itself uses hash routes,
 //                          which crawlers and language models cannot read)
 import { CHECKED_ON, MIGRATION } from "../src/features/content/migration";
+import { FINDING_IDS, FINDINGS } from "../src/features/fix/findings";
+import { GUIDES, GUIDE_GROUPS, type Guide } from "../src/features/fix/guides";
 
 type Dict = { [key: string]: Dict | string };
 
@@ -98,6 +100,37 @@ export function buildLlms({ en, registry, site, version }: LlmsInput): LlmsOutpu
     [1, 2, 3, 4, 5, 6].map((n) => `${n}. **${get(`next.i${n}t`)}** ${get(`next.i${n}`)}`).join("\n"),
   ]);
 
+  const step = (g: Guide, mode: "transition" | "require") => {
+    const st = g[mode];
+    if (!st) return [`**${get(`fix.mode.${mode}`)}:** ${get("fix.noRequire")}`];
+    return [
+      `**${get(`fix.mode.${mode}`)}**${st.file ? ` (\`${st.file}\`)` : ""}`,
+      ...(st.code ? ["```\n" + st.code + "\n```"] : []),
+      ...(st.note ? [get(`guide.${g.id}.${mode}`)] : []),
+    ];
+  };
+  add("fix", get("learnMenu.fix"), get("learnMenu.fixDesc"), [
+    get("fixPage.lead"),
+    `## ${get("fixPage.modesTitle")}`,
+    get("fixPage.transition"),
+    get("fixPage.require"),
+    get("fixPage.check"),
+    `## ${get("fixPage.findingsTitle")}`,
+    get("fixPage.findingsLead"),
+    FINDING_IDS.map((id) => `- \`${id}\` (${get(`fix.severity.${FINDINGS[id].severity}`)}): **${get(`finding.${id}.title`)}.** ${get(`finding.${id}.body`)}`).join("\n"),
+    ...GUIDE_GROUPS.flatMap((group) => [
+      `## ${get(`fix.group.${group}`)}`,
+      ...GUIDES.filter((g) => g.group === group).flatMap((g) => [
+        `### ${g.name}`,
+        `${get("fix.needs")}: ${g.needs}`,
+        ...step(g, "transition"),
+        ...step(g, "require"),
+        `Source: ${g.source} (checked ${fmtDate(g.checked)})`,
+      ]),
+    ]),
+    get("fixPage.disclaimer"),
+  ]);
+
   add("scope", get("learnMenu.scope"), get("learnMenu.scopeDesc"), [get("scope.p1"), get("scope.p2"), get("scope.p3")]);
 
   add("verdicts", "What the results mean", "The five verdicts and the kinds of evidence behind them.", [
@@ -162,7 +195,7 @@ export function buildLlms({ en, registry, site, version }: LlmsInput): LlmsOutpu
         `- [Private app](${base}/#/install): checks that never leave your device (Chrome, preview).`,
       ),
       `## Learn`,
-      list(...bySlug("how-it-works", "why-pqc", "migration", "next-steps", "scope").map(line)),
+      list(...bySlug("how-it-works", "why-pqc", "migration", "next-steps", "fix", "scope").map(line)),
       `## Reference`,
       list(...bySlug("verdicts", "algorithms").map(line)),
       `## Project`,

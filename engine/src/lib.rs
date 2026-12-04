@@ -6,6 +6,7 @@
 
 pub mod cert;
 pub mod classify;
+pub mod findings;
 pub mod reader;
 pub mod registry;
 pub mod ssh;

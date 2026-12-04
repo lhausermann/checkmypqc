@@ -10,6 +10,7 @@ import { VerdictBadge, VerdictIcon } from "@/components/verdict";
 import { displayHost, formatTarget } from "@/core/asset";
 import { findAlgorithm } from "@/core/registry";
 import type { Asset, AssetInput, Observation } from "@/core/types";
+import { FixPanel } from "@/features/fix/FixPanel";
 import { AlgorithmChip } from "@/features/registry/RegistrySheet";
 import { useI18n } from "@/i18n";
 
@@ -196,6 +197,7 @@ export function ResultCard({
   const v = obs.classification.verdict;
   const target = formatTarget({ host: displayHost(asset.host), port: asset.port });
   const reason = obs.error?.code ?? obs.classification.reason;
+  const findings = obs.classification.findings;
 
   return (
     <div ref={captureRef} className={capturing ? "flex w-[760px] flex-col gap-3 bg-background p-6 [&_[data-capture-exclude]]:hidden" : "flex flex-col gap-3"}>
@@ -214,6 +216,7 @@ export function ResultCard({
         </div>
       </CardHeader>
       <CardContent className="flex flex-col gap-5">
+        {!(findings && findings.length > 0) && (
         <div className="rounded-xl border bg-background p-4">
           <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{t("result.whatNext")}</p>
           <p className="mt-1 font-medium">{t(`verdict.${v}.next`)}</p>
@@ -226,6 +229,11 @@ export function ResultCard({
             </p>
           )}
         </div>
+        )}
+        {findings && findings.length > 0 && <FixPanel findings={findings} protocol={asset.protocol} />}
+        {!findings && (v === "classical" || v === "experimental" || v === "pqc_supported") && (
+          <p className="text-sm text-muted-foreground">{t("fix.olderResult")}</p>
+        )}
         <dl className="grid gap-3 text-sm sm:grid-cols-3">
           <div>
             <dt className="flex items-center gap-1.5 text-muted-foreground"><Server className="size-4" aria-hidden />{t("result.asset")}</dt>

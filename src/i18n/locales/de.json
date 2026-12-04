@@ -30,7 +30,9 @@
     "nextSteps": "Nächste Schritte",
     "nextStepsDesc": "Eine praktische Checkliste für Administratoren.",
     "scope": "Was eine Prüfung abdeckt",
-    "scopeDesc": "Unterstützt oder verwendet, und warum ein CDN-Edge nicht der Ursprungsserver ist."
+    "scopeDesc": "Unterstützt oder verwendet, und warum ein CDN-Edge nicht der Ursprungsserver ist.",
+    "fix": "Anleitungen zur Behebung",
+    "fixDesc": "Jeder Befund und wie Sie Post-Quanten-Schlüsselaustausch auf Ihrem Server, Ihrer Laufzeitumgebung oder bei Ihrem Anbieter aktivieren."
   },
   "footer": {
     "howItWorks": "So funktioniert es",
@@ -379,11 +381,11 @@
     "title": "So funktioniert es",
     "step1": "Fügen Sie eine Website oder einen SSH-Dienst hinzu.",
     "step2": "Führen Sie eine Prüfung durch: online mit einem Klick oder mit der privaten App von Ihrem eigenen Gerät aus.",
-    "step3": "Lesen Sie, was beobachtet wurde und was zu ändern ist.",
+    "step3": "Lesen Sie, was beobachtet wurde, was zu beheben ist und wie das auf Ihrer Plattform geht.",
     "step4": "Merken Sie sich den Dienst auf diesem Gerät und prüfen Sie nach Updates erneut.",
     "detailTitle": "Was eine Prüfung macht",
-    "detailTls": "Bei einer Website baut der Prüfdienst einige kurze TLS-1.3-Verbindungen auf. Jede bietet ein einzelnes Schlüsselaustauschverfahren an, etwa X25519MLKEM768. Schließt der Server den Austausch ab, prüfen wir seine Finished-Nachricht; sie belegt, dass der Server dieses Verfahren tatsächlich verwendet hat. Es wird keine Webseite abgerufen und es werden keine Daten gesendet.",
-    "detailSsh": "Bei einem SSH-Server liest der Prüfdienst die Kennung des Servers und seine Liste der Schlüsselaustauschverfahren und trennt dann die Verbindung. Er meldet sich nie an und führt nie einen Befehl aus.",
+    "detailTls": "Bei einer Website öffnet der Prüfer neun kurze Verbindungen gleichzeitig. Die erste bietet an, was ein aktueller Browser anbietet, und zeigt so, was Besucher tatsächlich erhalten. Jede weitere bietet eine einzige Schlüsselaustauschgruppe an, etwa X25519MLKEM768, und eine verhält sich wie ein älterer Client, der nur TLS 1.2 kann. Schließt der Server einen Austausch ab, prüfen wir seine Finished-Nachricht, was beweist, dass er diese Gruppe wirklich verwendet hat. Es wird keine Webseite abgerufen und es werden keine Daten gesendet.",
+    "detailSsh": "Bei einem SSH-Server liest der Prüfer die Kennung des Servers und seine Liste der Schlüsselaustauschverfahren. Wird ML-KEM angeboten, beginnt er diesen Austausch, prüft die Antwort des Servers und trennt dann die Verbindung. Er meldet sich nie an und führt keine Befehle aus.",
     "privateTitle": "Datenschutz durch Technikgestaltung",
     "privateLead": "Zwei Wege zu prüfen, beide ohne Konto. Sie entscheiden, was Ihr Gerät verlässt.",
     "diagramDevice": "Ihr Browser",
@@ -474,9 +476,9 @@
     "i2t": "Jeden Dienst prüfen",
     "i2": "Prüfen Sie mit checkmypqc.com, welche bereits hybriden Schlüsselaustausch akzeptieren.",
     "i3t": "Software aktualisieren",
-    "i3": "OpenSSL ab 3.5 aktiviert den hybriden Schlüsselaustausch standardmäßig. OpenSSH bietet seit 9.0 standardmäßig einen Post-Quanten-Austausch an (sntrup761), hat ML-KEM in 9.9 ergänzt und bevorzugt es seit 10.0. Viele CDNs bieten es per Einstellung an.",
+    "i3": "OpenSSL 3.5 (April 2025, unterstützt bis 2030) bietet X25519MLKEM768 standardmäßig an und bevorzugt es, ebenso Go 1.24+, Caddy 2.10+, rustls und die großen CDNs. Unter Windows muss es in Schannel eingeschaltet werden, Java unterstützt es ab JDK 27. OpenSSH bietet seit 9.0 standardmäßig Post-Quanten-Schlüsselaustausch an und verwendet seit 10.0 standardmäßig ML-KEM.",
     "i4t": "Standardisierte Hybride bevorzugen",
-    "i4": "Verwenden Sie X25519MLKEM768 für TLS und mlkem768x25519-sha256 für SSH und entfernen Sie experimentelle Kyber-Gruppen. Handelt ein aktuelles OpenSSH trotzdem klassisch aus, prüfen Sie, ob die Einstellung KexAlgorithms sie entfernt.",
+    "i4": "Verwenden Sie X25519MLKEM768 für TLS und mlkem768x25519-sha256 für SSH, und entfernen Sie Kyber-Entwurfsgruppen. Eine alte Härtungszeile, die eine feste Gruppenliste oder KexAlgorithms setzt, ist der häufigste Grund, warum ein aktueller Server klassisch bleibt. Die Anleitungen zur Behebung zeigen die Konfiguration für jeden Server, jede Laufzeitumgebung und jeden Anbieter.",
     "i5t": "Als Nächstes die Authentifizierung planen",
     "i5": "Post-Quanten-Zertifikate und -Host-Schlüssel sind ein separater, späterer Schritt. Fragen Sie Ihre Zertifizierungsstelle und Ihre Anbieter nach deren Plänen.",
     "i6t": "Nach Änderungen erneut prüfen",
@@ -566,5 +568,185 @@
     "openssh_9_9": "OpenSSH 9.9",
     "openssh_9_0": "OpenSSH 9.0 bis 9.8",
     "classical_client": "Client ohne Post-Quanten-Unterstützung"
+  },
+  "finding": {
+    "CMP-TLS-KX-CLASSICAL": {
+      "title": "Kein Post-Quanten-Schlüsselaustausch",
+      "body": "Der Server schließt TLS-1.3-Handshakes nur mit klassischen Gruppen ab. Heute aufgezeichneter Verkehr könnte später von einem Quantencomputer entschlüsselt werden. Aktivieren Sie die hybride Gruppe X25519MLKEM768 und setzen Sie sie an die erste Stelle."
+    },
+    "CMP-TLS-NO-TLS13": {
+      "title": "TLS 1.3 ist nicht aktiviert",
+      "body": "Post-Quanten-Schlüsselaustausch gibt es nur in TLS 1.3, und dieser Server antwortet mit TLS 1.2 oder älter. Aktivieren Sie TLS 1.3 und dann die hybride Gruppe X25519MLKEM768."
+    },
+    "CMP-TLS-KX-DRAFT-ONLY": {
+      "title": "Nur eine vorstandardisierte Post-Quanten-Gruppe",
+      "body": "Der Server akzeptiert nur X25519Kyber768Draft00, einen Entwurf, den Browser entfernt haben. Ersetzen Sie ihn durch X25519MLKEM768, seinen standardisierten Nachfolger."
+    },
+    "CMP-TLS-KX-NOT-PREFERRED": {
+      "title": "Browser erhalten klassischen Schlüsselaustausch",
+      "body": "Der Server beherrscht X25519MLKEM768, wählt aber X25519, wenn ein Browser beides anbietet. Setzen Sie X25519MLKEM768 an die erste Stelle der Gruppenliste des Servers und sorgen Sie dafür, dass die Reihenfolge des Servers gilt."
+    },
+    "CMP-TLS-KX-BROWSER-REFUSED": {
+      "title": "Aktuelle Browser werden abgewiesen",
+      "body": "Der Server akzeptiert nur Post-Quanten-Gruppen, die Browser heute nicht anbieten (etwa SecP384r1MLKEM1024 oder reines ML-KEM), sodass sich ein Browser nicht verbinden kann. Ist das beabsichtigt, zum Beispiel bei einem CNSA-2.0-System, ist nichts zu ändern. Andernfalls fügen Sie X25519MLKEM768 hinzu."
+    },
+    "CMP-TLS-KX-DRAFT-ENABLED": {
+      "title": "Eine Entwurfsgruppe wird noch akzeptiert",
+      "body": "Neben dem standardisierten Hybrid akzeptiert der Server noch X25519Kyber768Draft00. Clients bieten sie nicht mehr an; setzen Sie eine explizite Gruppenliste, um sie zu entfernen."
+    },
+    "CMP-TLS-TLS12-ACCEPTED": {
+      "title": "TLS 1.2 wird noch akzeptiert",
+      "body": "Clients ohne TLS 1.3 verbinden sich weiterhin, und TLS 1.2 hat keinen standardisierten Post-Quanten-Schlüsselaustausch. Das ist während der Umstellung normal. Sobald alle Ihre Clients TLS 1.3 und X25519MLKEM768 unterstützen, können Sie es verlangen."
+    },
+    "CMP-TLS-KX-NOT-COMPLETED": {
+      "title": "Post-Quanten akzeptiert, nicht bestätigt",
+      "body": "Der Server hat einen Post-Quanten-Schlüsselanteil angefordert, aber kein Handshake wurde abgeschlossen, daher konnten wir den Austausch nicht bestätigen. Prüfen Sie erneut; bleibt es so, suchen Sie nach einem Proxy oder Prüfgerät vor dem Server."
+    },
+    "CMP-SSH-KX-CLASSICAL": {
+      "title": "Kein Post-Quanten-Schlüsselaustausch",
+      "body": "Der Server bietet nur klassischen Schlüsselaustausch an, und OpenSSH 10.1 und neuer warnen Benutzer bei jeder Verbindung. Aktualisieren Sie auf OpenSSH 10, das mlkem768x25519-sha256 standardmäßig anbietet, oder nehmen Sie es in KexAlgorithms auf."
+    },
+    "CMP-SSH-KX-DRAFT-ONLY": {
+      "title": "Nur ein vorstandardisiertes Post-Quanten-Verfahren",
+      "body": "Das einzige angebotene Post-Quanten-Verfahren ist ein altes experimentelles. Bieten Sie stattdessen mlkem768x25519-sha256 (oder sntrup761x25519-sha512) an."
+    },
+    "CMP-SSH-KX-NO-MLKEM": {
+      "title": "Post-Quanten nur über sntrup761",
+      "body": "Der Server ist mit sntrup761x25519-sha512 post-quanten-sicher, was Verbindungen heute schützt. mlkem768x25519-sha256 nutzt den NIST-Standard und ist seit 10.0 der Standard von OpenSSH: Nehmen Sie es beim nächsten Update auf."
+    },
+    "CMP-SSH-KX-UNRECOGNISED": {
+      "title": "Unbekannter Schlüsselaustausch",
+      "body": "Der Server bietet ein Verfahren an, das wir nicht kennen und das post-quanten-sicher sein könnte. Wir raten nicht: Prüfen Sie die Dokumentation der Serversoftware."
+    }
+  },
+  "fix": {
+    "title": "Was zu beheben ist",
+    "severity": {
+      "high": "Hoch",
+      "medium": "Mittel",
+      "low": "Niedrig",
+      "info": "Info"
+    },
+    "howTo": "So beheben Sie es auf",
+    "stack": "Ihr Server, Ihre Laufzeitumgebung oder Ihr Anbieter",
+    "group": {
+      "server": "Webserver und Proxys",
+      "runtime": "Sprachen und Bibliotheken",
+      "cloud": "Cloud und CDN",
+      "ssh": "SSH-Server"
+    },
+    "needs": "Voraussetzung",
+    "source": "Herstellerdokumentation",
+    "checked": "geprüft am {date}",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "mode": {
+      "transition": "Jetzt empfohlen: Post-Quanten zuerst, klassisch beibehalten",
+      "require": "Später: Post-Quanten verlangen"
+    },
+    "requireWarning": {
+      "tls": "Damit wird jeder Client ohne TLS 1.3 und X25519MLKEM768 abgewiesen: ältere Browser, Betriebssysteme, Bibliotheken und Geräte. Prüfen Sie vor der Umstellung Ihre Protokolle.",
+      "ssh": "Damit wird jeder Client ohne ML-KEM abgewiesen, etwa OpenSSH vor 9.9 und viele Bibliotheken. Prüfen Sie vor der Umstellung, wer sich verbindet."
+    },
+    "noRequire": "Dieses Produkt kann Post-Quanten-Schlüsselaustausch noch nicht erzwingen.",
+    "allGuides": "Alle Befunde und Plattformen:",
+    "olderResult": "Dieses Ergebnis wurde gespeichert, bevor es Anleitungen zur Behebung gab. Prüfen Sie erneut, um zu sehen, was zu beheben ist."
+  },
+  "fixPage": {
+    "title": "Anleitungen zur Behebung",
+    "lead": "Jeder Befund, den checkmypqc.com melden kann, und wie Sie Post-Quanten-Schlüsselaustausch auf gängigen Servern, Laufzeitumgebungen und bei Anbietern aktivieren.",
+    "modesTitle": "Erst die Umstellung, dann die Pflicht",
+    "transition": "Jetzt empfohlen: Bieten Sie die hybride Gruppe X25519MLKEM768 zuerst an und behalten Sie klassische Gruppen und TLS 1.2 für ältere Clients. Aktuelle Browser und Clients erhalten dann Post-Quanten-Schlüsselaustausch, und niemand wird ausgesperrt. Für SSH bieten Sie mlkem768x25519-sha256 zuerst an und behalten ein klassisches Verfahren.",
+    "require": "Später, wenn Ihre Protokolle zeigen, dass alle Clients es unterstützen: Akzeptieren Sie nur TLS 1.3 mit hybriden Gruppen (oder nur Post-Quanten-Schlüsselaustausch für SSH). Clients ohne Post-Quanten-Unterstützung werden dann abgewiesen. Tun Sie das nur, wo Sie die Clients kontrollieren oder wo Vorschriften es verlangen.",
+    "check": "Prüfen Sie den Dienst nach jeder Änderung erneut. Eine Änderung, die den Server nie erreicht (ein Load Balancer oder CDN davor, eine nicht geladene Konfigurationsdatei), ist der häufigste Grund, warum eine Behebung nicht sichtbar wird.",
+    "findingsTitle": "Befunde",
+    "findingsLead": "Jeder Befund hat eine stabile Kennung, die Sie in Tickets, Exporten und CI-Prüfungen verwenden können.",
+    "disclaimer": "Die Konfigurationen stammen aus der Dokumentation des jeweiligen Herstellers, Stand des angegebenen Datums. Produkte ändern sich: Testen Sie zuerst in einer Testumgebung und melden Sie uns, wenn etwas veraltet ist."
+  },
+  "guide": {
+    "nginx": {
+      "transition": "Mit einer einfachen Liste (X25519MLKEM768:X25519) erhält ein Client, der nur einen X25519-Schlüsselanteil sendet, X25519, selbst mit ssl_prefer_server_ciphers on. Das „/“ stellt X25519MLKEM768 allein an die Spitze, sodass der Server danach fragt. Genau diese Konfiguration testen wir in unserem Labor. Alte Härtungszeilen wie ssl_ecdh_curve X25519:prime256v1 schalten Post-Quanten ab."
+    },
+    "apache": {
+      "transition": "Groups verwendet die Syntax von OpenSSL: Das „/“ lässt den Server X25519MLKEM768 auch von Clients anfordern, die nur einen X25519-Schlüsselanteil gesendet haben. SSLHonorCipherOrder allein bewirkt das nicht."
+    },
+    "haproxy": {
+      "transition": "HAProxy verwendet standardmäßig die Reihenfolge des Servers. Die hybriden Gruppen kommen mit HAProxys eigenen AWS-LC-Builds (prüfen mit haproxy -vv) oder mit einem gegen OpenSSL 3.5 gelinkten Build.",
+      "require": "SecP384r1MLKEM1024 erfordert AWS-LC 4.0+ (Performance-Pakete von Community 3.2+ oder Enterprise 3.4r1+): andernfalls aus der Liste entfernen."
+    },
+    "caddy": {
+      "transition": "Caddy bietet x25519mlkem768 seit 2.10.0 standardmäßig an; nichts einzustellen. Die Dokumentation empfiehlt, die Kurven nicht zu ändern. Eine curves-Zeile ohne x25519mlkem768 entfernt es."
+    },
+    "traefik": {
+      "transition": "Traefik 3.5+ verwendet die Vorgaben von Go, die X25519MLKEM768 bevorzugen, wenn curvePreferences nicht gesetzt ist. Eine curvePreferences-Liste ohne es entfernt es."
+    },
+    "envoy": {
+      "transition": "Seit 1.40.0 lautet die Standardliste des Servers X25519MLKEM768, X25519, P-256 (X25519MLKEM768, P-256 in FIPS-Builds); das Laufzeit-Flag envoy.reloadable_features.pqc_default_ecdh_curves=false schaltet es ab."
+    },
+    "ingress-nginx": {
+      "transition": "Der ConfigMap-Schlüssel entspricht nginx' ssl_ecdh_curve (Standard „auto“, folgt OpenSSL). ingress-nginx ist eingestellt und erhält keine Sicherheitskorrekturen mehr: Planen Sie den Wechsel zu einer Gateway-API-Implementierung."
+    },
+    "go": {
+      "transition": "Wird CurvePreferences auf eine Liste ohne X25519MLKEM768 gesetzt oder GODEBUG=tlsmlkem=0 verwendet, verschwindet es stillschweigend. Go ignoriert die Reihenfolge von CurvePreferences."
+    },
+    "java": {
+      "transition": "JDK 27 aktiviert X25519MLKEM768 standardmäßig. Eine Anwendung, die jdk.tls.namedGroups oder SSLParameters.setNamedGroups setzt, behält ihre eigene Liste: Fügen Sie X25519MLKEM768 hinzu."
+    },
+    "node": {
+      "transition": "Mit OpenSSL 3.5 bietet die Vorgabe (ecdhCurve „auto“) X25519MLKEM768 bereits an und bevorzugt es. Node.js-Builds mit einem älteren System-OpenSSL tun das nicht: Prüfen Sie process.versions.openssl."
+    },
+    "windows": {
+      "transition": "Hybrider Schlüsselaustausch ist in Schannel standardmäßig aus: Aktivieren Sie ihn wie oben oder mit der Gruppenrichtlinie „Reihenfolge der ECC-Kurven“ (Computerkonfiguration > Administrative Vorlagen > Netzwerk > SSL-Konfigurationseinstellungen), die Vorrang vor dem Cmdlet hat. IIS und .NET SslStream verwenden Schannel. Windows dokumentiert keine Möglichkeit, ihn zu erzwingen."
+    },
+    "rustls": {
+      "transition": "X25519MLKEM768 ist mit dem Anbieter aws-lc-rs standardmäßig aktiv und bevorzugt. Der Anbieter ring bietet es nicht an."
+    },
+    "openssh": {
+      "transition": "OpenSSH-Clients ab 10.1 warnen bei jeder Verbindung, die nicht post-quanten-sicher ist. Seit 10.6 kann sshd auch Clients protokollieren, die sich ohne verbinden (WarnWeakCrypto in sshd_config).",
+      "require": "Clients vor OpenSSH 9.0 werden abgewiesen; 9.0 bis 9.8 verbinden sich nur über sntrup761x25519-sha512@openssh.com."
+    },
+    "dropbear": {
+      "transition": "Dropbear 2025.87 hat Post-Quanten-Schlüsselaustausch (sntrup761 und ML-KEM) hinzugefügt, aktiviert in den Standard-Build-Optionen. Aktualisieren Sie und prüfen Sie, dass Ihre Build-Optionen DROPBEAR_MLKEM768 und DROPBEAR_SNTRUP761 beibehalten."
+    },
+    "go-ssh": {
+      "transition": "mlkem768x25519-sha256 steht an erster Stelle der Standardliste. Ein Server, der Config.KeyExchanges setzt, behält seine eigene Liste: Fügen Sie ssh.KeyExchangeMLKEM768X25519 hinzu."
+    },
+    "libssh": {
+      "transition": "libssh 0.12.0 bietet hybriden Post-Quanten-Schlüsselaustausch (sntrup761 und ML-KEM) mit allen Krypto-Backends an und bevorzugt ihn. 0.11 und älter haben keinen."
+    },
+    "aws-elb": {
+      "transition": "Von AWS empfohlen: Post-Quanten-Hybride (X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024) in TLS 1.3, TLS 1.2 bleibt. Die Konsole schlägt diese Richtlinie für neue Listener vor, aber CLI, CloudFormation und CDK verwenden standardmäßig ELBSecurityPolicy-2016-08, die nicht post-quanten-sicher ist: Als Code erstellte Listener brauchen meist diese Änderung.",
+      "require": "Nur TLS 1.3. AWS-Richtlinien weisen TLS-1.3-Clients ohne ML-KEM nicht ab: Sie verbinden sich weiterhin mit einer klassischen Gruppe."
+    },
+    "aws-cloudfront": {
+      "transition": "Post-Quanten-Schlüsselaustausch ist für Besucher seit September 2025 in jeder CloudFront-Sicherheitsrichtlinie standardmäßig aktiv; nichts zu konfigurieren. Erscheint ein CloudFront-Hostname klassisch, prüfen Sie, was davor liegt. Verbindungen von CloudFront zu Ihrem Ursprung sind noch nicht post-quanten-sicher.",
+      "require": "Die Sicherheitsrichtlinie TLS1.3_2025 entfernt TLS 1.2. CloudFront kann TLS-1.3-Clients ohne ML-KEM nicht abweisen."
+    },
+    "aws-apigw": {
+      "transition": "Zum Aktivieren, für benutzerdefinierte Domänen von REST-APIs (regional oder privat). SecurityPolicy_TLS13_1_3_2025_09 ist nur TLS 1.3, aber nicht post-quanten-sicher."
+    },
+    "gcp-lb": {
+      "transition": "X25519MLKEM768 ist seit Oktober 2026 für Load Balancer mit SSL-Richtlinien auf der Client-Seite standardmäßig aktiv. Zeigt die Prüfung klassisch, steht die SSL-Richtlinie wahrscheinlich auf DEFERRED: Stellen Sie sie auf ENABLED."
+    },
+    "cloudflare": {
+      "transition": "Hybrider Post-Quanten-Schlüsselaustausch ist für jeden über den Proxy geleiteten Hostnamen mit aktiviertem TLS 1.3 aktiv; es gibt keinen Schalter. Für Verbindungen zu Ihrem Ursprung siehe SSL/TLS > Overview > Origin connection & post-quantum encryption: Cloudflare nutzt X25519MLKEM768, wenn Ihr Ursprung es unterstützt.",
+      "require": "Besuchern kann es nicht vorgeschrieben werden. Auf der Ursprungsseite weist die Compliance-Anforderung „Post-quantum hybrid“ Ursprünge ohne es ab (Fehler 525)."
+    },
+    "azure-frontdoor": {
+      "transition": "Hybrider Schlüsselaustausch ist mit der TLS-Schlüsselaustauschrichtlinie Standard (pro benutzerdefinierter Domäne) standardmäßig aktiv. Die Richtlinie Enhanced entfernt X25519-basierte Gruppen, sodass Browser X25519MLKEM768 verlieren: Wechseln Sie zurück zu Standard.",
+      "require": "Eine Custom-Schlüsselaustauschrichtlinie nur mit hybriden Gruppen (X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024). TLS-1.2-Clients scheitern dann: Behalten Sie eine klassische Gruppe, wenn Sie TLS 1.2 erlauben. Das gilt für Client zu Front Door, nicht Front Door zu Ursprung."
+    },
+    "azure-appservice": {
+      "transition": "X25519MLKEM768 wird in Public Azure automatisch mit TLS-1.3-Clients ausgehandelt; es gibt keine Einstellung. TLS 1.3 als Minimum erzwingt keinen Post-Quanten-Schlüsselaustausch."
+    },
+    "akamai": {
+      "transition": "Post-Quanten-Schlüsselaustausch zwischen Client und Edge ist standardmäßig aktiv (Property-Manager-Verhalten pqcClientToEdge, Enhanced TLS). Stellen Sie sicher, dass TLS 1.3 aktiviert und das Verhalten nicht ausgeschaltet ist. Edge zu Ursprung erfordert das Verhalten „Post Quantum Cryptography (PQC) to Origin“."
+    },
+    "fastly": {
+      "transition": "X25519MLKEM768 wird Clients mit TLS 1.3 ohne Zutun angeboten. Für Ursprünge von VCL-Diensten aktivieren Sie „post-quantum key exchange“ an jedem Backend (ssl_enable_pq_kex)."
+    },
+    "scaleway": {
+      "transition": "Scaleway dokumentiert für diese Produkte weder Post-Quanten-Schlüsselaustausch noch eine Einstellung dafür; wir haben bei Serverless Containers nur X25519 beobachtet. Terminieren Sie TLS selbst (zum Beispiel Caddy 2.10+ oder nginx mit OpenSSL 3.5 auf einer Instance) oder setzen Sie ein Post-Quanten-CDN davor. Aus diesem Grund läuft checkmypqc.com mit Caddy auf einer Instance."
+    }
   }
 }

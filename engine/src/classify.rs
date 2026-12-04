@@ -1,5 +1,6 @@
 //! Deterministic classifier (PRD §10). Pure function of the observation.
 
+use crate::findings::{self, Finding};
 use crate::registry::{self, Contribution};
 use serde::{Deserialize, Serialize};
 
@@ -77,6 +78,8 @@ pub struct Classification {
     /// TLS: whether a TLS 1.2-only client is still accepted (classical fallback), when tested.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub tls12_accepted: Option<bool>,
+    /// What to fix, most severe first, with stable identifiers (see `findings`).
+    pub findings: Vec<Finding>,
 }
 
 impl Classification {
@@ -91,6 +94,7 @@ impl Classification {
             unrecognised_algorithms: vec![],
             browser_group: None,
             tls12_accepted: None,
+            findings: vec![],
         }
     }
 }
@@ -101,8 +105,16 @@ const PQ_HINTS: &[&str] = &[
 
 pub fn classify(obs: &ObservationInput) -> Classification {
     match obs {
-        ObservationInput::Tls { probes, error } => classify_tls(probes, error.as_deref()),
-        ObservationInput::Ssh { ssh, error } => classify_ssh(ssh.as_ref(), error.as_deref()),
+        ObservationInput::Tls { probes, error } => {
+            let mut c = classify_tls(probes, error.as_deref());
+            c.findings = findings::tls(&c);
+            c
+        }
+        ObservationInput::Ssh { ssh, error } => {
+            let mut c = classify_ssh(ssh.as_ref(), error.as_deref());
+            c.findings = findings::ssh(&c);
+            c
+        }
     }
 }
 
@@ -510,5 +522,99 @@ mod tests {
         );
         // Case matters: never guess.
         assert_eq!(ssh(&["MLKEM768X25519-SHA256"]).verdict, Verdict::Unknown);
+    }
+
+    fn ids(c: &Classification) -> Vec<&'static str> {
+        c.findings.iter().map(|f| f.id).collect()
+    }
+
+    #[test]
+    fn findings_follow_the_verdict() {
+        // Hybrid first, TLS 1.2 kept: only the transition note.
+        let c = tls_sel(&[
+            ("modern", "completed", Some("X25519MLKEM768")),
+            ("X25519MLKEM768", "completed", Some("X25519MLKEM768")),
+            ("x25519", "completed", Some("x25519")),
+            ("tls12", "accepted", None),
+        ]);
+        assert_eq!(ids(&c), ["CMP-TLS-TLS12-ACCEPTED"]);
+        // Prefers X25519: the high finding comes first.
+        let c = tls_sel(&[
+            ("modern", "completed", Some("x25519")),
+            ("X25519MLKEM768", "completed", Some("X25519MLKEM768")),
+            ("tls12", "accepted", None),
+        ]);
+        assert_eq!(
+            ids(&c),
+            ["CMP-TLS-KX-NOT-PREFERRED", "CMP-TLS-TLS12-ACCEPTED"]
+        );
+        // Post-quantum only and TLS 1.3 only: nothing to fix.
+        let c = tls_sel(&[
+            ("modern", "completed", Some("X25519MLKEM768")),
+            ("X25519MLKEM768", "completed", Some("X25519MLKEM768")),
+            ("x25519", "rejected", None),
+            ("tls12", "rejected", None),
+        ]);
+        assert!(c.findings.is_empty());
+        // CNSA 2.0 style: browsers refused.
+        let c = tls_sel(&[
+            ("modern", "rejected", None),
+            (
+                "SecP384r1MLKEM1024",
+                "completed",
+                Some("SecP384r1MLKEM1024"),
+            ),
+        ]);
+        assert_eq!(ids(&c), ["CMP-TLS-KX-BROWSER-REFUSED"]);
+        // Classical.
+        let c = tls(&[
+            ("X25519MLKEM768", "rejected"),
+            ("x25519", "completed"),
+            ("tls12", "accepted"),
+        ]);
+        assert_eq!(ids(&c), ["CMP-TLS-KX-CLASSICAL", "CMP-TLS-TLS12-ACCEPTED"]);
+        // TLS 1.2 only: one finding, not two.
+        let c = tls(&[
+            ("X25519MLKEM768", "not_tls13"),
+            ("x25519", "not_tls13"),
+            ("tls12", "accepted"),
+        ]);
+        assert_eq!(ids(&c), ["CMP-TLS-NO-TLS13"]);
+        // Draft Kyber still accepted next to the standard group.
+        let c = tls(&[
+            ("X25519MLKEM768", "completed"),
+            ("X25519Kyber768Draft00", "retry"),
+        ]);
+        assert_eq!(ids(&c), ["CMP-TLS-KX-DRAFT-ENABLED"]);
+        // Draft only.
+        let c = tls(&[
+            ("X25519MLKEM768", "rejected"),
+            ("X25519Kyber768Draft00", "retry"),
+            ("x25519", "completed"),
+        ]);
+        assert_eq!(ids(&c), ["CMP-TLS-KX-DRAFT-ONLY"]);
+        // Could not check: no findings, the verdict says it.
+        let c = tls(&[("X25519MLKEM768", "malformed")]);
+        assert!(c.findings.is_empty());
+    }
+
+    #[test]
+    fn ssh_findings() {
+        assert!(ssh(&["mlkem768x25519-sha256", "curve25519-sha256"])
+            .findings
+            .is_empty());
+        assert_eq!(
+            ids(&ssh(&["sntrup761x25519-sha512", "curve25519-sha256"])),
+            ["CMP-SSH-KX-NO-MLKEM"]
+        );
+        assert_eq!(ids(&ssh(&["curve25519-sha256"])), ["CMP-SSH-KX-CLASSICAL"]);
+        assert_eq!(
+            ids(&ssh(&[
+                "sntrup4591761x25519-sha512@tinyssh.org",
+                "curve25519-sha256"
+            ])),
+            ["CMP-SSH-KX-DRAFT-ONLY"]
+        );
+        assert_eq!(ids(&ssh(&["x-mlkem9000-foo"])), ["CMP-SSH-KX-UNRECOGNISED"]);
     }
 }

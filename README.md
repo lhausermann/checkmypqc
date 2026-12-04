@@ -48,7 +48,7 @@ make dev-iwa  # build engine + app, serve for Chrome's IWA dev proxy (see Privat
 make bundle   # signed dist/app/pqc-check.swbn
 make docker   # production image: website + check server on :8080
 make probe P=tls H=example.com   # native CLI probe around the same engine
-make lab-check  # engine against 13 lab servers with known answers (Docker)
+make lab-check  # engine against 14 lab servers with known answers (Docker)
 ```
 
 Run `make` to see every target.
@@ -112,7 +112,7 @@ They are generated at build time (`scripts/llms.ts`) from the same English text,
 `bench/` holds a Docker lab of TLS and SSH servers whose configuration, and so the correct verdict, is known in advance: hybrid with fallback, hybrid but preferring X25519, post-quantum only, pure ML-KEM, CNSA 2.0 style, classical, TLS 1.2 only, a silent tarpit, and OpenSSH 10 with each key-exchange mix.
 
 ```bash
-make lab-check                                   # build the probe from your working tree, check all 13 servers, fail on a wrong verdict
+make lab-check                                   # build the probe from your working tree, check all 14 servers, fail on a wrong verdict
 make lab-probe P=tls H=tls-prefers-classical     # everything the probe sees on one server
 make bench                                       # full comparison with KEMtrail (about 20 min)
 make bench-down
@@ -141,8 +141,9 @@ deploy/vm/         production: Caddy and the check server on one VM
 
 ## Status
 
-- checkmypqc.com runs website 0.1.9 with engine 0.3.0; the private app is a preview release (0.1.9).
-- The engine gets all 13 lab servers right, and agrees with KEMtrail and with an OpenSSH 10.6 client on every lab server ([benchmark](docs/BENCHMARK-KEMTRAIL.md)).
+- checkmypqc.com runs website 0.2.0 with engine 0.4.0; the private app is a preview release (0.2.0).
+- Every result lists findings with stable identifiers (`CMP-…`) and shows how to fix them on 26 web servers, runtimes, SSH servers and cloud providers (Learn → Fix guides).
+- The engine gets all 14 lab servers right; on the 13 benchmarked ones it agrees with KEMtrail and with an OpenSSH 10.6 client ([benchmark](docs/BENCHMARK-KEMTRAIL.md)).
 - The private app's IWA distribution gate (PRD §2) is **open**; see `docs/IWA-GATE.md`.
 - The five translations are machine-drafted and need review by native, security-aware speakers before release.
 

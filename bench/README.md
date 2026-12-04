@@ -38,7 +38,7 @@ tls-prefers-classical    ok      pq_supported    pq_not_preferred            0.0
 ...
 tarpit                   ok      unknown         silent                     10.02s  10
 
-13 of 13 correct
+14 of 14 correct
 ```
 
 Run it before opening a pull request that touches `engine/` or `engine/registry/`. To run only some
@@ -64,6 +64,7 @@ a self-signed P-256 certificate made by `lab/certs.sh` on first start (git-ignor
 | Lab server | Configuration | Correct answer |
 |---|---|---|
 | `tls-hybrid-fallback` | X25519MLKEM768 first, X25519 and P-256 too, TLS 1.2 and 1.3 | PQC used; TLS 1.2 accepted |
+| `tls-tuple-prefer` | `X25519MLKEM768/X25519:prime256v1` (OpenSSL 3.5 tuple syntax), TLS 1.2 and 1.3: the nginx configuration the fix guides recommend | PQC used; TLS 1.2 accepted |
 | `tls-prefers-classical` | X25519 listed before X25519MLKEM768, server preference on | PQC supported, but a browser gets X25519 (`pq_not_preferred`) |
 | `tls-pq-only` | X25519MLKEM768 only, TLS 1.3 only | PQC used |
 | `tls-mlkem-big` | SecP384r1MLKEM1024 and MLKEM1024 only (CNSA 2.0 style) | PQC used, browsers refused (`browser_refused`) |
