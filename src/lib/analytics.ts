@@ -17,7 +17,7 @@ declare global {
 // Keep in sync with the routes in App.tsx; anything else is reported as "/other".
 const SECTIONS = new Set([
   "/", "/watchlist", "/data", "/algorithms", "/about", "/privacy", "/contact", "/install",
-  "/learn", "/learn/how-it-works", "/learn/why-pqc", "/learn/migration", "/learn/next-steps", "/learn/fix", "/learn/scope",
+  "/learn", "/learn/how-it-works", "/learn/why-pqc", "/learn/migration", "/learn/next-steps", "/learn/fix", "/learn/scope", "/learn/references",
 ]);
 
 /** Reduce a hash route to a coarse, identifier-free section name. */

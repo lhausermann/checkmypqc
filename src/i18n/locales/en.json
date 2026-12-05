@@ -32,7 +32,9 @@
     "scope": "What a check covers",
     "scopeDesc": "Supported versus used, and why a CDN edge is not the origin.",
     "fix": "Fix guides",
-    "fixDesc": "Every finding, and how to enable post-quantum key exchange on your server, runtime or provider."
+    "fixDesc": "Every finding, and how to enable post-quantum key exchange on your server, runtime or provider.",
+    "references": "References",
+    "referencesDesc": "The standards, browser announcements and guidance the checker relies on."
   },
   "footer": {
     "howItWorks": "How it works",
@@ -480,7 +482,7 @@
     "i4t": "Prefer standard hybrids",
     "i4": "Use X25519MLKEM768 for TLS and mlkem768x25519-sha256 for SSH, and remove draft Kyber groups. An old hardening line that sets an explicit group list or KexAlgorithms is the most common reason an up-to-date server stays classical. The Fix guides give the configuration for each server, runtime and provider.",
     "i5t": "Plan authentication next",
-    "i5": "Post-quantum certificates and host keys are a separate, later step. Ask your certificate authority and vendors about their plans.",
+    "i5": "Chrome intends to stop trusting certificates from CAs with ECDSA P-256 keys on 15 March 2027: each result checks the chain the server sends. Post-quantum certificates and host keys are a later step; ask your certificate authority and vendors about their plans.",
     "i6t": "Recheck after changes",
     "i6": "Keep services in your watchlist and recheck after upgrades or configuration changes."
   },
@@ -617,6 +619,21 @@
     "CMP-SSH-KX-UNRECOGNISED": {
       "title": "Unrecognised key exchange",
       "body": "The server offers a method we do not know that may be post-quantum. We do not guess: check the server software's documentation."
+    },
+    "CMP-TLS-CERT-CA-P256": {
+      "title": "A CA in the certificate chain uses a P-256 key",
+      "body": "The server sends a CA certificate with an ECDSA P-256 key. Chrome has announced that it intends to stop trusting P-256 CA keys on 15 March 2027 and to show visitors a full-page warning instead. Ask your certificate authority or hosting provider for a certificate from a CA that does not use P-256 (for example P-384 or RSA), and install it before then. This is about the certificate: post-quantum key exchange is not affected.",
+      "source": "Chrome's announcement (3 December 2026)"
+    },
+    "CMP-TLS-CERT-CA-P256-LIKELY": {
+      "title": "The CA above the chain probably uses a P-256 key",
+      "body": "The last certificate the server sends is signed with ECDSA-SHA256 by a CA it does not send, which almost always means a P-256 key. If so, Chrome intends to stop trusting it on 15 March 2027. Ask your certificate authority which key its issuing CA uses, and replace the certificate if it is P-256.",
+      "source": "Chrome's announcement (3 December 2026)"
+    },
+    "CMP-TLS-CERT-LEAF-P256": {
+      "title": "The server's own key is P-256",
+      "body": "Chrome does not plan to distrust P-256 server keys, but encourages moving away from them. When you next renew the certificate, consider a P-384 key.",
+      "source": "Chrome's announcement (3 December 2026)"
     }
   },
   "fix": {
@@ -748,5 +765,36 @@
     "ingress-nginx": {
       "transition": "The ConfigMap key maps to nginx's ssl_ecdh_curve (default \"auto\", which follows OpenSSL). ingress-nginx is retired and gets no more security fixes: plan a move to a Gateway API implementation."
     }
+  },
+  "refsPage": {
+    "title": "References",
+    "lead": "The primary sources behind the checker's verdicts, findings and advice. We link to the originals, not to summaries.",
+    "more": "Vendor documentation for each server, runtime and provider is linked from the Fix guides, with the date we checked it.",
+    "group": {
+      "browsers": "Browsers and certificates",
+      "ssh": "SSH",
+      "standards": "Standards",
+      "software": "Software",
+      "guidance": "Government guidance"
+    }
+  },
+  "refs": {
+    "chromeP256": "Chrome intends to stop trusting CA keys using ECDSA P-256 on 15 March 2027, and recommends X25519MLKEM768 for key exchange.",
+    "chromeQuantumHttps": "Chrome's plan for post-quantum authentication on the web, based on Merkle Tree Certificates.",
+    "chromeRootPolicy": "The rules certificate authorities must follow to be trusted by Chrome.",
+    "mtc": "The IETF draft for Merkle Tree Certificates, Chrome's route to post-quantum certificates.",
+    "opensshPq": "OpenSSH's post-quantum key exchange defaults by version, and the warning shown since 10.1.",
+    "openssh101": "Adds the warning shown when a connection does not use post-quantum key exchange.",
+    "rfc10042": "Defines mlkem768x25519-sha256 and the other ML-KEM hybrids for SSH.",
+    "fips203": "ML-KEM (FIPS 203), ML-DSA (FIPS 204) and SLH-DSA (FIPS 205) become standards.",
+    "rfc10024": "Defines X25519MLKEM768 and the other hybrid groups for TLS 1.3.",
+    "tlsMlkem": "Pure ML-KEM groups for TLS 1.3, without a classical component.",
+    "ianaGroups": "The official list of TLS group code points, including the obsolete Kyber drafts.",
+    "openssl35": "OpenSSL 3.5 offers and prefers X25519MLKEM768 by default.",
+    "nistIr8547": "Classical public-key algorithms deprecated after 2030 and disallowed after 2035.",
+    "euRoadmap": "The EU's coordinated timeline for member states to move to post-quantum cryptography.",
+    "ncsc": "The UK's migration milestones for 2028, 2031 and 2035.",
+    "anssi": "France's position on migrating to post-quantum cryptography with hybrid algorithms.",
+    "cisa": "US agencies' advice to build an inventory and a migration roadmap."
   }
 }

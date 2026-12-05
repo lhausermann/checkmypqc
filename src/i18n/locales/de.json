@@ -32,7 +32,9 @@
     "scope": "Was eine Prüfung abdeckt",
     "scopeDesc": "Unterstützt oder verwendet, und warum ein CDN-Edge nicht der Ursprungsserver ist.",
     "fix": "Anleitungen zur Behebung",
-    "fixDesc": "Jeder Befund und wie Sie Post-Quanten-Schlüsselaustausch auf Ihrem Server, Ihrer Laufzeitumgebung oder bei Ihrem Anbieter aktivieren."
+    "fixDesc": "Jeder Befund und wie Sie Post-Quanten-Schlüsselaustausch auf Ihrem Server, Ihrer Laufzeitumgebung oder bei Ihrem Anbieter aktivieren.",
+    "references": "Quellen",
+    "referencesDesc": "Die Standards, Browser-Ankündigungen und Empfehlungen, auf die sich die Prüfung stützt."
   },
   "footer": {
     "howItWorks": "So funktioniert es",
@@ -480,7 +482,7 @@
     "i4t": "Standardisierte Hybride bevorzugen",
     "i4": "Verwenden Sie X25519MLKEM768 für TLS und mlkem768x25519-sha256 für SSH, und entfernen Sie Kyber-Entwurfsgruppen. Eine alte Härtungszeile, die eine feste Gruppenliste oder KexAlgorithms setzt, ist der häufigste Grund, warum ein aktueller Server klassisch bleibt. Die Anleitungen zur Behebung zeigen die Konfiguration für jeden Server, jede Laufzeitumgebung und jeden Anbieter.",
     "i5t": "Als Nächstes die Authentifizierung planen",
-    "i5": "Post-Quanten-Zertifikate und -Host-Schlüssel sind ein separater, späterer Schritt. Fragen Sie Ihre Zertifizierungsstelle und Ihre Anbieter nach deren Plänen.",
+    "i5": "Chrome will Zertifikaten von CAs mit ECDSA-P-256-Schlüsseln ab dem 15. März 2027 nicht mehr vertrauen: Jedes Ergebnis prüft die Kette, die der Server sendet. Post-Quanten-Zertifikate und Host-Schlüssel folgen später; fragen Sie Ihre Zertifizierungsstelle und Ihre Anbieter nach deren Plänen.",
     "i6t": "Nach Änderungen erneut prüfen",
     "i6": "Behalten Sie Dienste in Ihrer Beobachtungsliste und prüfen Sie sie nach Upgrades oder Konfigurationsänderungen erneut."
   },
@@ -617,6 +619,21 @@
     "CMP-SSH-KX-UNRECOGNISED": {
       "title": "Unbekannter Schlüsselaustausch",
       "body": "Der Server bietet ein Verfahren an, das wir nicht kennen und das post-quanten-sicher sein könnte. Wir raten nicht: Prüfen Sie die Dokumentation der Serversoftware."
+    },
+    "CMP-TLS-CERT-CA-P256": {
+      "title": "Eine CA in der Zertifikatskette nutzt einen P-256-Schlüssel",
+      "body": "Der Server sendet ein CA-Zertifikat mit einem ECDSA-P-256-Schlüssel. Chrome hat angekündigt, P-256-CA-Schlüsseln ab dem 15. März 2027 nicht mehr zu vertrauen und Besuchern stattdessen eine ganzseitige Warnung zu zeigen. Bitten Sie Ihre Zertifizierungsstelle oder Ihren Hoster um ein Zertifikat einer CA, die kein P-256 nutzt (zum Beispiel P-384 oder RSA), und installieren Sie es vorher. Es geht um das Zertifikat: Der Post-Quanten-Schlüsselaustausch ist nicht betroffen.",
+      "source": "Ankündigung von Chrome (3. Dezember 2026)"
+    },
+    "CMP-TLS-CERT-CA-P256-LIKELY": {
+      "title": "Die CA oberhalb der Kette nutzt wahrscheinlich einen P-256-Schlüssel",
+      "body": "Das letzte Zertifikat, das der Server sendet, ist mit ECDSA-SHA256 von einer CA signiert, die er nicht mitsendet. Das bedeutet fast immer einen P-256-Schlüssel. Dann will Chrome ihr ab dem 15. März 2027 nicht mehr vertrauen. Fragen Sie Ihre Zertifizierungsstelle, welchen Schlüssel ihre ausstellende CA nutzt, und ersetzen Sie das Zertifikat, wenn es P-256 ist.",
+      "source": "Ankündigung von Chrome (3. Dezember 2026)"
+    },
+    "CMP-TLS-CERT-LEAF-P256": {
+      "title": "Der eigene Schlüssel des Servers ist P-256",
+      "body": "Chrome plant nicht, P-256-Serverschlüsseln das Vertrauen zu entziehen, empfiehlt aber den Umstieg. Ziehen Sie bei der nächsten Erneuerung des Zertifikats einen P-384-Schlüssel in Betracht.",
+      "source": "Ankündigung von Chrome (3. Dezember 2026)"
     }
   },
   "fix": {
@@ -748,5 +765,36 @@
     "scaleway": {
       "transition": "Scaleway dokumentiert für diese Produkte weder Post-Quanten-Schlüsselaustausch noch eine Einstellung dafür; wir haben bei Serverless Containers nur X25519 beobachtet. Terminieren Sie TLS selbst (zum Beispiel Caddy 2.10+ oder nginx mit OpenSSL 3.5 auf einer Instance) oder setzen Sie ein Post-Quanten-CDN davor. Aus diesem Grund läuft checkmypqc.com mit Caddy auf einer Instance."
     }
+  },
+  "refsPage": {
+    "title": "Quellen",
+    "lead": "Die Primärquellen hinter den Ergebnissen, Befunden und Empfehlungen der Prüfung. Wir verlinken die Originale, keine Zusammenfassungen.",
+    "more": "Die Dokumentation der Hersteller für jeden Server, jede Laufzeitumgebung und jeden Anbieter ist in den Anleitungen zur Behebung verlinkt, mit dem Datum unserer Prüfung.",
+    "group": {
+      "browsers": "Browser und Zertifikate",
+      "ssh": "SSH",
+      "standards": "Standards",
+      "software": "Software",
+      "guidance": "Behördliche Empfehlungen"
+    }
+  },
+  "refs": {
+    "chromeP256": "Chrome will CA-Schlüsseln mit ECDSA P-256 ab dem 15. März 2027 nicht mehr vertrauen und empfiehlt X25519MLKEM768 für den Schlüsselaustausch.",
+    "chromeQuantumHttps": "Chromes Plan für Post-Quanten-Authentifizierung im Web auf Basis von Merkle Tree Certificates.",
+    "chromeRootPolicy": "Die Regeln, die Zertifizierungsstellen einhalten müssen, damit Chrome ihnen vertraut.",
+    "mtc": "Der IETF-Entwurf für Merkle Tree Certificates, Chromes Weg zu Post-Quanten-Zertifikaten.",
+    "opensshPq": "Die Post-Quanten-Standards von OpenSSH je Version und die Warnung seit 10.1.",
+    "openssh101": "Führt die Warnung ein, wenn eine Verbindung keinen Post-Quanten-Schlüsselaustausch nutzt.",
+    "rfc10042": "Definiert mlkem768x25519-sha256 und die anderen ML-KEM-Hybride für SSH.",
+    "fips203": "ML-KEM (FIPS 203), ML-DSA (FIPS 204) und SLH-DSA (FIPS 205) werden Standards.",
+    "rfc10024": "Definiert X25519MLKEM768 und die anderen hybriden Gruppen für TLS 1.3.",
+    "tlsMlkem": "Reine ML-KEM-Gruppen für TLS 1.3, ohne klassischen Anteil.",
+    "ianaGroups": "Die offizielle Liste der TLS-Gruppencodes, einschließlich der veralteten Kyber-Entwürfe.",
+    "openssl35": "OpenSSL 3.5 bietet X25519MLKEM768 standardmäßig an und bevorzugt es.",
+    "nistIr8547": "Klassische Public-Key-Verfahren nach 2030 abgekündigt und nach 2035 nicht mehr zulässig.",
+    "euRoadmap": "Der abgestimmte Zeitplan der EU für den Umstieg der Mitgliedstaaten auf Post-Quanten-Kryptografie.",
+    "ncsc": "Die britischen Migrationsmeilensteine für 2028, 2031 und 2035.",
+    "anssi": "Frankreichs Position zur Migration auf Post-Quanten-Kryptografie mit hybriden Verfahren.",
+    "cisa": "Empfehlungen US-amerikanischer Behörden für eine Bestandsaufnahme und einen Migrationsplan."
   }
 }

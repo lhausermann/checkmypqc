@@ -11,6 +11,7 @@ import { displayHost, formatTarget } from "@/core/asset";
 import { findAlgorithm } from "@/core/registry";
 import type { Asset, AssetInput, Observation } from "@/core/types";
 import { FixPanel } from "@/features/fix/FixPanel";
+import { fixModes } from "@/features/fix/findings";
 import { AlgorithmChip } from "@/features/registry/RegistrySheet";
 import { useI18n } from "@/i18n";
 
@@ -198,6 +199,9 @@ export function ResultCard({
   const target = formatTarget({ host: displayHost(asset.host), port: asset.port });
   const reason = obs.error?.code ?? obs.classification.reason;
   const findings = obs.classification.findings;
+  // The stack guides replace the generic advice only when something is to configure (key exchange);
+  // certificate findings alone keep it, since key exchange may well be fine.
+  const configures = !!findings && fixModes(findings).length > 0;
 
   return (
     <div ref={captureRef} className={capturing ? "flex w-[760px] flex-col gap-3 bg-background p-6 [&_[data-capture-exclude]]:hidden" : "flex flex-col gap-3"}>
@@ -216,7 +220,7 @@ export function ResultCard({
         </div>
       </CardHeader>
       <CardContent className="flex flex-col gap-5">
-        {!(findings && findings.length > 0) && (
+        {!configures && (
         <div className="rounded-xl border bg-background p-4">
           <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{t("result.whatNext")}</p>
           <p className="mt-1 font-medium">{t(`verdict.${v}.next`)}</p>

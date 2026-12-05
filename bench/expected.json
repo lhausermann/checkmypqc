@@ -84,6 +84,33 @@
    "truth": "TLS 1.2 only: no post-quantum key exchange is possible."
   },
   {
+   "id": "tls-ca-p256",
+   "proto": "tls",
+   "host": "tls-ca-p256",
+   "port": 443,
+   "ok": [
+    "pq_negotiated"
+   ],
+   "findings": [
+    "CMP-TLS-CERT-CA-P256",
+    "CMP-TLS-CERT-LEAF-P256"
+   ],
+   "truth": "P-256 server key signed by a P-256 intermediate CA (sent) under a P-384 root (not sent). Chrome intends to stop trusting P-256 CA keys on 15 March 2027, so the CA finding is certain."
+  },
+  {
+   "id": "tls-ca-p384",
+   "proto": "tls",
+   "host": "tls-ca-p384",
+   "port": 443,
+   "ok": [
+    "pq_negotiated"
+   ],
+   "findings": [
+    "CMP-TLS-CERT-LEAF-P256"
+   ],
+   "truth": "P-256 server key signed with ECDSA-SHA384 by a P-384 intermediate CA under a P-384 root. Not affected by the cutoff; only the server's own P-256 key is reported (Chrome encourages moving away from it)."
+  },
+  {
    "id": "tarpit",
    "proto": "tls",
    "host": "tarpit",

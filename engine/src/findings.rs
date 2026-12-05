@@ -1,17 +1,19 @@
 //! Findings: what to fix, with stable identifiers.
 //!
-//! A finding is derived from a classification only, so it is as deterministic as the verdict and is
-//! recomputed whenever an observation is classified. Identifiers are part of the public interface
+//! A finding is derived from the classification and, for certificates, from the chain the server sent,
+//! so it is as deterministic as the verdict and is recomputed whenever an observation is classified. Identifiers are part of the public interface
 //! (result cards, exports, share links, the CLI's CI gate): never rename or reuse one. Retire an
 //! identifier by no longer emitting it, and add new ones at the end of `CATALOG`.
 
+use crate::cert::CertInfo;
 use crate::classify::{Classification, Verdict};
 use serde::Serialize;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Severity {
-    /// Clients do not get post-quantum key exchange (or only a pre-standard one).
+    /// Clients do not get post-quantum key exchange (or only a pre-standard one), or a browser has
+    /// announced that it will refuse the certificate chain.
     High,
     /// Post-quantum works, but some ordinary clients are refused or affected.
     Medium,
@@ -41,6 +43,11 @@ pub const CATALOG: &[Finding] = &[
     f("CMP-SSH-KX-DRAFT-ONLY", Severity::High),
     f("CMP-SSH-KX-NO-MLKEM", Severity::Low),
     f("CMP-SSH-KX-UNRECOGNISED", Severity::Info),
+    // Chrome intends to stop trusting CA keys using ECDSA P-256 on 15 March 2027
+    // (https://blog.google/security/keeping-https-connections-safe-in-chrome/, 3 December 2026).
+    f("CMP-TLS-CERT-CA-P256", Severity::High),
+    f("CMP-TLS-CERT-CA-P256-LIKELY", Severity::Medium),
+    f("CMP-TLS-CERT-LEAF-P256", Severity::Low),
 ];
 
 const fn f(id: &'static str, severity: Severity) -> Finding {
@@ -55,7 +62,7 @@ fn get(id: &str) -> Finding {
 }
 
 /// Findings for a TLS classification, most severe first.
-pub fn tls(c: &Classification) -> Vec<Finding> {
+pub fn tls(c: &Classification, chain: Option<&[CertInfo]>) -> Vec<Finding> {
     let mut v = Vec::new();
     match c.reason.as_str() {
         "classical_only" => v.push(get("CMP-TLS-KX-CLASSICAL")),
@@ -76,7 +83,34 @@ pub fn tls(c: &Classification) -> Vec<Finding> {
     if c.tls12_accepted == Some(true) && c.reason != "tls13_unavailable" {
         v.push(get("CMP-TLS-TLS12-ACCEPTED"));
     }
+    // Key exchange first, then certificates, within the same severity (the sort is stable).
+    v.extend(certificates(chain.unwrap_or_default()));
     v.sort_by_key(|x| x.severity);
+    v
+}
+
+const P256: &str = "ECDSA P-256";
+
+/// Certificate findings from the chain as sent, server certificate first.
+///
+/// - A CA certificate the server sent (any after the first) with a P-256 key: certain.
+/// - Otherwise, when the last certificate sent is not a root and is signed with ECDSA-SHA256, the CA
+///   above it, which the server did not send, almost always has a P-256 key: likely, not certain.
+/// - The server's own P-256 key is not distrusted, but Chrome encourages moving away from it.
+pub fn certificates(chain: &[CertInfo]) -> Vec<Finding> {
+    let mut v = Vec::new();
+    let Some((leaf, cas)) = chain.split_first() else {
+        return v;
+    };
+    let last = chain.last().unwrap_or(leaf);
+    if cas.iter().any(|c| c.key == P256) {
+        v.push(get("CMP-TLS-CERT-CA-P256"));
+    } else if !last.self_signed && last.signature == "ECDSA with SHA-256" {
+        v.push(get("CMP-TLS-CERT-CA-P256-LIKELY"));
+    }
+    if leaf.key == P256 {
+        v.push(get("CMP-TLS-CERT-LEAF-P256"));
+    }
     v
 }
 
@@ -100,6 +134,57 @@ pub fn ssh(c: &Classification) -> Vec<Finding> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn cert(key: &str, signature: &str, self_signed: bool) -> CertInfo {
+        CertInfo {
+            key: key.into(),
+            signature: signature.into(),
+            pq: Some(false),
+            self_signed,
+        }
+    }
+    fn cert_ids(chain: &[CertInfo]) -> Vec<&'static str> {
+        certificates(chain).iter().map(|f| f.id).collect()
+    }
+
+    #[test]
+    fn p256_certificate_authorities() {
+        const S256: &str = "ECDSA with SHA-256";
+        const S384: &str = "ECDSA with SHA-384";
+        const RSA: &str = "RSA PKCS#1 with SHA-256";
+        // Google Trust Services WE1 shape: a P-256 intermediate, cross-signed root sent.
+        let gts = [
+            cert(P256, S256, false),
+            cert(P256, S384, false),
+            cert("ECDSA P-384", RSA, false),
+        ];
+        assert_eq!(
+            cert_ids(&gts),
+            ["CMP-TLS-CERT-CA-P256", "CMP-TLS-CERT-LEAF-P256"]
+        );
+        // P-384 intermediate: only the server key.
+        let p384 = [cert(P256, S384, false), cert("ECDSA P-384", S384, false)];
+        assert_eq!(cert_ids(&p384), ["CMP-TLS-CERT-LEAF-P256"]);
+        // RSA all the way: nothing.
+        let rsa = [cert("RSA 2048", RSA, false), cert("RSA 2048", RSA, false)];
+        assert!(cert_ids(&rsa).is_empty());
+        // The last certificate sent is signed with ECDSA-SHA256 by a CA that was not sent.
+        let hidden = [
+            cert("RSA 2048", S384, false),
+            cert("ECDSA P-384", S256, false),
+        ];
+        assert_eq!(cert_ids(&hidden), ["CMP-TLS-CERT-CA-P256-LIKELY"]);
+        // ... but not when that certificate is a root: its own key is known (P-384 here).
+        let root = [
+            cert("RSA 2048", S384, false),
+            cert("ECDSA P-384", S256, true),
+        ];
+        assert!(cert_ids(&root).is_empty());
+        // A sent P-256 root counts as a CA.
+        let p256_root = [cert("RSA 2048", S256, false), cert(P256, S256, true)];
+        assert_eq!(cert_ids(&p256_root), ["CMP-TLS-CERT-CA-P256"]);
+        assert!(cert_ids(&[]).is_empty());
+    }
 
     #[test]
     fn catalog_ids_are_unique_and_well_formed() {

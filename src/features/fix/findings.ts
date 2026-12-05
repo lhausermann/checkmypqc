@@ -6,7 +6,11 @@ import type { Finding, Protocol, Severity } from "@/core/types";
  * "require" (post-quantum only). null: nothing to configure. */
 export type FixMode = "transition" | "require" | null;
 
-export const FINDINGS: Record<string, { protocol: Protocol; severity: Severity; fix: FixMode }> = {
+/** Chrome's announcement that it intends to stop trusting P-256 CA keys on 15 March 2027. */
+export const CHROME_P256 = "https://blog.google/security/keeping-https-connections-safe-in-chrome/";
+
+/** `source`: the primary source a finding rests on, linked from the result. */
+export const FINDINGS: Record<string, { protocol: Protocol; severity: Severity; fix: FixMode; source?: string }> = {
   "CMP-TLS-KX-CLASSICAL": { protocol: "tls", severity: "high", fix: "transition" },
   "CMP-TLS-NO-TLS13": { protocol: "tls", severity: "high", fix: "transition" },
   "CMP-TLS-KX-DRAFT-ONLY": { protocol: "tls", severity: "high", fix: "transition" },
@@ -19,6 +23,10 @@ export const FINDINGS: Record<string, { protocol: Protocol; severity: Severity; 
   "CMP-SSH-KX-DRAFT-ONLY": { protocol: "ssh", severity: "high", fix: "transition" },
   "CMP-SSH-KX-NO-MLKEM": { protocol: "ssh", severity: "low", fix: "transition" },
   "CMP-SSH-KX-UNRECOGNISED": { protocol: "ssh", severity: "info", fix: null },
+  // Certificates: the fix is a new certificate from the CA, not a server setting, so no stack guide.
+  "CMP-TLS-CERT-CA-P256": { protocol: "tls", severity: "high", fix: null, source: CHROME_P256 },
+  "CMP-TLS-CERT-CA-P256-LIKELY": { protocol: "tls", severity: "medium", fix: null, source: CHROME_P256 },
+  "CMP-TLS-CERT-LEAF-P256": { protocol: "tls", severity: "low", fix: null, source: CHROME_P256 },
 };
 
 export const FINDING_IDS = Object.keys(FINDINGS);

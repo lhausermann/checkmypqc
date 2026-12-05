@@ -35,6 +35,9 @@ pub struct TlsProbeInput {
     /// Group the server selected (ServerHello or HelloRetryRequest). Needed for the browser-like probe.
     #[serde(default)]
     pub selected_group: Option<String>,
+    /// Certificates the server sent, server first (see `cert`). Read for the certificate findings.
+    #[serde(default)]
+    pub certificate_chain: Option<Vec<crate::cert::CertInfo>>,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -107,7 +110,7 @@ pub fn classify(obs: &ObservationInput) -> Classification {
     match obs {
         ObservationInput::Tls { probes, error } => {
             let mut c = classify_tls(probes, error.as_deref());
-            c.findings = findings::tls(&c);
+            c.findings = findings::tls(&c, browser_chain(probes));
             c
         }
         ObservationInput::Ssh { ssh, error } => {
@@ -116,6 +119,17 @@ pub fn classify(obs: &ObservationInput) -> Classification {
             c
         }
     }
+}
+
+/// The certificates a browser would see: from the browser-like probe, else from any probe that got them.
+fn browser_chain(probes: &[TlsProbeInput]) -> Option<&[crate::cert::CertInfo]> {
+    let has = |p: &&TlsProbeInput| p.certificate_chain.as_ref().is_some_and(|c| !c.is_empty());
+    probes
+        .iter()
+        .filter(has)
+        .find(|p| p.group == "modern")
+        .or_else(|| probes.iter().find(has))
+        .and_then(|p| p.certificate_chain.as_deref())
 }
 
 fn classify_tls(probes: &[TlsProbeInput], error: Option<&str>) -> Classification {
@@ -313,6 +327,7 @@ mod tests {
                     group: g.to_string(),
                     result: r.to_string(),
                     selected_group: None,
+                    certificate_chain: None,
                 })
                 .collect(),
             error: None,
@@ -328,6 +343,7 @@ mod tests {
                     group: g.to_string(),
                     result: r.to_string(),
                     selected_group: sel.map(str::to_string),
+                    certificate_chain: None,
                 })
                 .collect(),
             error: None,
@@ -596,6 +612,43 @@ mod tests {
         // Could not check: no findings, the verdict says it.
         let c = tls(&[("X25519MLKEM768", "malformed")]);
         assert!(c.findings.is_empty());
+    }
+
+    #[test]
+    fn certificate_findings_use_the_browser_probe_chain() {
+        let cert = |key: &str| crate::cert::CertInfo {
+            key: key.into(),
+            signature: "ECDSA with SHA-384".into(),
+            pq: Some(false),
+            self_signed: false,
+        };
+        let probe = |g: &str, chain: Vec<crate::cert::CertInfo>| TlsProbeInput {
+            group: g.into(),
+            result: "completed".into(),
+            selected_group: Some("X25519MLKEM768".into()),
+            certificate_chain: Some(chain),
+        };
+        // The browser-like probe got an RSA server key under a P-256 CA; another probe saw another chain.
+        let c = classify(&ObservationInput::Tls {
+            probes: vec![
+                probe(
+                    "X25519MLKEM768",
+                    vec![cert("ECDSA P-384"), cert("ECDSA P-384")],
+                ),
+                probe("modern", vec![cert("RSA 2048"), cert("ECDSA P-256")]),
+            ],
+            error: None,
+        });
+        assert_eq!(c.verdict, Verdict::PqcUsed);
+        assert_eq!(ids(&c), ["CMP-TLS-CERT-CA-P256"]);
+        // The chain arrives as JSON from every host.
+        let obs: ObservationInput = serde_json::from_str(
+            r#"{"protocol":"tls","probes":[{"group":"modern","result":"completed","selected_group":"X25519MLKEM768",
+            "certificate_chain":[{"key":"ECDSA P-256","signature":"ECDSA with SHA-384","pq":false},
+            {"key":"ECDSA P-384","signature":"ECDSA with SHA-384","pq":false}]}]}"#,
+        )
+        .unwrap();
+        assert_eq!(ids(&classify(&obs)), ["CMP-TLS-CERT-LEAF-P256"]);
     }
 
     #[test]

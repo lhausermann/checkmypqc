@@ -31,6 +31,16 @@ Not used, could not verify: NSA CNSA 2.0 per-category dates (media.defense.gov r
 | OpenSSH post-quantum page: PQ default since 9.0 (sntrup761), ML-KEM in 9.9, default in 10.0, 10.1 warning (`WarnWeakCrypto`), no PQ signatures yet | https://www.openssh.org/pq.html | Yes |
 | OpenSSH release notes 9.9, 10.0, 10.1 | https://www.openssh.org/txt/release-9.9 · https://www.openssh.org/txt/release-10.0 · https://www.openssh.org/txt/release-10.1 | Yes |
 
+## Certificates (checked on 2026-12-05)
+
+| Topic | Source | Original? |
+| --- | --- | --- |
+| Chrome intends to stop trusting CA keys using ECDSA P-256 on 15 March 2027 (full-page warning after), encourages moving server keys off P-256, recommends X25519MLKEM768. Source of the `CMP-TLS-CERT-*` findings. | https://blog.google/security/keeping-https-connections-safe-in-chrome/ (3 Dec 2026) | Yes. **Only source:** the Chrome Root Program Policy v1.8 (last updated 2026-02-05) does not mention it yet. The post says "CA keys" and "any certificate in their chain" but never says root or intermediate, and says nothing about P-384 or RSA CAs. The site therefore says "intends" and links the post. Recheck the policy before 15 March 2027. |
+| Chrome's post-quantum authentication plan (Merkle Tree Certificates) | https://blog.google/security/cultivating-a-robust-and-efficient-quantum-safe-https/ (27 Feb 2026) | Yes |
+| Chrome Root Program Policy v1.8 | https://googlechrome.github.io/chromerootprogram/crp/policy | Yes |
+
+The References page (`src/features/content/references.ts`) lists only sources marked "Yes" here.
+
 ## Fix guides (checked on 2026-12-04)
 
 Each entry in `src/features/fix/guides.ts` links its vendor source and the date it was read. Main sources:

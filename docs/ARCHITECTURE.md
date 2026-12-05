@@ -1,7 +1,7 @@
 # Architecture
 
 This document explains how checkmypqc.com works, from the bytes on the wire to the result card, for
-anyone who wants to read, review or change the code. It describes engine 0.4.0 and website 0.2.0. When
+anyone who wants to read, review or change the code. It describes engine 0.5.0 and website 0.2.2. When
 the code and this document disagree, the code is right, and a pull request fixing this document is welcome.
 
 Related documents:
@@ -250,9 +250,17 @@ locale files).
 ### 4.6 Findings (`findings.rs`)
 
 The classifier also attaches **findings**: what to fix, each with a stable identifier and a severity
-(`high`: clients do not get post-quantum key exchange; `medium`: some ordinary clients are refused;
-`low`: hardening for the transition; `info`). They are derived from the classification only, so they
-are recomputed with it.
+(`high`: clients do not get post-quantum key exchange, or a browser has announced it will refuse the
+certificate chain; `medium`: some ordinary clients are refused, or such a refusal is likely; `low`:
+hardening for the transition; `info`). They are derived from the classification and from the
+certificate chain of the browser-like probe (`certificate_chain`, else any probe that has one), so they
+are recomputed with it. Every host passes each probe's `certificate_chain` to `classify`.
+
+The certificate findings follow Chrome's announcement that it intends to stop trusting CA keys using
+ECDSA P-256 on 15 March 2027 ([blog.google, 3 December 2026](https://blog.google/security/keeping-https-connections-safe-in-chrome/)).
+A certificate after the first one in the chain is a CA. The root is usually not sent: when the last
+certificate sent is not self-signed and is signed with ECDSA-SHA256, its issuer almost always has a
+P-256 key, which is reported as likely, not certain.
 
 | Identifier | Severity | When |
 |---|---|---|
@@ -268,13 +276,19 @@ are recomputed with it.
 | `CMP-SSH-KX-DRAFT-ONLY` | high | verdict experimental |
 | `CMP-SSH-KX-NO-MLKEM` | low | post-quantum through sntrup761 only |
 | `CMP-SSH-KX-UNRECOGNISED` | info | `unrecognised_algorithm` |
+| `CMP-TLS-CERT-CA-P256` | high | a CA certificate in the chain (any after the first, a sent root included) has a P-256 key |
+| `CMP-TLS-CERT-CA-P256-LIKELY` | medium | otherwise, the last certificate sent is not a root and is signed with ECDSA-SHA256 |
+| `CMP-TLS-CERT-LEAF-P256` | low | the server's own key is P-256 (Chrome encourages moving away; not distrusted) |
 
 Identifiers are a public interface (result cards, exports, share links, CI): never rename or reuse one.
 The front end maps each identifier to its texts (`finding.<ID>` in the locales) and to the configuration
 that fixes it (`src/features/fix/findings.ts`). Per-stack configurations live in
 `src/features/fix/guides.ts`, each with its vendor source and the date it was checked. The result card
 shows them (`FixPanel`), and so do the Learn page "Fix guides" and `/llms/fix.md`. Observations made
-before engine 0.4 have no `findings` field, and the card asks the user to check again.
+before engine 0.4 have no `findings` field, and the card asks the user to check again. Findings whose
+claim rests on one announcement carry a `source` link in `findings.ts`, shown under the finding.
+Learn → References (`src/features/content/references.ts`, `/llms/references.md`) lists the primary
+sources behind the site.
 
 ### 4.7 Versions and profiles
 
@@ -461,7 +475,7 @@ Internet ──443/tcp+udp──▶ Caddy 2.10 (TLS: X25519MLKEM768 by default, 
 | Server tests | `make test-server` | SSRF guard ranges, host and port validation |
 | Front-end tests | `make test-web` | Asset parsing, export and import validation, share links, storage, analytics privacy, llms format |
 | Lint | `make lint` | `cargo fmt`, `clippy -D warnings`, locale completeness |
-| Lab | `make lab-check` | The real engine against 14 servers with known answers ([bench/README.md](../bench/README.md)) |
+| Lab | `make lab-check` | The real engine against 16 servers with known answers ([bench/README.md](../bench/README.md)) |
 | Benchmark | `make bench` | Side by side with KEMtrail, plus an OpenSSH client as an independent SSH oracle |
 | CI | `.github/workflows/ci.yml` | `make engine` then `make ci` (lint, typecheck, tests, both builds) on every push |
 

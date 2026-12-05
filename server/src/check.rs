@@ -218,7 +218,7 @@ pub async fn run(protocol: Protocol, addr: SocketAddr, sni: Option<&str>) -> Val
             for (id, r) in results {
                 match r {
                     Ok((o, bytes)) => {
-                        ok.push(json!({ "group": o["group"], "result": o["result"], "selected_group": o["selected_group"] }));
+                        ok.push(json!({ "group": o["group"], "result": o["result"], "selected_group": o["selected_group"], "certificate_chain": o["certificate_chain"] }));
                         if excerpt.len() < MAX_EXCERPT_HEX {
                             excerpt.push_str(&format!("# {id}\n{}\n", hex(&bytes)));
                         }

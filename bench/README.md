@@ -38,7 +38,7 @@ tls-prefers-classical    ok      pq_supported    pq_not_preferred            0.0
 ...
 tarpit                   ok      unknown         silent                     10.02s  10
 
-14 of 14 correct
+16 of 16 correct
 ```
 
 Run it before opening a pull request that touches `engine/` or `engine/registry/`. To run only some
@@ -59,7 +59,8 @@ chain, SSH lists and client table) and the classification. `make bench-down` sto
 TLS servers are `nginx:alpine` (OpenSSL 3.5 or later). One template, `lab/nginx/default.conf.template`,
 is filled in per server with `PROTOCOLS`, `CURVES` and `PREFER`. SSH servers are OpenSSH 10 on
 `alpine:3.22` (`test-servers/ssh.Dockerfile`), with `KexAlgorithms` set at build time. The certificate is
-a self-signed P-256 certificate made by `lab/certs.sh` on first start (git-ignored).
+a self-signed P-256 certificate made by `lab/certs.sh` on first start (git-ignored); `tls-ca-p256` and
+`tls-ca-p384` get a two-level chain from the same script.
 
 | Lab server | Configuration | Correct answer |
 |---|---|---|
@@ -71,6 +72,8 @@ a self-signed P-256 certificate made by `lab/certs.sh` on first start (git-ignor
 | `tls-mlkem768-only` | pure MLKEM768 only | PQC used, browsers refused |
 | `tls-classical` | X25519 and P-256, TLS 1.3 | classical |
 | `tls-tls12-only` | TLS 1.2 only | classical (`tls13_unavailable`) |
+| `tls-ca-p256` | P-256 server key under a P-256 intermediate CA (the Google Trust Services WE1 shape), P-384 root not sent | PQC used; findings `CMP-TLS-CERT-CA-P256` and `CMP-TLS-CERT-LEAF-P256` |
+| `tls-ca-p384` | the same under a P-384 intermediate CA, signed with ECDSA-SHA384 | PQC used; finding `CMP-TLS-CERT-LEAF-P256` only |
 | `tarpit` | accepts TCP, never answers (`socat`) | unknown (`silent`), after about 10 s |
 | `closed-port` | `tls-classical` on port 9, nothing listens | unknown (`refused`) |
 | `ssh-hybrid` | mlkem768x25519-sha256, sntrup761x25519-sha512, curve25519 | PQC supported (`pq_kex_answered`) |
@@ -92,7 +95,8 @@ Add a server for any configuration that is not covered yet, and for any bug repo
    listens on the private network.
 2. Add an entry to `expected.json`: `id`, `proto`, `host` (the service name), `port`, `ok` (the
    acceptable normalised verdicts: `pq_negotiated`, `pq_supported`, `classical`, `unknown`), `truth` (one
-   sentence on how it is configured and why that answer is right) and, for SSH, `oracle_warns`.
+   sentence on how it is configured and why that answer is right) and, for SSH, `oracle_warns`. Add
+   `findings` (the exact list of finding identifiers) when the server exists to test a finding.
 3. Run `make lab-check`. A server whose expected answer the engine gets wrong is a failing test: commit it
    with the fix.
 

@@ -32,7 +32,9 @@
     "scope": "Ce que couvre une vérification",
     "scopeDesc": "Pris en charge ou utilisé, et pourquoi un nœud CDN n'est pas le serveur d'origine.",
     "fix": "Guides de correction",
-    "fixDesc": "Chaque constat, et comment activer l'échange de clés post-quantique sur votre serveur, votre langage ou votre fournisseur."
+    "fixDesc": "Chaque constat, et comment activer l'échange de clés post-quantique sur votre serveur, votre langage ou votre fournisseur.",
+    "references": "Références",
+    "referencesDesc": "Les normes, annonces des navigateurs et recommandations sur lesquelles repose le vérificateur."
   },
   "footer": {
     "howItWorks": "Fonctionnement",
@@ -480,7 +482,7 @@
     "i4t": "Privilégier les hybrides normalisés",
     "i4": "Utilisez X25519MLKEM768 pour TLS et mlkem768x25519-sha256 pour SSH, et retirez les groupes Kyber brouillons. Une ancienne ligne de durcissement qui fixe une liste de groupes ou KexAlgorithms est la cause la plus fréquente d'un serveur à jour qui reste classique. Les guides de correction donnent la configuration pour chaque serveur, langage et fournisseur.",
     "i5t": "Préparer ensuite l'authentification",
-    "i5": "Les certificats et clés d'hôte post-quantiques constituent une étape distincte et ultérieure. Interrogez votre autorité de certification et vos fournisseurs sur leurs plans.",
+    "i5": "Chrome prévoit de ne plus faire confiance aux certificats émis par des autorités à clé ECDSA P-256 à partir du 15 mars 2027 : chaque résultat vérifie la chaîne envoyée par le serveur. Les certificats et clés d'hôte post-quantiques viendront plus tard ; interrogez votre autorité de certification et vos fournisseurs sur leurs plans.",
     "i6t": "Revérifier après chaque changement",
     "i6": "Conservez les services dans votre liste de suivi et revérifiez-les après des mises à niveau ou des changements de configuration."
   },
@@ -617,6 +619,21 @@
     "CMP-SSH-KX-UNRECOGNISED": {
       "title": "Échange de clés non reconnu",
       "body": "Le serveur propose une méthode que nous ne connaissons pas et qui pourrait être post-quantique. Nous ne devinons pas : consultez la documentation du logiciel serveur."
+    },
+    "CMP-TLS-CERT-CA-P256": {
+      "title": "Une autorité de la chaîne de certificats utilise une clé P-256",
+      "body": "Le serveur envoie un certificat d'autorité avec une clé ECDSA P-256. Chrome a annoncé son intention de ne plus faire confiance aux clés d'autorité P-256 à partir du 15 mars 2027 et d'afficher à la place un avertissement pleine page aux visiteurs. Demandez à votre autorité de certification ou à votre hébergeur un certificat émis par une autorité qui n'utilise pas P-256 (par exemple P-384 ou RSA), et installez-le avant cette date. Cela concerne le certificat : l'échange de clés post-quantique n'est pas affecté.",
+      "source": "Annonce de Chrome (3 décembre 2026)"
+    },
+    "CMP-TLS-CERT-CA-P256-LIKELY": {
+      "title": "L'autorité au-dessus de la chaîne utilise probablement une clé P-256",
+      "body": "Le dernier certificat envoyé par le serveur est signé en ECDSA-SHA256 par une autorité qu'il n'envoie pas, ce qui signifie presque toujours une clé P-256. Dans ce cas, Chrome prévoit de ne plus lui faire confiance à partir du 15 mars 2027. Demandez à votre autorité de certification quelle clé utilise son autorité émettrice, et remplacez le certificat s'il s'agit de P-256.",
+      "source": "Annonce de Chrome (3 décembre 2026)"
+    },
+    "CMP-TLS-CERT-LEAF-P256": {
+      "title": "La clé du serveur lui-même est P-256",
+      "body": "Chrome ne prévoit pas de retirer sa confiance aux clés de serveur P-256, mais encourage à s'en éloigner. Au prochain renouvellement du certificat, envisagez une clé P-384.",
+      "source": "Annonce de Chrome (3 décembre 2026)"
     }
   },
   "fix": {
@@ -748,5 +765,36 @@
     "scaleway": {
       "transition": "Scaleway ne documente ni échange de clés post-quantique ni réglage pour ces produits ; nous n'avons observé que X25519 sur Serverless Containers. Terminez TLS vous-même (par exemple Caddy 2.10+ ou nginx avec OpenSSL 3.5 sur une Instance), ou placez un CDN post-quantique devant. C'est pour cette raison que checkmypqc.com tourne avec Caddy sur une Instance."
     }
+  },
+  "refsPage": {
+    "title": "Références",
+    "lead": "Les sources primaires derrière les verdicts, constats et conseils du vérificateur. Nous renvoyons aux originaux, pas à des résumés.",
+    "more": "La documentation de chaque serveur, environnement et fournisseur est liée depuis les guides de correction, avec la date de notre vérification.",
+    "group": {
+      "browsers": "Navigateurs et certificats",
+      "ssh": "SSH",
+      "standards": "Normes",
+      "software": "Logiciels",
+      "guidance": "Recommandations des autorités"
+    }
+  },
+  "refs": {
+    "chromeP256": "Chrome prévoit de ne plus faire confiance aux clés d'autorité ECDSA P-256 à partir du 15 mars 2027 et recommande X25519MLKEM768 pour l'échange de clés.",
+    "chromeQuantumHttps": "Le plan de Chrome pour l'authentification post-quantique sur le web, fondé sur les Merkle Tree Certificates.",
+    "chromeRootPolicy": "Les règles que les autorités de certification doivent respecter pour être reconnues par Chrome.",
+    "mtc": "Le projet IETF des Merkle Tree Certificates, la voie choisie par Chrome vers les certificats post-quantiques.",
+    "opensshPq": "Les échanges de clés post-quantiques d'OpenSSH par défaut selon la version, et l'avertissement affiché depuis la 10.1.",
+    "openssh101": "Ajoute l'avertissement affiché quand une connexion n'utilise pas d'échange de clés post-quantique.",
+    "rfc10042": "Définit mlkem768x25519-sha256 et les autres hybrides ML-KEM pour SSH.",
+    "fips203": "ML-KEM (FIPS 203), ML-DSA (FIPS 204) et SLH-DSA (FIPS 205) deviennent des normes.",
+    "rfc10024": "Définit X25519MLKEM768 et les autres groupes hybrides pour TLS 1.3.",
+    "tlsMlkem": "Groupes ML-KEM purs pour TLS 1.3, sans composante classique.",
+    "ianaGroups": "La liste officielle des codes de groupes TLS, y compris les brouillons Kyber obsolètes.",
+    "openssl35": "OpenSSL 3.5 propose et préfère X25519MLKEM768 par défaut.",
+    "nistIr8547": "Algorithmes classiques à clé publique dépréciés après 2030 et interdits après 2035.",
+    "euRoadmap": "Le calendrier coordonné de l'UE pour le passage des États membres à la cryptographie post-quantique.",
+    "ncsc": "Les jalons de migration du Royaume-Uni pour 2028, 2031 et 2035.",
+    "anssi": "La position de la France sur la migration vers la cryptographie post-quantique avec des algorithmes hybrides.",
+    "cisa": "Les conseils des agences américaines pour dresser un inventaire et une feuille de route de migration."
   }
 }

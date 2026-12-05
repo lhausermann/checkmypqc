@@ -194,7 +194,7 @@ async function checkTls(engine: Engine, asset: Asset, opts: CheckOptions): Promi
   const classification = engine.classify(
     JSON.stringify({
       protocol: "tls",
-      probes: ok.map(({ group, result, selected_group }) => ({ group, result, selected_group })),
+      probes: ok.map(({ group, result, selected_group, certificate_chain }) => ({ group, result, selected_group, certificate_chain })),
       error: error?.code,
     }),
   );

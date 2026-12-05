@@ -7,6 +7,7 @@
 import { CHECKED_ON, MIGRATION } from "../src/features/content/migration";
 import { FINDING_IDS, FINDINGS } from "../src/features/fix/findings";
 import { GUIDES, GUIDE_GROUPS, type Guide } from "../src/features/fix/guides";
+import { REFERENCE_GROUPS, REFERENCES } from "../src/features/content/references";
 
 type Dict = { [key: string]: Dict | string };
 
@@ -117,7 +118,10 @@ export function buildLlms({ en, registry, site, version }: LlmsInput): LlmsOutpu
     get("fixPage.check"),
     `## ${get("fixPage.findingsTitle")}`,
     get("fixPage.findingsLead"),
-    FINDING_IDS.map((id) => `- \`${id}\` (${get(`fix.severity.${FINDINGS[id].severity}`)}): **${get(`finding.${id}.title`)}.** ${get(`finding.${id}.body`)}`).join("\n"),
+    FINDING_IDS.map((id) => {
+      const src = FINDINGS[id].source;
+      return `- \`${id}\` (${get(`fix.severity.${FINDINGS[id].severity}`)}): **${get(`finding.${id}.title`)}.** ${get(`finding.${id}.body`)}${src ? ` Source: [${get(`finding.${id}.source`)}](${src}).` : ""}`;
+    }).join("\n"),
     ...GUIDE_GROUPS.flatMap((group) => [
       `## ${get(`fix.group.${group}`)}`,
       ...GUIDES.filter((g) => g.group === group).flatMap((g) => [
@@ -169,6 +173,17 @@ export function buildLlms({ en, registry, site, version }: LlmsInput): LlmsOutpu
     get("privacy.control"),
   ]);
 
+  add("references", get("learnMenu.references"), get("learnMenu.referencesDesc"), [
+    get("refsPage.lead"),
+    ...REFERENCE_GROUPS.flatMap((group) => [
+      `## ${get(`refsPage.group.${group}`)}`,
+      REFERENCES.filter((r) => r.group === group)
+        .map((r) => `- [${r.title}](${r.url}). ${r.publisher}${r.date ? `, ${fmtDate(r.date)}` : ""}. ${get(`refs.${r.id}`)}`)
+        .join("\n"),
+    ]),
+    get("refsPage.more"),
+  ]);
+
   const pageUrl = (p: LlmsPage) => `${base}/llms/${p.slug}.md`;
   const render = (p: LlmsPage) => `# ${p.title}\n\n> ${p.description}\n\n${p.body}\n\nCanonical site: ${base}/\n`;
 
@@ -195,7 +210,7 @@ export function buildLlms({ en, registry, site, version }: LlmsInput): LlmsOutpu
         `- [Private app](${base}/#/install): checks that never leave your device (Chrome, preview).`,
       ),
       `## Learn`,
-      list(...bySlug("how-it-works", "why-pqc", "migration", "next-steps", "fix", "scope").map(line)),
+      list(...bySlug("how-it-works", "why-pqc", "migration", "next-steps", "fix", "scope", "references").map(line)),
       `## Reference`,
       list(...bySlug("verdicts", "algorithms").map(line)),
       `## Project`,

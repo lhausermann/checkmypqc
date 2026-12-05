@@ -175,7 +175,7 @@ fn main() {
             let ok: Vec<Value> = probes
                 .iter()
                 .filter(|p| p["result"] != "error")
-                .map(|p| json!({"group": p["group"], "result": p["result"], "selected_group": p["selected_group"]}))
+                .map(|p| json!({"group": p["group"], "result": p["result"], "selected_group": p["selected_group"], "certificate_chain": p["certificate_chain"]}))
                 .collect();
             let error = if ok.is_empty() {
                 probes

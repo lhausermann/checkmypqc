@@ -4,17 +4,20 @@
 //! algorithm of each certificate. No validation, no trust decision: authentication is reported, not
 //! judged. Unknown algorithms are shown by OID, never guessed.
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
-#[derive(Debug, Clone, Serialize, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct CertInfo {
     /// e.g. "ECDSA P-256", "RSA 2048", "Ed25519", "ML-DSA-65", or "OID 1.2.3" when unknown
     pub key: String,
     /// e.g. "ECDSA with SHA-256", "RSA PKCS#1 with SHA-256", "ML-DSA-65"
     pub signature: String,
     /// true: post-quantum key (ML-DSA); false: classical; absent: not recognised
-    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub pq: Option<bool>,
+    /// Issuer and subject are identical: a root certificate the server chose to send.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub self_signed: bool,
 }
 
 struct Der<'a> {
@@ -159,9 +162,9 @@ pub fn parse(der: &[u8]) -> Option<CertInfo> {
     }
     let _ = content;
     t.expect(SEQ)?; // signature AlgorithmIdentifier (same as outer)
-    t.expect(SEQ)?; // issuer
+    let issuer = t.expect(SEQ)?;
     t.expect(SEQ)?; // validity
-    t.expect(SEQ)?; // subject
+    let subject = t.expect(SEQ)?;
     let mut spki = Der::new(t.expect(SEQ)?);
     let (alg, param) = alg_id(spki.expect(SEQ)?)?;
     let bits = spki.expect(BITS)?;
@@ -170,6 +173,7 @@ pub fn parse(der: &[u8]) -> Option<CertInfo> {
         key,
         signature: signature_name(&sig_oid),
         pq,
+        self_signed: issuer == subject,
     })
 }
 
@@ -237,6 +241,10 @@ mod tests {
         assert_eq!(i.key, "ECDSA P-256");
         assert_eq!(i.signature, "ECDSA with SHA-256");
         assert_eq!(i.pq, Some(false));
+        assert!(
+            i.self_signed,
+            "the test certificate has identical issuer and subject"
+        );
     }
 
     #[test]

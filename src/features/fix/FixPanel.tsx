@@ -38,6 +38,7 @@ export function SeverityBadge({ severity }: { severity: Severity }) {
 export function FindingItem({ finding }: { finding: Finding }) {
   const { t } = useI18n();
   const known = finding.id in FINDINGS;
+  const source = known ? FINDINGS[finding.id].source : undefined;
   return (
     <li className="flex flex-col gap-1 rounded-lg border bg-card p-3">
       <div className="flex flex-wrap items-center gap-2">
@@ -45,6 +46,11 @@ export function FindingItem({ finding }: { finding: Finding }) {
         <span className="font-medium">{known ? t(`finding.${finding.id}.title`) : finding.id}</span>
       </div>
       {known && <p className="text-sm text-muted-foreground">{t(`finding.${finding.id}.body`)}</p>}
+      {source && (
+        <a className="inline-flex items-center gap-1 self-start text-xs text-primary hover:underline" href={source} target="_blank" rel="noopener noreferrer">
+          {t(`finding.${finding.id}.source`)} <ExternalLink className="size-3" aria-hidden />
+        </a>
+      )}
       <code className="self-start text-[11px] text-muted-foreground">{finding.id}</code>
     </li>
   );

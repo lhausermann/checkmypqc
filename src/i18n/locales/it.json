@@ -32,7 +32,9 @@
     "scope": "Cosa copre una verifica",
     "scopeDesc": "Supportato o utilizzato, e perché un nodo edge di una CDN non è il server di origine.",
     "fix": "Guide alla correzione",
-    "fixDesc": "Ogni rilievo e come attivare lo scambio di chiavi post-quantistico sul tuo server, ambiente di esecuzione o fornitore."
+    "fixDesc": "Ogni rilievo e come attivare lo scambio di chiavi post-quantistico sul tuo server, ambiente di esecuzione o fornitore.",
+    "references": "Riferimenti",
+    "referencesDesc": "Gli standard, gli annunci dei browser e le raccomandazioni su cui si basa la verifica."
   },
   "footer": {
     "howItWorks": "Come funziona",
@@ -482,7 +484,7 @@
     "i4t": "Preferire gli ibridi standard",
     "i4": "Usa X25519MLKEM768 per TLS e mlkem768x25519-sha256 per SSH, e rimuovi i gruppi Kyber in bozza. Una vecchia riga di hardening che fissa un elenco di gruppi o KexAlgorithms è la causa più frequente per cui un server aggiornato resta classico. Le guide alla correzione danno la configurazione per ogni server, ambiente e fornitore.",
     "i5t": "Pianificare poi l'autenticazione",
-    "i5": "Certificati e chiavi host post-quantistici sono un passaggio separato e successivo. Chieda alla Sua autorità di certificazione e ai fornitori quali sono i loro piani.",
+    "i5": "Chrome intende smettere di considerare attendibili i certificati di CA con chiavi ECDSA P-256 dal 15 marzo 2027: ogni risultato controlla la catena inviata dal server. Certificati e chiavi host post-quantistici arriveranno più avanti; chieda alla Sua autorità di certificazione e ai Suoi fornitori quali sono i loro piani.",
     "i6t": "Ripetere la verifica dopo le modifiche",
     "i6": "Mantenga i servizi nell'elenco monitorato e ripeta la verifica dopo aggiornamenti o modifiche di configurazione."
   },
@@ -619,6 +621,21 @@
     "CMP-SSH-KX-UNRECOGNISED": {
       "title": "Scambio di chiavi non riconosciuto",
       "body": "Il server offre un metodo che non conosciamo e che potrebbe essere post-quantistico. Non tiriamo a indovinare: consulta la documentazione del software del server."
+    },
+    "CMP-TLS-CERT-CA-P256": {
+      "title": "Una CA nella catena di certificati usa una chiave P-256",
+      "body": "Il server invia un certificato di CA con una chiave ECDSA P-256. Chrome ha annunciato che intende smettere di considerare attendibili le chiavi di CA P-256 dal 15 marzo 2027 e di mostrare invece un avviso a tutta pagina. Chieda alla Sua autorità di certificazione o al Suo hosting un certificato di una CA che non usi P-256 (per esempio P-384 o RSA) e lo installi prima di quella data. Riguarda il certificato: lo scambio di chiavi post-quantistico non è interessato.",
+      "source": "Annuncio di Chrome (3 dicembre 2026)"
+    },
+    "CMP-TLS-CERT-CA-P256-LIKELY": {
+      "title": "La CA sopra la catena usa probabilmente una chiave P-256",
+      "body": "L'ultimo certificato inviato dal server è firmato con ECDSA-SHA256 da una CA che non invia, il che significa quasi sempre una chiave P-256. In tal caso Chrome intende smettere di considerarla attendibile dal 15 marzo 2027. Chieda alla Sua autorità di certificazione quale chiave usa la CA emittente e sostituisca il certificato se è P-256.",
+      "source": "Annuncio di Chrome (3 dicembre 2026)"
+    },
+    "CMP-TLS-CERT-LEAF-P256": {
+      "title": "La chiave del server stesso è P-256",
+      "body": "Chrome non prevede di revocare la fiducia alle chiavi di server P-256, ma incoraggia ad abbandonarle. Al prossimo rinnovo del certificato, valuti una chiave P-384.",
+      "source": "Annuncio di Chrome (3 dicembre 2026)"
     }
   },
   "fix": {
@@ -750,5 +767,36 @@
     "scaleway": {
       "transition": "Scaleway non documenta né scambio di chiavi post-quantistico né un'impostazione per questi prodotti; abbiamo osservato solo X25519 su Serverless Containers. Termina TLS in proprio (per esempio Caddy 2.10+ o nginx con OpenSSL 3.5 su una Instance) o metti davanti una CDN post-quantistica. Per questo motivo checkmypqc.com gira con Caddy su una Instance."
     }
+  },
+  "refsPage": {
+    "title": "Riferimenti",
+    "lead": "Le fonti primarie dietro i verdetti, i risultati e i consigli della verifica. Rimandiamo agli originali, non a riassunti.",
+    "more": "La documentazione di ogni server, ambiente e fornitore è collegata dalle guide alla correzione, con la data in cui l'abbiamo verificata.",
+    "group": {
+      "browsers": "Browser e certificati",
+      "ssh": "SSH",
+      "standards": "Standard",
+      "software": "Software",
+      "guidance": "Raccomandazioni delle autorità"
+    }
+  },
+  "refs": {
+    "chromeP256": "Chrome intende smettere di considerare attendibili le chiavi di CA ECDSA P-256 dal 15 marzo 2027 e raccomanda X25519MLKEM768 per lo scambio di chiavi.",
+    "chromeQuantumHttps": "Il piano di Chrome per l'autenticazione post-quantistica sul web, basato sui Merkle Tree Certificates.",
+    "chromeRootPolicy": "Le regole che le autorità di certificazione devono rispettare per essere attendibili in Chrome.",
+    "mtc": "La bozza IETF dei Merkle Tree Certificates, la strada di Chrome verso i certificati post-quantistici.",
+    "opensshPq": "Gli scambi di chiavi post-quantistici predefiniti di OpenSSH per versione, e l'avviso mostrato dalla 10.1.",
+    "openssh101": "Introduce l'avviso mostrato quando una connessione non usa uno scambio di chiavi post-quantistico.",
+    "rfc10042": "Definisce mlkem768x25519-sha256 e gli altri ibridi ML-KEM per SSH.",
+    "fips203": "ML-KEM (FIPS 203), ML-DSA (FIPS 204) e SLH-DSA (FIPS 205) diventano standard.",
+    "rfc10024": "Definisce X25519MLKEM768 e gli altri gruppi ibridi per TLS 1.3.",
+    "tlsMlkem": "Gruppi ML-KEM puri per TLS 1.3, senza componente classica.",
+    "ianaGroups": "L'elenco ufficiale dei codici dei gruppi TLS, comprese le bozze Kyber obsolete.",
+    "openssl35": "OpenSSL 3.5 offre e preferisce X25519MLKEM768 per impostazione predefinita.",
+    "nistIr8547": "Algoritmi classici a chiave pubblica deprecati dopo il 2030 e vietati dopo il 2035.",
+    "euRoadmap": "Il calendario coordinato dell'UE per il passaggio degli Stati membri alla crittografia post-quantistica.",
+    "ncsc": "Le tappe di migrazione del Regno Unito per il 2028, il 2031 e il 2035.",
+    "anssi": "La posizione della Francia sulla migrazione alla crittografia post-quantistica con algoritmi ibridi.",
+    "cisa": "I consigli delle agenzie statunitensi per redigere un inventario e una tabella di marcia della migrazione."
   }
 }
