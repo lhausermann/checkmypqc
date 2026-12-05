@@ -3,7 +3,7 @@
 //! Two kinds of hits, both without `token_auth`, so Matomo records this server's address, never the
 //! user's:
 //! - **MCP calls**, as events: category `MCP`, action = tool, name = the assistant (an allowlisted
-//!   short name). Checks add a second event: category `MCP result`, action = verdict, name = finding
+//!   short name), with `bots=1` because MCP clients identify as AI agents. Checks add a second event: category `MCP result`, action = verdict, name = finding
 //!   IDs. The target (host, port), the share link and the user's IP are **never** sent.
 //! - **AI assistants reading the site**: Matomo's AI chatbot tracking (`recMode=1`, Matomo 5.7+),
 //!   sent only for page requests whose User-Agent names a known AI assistant. Matomo validates the
@@ -94,11 +94,24 @@ impl Tracker {
             .build()
             .ok()?;
         tokio::spawn(async move {
+            let mut failures = 0u32;
             while let Some(url) = rx.recv().await {
-                // Errors are ignored on purpose: statistics never affect the service.
-                let _ = client.get(url).send().await;
+                // Statistics never affect the service. A failure is logged without the URL (which
+                // carries the assistant name), and only the first few, so logs stay small.
+                let outcome = match client.get(url).send().await {
+                    Ok(r) if r.status().is_success() => None,
+                    Ok(r) => Some(format!("HTTP {}", r.status().as_u16())),
+                    Err(e) => Some(e.without_url().to_string()),
+                };
+                if let Some(why) = outcome {
+                    failures += 1;
+                    if failures <= 5 {
+                        eprintln!("matomo: hit not delivered: {why}");
+                    }
+                }
             }
         });
+        eprintln!("matomo: server-side tracking on (site {site_id})");
         Some(Self {
             tx,
             endpoint,
@@ -187,6 +200,9 @@ pub fn event_url(
         .append_pair("rec", "1")
         .append_pair("apiv", "1")
         .append_pair("send_image", "0")
+        // MCP clients identify as AI agents (Claude-User, ChatGPT-User…), which Matomo drops as
+        // bots by default; bots=1 keeps these events.
+        .append_pair("bots", "1")
         .append_pair("rand", &rand())
         .append_pair("url", &format!("{site_url}/mcp/{tool}"))
         .append_pair("action_name", &format!("MCP / {tool}"))
@@ -256,7 +272,7 @@ mod tests {
                 !q.contains("cip=") && !q.contains("token_auth") && !q.contains("uid="),
                 "{q}"
             );
-            assert!(q.contains("idsite=5") && q.contains("rec=1"));
+            assert!(q.contains("idsite=5") && q.contains("rec=1") && q.contains("bots=1"));
         }
         let pairs: Vec<(String, String)> = urls[0].query_pairs().into_owned().collect();
         assert!(pairs.contains(&("url".into(), "https://checkmypqc.com/mcp/check_pqc".into())));
