@@ -42,8 +42,9 @@ export const publisher: PublisherConfig = {
     hubspotFormId: "2b3448d5-5d8f-4719-942f-fb1e501fae94",
     hubspotRegion: "eu1",
   },
+  // Same form as contact: one sign-up for "get updates" and "get advice".
   updates: {
-    hubspotFormId: "",
+    hubspotFormId: "2b3448d5-5d8f-4719-942f-fb1e501fae94",
   },
   analytics: {
     matomoUrl: "https://cygoentrepreneurs.matomo.cloud/",

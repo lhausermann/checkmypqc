@@ -479,7 +479,7 @@ sees sockets or bytes.
   and no inline script, so the site CSP holds. `/static/analytics.js` counts visits with the same rules as
   the app (cookieless, Do Not Track, path only) and clicks on the call to action. The same step writes
   `sitemap.xml` and `robots.txt`.
-- **Get updates and advisory.** `/updates` loads a second HubSpot form (`publisher.updates.hubspotFormId`)
+- **Get updates and advisory.** `/updates` loads a HubSpot form (`publisher.updates.hubspotFormId`, currently the same form as Contact)
   when the page opens. `AdvisoryCta` ("Get advisory", "Get updates") ends content pages and result cards;
   clicks are Matomo events (category `CTA`). In the private app it links to the website.
 
@@ -490,7 +490,7 @@ sees sockets or bytes.
   Only a coarse section name (such as `/learn`) is reported. Fragments, query strings, hostnames and
   results are never sent.
 - **Contact** (`publisher.config.ts`): either a link to a hosted form, or a HubSpot embed loaded when the
-  Contact or Get updates page opens (no other page loads HubSpot). The CSP gains the HubSpot domains only in
+  Contact or Get updates page opens (no other page loads HubSpot). The HubSpot form includes Google reCAPTCHA, which the privacy page names. The CSP gains the HubSpot domains only in
   embed mode.
 
 ## 8. The private app (Isolated Web App)
