@@ -107,6 +107,14 @@ export const REFERENCES: Reference[] = [
     url: "https://openssl-library.org/news/openssl-3.5-notes/",
   },
   {
+    id: "googleCloudEnterprise",
+    group: "guidance",
+    title: "Moving to post-quantum cryptography: How enterprises can prepare now",
+    publisher: "Google Cloud (Chris Betz, CISO)",
+    date: "2026-12-04",
+    url: "https://cloud.google.com/blog/products/identity-security/moving-to-post-quantum-cryptography-how-enterprises-can-prepare-now",
+  },
+  {
     id: "nistIr8547",
     group: "guidance",
     title: "NIST IR 8547: Transition to Post-Quantum Cryptography Standards",

@@ -590,7 +590,7 @@
     },
     "CMP-TLS-KX-BROWSER-REFUSED": {
       "title": "Aktuelle Browser werden abgewiesen",
-      "body": "Der Server akzeptiert nur Post-Quanten-Gruppen, die Browser heute nicht anbieten (etwa SecP384r1MLKEM1024 oder reines ML-KEM), sodass sich ein Browser nicht verbinden kann. Ist das beabsichtigt, zum Beispiel bei einem CNSA-2.0-System, ist nichts zu ändern. Andernfalls fügen Sie X25519MLKEM768 hinzu."
+      "body": "Der Server akzeptiert nur Post-Quanten-Gruppen, die Browser standardmäßig nicht anbieten (etwa SecP384r1MLKEM1024 oder reines ML-KEM), sodass sich ein Browser nicht verbinden kann. Laut Google lässt sich verwaltetes Chrome für ML-KEM-1024 einrichten, wo Compliance es verlangt; das hilft nur Nutzern, deren Browser Sie verwalten. Ist das beabsichtigt, zum Beispiel bei einem CNSA-2.0-System, ist nichts zu ändern. Andernfalls fügen Sie X25519MLKEM768 hinzu."
     },
     "CMP-TLS-KX-DRAFT-ENABLED": {
       "title": "Eine Entwurfsgruppe wird noch akzeptiert",
@@ -795,6 +795,7 @@
     "euRoadmap": "Der abgestimmte Zeitplan der EU für den Umstieg der Mitgliedstaaten auf Post-Quanten-Kryptografie.",
     "ncsc": "Die britischen Migrationsmeilensteine für 2028, 2031 und 2035.",
     "anssi": "Frankreichs Position zur Migration auf Post-Quanten-Kryptografie mit hybriden Verfahren.",
-    "cisa": "Empfehlungen US-amerikanischer Behörden für eine Bestandsaufnahme und einen Migrationsplan."
+    "cisa": "Empfehlungen US-amerikanischer Behörden für eine Bestandsaufnahme und einen Migrationsplan.",
+    "googleCloudEnterprise": "Schritte für Unternehmen: zuerst die Kryptografie inventarisieren, Clients auf TLS 1.3 mit X25519MLKEM768 umstellen, Krypto-Agilität aufbauen und Anbieter einbeziehen. Google strebt 2029 für die eigene Migration an."
   }
 }
