@@ -99,6 +99,20 @@ The private app is an Isolated Web App: checks run from your own device with Chr
 
 If you installed an earlier preview (v0.1.3 opened a blank window), uninstall it first: in `chrome://apps`, right-click it and choose **Uninstall**. Build your own signed bundle with `make bundle KEY=...`; see `docs/IWA-GATE.md` for how the gate is tested.
 
+## MCP server (AI assistants)
+
+checkmypqc.com runs a public, no-sign-in MCP server at `https://checkmypqc.com/mcp`, so Claude, ChatGPT,
+Cursor or VS Code can check a service and fetch the fix for its stack:
+
+```bash
+claude mcp add --transport http checkmypqc https://checkmypqc.com/mcp
+```
+
+It has three read-only tools: `check_pqc`, `get_fix_guide` and `explain_finding`. Setup for every client
+is on the website under Learn → "Use with AI assistants" (`/llms/ai.md`). How it works, its rate limits
+and what it sends to Matomo (never the target) are in [ARCHITECTURE §6.1](docs/ARCHITECTURE.md). Locally,
+`make dev-server` serves it at `http://127.0.0.1:8787/mcp`.
+
 ## llms.txt
 
 The website publishes plain-text versions of its content for AI assistants and crawlers, because the pages themselves use `#` routes that language models cannot read:
@@ -143,7 +157,7 @@ deploy/vm/         production: Caddy and the check server on one VM
 
 ## Status
 
-- checkmypqc.com runs website 0.2.2 with engine 0.5.0; the private app is a preview release (0.2.2).
+- checkmypqc.com runs website 0.3.0 with engine 0.5.0 and the MCP server; the private app is a preview release (0.3.0).
 - Every result lists findings with stable identifiers (`CMP-…`) and shows how to fix them on 26 web servers, runtimes, SSH servers and cloud providers (Learn → Fix guides).
 - The engine gets all 16 lab servers right; on the 13 benchmarked ones it agrees with KEMtrail and with an OpenSSH 10.6 client ([benchmark](docs/BENCHMARK-KEMTRAIL.md)).
 - The private app's IWA distribution gate (PRD §2) is **open**; see `docs/IWA-GATE.md`.

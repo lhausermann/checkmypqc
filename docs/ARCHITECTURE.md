@@ -373,6 +373,51 @@ What the server does not do:
 Responses carry `Cache-Control: no-store`. Every page gets a strict CSP (the one the website build wrote
 to `csp.txt`, unless `SITE_CSP` overrides it), HSTS, `nosniff` and `no-referrer`.
 
+### 6.1 MCP server (`mcp.rs`)
+
+`POST /mcp` is a remote MCP server (Streamable HTTP), built with the official Rust SDK `rmcp`.
+- **Mode:** stateless, with JSON responses. It serves MCP spec 2026-07-28 (`server/discover`, no sessions)
+  and the older `initialize` flow. GET and DELETE return 405.
+- **Host and Origin:** `Host` must be in `MCP_ALLOWED_HOSTS`. A browser `Origin` must be in
+  `MCP_ALLOWED_ORIGINS`, or the answer is 403.
+- **Body:** at most 64 KB.
+
+| Tool | Does | Data |
+|---|---|---|
+| `check_pqc(target, port?)` | The same check as `/api/check`, through `run_check` (same validation, guard, concurrency) | live handshake |
+| `get_fix_guide(stack, finding_id?)` | Configuration for one of the 26 stacks, in transition and/or require mode | `mcp/catalog.json` |
+| `explain_finding(finding_id)` | A finding's text, severity and source | `mcp/catalog.json` |
+
+**How it works**
+- **Annotations:** all tools are `readOnlyHint: true`; only `check_pqc` is `openWorldHint`.
+- **Target parsing:** `parse_target` follows the site's input rules (`src/core/asset.ts`).
+- **What `check_pqc` returns:** a text summary for the model and `structuredContent` (verdict, reason,
+  findings, chain, versions).
+- **Share link:** in the website's own format (`share_link`: deflate-raw, then base64url, of
+  `{v:1,a,o}`). `tests/share-rust.test.ts` decodes a Rust-made link with the site's decoder.
+- **The catalog:** `mcp/catalog.json` is written by the website build (`scripts/catalog.ts`) from the
+  locale files, `findings.ts`, `guides.ts` and `references.ts`, and loaded from `SITE_DIR` at start-up. If
+  it is missing, `/mcp` is off.
+
+**Rate limits**, separate from `/api/check`:
+- a global budget (`MCP_GLOBAL_LIMIT`, default 2,000 per 10 minutes);
+- per client IP (`MCP_RATE_LIMIT`, 30);
+- Anthropic's published outbound ranges (`160.79.104.0/21`, `153.61.208.0/20`) share one larger bucket
+  (`MCP_PROVIDER_LIMIT`, 600), since every claude.ai user arrives from them.
+
+**Matomo (`matomo.rs`)** is off unless `MATOMO_URL` and `MATOMO_SITE_ID` are set. Hits go out as
+fire-and-forget GETs from a bounded queue, using reqwest with rustls and aws-lc-rs (X25519MLKEM768), and
+never carry `token_auth`, so Matomo records the server's address, not the user's.
+- **MCP calls:** an event with category `MCP`, action = tool, name = an allowlisted assistant name taken
+  from `clientInfo` or the User-Agent.
+- **Check results:** a second event with category `MCP result`, action = verdict, name = finding IDs.
+- **AI assistants fetching a page:** Matomo's AI chatbot tracking (`recMode=1`, Matomo 5.7+), sent only
+  when the User-Agent names a known AI agent (`AI_AGENTS`).
+- **Never sent:** targets, ports, share links or client IPs. A unit test checks this.
+
+`/.well-known/mcp-registry-auth` serves `MCP_REGISTRY_AUTH`, the public key line that proves domain
+ownership to the official MCP Registry (`deploy/registry/server.json`). The private key stays in `.keys/`.
+
 ## 7. The front end (`src/`)
 
 ### 7.1 Two builds, one codebase

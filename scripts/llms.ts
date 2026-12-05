@@ -8,6 +8,7 @@ import { CHECKED_ON, MIGRATION } from "../src/features/content/migration";
 import { FINDING_IDS, FINDINGS } from "../src/features/fix/findings";
 import { GUIDES, GUIDE_GROUPS, type Guide } from "../src/features/fix/guides";
 import { REFERENCE_GROUPS, REFERENCES } from "../src/features/content/references";
+import { MCP_SETUP, MCP_URL } from "../src/features/content/mcp-setup";
 
 type Dict = { [key: string]: Dict | string };
 
@@ -165,12 +166,38 @@ export function buildLlms({ en, registry, site, version }: LlmsInput): LlmsOutpu
     [`| Identifier | Type | Maturity | Result when seen | Source |`, `| --- | --- | --- | --- | --- |`, ...sshRows].join("\n"),
   ]);
 
-  const privacyKeys = ["local", "network", "share", "host", "analytics", "none", "contact"] as const;
+  const privacyKeys = ["local", "network", "share", "mcp", "host", "analytics", "none", "contact"] as const;
   add("privacy", get("privacy.title"), "What stays on your device, what the online checker sees, and what we do not do.", [
     get("privacy.lead"),
     ...privacyKeys.flatMap((k) => [`## ${get(`privacy.${k}Title`)}`, get(`privacy.${k}`), ...(k === "network" ? [get("privacy.privateApp")] : [])]),
     `## ${get("privacy.controlTitle")}`,
     get("privacy.control"),
+  ]);
+
+  add("ai", get("learnMenu.ai"), get("learnMenu.aiDesc"), [
+    get("aiPage.lead"),
+    `## ${get("aiPage.endpointTitle")}`,
+    `\`${MCP_URL}\` (MCP, Streamable HTTP, no sign-in). ${get("aiPage.endpoint")}`,
+    `## ${get("aiPage.toolsTitle")}`,
+    [`- \`check_pqc\`: ${get("aiPage.toolCheck")}`, `- \`get_fix_guide\`: ${get("aiPage.toolGuide")}`, `- \`explain_finding\`: ${get("aiPage.toolExplain")}`].join("\n"),
+    `## ${get("aiPage.setupTitle")}`,
+    "### Claude Code",
+    "```\n" + MCP_SETUP.claudeCode + "\n```",
+    get("aiPage.claudeCodeProject"),
+    "```json\n" + MCP_SETUP.claudeCodeProject + "\n```",
+    "### Claude (claude.ai, Claude Desktop)",
+    get("aiPage.claudeApp"),
+    "### ChatGPT",
+    get("aiPage.chatgpt"),
+    "### Cursor / Grok Build (`~/.cursor/mcp.json`)",
+    "```json\n" + MCP_SETUP.cursor + "\n```",
+    "### VS Code (`.vscode/mcp.json`)",
+    "```json\n" + MCP_SETUP.vscode + "\n```",
+    `## ${get("aiPage.promptsTitle")}`,
+    [1, 2, 3, 4].map((n) => `- "${get(`aiPage.prompt${n}`)}"`).join("\n"),
+    `## ${get("aiPage.privacyTitle")}`,
+    get("aiPage.privacy"),
+    get("aiPage.limits"),
   ]);
 
   add("references", get("learnMenu.references"), get("learnMenu.referencesDesc"), [
@@ -210,7 +237,7 @@ export function buildLlms({ en, registry, site, version }: LlmsInput): LlmsOutpu
         `- [Private app](${base}/#/install): checks that never leave your device (Chrome, preview).`,
       ),
       `## Learn`,
-      list(...bySlug("how-it-works", "why-pqc", "migration", "next-steps", "fix", "scope", "references").map(line)),
+      list(...bySlug("how-it-works", "why-pqc", "migration", "next-steps", "fix", "ai", "scope", "references").map(line)),
       `## Reference`,
       list(...bySlug("verdicts", "algorithms").map(line)),
       `## Project`,

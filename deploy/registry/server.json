@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.checkmypqc/checkmypqc",
+  "title": "checkmypqc.com",
+  "description": "Check if a website or SSH server uses post-quantum cryptography, and how to fix it.",
+  "version": "0.6.0",
+  "websiteUrl": "https://checkmypqc.com/#/learn/ai",
+  "repository": { "url": "https://github.com/lhausermann/checkmypqc", "source": "github" },
+  "remotes": [{ "type": "streamable-http", "url": "https://checkmypqc.com/mcp" }]
+}

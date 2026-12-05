@@ -34,7 +34,9 @@
     "fix": "Fix guides",
     "fixDesc": "Every finding, and how to enable post-quantum key exchange on your server, runtime or provider.",
     "references": "References",
-    "referencesDesc": "The standards, browser announcements and guidance the checker relies on."
+    "referencesDesc": "The standards, browser announcements and guidance the checker relies on.",
+    "ai": "Use with AI assistants",
+    "aiDesc": "Ask Claude, ChatGPT or your coding assistant to check a service and fix it, through our MCP server."
   },
   "footer": {
     "howItWorks": "How it works",
@@ -520,7 +522,9 @@
     "controlAction": "Go to Your data",
     "privateApp": "Private app: the connection goes directly from your device to the service, using your device's name resolution. Nothing reaches us. To look for updates, Chrome downloads a small file from GitHub Pages every few hours; GitHub sees your IP address, never the services you check.",
     "shareTitle": "Share links",
-    "share": "When you share a result, the service name and result are packed into the link itself, after the “#”. Browsers never send that part to a server, so the shared result is not stored or seen by us. Anyone you give the link to can read it."
+    "share": "When you share a result, the service name and result are packed into the link itself, after the “#”. Browsers never send that part to a server, so the shared result is not stored or seen by us. Anyone you give the link to can read it.",
+    "mcpTitle": "Through an AI assistant",
+    "mcp": "When an assistant uses our MCP server, the service name goes to our checker as in an online check, and also to the assistant's provider. Our checker keeps no logs of it. Matomo, operated for {publisher}, receives the tool used, the assistant's name, the verdict and the finding IDs: never the service, its address or your IP address (the request comes from our server)."
   },
   "install": {
     "title": "Private app: checks that never leave your device",
@@ -797,5 +801,27 @@
     "anssi": "France's position on migrating to post-quantum cryptography with hybrid algorithms.",
     "cisa": "US agencies' advice to build an inventory and a migration roadmap.",
     "googleCloudEnterprise": "Enterprise steps: inventory cryptography first, move clients to TLS 1.3 with X25519MLKEM768, build crypto agility and involve vendors. Google targets 2029 for its own migration."
+  },
+  "aiPage": {
+    "title": "Use with AI assistants",
+    "lead": "Ask Claude, ChatGPT or your coding assistant whether a service is post-quantum, and how to fix it. checkmypqc.com runs a public MCP server: no account, no key.",
+    "endpointTitle": "The MCP server",
+    "endpoint": "Add this address to any assistant that supports remote MCP servers. It runs the same checks and fix guides as this website.",
+    "toolsTitle": "What your assistant can do",
+    "toolCheck": "checks a website or SSH server with a live handshake and returns the verdict, what a browser gets, the findings and a share link.",
+    "toolGuide": "gives the configuration for your server, runtime or provider (26 stacks), with the vendor's documentation and the date we checked it.",
+    "toolExplain": "explains a finding ID, such as CMP-TLS-CERT-CA-P256, with its source.",
+    "setupTitle": "Add it to your assistant",
+    "claudeCodeProject": "Or share it with your team in the project's .mcp.json:",
+    "claudeApp": "Open Customize → Connectors, choose Add custom connector, paste https://checkmypqc.com/mcp and choose No sign-in. On Team and Enterprise plans, an owner adds it in the organisation settings.",
+    "chatgpt": "Open chatgpt.com/plugins, choose + then Add custom MCP server, paste https://checkmypqc.com/mcp with no authentication, and install it.",
+    "promptsTitle": "Try asking",
+    "prompt1": "Is github.com post-quantum?",
+    "prompt2": "Check ssh://git.example.com and tell me how to fix it on OpenSSH.",
+    "prompt3": "How do I enable X25519MLKEM768 on nginx?",
+    "prompt4": "What does CMP-TLS-CERT-CA-P256 mean for my site?",
+    "privacyTitle": "What is shared",
+    "privacy": "The service name goes to our checker, as in an online check, and to your assistant's provider, which runs the conversation. We keep no logs of names, addresses or results. Our visit statistics (Matomo) count tool calls with the assistant's name, the verdict and the finding IDs, never the service checked.",
+    "limits": "Only public services on common ports can be checked (443, 4443, 8443, 9443 for TLS; 22, 2022, 2222 for SSH), with a rate limit. For internal services or other ports, use the private app."
   }
 }

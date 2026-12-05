@@ -7,6 +7,16 @@ services:
     environment:
       CLIENT_IP_HEADER: x-forwarded-for   # set by Caddy from the real TCP peer
       RATE_LIMIT: "30"
+      # MCP server at /mcp (server/src/mcp.rs). Calls from claude.ai share one provider bucket.
+      MCP_ALLOWED_HOSTS: checkmypqc.com
+      MCP_RATE_LIMIT: "30"
+      MCP_PROVIDER_LIMIT: "600"
+      MCP_GLOBAL_LIMIT: "2000"
+      # MCP Registry domain proof: the public key only (the private key stays in .keys/, git-ignored).
+      MCP_REGISTRY_AUTH: "v=MCPv1; k=ed25519; p=im+wIlwb5jYLS4M8854lycC5b+oAWGv2XI7pgbnRIOM="
+      # Server-side Matomo (MCP calls, AI assistants reading the site). Public values, no token.
+      MATOMO_URL: https://cygoentrepreneurs.matomo.cloud/
+      MATOMO_SITE_ID: "5"
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]

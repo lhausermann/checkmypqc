@@ -8,6 +8,7 @@ import webbundle from "rollup-plugin-webbundle";
 import * as wbnSign from "wbn-sign";
 import { publisher } from "./publisher.config";
 import { buildLlms, type Registry } from "./scripts/llms";
+import { buildCatalog } from "./scripts/catalog";
 
 const pkg = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"));
 
@@ -76,6 +77,8 @@ function llms(): Plugin {
       emit("llms.txt", out.index);
       emit("llms-full.txt", out.full);
       for (const p of out.pages) emit(`llms/${p.slug}.md`, p.body);
+      // Read by the check server's MCP endpoint (server/src/mcp.rs).
+      emit("mcp/catalog.json", JSON.stringify(buildCatalog({ en, site: publisher, version: pkg.version }), null, 1) + "\n");
     },
   };
 }

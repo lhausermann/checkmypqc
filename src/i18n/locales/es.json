@@ -34,7 +34,9 @@
     "fix": "Guías de corrección",
     "fixDesc": "Cada hallazgo y cómo activar el intercambio de claves poscuántico en su servidor, entorno de ejecución o proveedor.",
     "references": "Referencias",
-    "referencesDesc": "Las normas, anuncios de los navegadores y recomendaciones en los que se basa el comprobador."
+    "referencesDesc": "Las normas, anuncios de los navegadores y recomendaciones en los que se basa el comprobador.",
+    "ai": "Usar con asistentes de IA",
+    "aiDesc": "Pida a Claude, ChatGPT o su asistente de programación que compruebe un servicio y lo corrija, con nuestro servidor MCP."
   },
   "footer": {
     "howItWorks": "Cómo funciona",
@@ -522,7 +524,9 @@
     "controlAction": "Ir a Sus datos",
     "privateApp": "Aplicación privada: la conexión va directamente desde su dispositivo al servicio, usando la resolución de nombres de su dispositivo. No nos llega nada. Para buscar actualizaciones, Chrome descarga un pequeño archivo de GitHub Pages cada pocas horas; GitHub ve su dirección IP, nunca los servicios que comprueba.",
     "shareTitle": "Enlaces para compartir",
-    "share": "Cuando comparte un resultado, el nombre del servicio y el resultado van dentro del propio enlace, después de «#». Los navegadores nunca envían esa parte a un servidor, así que nosotros no almacenamos ni vemos el resultado compartido. Cualquier persona a la que dé el enlace puede leerlo."
+    "share": "Cuando comparte un resultado, el nombre del servicio y el resultado van dentro del propio enlace, después de «#». Los navegadores nunca envían esa parte a un servidor, así que nosotros no almacenamos ni vemos el resultado compartido. Cualquier persona a la que dé el enlace puede leerlo.",
+    "mcpTitle": "Con un asistente de IA",
+    "mcp": "Cuando un asistente usa nuestro servidor MCP, el nombre del servicio se envía a nuestro comprobador como en una comprobación en línea, y también al proveedor del asistente. Nuestro comprobador no guarda registro. Matomo, operado para {publisher}, recibe la herramienta usada, el nombre del asistente, el veredicto y los identificadores de hallazgos: nunca el servicio, su dirección ni su dirección IP (la solicitud procede de nuestro servidor)."
   },
   "install": {
     "title": "Aplicación privada: comprobaciones que nunca salen de su dispositivo",
@@ -799,5 +803,27 @@
     "anssi": "La posición de Francia sobre la migración a la criptografía poscuántica con algoritmos híbridos.",
     "cisa": "Los consejos de las agencias estadounidenses para elaborar un inventario y una hoja de ruta de migración.",
     "googleCloudEnterprise": "Pasos para empresas: inventariar primero la criptografía, pasar los clientes a TLS 1.3 con X25519MLKEM768, lograr agilidad criptográfica e implicar a los proveedores. Google apunta a 2029 para su propia migración."
+  },
+  "aiPage": {
+    "title": "Usar con asistentes de IA",
+    "lead": "Pregunte a Claude, ChatGPT o su asistente de programación si un servicio es poscuántico y cómo corregirlo. checkmypqc.com ofrece un servidor MCP público: sin cuenta y sin clave.",
+    "endpointTitle": "El servidor MCP",
+    "endpoint": "Añada esta dirección a cualquier asistente que admita servidores MCP remotos. Ejecuta las mismas comprobaciones y guías de corrección que este sitio.",
+    "toolsTitle": "Lo que puede hacer su asistente",
+    "toolCheck": "comprueba un sitio web o un servidor SSH con un handshake real y devuelve el veredicto, lo que obtiene un navegador, los hallazgos y un enlace para compartir.",
+    "toolGuide": "da la configuración para su servidor, entorno o proveedor (26 plataformas), con la documentación del fabricante y la fecha en que la comprobamos.",
+    "toolExplain": "explica un identificador de hallazgo, como CMP-TLS-CERT-CA-P256, con su fuente.",
+    "setupTitle": "Añadirlo a su asistente",
+    "claudeCodeProject": "O compártalo con su equipo en el archivo .mcp.json del proyecto:",
+    "claudeApp": "Abra Personalizar → Conectores, elija Añadir conector personalizado, pegue https://checkmypqc.com/mcp y elija Sin inicio de sesión. En los planes Team y Enterprise, un propietario lo añade en la configuración de la organización.",
+    "chatgpt": "Abra chatgpt.com/plugins, elija + y luego Añadir servidor MCP personalizado, pegue https://checkmypqc.com/mcp sin autenticación e instálelo.",
+    "promptsTitle": "Pruebe a preguntar",
+    "prompt1": "¿Es github.com poscuántico?",
+    "prompt2": "Comprueba ssh://git.example.com y dime cómo corregirlo en OpenSSH.",
+    "prompt3": "¿Cómo activo X25519MLKEM768 en nginx?",
+    "prompt4": "¿Qué significa CMP-TLS-CERT-CA-P256 para mi sitio?",
+    "privacyTitle": "Qué se comparte",
+    "privacy": "El nombre del servicio se envía a nuestro comprobador, como en una comprobación en línea, y al proveedor de su asistente, que gestiona la conversación. No guardamos registros de nombres, direcciones ni resultados. Nuestras estadísticas de visitas (Matomo) cuentan las llamadas a herramientas con el nombre del asistente, el veredicto y los identificadores de hallazgos, nunca el servicio comprobado.",
+    "limits": "Solo se pueden comprobar servicios públicos en puertos habituales (443, 4443, 8443, 9443 para TLS; 22, 2022, 2222 para SSH), con un límite de frecuencia. Para servicios internos u otros puertos, use la aplicación privada."
   }
 }

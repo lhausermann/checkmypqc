@@ -34,7 +34,9 @@
     "fix": "Herstelgidsen",
     "fixDesc": "Elke bevinding, en hoe u post-quantum sleuteluitwisseling inschakelt op uw server, runtime of bij uw provider.",
     "references": "Bronnen",
-    "referencesDesc": "De standaarden, browseraankondigingen en richtlijnen waarop de controle steunt."
+    "referencesDesc": "De standaarden, browseraankondigingen en richtlijnen waarop de controle steunt.",
+    "ai": "Gebruiken met AI-assistenten",
+    "aiDesc": "Laat Claude, ChatGPT of uw codeassistent een service controleren en herstellen, via onze MCP-server."
   },
   "footer": {
     "howItWorks": "Hoe het werkt",
@@ -520,7 +522,9 @@
     "controlAction": "Naar Uw gegevens",
     "privateApp": "Privé-app: de verbinding loopt rechtstreeks van uw apparaat naar de service, via de naamresolutie van uw apparaat. Er komt niets bij ons terecht. Om naar updates te zoeken, downloadt Chrome om de paar uur een klein bestand van GitHub Pages; GitHub ziet uw IP-adres, nooit de services die u controleert.",
     "shareTitle": "Deellinks",
-    "share": "Als u een resultaat deelt, staan de servicenaam en het resultaat in de link zelf, na het ‘#’. Browsers sturen dat deel nooit naar een server, dus wij slaan het gedeelde resultaat niet op en zien het niet. Iedereen aan wie u de link geeft, kan het lezen."
+    "share": "Als u een resultaat deelt, staan de servicenaam en het resultaat in de link zelf, na het ‘#’. Browsers sturen dat deel nooit naar een server, dus wij slaan het gedeelde resultaat niet op en zien het niet. Iedereen aan wie u de link geeft, kan het lezen.",
+    "mcpTitle": "Via een AI-assistent",
+    "mcp": "Als een assistent onze MCP-server gebruikt, gaat de naam van de service naar onze controle zoals bij een online controle, en ook naar de provider van de assistent. Onze controle bewaart er geen spoor van. Matomo, beheerd voor {publisher}, ontvangt de gebruikte tool, de naam van de assistent, de uitslag en de bevindings-ID's: nooit de service, het adres of uw IP-adres (het verzoek komt van onze server)."
   },
   "install": {
     "title": "Privé-app: controles die uw apparaat nooit verlaten",
@@ -797,5 +801,27 @@
     "anssi": "Het standpunt van Frankrijk over de overstap op post-quantum cryptografie met hybride algoritmen.",
     "cisa": "Het advies van Amerikaanse instanties om een inventaris en een migratieplan op te stellen.",
     "googleCloudEnterprise": "Stappen voor organisaties: eerst cryptografie inventariseren, clients naar TLS 1.3 met X25519MLKEM768 brengen, crypto-agiliteit opbouwen en leveranciers betrekken. Google mikt op 2029 voor de eigen migratie."
+  },
+  "aiPage": {
+    "title": "Gebruiken met AI-assistenten",
+    "lead": "Vraag Claude, ChatGPT of uw codeassistent of een service post-quantum is en hoe u dat herstelt. checkmypqc.com biedt een openbare MCP-server: zonder account en zonder sleutel.",
+    "endpointTitle": "De MCP-server",
+    "endpoint": "Voeg dit adres toe aan elke assistent die externe MCP-servers ondersteunt. Hij voert dezelfde controles en herstelgidsen uit als deze website.",
+    "toolsTitle": "Wat uw assistent kan doen",
+    "toolCheck": "controleert een website of SSH-server met een echte handshake en geeft de uitslag, wat een browser krijgt, de bevindingen en een deellink.",
+    "toolGuide": "geeft de configuratie voor uw server, runtime of provider (26 stacks), met de documentatie van de leverancier en de datum waarop we die controleerden.",
+    "toolExplain": "legt een bevindings-ID uit, zoals CMP-TLS-CERT-CA-P256, met de bron.",
+    "setupTitle": "Toevoegen aan uw assistent",
+    "claudeCodeProject": "Of deel hem met uw team in het .mcp.json-bestand van het project:",
+    "claudeApp": "Open Aanpassen → Connectors, kies Aangepaste connector toevoegen, plak https://checkmypqc.com/mcp en kies Zonder aanmelding. Bij Team- en Enterprise-abonnementen voegt een eigenaar hem toe in de organisatie-instellingen.",
+    "chatgpt": "Open chatgpt.com/plugins, kies + en dan Aangepaste MCP-server toevoegen, plak https://checkmypqc.com/mcp zonder authenticatie en installeer hem.",
+    "promptsTitle": "Probeer te vragen",
+    "prompt1": "Is github.com post-quantum?",
+    "prompt2": "Controleer ssh://git.example.com en vertel hoe ik OpenSSH herstel.",
+    "prompt3": "Hoe schakel ik X25519MLKEM768 in op nginx?",
+    "prompt4": "Wat betekent CMP-TLS-CERT-CA-P256 voor mijn site?",
+    "privacyTitle": "Wat wordt gedeeld",
+    "privacy": "De naam van de service gaat naar onze controle, zoals bij een online controle, en naar de provider van uw assistent, die het gesprek voert. We bewaren geen logboeken van namen, adressen of uitslagen. Onze bezoekstatistieken (Matomo) tellen toolaanroepen met de naam van de assistent, de uitslag en de bevindings-ID's, nooit de gecontroleerde service.",
+    "limits": "Alleen openbare services op gangbare poorten kunnen worden gecontroleerd (443, 4443, 8443, 9443 voor TLS; 22, 2022, 2222 voor SSH), met een limiet. Gebruik voor interne services of andere poorten de privé-app."
   }
 }

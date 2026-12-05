@@ -243,7 +243,7 @@ export function AboutPage() {
 
 export function PrivacyPage() {
   const { t } = useI18n();
-  const items = ["local", "network", "share", "host", "analytics", "none", "contact"] as const;
+  const items = ["local", "network", "share", "mcp", "host", "analytics", "none", "contact"] as const;
   return (
     <Prose title={t("privacy.title")} lead={t("privacy.lead")} cta={false}>
       {items.map((k) => (

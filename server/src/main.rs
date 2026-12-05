@@ -9,13 +9,19 @@
 
 mod check;
 mod guard;
+mod matomo;
+mod mcp;
 
-use axum::extract::{ConnectInfo, State};
+use axum::extract::{ConnectInfo, Request, State};
 use axum::http::{header, HeaderMap, HeaderName, HeaderValue, StatusCode};
+use axum::middleware::{self, Next};
 use axum::response::{IntoResponse, Response};
 use axum::routing::{get, post};
 use axum::{Json, Router};
 use guard::{GuardError, Protocol};
+use rmcp::transport::streamable_http_server::{
+    session::local::LocalSessionManager, StreamableHttpServerConfig, StreamableHttpService,
+};
 use serde::Deserialize;
 use serde_json::json;
 use std::collections::HashMap;
@@ -29,12 +35,24 @@ use tower_http::set_header::SetResponseHeaderLayer;
 
 const WINDOW: Duration = Duration::from_secs(600);
 
-struct AppState {
-    ports: Vec<u16>,
+pub(crate) struct AppState {
+    pub(crate) ports: Vec<u16>,
     ip_header: Option<HeaderName>,
     limit: u32,
     hits: Mutex<HashMap<IpAddr, (Instant, u32)>>,
     slots: Semaphore,
+    /// MCP calls: per client IP, per AI provider range, and in total, per `WINDOW`.
+    mcp_hits: Mutex<HashMap<String, (Instant, u32)>>,
+    mcp_limit: u32,
+    mcp_provider_limit: u32,
+    mcp_global_limit: u32,
+}
+
+/// Why a check could not run. `Guard` carries the guard's error code (`invalid_host`, …).
+pub(crate) enum CheckError {
+    RateLimited,
+    Busy,
+    Guard(&'static str),
 }
 
 #[derive(Deserialize)]
@@ -50,7 +68,7 @@ fn err(status: StatusCode, code: &str) -> Response {
 
 /// Client IP for rate limiting. Proxies append to X-Forwarded-For, so the leftmost entries
 /// are client-controlled: take the rightmost *public* address, skipping internal proxy hops.
-fn client_ip(state: &AppState, headers: &HeaderMap, peer: SocketAddr) -> IpAddr {
+pub(crate) fn client_ip(state: &AppState, headers: &HeaderMap, peer: SocketAddr) -> IpAddr {
     state
         .ip_header
         .as_ref()
@@ -79,6 +97,83 @@ fn allow(state: &AppState, ip: IpAddr) -> bool {
     e.1 <= state.limit
 }
 
+/// Anthropic's published outbound ranges for MCP tool calls (platform.claude.com/docs/en/api/ip-addresses):
+/// every claude.ai user arrives from them, so they share one larger bucket instead of a per-IP one.
+fn provider_of(ip: IpAddr) -> Option<&'static str> {
+    let IpAddr::V4(v4) = ip else { return None };
+    let n = u32::from(v4);
+    let within = |base: [u8; 4], bits: u32| {
+        (n ^ u32::from(std::net::Ipv4Addr::from(base))) >> (32 - bits) == 0
+    };
+    (within([160, 79, 104, 0], 21) || within([153, 61, 208, 0], 20)).then_some("anthropic")
+}
+
+/// Rate limit for MCP checks: a global budget, then a per-provider or per-IP one.
+pub(crate) fn mcp_allow(state: &AppState, ip: IpAddr) -> bool {
+    let mut hits = state.mcp_hits.lock().expect("lock");
+    let now = Instant::now();
+    if hits.len() > 100_000 {
+        hits.retain(|_, (t, _)| now.duration_since(*t) < WINDOW);
+    }
+    let mut hit = |key: String, limit: u32| {
+        let e = hits.entry(key).or_insert((now, 0));
+        if now.duration_since(e.0) >= WINDOW {
+            *e = (now, 0);
+        }
+        e.1 += 1;
+        e.1 <= limit
+    };
+    let (key, limit) = match provider_of(ip) {
+        Some(p) => (format!("provider:{p}"), state.mcp_provider_limit),
+        None => (format!("ip:{ip}"), state.mcp_limit),
+    };
+    hit("global".into(), state.mcp_global_limit) && hit(key, limit)
+}
+
+/// Validate, resolve and run one check: shared by `POST /api/check` and the MCP `check_pqc` tool.
+/// Rate limiting is the caller's job, since the two endpoints have different budgets.
+pub(crate) async fn run_check(
+    state: &AppState,
+    protocol: &str,
+    host: &str,
+    port: u16,
+) -> Result<serde_json::Value, CheckError> {
+    let protocol = match protocol {
+        "tls" => Protocol::Tls,
+        "ssh" => Protocol::Ssh,
+        _ => return Err(CheckError::Guard("invalid_protocol")),
+    };
+    let host = host
+        .trim_start_matches('[')
+        .trim_end_matches(']')
+        .to_string();
+    guard::validate_host(&host).map_err(|e| CheckError::Guard(e.code()))?;
+    if !state.ports.contains(&port) {
+        return Err(CheckError::Guard(GuardError::PortNotAllowed.code()));
+    }
+    let Ok(_slot) = state.slots.try_acquire() else {
+        return Err(CheckError::Busy);
+    };
+    let addr = match guard::resolve_public(&host, port).await {
+        Ok(a) => a,
+        // DNS failure is a normal check result, not a request error.
+        Err(GuardError::Dns) => {
+            return Ok(json!({
+                "observedAt": check::now_utc(), "method": "remote",
+                "engineVersion": pqc_engine::ENGINE_VERSION,
+                "registryVersion": pqc_engine::registry::registry().version,
+                "probeProfile": "none",
+                "classification": { "verdict": "unknown", "reason": "dns", "pq_algorithms": [], "draft_algorithms": [], "classical_algorithms": [], "unrecognised_algorithms": [] },
+                "error": { "code": "dns" }
+            }))
+        }
+        Err(e) => return Err(CheckError::Guard(e.code())),
+    };
+    let sni =
+        (protocol == Protocol::Tls && host.parse::<IpAddr>().is_err()).then_some(host.as_str());
+    Ok(check::run(protocol, addr, sni).await)
+}
+
 async fn check_handler(
     State(state): State<Arc<AppState>>,
     ConnectInfo(peer): ConnectInfo<SocketAddr>,
@@ -88,46 +183,38 @@ async fn check_handler(
     if !allow(&state, client_ip(&state, &headers, peer)) {
         return err(StatusCode::TOO_MANY_REQUESTS, "rate_limited");
     }
-    let protocol = match req.protocol.as_str() {
-        "tls" => Protocol::Tls,
-        "ssh" => Protocol::Ssh,
-        _ => return err(StatusCode::BAD_REQUEST, "invalid_protocol"),
-    };
-    let host = req
-        .host
-        .trim_start_matches('[')
-        .trim_end_matches(']')
-        .to_string();
-    if let Err(e) = guard::validate_host(&host) {
-        return err(StatusCode::BAD_REQUEST, e.code());
-    }
-    if !state.ports.contains(&req.port) {
-        return err(StatusCode::BAD_REQUEST, GuardError::PortNotAllowed.code());
-    }
-    let Ok(_slot) = state.slots.try_acquire() else {
-        return err(StatusCode::SERVICE_UNAVAILABLE, "busy");
-    };
-    let addr = match guard::resolve_public(&host, req.port).await {
-        Ok(a) => a,
-        // DNS failure is a normal check result, not a request error.
-        Err(GuardError::Dns) => {
-            return Json(json!({
-                "observedAt": check::now_utc(), "method": "remote",
-                "engineVersion": pqc_engine::ENGINE_VERSION,
-                "registryVersion": pqc_engine::registry::registry().version,
-                "probeProfile": "none",
-                "classification": { "verdict": "unknown", "reason": "dns", "pq_algorithms": [], "draft_algorithms": [], "classical_algorithms": [], "unrecognised_algorithms": [] },
-                "error": { "code": "dns" }
-            }))
-            .into_response()
+    match run_check(&state, &req.protocol, &req.host, req.port).await {
+        Ok(v) => {
+            let mut resp = Json(v).into_response();
+            resp.headers_mut()
+                .insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
+            resp
         }
-        Err(e) => return err(StatusCode::BAD_REQUEST, e.code()),
-    };
-    let sni =
-        (protocol == Protocol::Tls && host.parse::<IpAddr>().is_err()).then_some(host.as_str());
-    let mut resp = Json(check::run(protocol, addr, sni).await).into_response();
-    resp.headers_mut()
-        .insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
+        Err(CheckError::Busy) => err(StatusCode::SERVICE_UNAVAILABLE, "busy"),
+        Err(CheckError::RateLimited) => err(StatusCode::TOO_MANY_REQUESTS, "rate_limited"),
+        Err(CheckError::Guard(code)) => err(StatusCode::BAD_REQUEST, code),
+    }
+}
+
+/// Matomo AI chatbot tracking: report page requests from known AI assistants (never the API or MCP).
+async fn ai_fetch(
+    State(tracker): State<Option<Arc<matomo::Tracker>>>,
+    req: Request,
+    next: Next,
+) -> Response {
+    let seen = tracker.as_ref().and_then(|_| {
+        let path = req.uri().path();
+        let skip = ["/api/", "/mcp", "/assets/", "/healthz", "/.well-known/"];
+        let ua = req.headers().get(header::USER_AGENT)?.to_str().ok()?;
+        (req.method() == axum::http::Method::GET
+            && !skip.iter().any(|p| path.starts_with(p))
+            && matomo::is_ai_agent(ua))
+        .then(|| (path.to_string(), ua.chars().take(256).collect::<String>()))
+    });
+    let resp = next.run(req).await;
+    if let (Some(t), Some((path, ua))) = (&tracker, seen) {
+        t.chatbot_fetch(&path, &ua, resp.status().as_u16());
+    }
     resp
 }
 
@@ -152,15 +239,84 @@ async fn main() {
         limit: env("RATE_LIMIT", 30u32),
         hits: Mutex::new(HashMap::new()),
         slots: Semaphore::new(env("MAX_CONCURRENT", 32usize)),
+        mcp_hits: Mutex::new(HashMap::new()),
+        mcp_limit: env("MCP_RATE_LIMIT", 30u32),
+        mcp_provider_limit: env("MCP_PROVIDER_LIMIT", 600u32),
+        mcp_global_limit: env("MCP_GLOBAL_LIMIT", 2000u32),
     });
     let site_dir: String = env("SITE_DIR", "dist/site".to_string());
     let static_files = ServeDir::new(&site_dir)
         .not_found_service(ServeFile::new(format!("{site_dir}/index.html")));
 
+    let site_url: String = env("SITE_URL", "https://checkmypqc.com".to_string());
+    let tracker = matomo::Tracker::from_env(&site_url).map(Arc::new);
+
     let api = Router::new()
         .route("/api/check", post(check_handler))
         .layer(RequestBodyLimitLayer::new(1024))
-        .with_state(state);
+        .with_state(state.clone());
+
+    // MCP: stateless Streamable HTTP with JSON responses; tools read the catalog the site build wrote.
+    let mcp_routes = match mcp::Catalog::load(&site_dir) {
+        Some(catalog) => {
+            let catalog = Arc::new(catalog);
+            let hosts: Vec<String> = env(
+                "MCP_ALLOWED_HOSTS",
+                "checkmypqc.com,localhost,127.0.0.1".to_string(),
+            )
+            .split(',')
+            .map(|h| h.trim().to_string())
+            .filter(|h| !h.is_empty())
+            .collect();
+            let origins: Vec<String> = env(
+                "MCP_ALLOWED_ORIGINS",
+                "https://checkmypqc.com,http://localhost:*,http://127.0.0.1:*".to_string(),
+            )
+            .split(',')
+            .map(|h| h.trim().to_string())
+            .filter(|h| !h.is_empty())
+            .collect();
+            let config = StreamableHttpServerConfig::default()
+                .with_legacy_session_mode(false)
+                .with_json_response(true)
+                .with_sse_keep_alive(None)
+                .with_allowed_hosts(hosts)
+                .with_allowed_origins(origins)
+                .with_max_request_body_bytes(64 * 1024);
+            let (st, tr) = (state.clone(), tracker.clone());
+            let service = StreamableHttpService::new(
+                move || Ok(mcp::Mcp::new(st.clone(), catalog.clone(), tr.clone())),
+                Arc::new(LocalSessionManager::default()),
+                config,
+            );
+            Router::new()
+                .route_service("/mcp", service)
+                .layer(RequestBodyLimitLayer::new(64 * 1024))
+        }
+        None => {
+            eprintln!("no {site_dir}/mcp/catalog.json: /mcp disabled");
+            Router::new()
+        }
+    };
+
+    // MCP Registry domain proof (HTTP method): the public key line, from the environment.
+    let registry_auth = std::env::var("MCP_REGISTRY_AUTH")
+        .ok()
+        .filter(|s| !s.is_empty());
+    let well_known = Router::new().route(
+        "/.well-known/mcp-registry-auth",
+        get(move || {
+            let v = registry_auth.clone();
+            async move {
+                match v {
+                    Some(v) => {
+                        ([(header::CONTENT_TYPE, "text/plain; charset=utf-8")], v).into_response()
+                    }
+                    None => StatusCode::NOT_FOUND.into_response(),
+                }
+            }
+        }),
+    );
 
     // CSP: SITE_CSP env, else the policy the site build wrote to csp.txt, else strict self-only.
     let default_csp = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'";
@@ -173,7 +329,10 @@ async fn main() {
     let app = Router::new()
         .route("/healthz", get(|| async { "ok" }))
         .merge(api)
+        .merge(mcp_routes)
+        .merge(well_known)
         .fallback_service(static_files)
+        .layer(middleware::from_fn_with_state(tracker, ai_fetch))
         .layer(SetResponseHeaderLayer::if_not_present(
             header::REFERRER_POLICY,
             HeaderValue::from_static("no-referrer"),
@@ -206,4 +365,52 @@ async fn main() {
     })
     .await
     .expect("server");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn anthropic_ranges_share_one_bucket() {
+        for ip in [
+            "160.79.104.1",
+            "160.79.111.254",
+            "153.61.208.0",
+            "153.61.223.255",
+        ] {
+            assert_eq!(provider_of(ip.parse().unwrap()), Some("anthropic"), "{ip}");
+        }
+        for ip in ["160.79.112.1", "153.61.224.1", "8.8.8.8", "2001:db8::1"] {
+            assert_eq!(provider_of(ip.parse().unwrap()), None, "{ip}");
+        }
+    }
+
+    #[test]
+    fn mcp_limits_per_ip_and_globally() {
+        let state = AppState {
+            ports: vec![443],
+            ip_header: None,
+            limit: 30,
+            hits: Mutex::new(HashMap::new()),
+            slots: Semaphore::new(1),
+            mcp_hits: Mutex::new(HashMap::new()),
+            mcp_limit: 2,
+            mcp_provider_limit: 3,
+            mcp_global_limit: 6,
+        };
+        let a: IpAddr = "8.8.8.8".parse().unwrap();
+        let claude: IpAddr = "160.79.104.9".parse().unwrap();
+        assert!(mcp_allow(&state, a) && mcp_allow(&state, a));
+        assert!(!mcp_allow(&state, a), "third call from one IP is refused");
+        assert!(
+            mcp_allow(&state, claude) && mcp_allow(&state, claude) && mcp_allow(&state, claude)
+        );
+        assert!(
+            !mcp_allow(&state, claude),
+            "the provider bucket is shared and larger"
+        );
+        // 7 calls counted so far: the global budget (6) is spent.
+        assert!(!mcp_allow(&state, "9.9.9.9".parse().unwrap()));
+    }
 }

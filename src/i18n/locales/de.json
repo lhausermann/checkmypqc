@@ -34,7 +34,9 @@
     "fix": "Anleitungen zur Behebung",
     "fixDesc": "Jeder Befund und wie Sie Post-Quanten-Schlüsselaustausch auf Ihrem Server, Ihrer Laufzeitumgebung oder bei Ihrem Anbieter aktivieren.",
     "references": "Quellen",
-    "referencesDesc": "Die Standards, Browser-Ankündigungen und Empfehlungen, auf die sich die Prüfung stützt."
+    "referencesDesc": "Die Standards, Browser-Ankündigungen und Empfehlungen, auf die sich die Prüfung stützt.",
+    "ai": "Mit KI-Assistenten nutzen",
+    "aiDesc": "Lassen Sie Claude, ChatGPT oder Ihren Coding-Assistenten einen Dienst prüfen und beheben, über unseren MCP-Server."
   },
   "footer": {
     "howItWorks": "So funktioniert es",
@@ -520,7 +522,9 @@
     "controlAction": "Zu „Ihre Daten“",
     "privateApp": "Private App: Die Verbindung geht direkt von Ihrem Gerät zum Dienst und nutzt die Namensauflösung Ihres Geräts. Nichts erreicht uns. Um nach Updates zu suchen, lädt Chrome alle paar Stunden eine kleine Datei von GitHub Pages; GitHub sieht Ihre IP-Adresse, nie die Dienste, die Sie prüfen.",
     "shareTitle": "Links zum Teilen",
-    "share": "Wenn Sie ein Ergebnis teilen, stehen Dienstname und Ergebnis im Link selbst, nach dem „#“. Browser senden diesen Teil nie an einen Server; das geteilte Ergebnis wird von uns weder gespeichert noch gesehen. Jede Person, der Sie den Link geben, kann es lesen."
+    "share": "Wenn Sie ein Ergebnis teilen, stehen Dienstname und Ergebnis im Link selbst, nach dem „#“. Browser senden diesen Teil nie an einen Server; das geteilte Ergebnis wird von uns weder gespeichert noch gesehen. Jede Person, der Sie den Link geben, kann es lesen.",
+    "mcpTitle": "Über einen KI-Assistenten",
+    "mcp": "Wenn ein Assistent unseren MCP-Server nutzt, geht der Name des Dienstes wie bei einer Online-Prüfung an unsere Prüfung und zusätzlich an den Anbieter des Assistenten. Unsere Prüfung protokolliert ihn nicht. Matomo, betrieben für {publisher}, erhält das genutzte Werkzeug, den Namen des Assistenten, das Ergebnis und die Befund-IDs: nie den Dienst, seine Adresse oder Ihre IP-Adresse (die Anfrage kommt von unserem Server)."
   },
   "install": {
     "title": "Private App: Prüfungen, die Ihr Gerät nie verlassen",
@@ -797,5 +801,27 @@
     "anssi": "Frankreichs Position zur Migration auf Post-Quanten-Kryptografie mit hybriden Verfahren.",
     "cisa": "Empfehlungen US-amerikanischer Behörden für eine Bestandsaufnahme und einen Migrationsplan.",
     "googleCloudEnterprise": "Schritte für Unternehmen: zuerst die Kryptografie inventarisieren, Clients auf TLS 1.3 mit X25519MLKEM768 umstellen, Krypto-Agilität aufbauen und Anbieter einbeziehen. Google strebt 2029 für die eigene Migration an."
+  },
+  "aiPage": {
+    "title": "Mit KI-Assistenten nutzen",
+    "lead": "Fragen Sie Claude, ChatGPT oder Ihren Coding-Assistenten, ob ein Dienst Post-Quanten-Kryptografie nutzt und wie Sie das beheben. checkmypqc.com betreibt einen öffentlichen MCP-Server: ohne Konto, ohne Schlüssel.",
+    "endpointTitle": "Der MCP-Server",
+    "endpoint": "Fügen Sie diese Adresse in jedem Assistenten hinzu, der entfernte MCP-Server unterstützt. Er führt dieselben Prüfungen und Anleitungen aus wie diese Website.",
+    "toolsTitle": "Was Ihr Assistent tun kann",
+    "toolCheck": "prüft eine Website oder einen SSH-Server mit einem echten Handshake und liefert das Ergebnis, was ein Browser bekommt, die Befunde und einen Teilen-Link.",
+    "toolGuide": "liefert die Konfiguration für Ihren Server, Ihre Laufzeitumgebung oder Ihren Anbieter (26 Stacks), mit der Herstellerdokumentation und dem Datum unserer Prüfung.",
+    "toolExplain": "erklärt eine Befund-ID wie CMP-TLS-CERT-CA-P256, mit Quelle.",
+    "setupTitle": "Zu Ihrem Assistenten hinzufügen",
+    "claudeCodeProject": "Oder teilen Sie ihn mit Ihrem Team in der .mcp.json des Projekts:",
+    "claudeApp": "Öffnen Sie Anpassen → Konnektoren, wählen Sie Benutzerdefinierten Konnektor hinzufügen, fügen Sie https://checkmypqc.com/mcp ein und wählen Sie Keine Anmeldung. In Team- und Enterprise-Tarifen fügt ihn ein Owner in den Organisationseinstellungen hinzu.",
+    "chatgpt": "Öffnen Sie chatgpt.com/plugins, wählen Sie + und dann Benutzerdefinierten MCP-Server hinzufügen, fügen Sie https://checkmypqc.com/mcp ohne Authentifizierung ein und installieren Sie ihn.",
+    "promptsTitle": "Fragen Sie zum Beispiel",
+    "prompt1": "Nutzt github.com Post-Quanten-Kryptografie?",
+    "prompt2": "Prüfe ssh://git.example.com und sag mir, wie ich OpenSSH korrigiere.",
+    "prompt3": "Wie aktiviere ich X25519MLKEM768 in nginx?",
+    "prompt4": "Was bedeutet CMP-TLS-CERT-CA-P256 für meine Website?",
+    "privacyTitle": "Was geteilt wird",
+    "privacy": "Der Name des Dienstes geht an unsere Prüfung, wie bei einer Online-Prüfung, und an den Anbieter Ihres Assistenten, der das Gespräch führt. Wir speichern keine Protokolle von Namen, Adressen oder Ergebnissen. Unsere Besuchsstatistik (Matomo) zählt Werkzeugaufrufe mit dem Namen des Assistenten, dem Ergebnis und den Befund-IDs, nie den geprüften Dienst.",
+    "limits": "Nur öffentliche Dienste auf üblichen Ports können geprüft werden (443, 4443, 8443, 9443 für TLS; 22, 2022, 2222 für SSH), mit einer Ratenbegrenzung. Für interne Dienste oder andere Ports nutzen Sie die private App."
   }
 }

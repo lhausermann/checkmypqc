@@ -53,7 +53,7 @@ dev: ## Run the app in dev mode (live checks only work once installed as an IWA)
 dev-site: ## Run the website in dev mode (start 'make dev-server' too for online checks)
 	npx vite --mode site
 
-dev-server: ## Run the check server locally on :8787 (serves dist/site and /api/check)
+dev-server: ## Run the check server locally on :8787 (serves dist/site, /api/check and /mcp)
 	cd server && SITE_DIR=../dist/site cargo run
 
 server: ## Build the check server (release)
