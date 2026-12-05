@@ -21,6 +21,8 @@ export interface LlmsInput {
   registry: Registry;
   site: { name: string; url: string; siteUrl: string; sourceUrl: string; releasesUrl: string };
   version: string;
+  /** Language of `en` (the dictionary may be any locale; used for dates). Default "en". */
+  locale?: string;
 }
 
 export interface LlmsPage { slug: string; title: string; description: string; body: string }
@@ -28,7 +30,7 @@ export interface LlmsOutput { index: string; full: string; pages: LlmsPage[] }
 
 const VERDICTS = ["pqc_used", "pqc_supported", "classical", "experimental", "unknown"] as const;
 
-export function buildLlms({ en, registry, site, version }: LlmsInput): LlmsOutput {
+export function buildLlms({ en, registry, site, version, locale = "en" }: LlmsInput): LlmsOutput {
   const base = site.siteUrl.replace(/\/$/, "");
   const get = (key: string): string => {
     let cur: Dict | string | undefined = en;
@@ -41,7 +43,7 @@ export function buildLlms({ en, registry, site, version }: LlmsInput): LlmsOutpu
       .replaceAll("{version}", registry.version);
   };
   const fmtDate = (d: string) =>
-    new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" }).format(new Date(d + "T00:00:00Z"));
+    new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(new Date(d + "T00:00:00Z"));
   const cell = (s: string) => s.replaceAll("|", "\\|");
 
   const pages: LlmsPage[] = [];
@@ -58,7 +60,7 @@ export function buildLlms({ en, registry, site, version }: LlmsInput): LlmsOutpu
   ]);
 
   add("how-it-works", get("learnMenu.howItWorks"), get("learnMenu.howItWorksDesc"), [
-    "## Steps",
+    `## ${get("check.stepsTitle")}`,
     [1, 2, 3, 4].map((n) => `${n}. ${get(`how.step${n}`)}`).join("\n"),
     `## ${get("how.detailTitle")}`,
     get("how.detailTls"),
@@ -89,7 +91,7 @@ export function buildLlms({ en, registry, site, version }: LlmsInput): LlmsOutpu
           [
             `### ${get(`migration.items.${i.key}.title`)}`,
             `${i.issuer}, ${fmtDate(i.date)}. ${get(`migration.items.${i.key}.body`)}`,
-            `Source: ${i.url} (checked on ${fmtDate(CHECKED_ON)})${i.secondary ? `. ${get("migration.secondary")}` : ""}`,
+            `${get("static.source")}: ${i.url} (${get("fix.checked").replace("{date}", fmtDate(CHECKED_ON))})${i.secondary ? `. ${get("migration.secondary")}` : ""}`,
           ].join("\n\n"),
         )
         .join("\n\n"),
@@ -121,7 +123,7 @@ export function buildLlms({ en, registry, site, version }: LlmsInput): LlmsOutpu
     get("fixPage.findingsLead"),
     FINDING_IDS.map((id) => {
       const src = FINDINGS[id].source;
-      return `- \`${id}\` (${get(`fix.severity.${FINDINGS[id].severity}`)}): **${get(`finding.${id}.title`)}.** ${get(`finding.${id}.body`)}${src ? ` Source: [${get(`finding.${id}.source`)}](${src}).` : ""}`;
+      return `- \`${id}\` (${get(`fix.severity.${FINDINGS[id].severity}`)}): **${get(`finding.${id}.title`)}.** ${get(`finding.${id}.body`)}${src ? ` ${get("static.source")}: [${get(`finding.${id}.source`)}](${src}).` : ""}`;
     }).join("\n"),
     ...GUIDE_GROUPS.flatMap((group) => [
       `## ${get(`fix.group.${group}`)}`,
@@ -130,7 +132,7 @@ export function buildLlms({ en, registry, site, version }: LlmsInput): LlmsOutpu
         `${get("fix.needs")}: ${g.needs}`,
         ...step(g, "transition"),
         ...step(g, "require"),
-        `Source: ${g.source} (checked ${fmtDate(g.checked)})`,
+        `${get("fix.source")}: ${g.source} (${get("fix.checked").replace("{date}", fmtDate(g.checked))})`,
       ]),
     ]),
     get("fixPage.disclaimer"),

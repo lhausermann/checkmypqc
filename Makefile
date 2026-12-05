@@ -17,7 +17,7 @@ VM_SSH_OPTS ?=
 VM_DIR := /opt/checkmypqc
 
 .PHONY: help doctor setup engine dev dev-site dev-iwa build build-app build-site bundle preview \
-        server dev-server docker docker-run test-server deploy deploy-vm vm-ssh vm-logs \
+        server dev-server docker docker-run test-server deploy deploy-vm vm-ssh vm-logs indexnow \
         test test-engine test-web probe e2e fuzz lint fmt typecheck i18n-check \
         test-servers test-servers-down bench-up bench-down lab-check lab-probe bench ci clean
 
@@ -162,6 +162,9 @@ bench-up: ## Start the benchmark lab (Docker): servers with known configurations
 
 bench-down: ## Stop the benchmark lab
 	$(BENCH) --profile run down
+
+indexnow: ## Tell Bing, Yandex and other IndexNow engines about every page in the live sitemap (run after a deploy)
+	node scripts/indexnow.mjs
 
 lab-check: bench-up ## Check the working-tree engine against the lab's ground truth; fails on a wrong verdict (IDS=a,b narrows)
 	$(BENCH) --profile run build lab-probe

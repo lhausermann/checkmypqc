@@ -40,6 +40,8 @@ Not used, could not verify: NSA CNSA 2.0 per-category dates (media.defense.gov r
 | Chrome Root Program Policy v1.8 | https://googlechrome.github.io/chromerootprogram/crp/policy | Yes |
 | Google Cloud enterprise PQC guidance (Chris Betz, CISO): inventory first, TLS 1.3 with X25519MLKEM768 for clients, crypto agility, vendors; Google's own migration targeted for 2029; managed Chrome can be configured for ML-KEM-1024 where compliance requires it; NSA guidance of 2 Dec 2026 urging acceleration, "no immediate crisis" | https://cloud.google.com/blog/products/identity-security/moving-to-post-quantum-cryptography-how-enterprises-can-prepare-now (4 Dec 2026) | Yes. Corroborates the date and thrust of the NSA item above, but not its 2027 acquisition detail. Says nothing about certificates, P-256 or SSH. Recommends restricting Google Cloud resources to TLS 1.3; the site keeps TLS 1.2 as a low, transitional finding. |
 
+| Anthropic and OpenAI joint statement: weaknesses found in some current cryptography while testing unreleased models; NIST post-quantum standards not affected; both support accelerating the migration and move their own to the first half of 2027; follow the NSA's steps | https://www.anthropic.com/news/joint-statement-cryptography (5 Dec 2026) | Yes. Also corroborates the NSA announcement of 2 Dec 2026 (date and call to accelerate), not its 2027 acquisition detail. Names no algorithms. |
+
 The References page (`src/features/content/references.ts`) lists only sources marked "Yes" here.
 
 ## Fix guides (checked on 2026-12-04)

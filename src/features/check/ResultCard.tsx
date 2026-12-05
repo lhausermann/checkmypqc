@@ -12,6 +12,7 @@ import { findAlgorithm } from "@/core/registry";
 import type { Asset, AssetInput, Observation } from "@/core/types";
 import { FixPanel } from "@/features/fix/FixPanel";
 import { fixModes } from "@/features/fix/findings";
+import { AdvisoryCta } from "@/features/contact/ContactCta";
 import { AlgorithmChip } from "@/features/registry/RegistrySheet";
 import { useI18n } from "@/i18n";
 
@@ -235,6 +236,7 @@ export function ResultCard({
         </div>
         )}
         {findings && findings.length > 0 && <FixPanel findings={findings} protocol={asset.protocol} />}
+        {findings && findings.length > 0 && <AdvisoryCta compact />}
         {!findings && (v === "classical" || v === "experimental" || v === "pqc_supported") && (
           <p className="text-sm text-muted-foreground">{t("fix.olderResult")}</p>
         )}

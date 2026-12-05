@@ -47,7 +47,8 @@
     "initiative": "Un proyecto de {publisher}",
     "openSource": "Código abierto · Apache-2.0",
     "source": "GitHub",
-    "versions": "Motor {engine} · Registro v{registry}"
+    "versions": "Motor {engine} · Registro v{registry}",
+    "updates": "Recibir novedades"
   },
   "check": {
     "title": "Compruebe si su sitio web o servidor SSH usa criptografía poscuántica.",
@@ -518,7 +519,7 @@
     "noneTitle": "Qué no hacemos",
     "none": "Sin cuenta, sin publicidad, sin informes de errores y sin copia en la nube. La aplicación privada no contiene código de terceros.",
     "contactTitle": "Cuando nos contacta",
-    "contact": "Si usa el formulario de contacto, solo recibimos lo que usted escriba en él. El formulario está alojado por HubSpot.",
+    "contact": "Si usa el formulario de contacto o el de novedades, solo recibimos lo que escribe en él. Ambos formularios los aloja HubSpot.",
     "controlTitle": "Usted tiene el control",
     "control": "Exporte, elimine o borre sus datos en cualquier momento desde Sus datos.",
     "controlAction": "Ir a Sus datos",
@@ -802,7 +803,8 @@
     "ncsc": "Los hitos de migración del Reino Unido para 2028, 2031 y 2035.",
     "anssi": "La posición de Francia sobre la migración a la criptografía poscuántica con algoritmos híbridos.",
     "cisa": "Los consejos de las agencias estadounidenses para elaborar un inventario y una hoja de ruta de migración.",
-    "googleCloudEnterprise": "Pasos para empresas: inventariar primero la criptografía, pasar los clientes a TLS 1.3 con X25519MLKEM768, lograr agilidad criptográfica e implicar a los proveedores. Google apunta a 2029 para su propia migración."
+    "googleCloudEnterprise": "Pasos para empresas: inventariar primero la criptografía, pasar los clientes a TLS 1.3 con X25519MLKEM768, lograr agilidad criptográfica e implicar a los proveedores. Google apunta a 2029 para su propia migración.",
+    "anthropicOpenaiCrypto": "Al probar modelos no publicados, ambos laboratorios encontraron debilidades en parte de la criptografía actual. Las normas poscuánticas del NIST no se ven afectadas; apoyan el llamamiento a migrar ya y adelantan su propia migración al primer semestre de 2027."
   },
   "aiPage": {
     "title": "Usar con asistentes de IA",
@@ -825,5 +827,181 @@
     "privacyTitle": "Qué se comparte",
     "privacy": "El nombre del servicio se envía a nuestro comprobador, como en una comprobación en línea, y al proveedor de su asistente, que gestiona la conversación. No guardamos registros de nombres, direcciones ni resultados. Nuestras estadísticas de visitas (Matomo) cuentan las llamadas a herramientas con el nombre del asistente, el veredicto y los identificadores de hallazgos, nunca el servicio comprobado.",
     "limits": "Solo se pueden comprobar servicios públicos en puertos habituales (443, 4443, 8443, 9443 para TLS; 22, 2022, 2222 para SSH), con un límite de frecuencia. Para servicios internos u otros puertos, use la aplicación privada."
+  },
+  "cta": {
+    "title": "¿Necesita ayuda ante los cambios de la ciberseguridad impulsados por la IA?",
+    "body": "La PQC es uno de ellos. Obtenga asesoramiento para su organización, o novedades sobre plazos y cambios en los navegadores.",
+    "updates": "Recibir novedades",
+    "advisory": "Obtener asesoramiento"
+  },
+  "updates": {
+    "title": "Recibir novedades",
+    "lead": "Los plazos poscuánticos y los cambios de los navegadores llegan rápido. Reciba un breve correo cuando algo pueda afectar a sus servicios.",
+    "item1": "Cambios en navegadores y plataformas, como el fin de las autoridades de certificación P-256 en Chrome el 15 de marzo de 2027.",
+    "item2": "Plazos de autoridades y normas (NIST, UE, NCSC, ANSSI) en cuanto se publican.",
+    "item3": "Nuevas comprobaciones y guías de corrección en checkmypqc.com, y el índice PQC mensual de los principales sitios.",
+    "item4": "Breve y poco frecuente. Puede darse de baja en cualquier momento.",
+    "loadForm": "Cargar el formulario de suscripción (de HubSpot)",
+    "openSite": "Suscribirse en checkmypqc.com",
+    "privacy": "El formulario lo aloja HubSpot para {publisher}. Solo recibimos lo que escribe en él; su lista de seguimiento y sus resultados nunca se adjuntan.",
+    "placeholder": "Formulario de suscripción próximamente"
+  },
+  "static": {
+    "home": "Inicio",
+    "faq": "Preguntas frecuentes",
+    "glossary": "Glosario",
+    "findings": "Hallazgos",
+    "checkTitle": "Compruebe su sitio",
+    "checkBody": "Gratis, sin cuenta: vea en segundos si los navegadores obtienen intercambio de claves poscuántico con su sitio web o servidor SSH.",
+    "checkAction": "Comprobar un servicio",
+    "related": "Ver también",
+    "language": "Idioma",
+    "updated": "Actualizado el {date}",
+    "interactive": "Abrir la versión interactiva",
+    "stackTitleTls": "Activar TLS poscuántico (X25519MLKEM768) en {name}",
+    "stackTitleSsh": "Activar SSH poscuántico (mlkem768x25519-sha256) en {name}",
+    "stackLeadTls": "Cómo ofrecer el intercambio de claves híbrido poscuántico X25519MLKEM768 en {name}, según la documentación del fabricante, comprobada el {date}.",
+    "stackLeadSsh": "Cómo ofrecer el intercambio de claves híbrido poscuántico mlkem768x25519-sha256 en {name}, según la documentación del fabricante, comprobada el {date}.",
+    "steps": "Pasos",
+    "step1": "Compruebe los requisitos: {needs}.",
+    "step2": "Aplique la configuración siguiente.",
+    "step3": "Recargue el servicio y vuelva a comprobarlo en checkmypqc.com.",
+    "findingsLead": "Todos los hallazgos que checkmypqc.com puede señalar, con su gravedad, su significado y cómo corregirlos.",
+    "findingFix": "Cómo corregirlo",
+    "findingFixConfig": "Aplique la configuración recomendada para su servidor, entorno o proveedor:",
+    "findingNoConfig": "Esto no se corrige con un ajuste del servidor: vea la explicación anterior.",
+    "stacksTitle": "Guías por tecnología",
+    "mcpLine": "Pregunte a su asistente de IA: checkmypqc.com ofrece un servidor MCP público en https://checkmypqc.com/mcp.",
+    "source": "Fuente"
+  },
+  "faqPage": {
+    "title": "Criptografía poscuántica: preguntas frecuentes",
+    "lead": "Respuestas breves y directas sobre TLS y SSH poscuánticos: qué comprobar, qué corregir y cuáles son los plazos."
+  },
+  "faq": {
+    "q1": {
+      "q": "¿Cómo compruebo si mi sitio web usa criptografía poscuántica?",
+      "a": "Introduzca el dominio en checkmypqc.com: en pocos segundos muestra si un navegador actual obtiene un intercambio de claves híbrido poscuántico (X25519MLKEM768) con su sitio. Es gratis y no necesita cuenta. La comprobación abre conexiones TLS reales y verifica el mensaje Finished del servidor, así que un resultado positivo significa que el intercambio se produjo realmente."
+    },
+    "q2": {
+      "q": "¿Qué es X25519MLKEM768?",
+      "a": "X25519MLKEM768 es el intercambio de claves híbrido que navegadores y servidores usan hoy para TLS poscuántico. Combina el X25519 clásico con ML-KEM-768, el estándar poscuántico del NIST (FIPS 203), y sigue siendo seguro mientras cualquiera de los dos resista. Está definido en el RFC 10024."
+    },
+    "q3": {
+      "q": "¿Mi sitio web está protegido frente a la computación cuántica si admite X25519MLKEM768?",
+      "a": "Su intercambio de claves sí: el tráfico registrado hoy no podrá descifrarse más adelante con un ordenador cuántico. Su certificado sigue siendo clásico, lo cual es lo esperado hoy, porque los certificados solo demuestran la identidad en el momento de la conexión y no pueden romperse de forma retroactiva. Los certificados poscuánticos son un paso posterior."
+    },
+    "q4": {
+      "q": "¿Qué significa «recolectar ahora, descifrar después»?",
+      "a": "Significa que un atacante registra hoy tráfico cifrado y lo descifra cuando exista un ordenador cuántico capaz. Los datos que deben seguir siendo confidenciales durante años ya están en riesgo. El intercambio de claves poscuántico es la protección, y por eso es el primer paso de la migración."
+    },
+    "q5": {
+      "q": "¿Cómo activo TLS poscuántico en nginx?",
+      "a": "Compile o ejecute nginx con OpenSSL 3.5 o posterior, que ofrece y prefiere X25519MLKEM768 por defecto. Si define ssl_ecdh_curve, use X25519MLKEM768/X25519:prime256v1: la «/» hace que el servidor pida el híbrido incluso a los clientes que solo enviaron un key share X25519. Después, vuelva a comprobar el sitio."
+    },
+    "q6": {
+      "q": "¿Cloudflare admite el intercambio de claves poscuántico?",
+      "a": "Sí. Cloudflare activa el intercambio de claves híbrido poscuántico en todos los nombres de host con proxy que usan TLS 1.3, sin ningún ajuste. La conexión de Cloudflare a su servidor de origen es independiente: solo usa X25519MLKEM768 cuando su servidor de origen lo admite."
+    },
+    "q7": {
+      "q": "¿Cómo activo el intercambio de claves poscuántico en OpenSSH?",
+      "a": "Use OpenSSH 10.0 o posterior, que usa mlkem768x25519-sha256 por defecto; OpenSSH 9.0 a 9.8 usan sntrup761x25519-sha512. El motivo más habitual por el que un servidor sigue siendo clásico es una línea KexAlgorithms antigua en sshd_config: elimínela o ponga mlkem768x25519-sha256 en primer lugar."
+    },
+    "q8": {
+      "q": "¿Qué significa el aviso de OpenSSH «connection is not using a post-quantum key exchange algorithm»?",
+      "a": "Los clientes OpenSSH 10.1 y posteriores lo muestran cuando el servidor no ofrece ningún intercambio de claves poscuántico. La conexión sigue funcionando, pero queda expuesta a ataques de tipo «recolectar ahora, descifrar después». Actualice el OpenSSH del servidor o corrija su ajuste KexAlgorithms."
+    },
+    "q9": {
+      "q": "¿Dejará Chrome de confiar en mi certificado en marzo de 2027?",
+      "a": "Es posible, si una autoridad de certificación de su cadena usa una clave ECDSA P-256. Chrome ha anunciado su intención de dejar de confiar en las claves P-256 de autoridades de certificación el 15 de marzo de 2027 y de mostrar en su lugar una advertencia a página completa. checkmypqc.com lo indica como CMP-TLS-CERT-CA-P256; la solución es un nuevo certificado de una CA que no use P-256."
+    },
+    "q10": {
+      "q": "¿Cuál es la diferencia entre «PQC utilizada» y «PQC compatible»?",
+      "a": "«PQC utilizada» significa que un navegador actual completó un intercambio híbrido poscuántico con el servidor. «PQC compatible» significa que el servidor acepta o anuncia un algoritmo poscuántico, pero un navegador no lo obtiene por defecto, o el intercambio no pudo completarse, como ocurre con SSH."
+    },
+    "q11": {
+      "q": "¿Por qué mi servidor admite X25519MLKEM768 pero los navegadores siguen obteniendo X25519?",
+      "a": "Porque el servidor prefiere X25519 cuando un navegador ofrece ambos. Ponga X25519MLKEM768 en primer lugar en la lista de grupos y haga que prevalezca el orden del servidor. Con OpenSSL 3.5, la sintaxis de tupla X25519MLKEM768/X25519 es la forma fiable."
+    },
+    "q12": {
+      "q": "¿Debo desactivar TLS 1.2?",
+      "a": "Todavía no, en la mayoría de los sitios públicos. TLS 1.2 no tiene un intercambio de claves poscuántico estándar, así que los clientes que lo usan siguen siendo clásicos, pero desactivarlo deja fuera a los clientes más antiguos. Manténgalo durante la transición y desactívelo cuando sus registros muestren que los clientes ya no lo necesitan."
+    },
+    "q13": {
+      "q": "¿Necesito certificados poscuánticos ya?",
+      "a": "No. Los navegadores todavía no aceptan certificados poscuánticos. Chrome prevé la autenticación poscuántica mediante Merkle Tree Certificates. Lo que importa ahora es el intercambio de claves poscuántico y, para Chrome, una cadena de certificados sin autoridad de certificación P-256 antes del 15 de marzo de 2027."
+    },
+    "q14": {
+      "q": "¿Qué navegadores admiten el intercambio de claves poscuántico?",
+      "a": "Las versiones actuales de Chrome, Edge y Firefox ofrecen X25519MLKEM768 por defecto. Que un visitante lo obtenga realmente depende de su servidor: checkmypqc.com muestra lo que un navegador actual negocia con su sitio."
+    },
+    "q15": {
+      "q": "¿Cuáles son los plazos para migrar a la criptografía poscuántica?",
+      "a": "El NIST declarará obsoletos los algoritmos de clave pública vulnerables a la computación cuántica después de 2030 y los prohibirá después de 2035. La hoja de ruta de la UE pide que los sistemas de alto riesgo estén migrados a finales de 2030. El NCSC británico fija hitos en 2028, 2031 y 2035."
+    },
+    "q16": {
+      "q": "¿checkmypqc.com es gratuito y qué guarda?",
+      "a": "Es gratuito y de código abierto, sin cuenta. El comprobador en línea no guarda registros de los nombres, direcciones o resultados que comprueba; sus servicios guardados permanecen en su navegador. La aplicación privada comprueba desde su propio dispositivo y nada llega a nosotros."
+    },
+    "q17": {
+      "q": "¿Puedo comprobar servidores internos o privados?",
+      "a": "Sí, con la aplicación privada: ejecuta el mismo motor en su propio dispositivo, por lo que puede llegar a servicios internos y a cualquier puerto. El comprobador en línea solo prueba servicios públicos en puertos habituales, por diseño."
+    },
+    "q18": {
+      "q": "¿Puede mi asistente de IA comprobar la compatibilidad poscuántica?",
+      "a": "Sí. checkmypqc.com ofrece un servidor MCP público en https://checkmypqc.com/mcp. Añádalo a Claude, ChatGPT, Cursor o VS Code y pregunte, por ejemplo, «¿Es github.com poscuántico?» o «¿Cómo activo X25519MLKEM768 en nginx?»."
+    },
+    "q19": {
+      "q": "¿Qué es ML-KEM?",
+      "a": "ML-KEM es el algoritmo poscuántico de encapsulación de claves estandarizado por el NIST en FIPS 203 (agosto de 2024), derivado de Kyber. Existe en tres tamaños: ML-KEM-512, 768 y 1024. TLS y SSH lo usan en híbridos como X25519MLKEM768 y mlkem768x25519-sha256."
+    },
+    "q20": {
+      "q": "¿Un resultado poscuántico para mi sitio significa que mi servidor de origen es poscuántico?",
+      "a": "No necesariamente. Una comprobación pública llega al primer servidor que responde, a menudo un nodo perimetral de CDN o un balanceador de carga. La conexión de ese nodo a su servidor de origen es independiente y puede ser clásica; compruebe el servidor de origen directamente o consulte a su proveedor."
+    }
+  },
+  "glossary": {
+    "title": "Glosario",
+    "lead": "Términos poscuánticos en una o dos frases cada uno, con su fuente primaria.",
+    "x25519mlkem768": {
+      "term": "X25519MLKEM768",
+      "def": "El intercambio de claves híbrido para TLS 1.3 que navegadores y servidores usan hoy para la protección poscuántica. Combina el X25519 clásico con ML-KEM-768 y es seguro mientras cualquiera de los dos resista (RFC 10024, grupo TLS 0x11EC)."
+    },
+    "ml-kem": {
+      "term": "ML-KEM",
+      "def": "El estándar poscuántico de encapsulación de claves del NIST (FIPS 203, agosto de 2024), derivado de Kyber, en tres tamaños: ML-KEM-512, ML-KEM-768 y ML-KEM-1024."
+    },
+    "hybrid-key-exchange": {
+      "term": "Intercambio de claves híbrido",
+      "def": "Un intercambio de claves que ejecuta a la vez un método clásico y uno poscuántico y combina sus secretos. La conexión sigue siendo segura mientras cualquiera de ellos no esté roto, y por eso la transición usa híbridos."
+    },
+    "harvest-now-decrypt-later": {
+      "term": "Recolectar ahora, descifrar después",
+      "def": "Registrar hoy tráfico cifrado para descifrarlo cuando exista un ordenador cuántico capaz. El intercambio de claves poscuántico protege frente a ello; los certificados y las firmas no necesitan cambiar para esta amenaza."
+    },
+    "mlkem768x25519-sha256": {
+      "term": "mlkem768x25519-sha256",
+      "def": "El intercambio de claves híbrido poscuántico para SSH: ML-KEM-768 con X25519. Es el predeterminado en OpenSSH desde la versión 10.0 y está definido en el RFC 10042."
+    },
+    "sntrup761x25519-sha512": {
+      "term": "sntrup761x25519-sha512",
+      "def": "El primer intercambio de claves híbrido poscuántico de OpenSSH (Streamlined NTRU Prime con X25519), predeterminado de OpenSSH 9.0 a 9.8. Sigue siendo poscuántico, pero las versiones más recientes de OpenSSH prefieren ML-KEM."
+    },
+    "p256-ca-distrust": {
+      "term": "Fin de la confianza de Chrome en las CA P-256",
+      "def": "Chrome ha anunciado su intención de dejar de confiar en las claves de autoridades de certificación que usan ECDSA P-256 el 15 de marzo de 2027 y de mostrar una advertencia a página completa en los sitios cuya cadena use una. La clave P-256 propia de un sitio no se ve afectada, pero Chrome anima a abandonarla."
+    },
+    "cnsa-2": {
+      "term": "CNSA 2.0",
+      "def": "La Commercial National Security Algorithm Suite 2.0 de la NSA para los sistemas de seguridad nacional de EE. UU. Exige los mayores tamaños poscuánticos, como ML-KEM-1024, que los navegadores actuales no ofrecen por defecto."
+    },
+    "merkle-tree-certificates": {
+      "term": "Merkle Tree Certificates",
+      "def": "Un borrador del IETF para una autenticación poscuántica compacta en la web. Chrome ha dicho que es su vía hacia los certificados poscuánticos, en lugar de añadir a su almacén raíz certificados X.509 con firmas poscuánticas."
+    },
+    "tls-1-3": {
+      "term": "TLS 1.3",
+      "def": "La versión actual del protocolo TLS (RFC 9846, julio de 2026, que sustituye al RFC 8446). El intercambio de claves híbrido poscuántico solo está definido para TLS 1.3; las conexiones TLS 1.2 siguen siendo clásicas."
+    }
   }
 }

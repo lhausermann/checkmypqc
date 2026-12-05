@@ -1,7 +1,7 @@
 # Architecture
 
 This document explains how checkmypqc.com works, from the bytes on the wire to the result card, for
-anyone who wants to read, review or change the code. It describes engine 0.5.0 and website 0.2.2. When
+anyone who wants to read, review or change the code. It describes engine 0.5.0, server 0.6.2 and website 0.4.0. When
 the code and this document disagree, the code is right, and a pull request fixing this document is welcome.
 
 Related documents:
@@ -466,6 +466,22 @@ sees sockets or bytes.
   breaks a `{placeholder}`.
 
 ### 7.4 Website extras
+
+- **Answer pages (`scripts/static-pages.ts`).** The website build writes about 65 plain HTML pages per
+  language under real paths, for search engines and AI answer engines that cannot read `#` routes:
+  - Learn topics, rendered from the same markdown as the llms pages, in each language;
+  - `/fix/` and `/fix/<stack>/` (HowTo);
+  - `/findings/<ID>/`;
+  - `/glossary/<term>/` (DefinedTerm; terms and sources in `src/features/content/glossary.ts`);
+  - `/faq/` (FAQPage).
+
+  English is at the root, other languages under `/<lang>/`, linked by `hreflang`. The pages use inline CSS
+  and no inline script, so the site CSP holds. `/static/analytics.js` counts visits with the same rules as
+  the app (cookieless, Do Not Track, path only) and clicks on the call to action. The same step writes
+  `sitemap.xml` and `robots.txt`.
+- **Get updates and advisory.** `/updates` loads a second HubSpot form (`publisher.updates.hubspotFormId`)
+  only after a click. `AdvisoryCta` ("Get advisory", "Get updates") ends content pages and result cards;
+  clicks are Matomo events (category `CTA`). In the private app it links to the website.
 
 - **llms.txt** (`scripts/llms.ts`): at build time, plain-text and Markdown versions of the Learn pages,
   the registry and the result meanings are generated from the same sources the pages use. They are

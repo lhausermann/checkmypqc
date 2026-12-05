@@ -47,7 +47,8 @@
     "initiative": "A project by {publisher}",
     "openSource": "Open source · Apache-2.0",
     "source": "GitHub",
-    "versions": "Engine {engine} · Registry v{registry}"
+    "versions": "Engine {engine} · Registry v{registry}",
+    "updates": "Get updates"
   },
   "check": {
     "title": "Check your website or SSH server for post-quantum cryptography.",
@@ -516,7 +517,7 @@
     "noneTitle": "What we don't do",
     "none": "No account, no advertising, no crash reports and no cloud backup. The private app contains no third-party code.",
     "contactTitle": "When you contact us",
-    "contact": "If you use the contact form, we receive only what you type in it. The form is hosted by HubSpot.",
+    "contact": "If you use the contact form or the Get updates form, we receive only what you type in it. Both forms are hosted by HubSpot.",
     "controlTitle": "Your control",
     "control": "Export, remove or clear your data at any time from Your data.",
     "controlAction": "Go to Your data",
@@ -800,7 +801,8 @@
     "ncsc": "The UK's migration milestones for 2028, 2031 and 2035.",
     "anssi": "France's position on migrating to post-quantum cryptography with hybrid algorithms.",
     "cisa": "US agencies' advice to build an inventory and a migration roadmap.",
-    "googleCloudEnterprise": "Enterprise steps: inventory cryptography first, move clients to TLS 1.3 with X25519MLKEM768, build crypto agility and involve vendors. Google targets 2029 for its own migration."
+    "googleCloudEnterprise": "Enterprise steps: inventory cryptography first, move clients to TLS 1.3 with X25519MLKEM768, build crypto agility and involve vendors. Google targets 2029 for its own migration.",
+    "anthropicOpenaiCrypto": "While testing unreleased models, both labs found weaknesses in some of today's cryptography. NIST's post-quantum standards are not affected; they back the call to migrate now and move their own migration to the first half of 2027."
   },
   "aiPage": {
     "title": "Use with AI assistants",
@@ -823,5 +825,181 @@
     "privacyTitle": "What is shared",
     "privacy": "The service name goes to our checker, as in an online check, and to your assistant's provider, which runs the conversation. We keep no logs of names, addresses or results. Our visit statistics (Matomo) count tool calls with the assistant's name, the verdict and the finding IDs, never the service checked.",
     "limits": "Only public services on common ports can be checked (443, 4443, 8443, 9443 for TLS; 22, 2022, 2222 for SSH), with a rate limit. For internal services or other ports, use the private app."
+  },
+  "cta": {
+    "title": "Need help facing AI-driven changes in cybersecurity?",
+    "body": "PQC is one of them. Get advice for your organisation, or updates on deadlines and browser changes.",
+    "updates": "Get updates",
+    "advisory": "Get advisory"
+  },
+  "updates": {
+    "title": "Get updates",
+    "lead": "Post-quantum deadlines and browser changes arrive fast. Get a short email when something may affect your services.",
+    "item1": "Browser and platform changes, such as Chrome's cutoff for P-256 certificate authorities on 15 March 2027.",
+    "item2": "Government and standards deadlines (NIST, EU, NCSC, ANSSI) as they are published.",
+    "item3": "New checks and fix guides on checkmypqc.com, and the monthly PQC index of top websites.",
+    "item4": "Short and infrequent. Unsubscribe at any time.",
+    "loadForm": "Load the sign-up form (provided by HubSpot)",
+    "openSite": "Sign up on checkmypqc.com",
+    "privacy": "The form is hosted by HubSpot for {publisher}. We receive only what you type in it; your watchlist and results are never attached.",
+    "placeholder": "Sign-up form coming soon"
+  },
+  "faqPage": {
+    "title": "Post-quantum cryptography: frequently asked questions",
+    "lead": "Short, direct answers about post-quantum TLS and SSH: what to check, what to fix and what the deadlines are."
+  },
+  "faq": {
+    "q1": {
+      "q": "How do I check if my website uses post-quantum cryptography?",
+      "a": "Enter the domain on checkmypqc.com: in a few seconds it shows whether a current browser gets hybrid post-quantum key exchange (X25519MLKEM768) with your site. It is free and needs no account. The check opens real TLS connections and verifies the server's Finished message, so a positive result means the exchange really happened."
+    },
+    "q2": {
+      "q": "What is X25519MLKEM768?",
+      "a": "X25519MLKEM768 is the hybrid key exchange that browsers and servers use for post-quantum TLS today. It combines classical X25519 with ML-KEM-768, the NIST post-quantum standard (FIPS 203), and stays secure as long as either one holds. It is defined in RFC 10024."
+    },
+    "q3": {
+      "q": "Is my website quantum-safe if it supports X25519MLKEM768?",
+      "a": "Its key exchange is: traffic recorded today cannot be decrypted later by a quantum computer. Its certificate is still classical, which is expected today, because certificates only prove identity at connection time and cannot be broken retroactively. Post-quantum certificates are a later step."
+    },
+    "q4": {
+      "q": "What does \"harvest now, decrypt later\" mean?",
+      "a": "It means an attacker records encrypted traffic today and decrypts it once a capable quantum computer exists. Data that must stay confidential for years is already at risk. Post-quantum key exchange is the protection, which is why it is the first step of the migration."
+    },
+    "q5": {
+      "q": "How do I enable post-quantum TLS on nginx?",
+      "a": "Build or run nginx with OpenSSL 3.5 or later, which offers and prefers X25519MLKEM768 by default. If you set ssl_ecdh_curve, use X25519MLKEM768/X25519:prime256v1: the \"/\" makes the server ask for the hybrid even from clients that sent only an X25519 key share. Then check the site again."
+    },
+    "q6": {
+      "q": "Does Cloudflare support post-quantum key exchange?",
+      "a": "Yes. Cloudflare turns hybrid post-quantum key exchange on for every proxied hostname with TLS 1.3, with no switch. The connection from Cloudflare to your origin is separate: it uses X25519MLKEM768 only when your origin supports it."
+    },
+    "q7": {
+      "q": "How do I enable post-quantum key exchange in OpenSSH?",
+      "a": "Use OpenSSH 10.0 or later, which uses mlkem768x25519-sha256 by default; OpenSSH 9.0 to 9.8 use sntrup761x25519-sha512. The most common reason a server stays classical is an old KexAlgorithms line in sshd_config: remove it or put mlkem768x25519-sha256 first."
+    },
+    "q8": {
+      "q": "What does the OpenSSH warning \"connection is not using a post-quantum key exchange algorithm\" mean?",
+      "a": "OpenSSH 10.1 and later clients print it when the server offers no post-quantum key exchange. The connection still works, but it is exposed to harvest-now-decrypt-later attacks. Upgrade the server's OpenSSH or fix its KexAlgorithms setting."
+    },
+    "q9": {
+      "q": "Will Chrome stop trusting my certificate in March 2027?",
+      "a": "Possibly, if a certificate authority in your chain uses an ECDSA P-256 key. Chrome has announced that it intends to stop trusting P-256 CA keys on 15 March 2027 and to show a full-page warning instead. checkmypqc.com reports this as CMP-TLS-CERT-CA-P256; the fix is a new certificate from a CA that does not use P-256."
+    },
+    "q10": {
+      "q": "What is the difference between \"PQC used\" and \"PQC supported\"?",
+      "a": "\"PQC used\" means a current browser completed a post-quantum hybrid exchange with the server. \"PQC supported\" means the server accepts or advertises a post-quantum algorithm, but a browser does not get it by default, or the exchange could not be completed, as with SSH."
+    },
+    "q11": {
+      "q": "Why does my server support X25519MLKEM768 but browsers still get X25519?",
+      "a": "Because the server prefers X25519 when a browser offers both. Put X25519MLKEM768 first in the group list and make the server's order win. With OpenSSL 3.5, the tuple syntax X25519MLKEM768/X25519 is the reliable way."
+    },
+    "q12": {
+      "q": "Should I turn off TLS 1.2?",
+      "a": "Not yet for most public sites. TLS 1.2 has no standard post-quantum key exchange, so clients that use it stay classical, but turning it off locks out older clients. Keep it during the transition and turn it off once your logs show that clients no longer need it."
+    },
+    "q13": {
+      "q": "Do I need post-quantum certificates now?",
+      "a": "No. Browsers do not accept post-quantum certificates yet. Chrome plans post-quantum authentication through Merkle Tree Certificates. What matters now is post-quantum key exchange, and, for Chrome, a certificate chain without a P-256 certificate authority before 15 March 2027."
+    },
+    "q14": {
+      "q": "Which browsers support post-quantum key exchange?",
+      "a": "Current versions of Chrome, Edge and Firefox offer X25519MLKEM768 by default. Whether a visitor actually gets it depends on your server: checkmypqc.com shows what a current browser negotiates with your site."
+    },
+    "q15": {
+      "q": "What are the deadlines for migrating to post-quantum cryptography?",
+      "a": "NIST will deprecate quantum-vulnerable public-key algorithms after 2030 and disallow them after 2035. The EU roadmap asks for high-risk systems to be migrated by the end of 2030. The UK NCSC sets milestones in 2028, 2031 and 2035."
+    },
+    "q16": {
+      "q": "Is checkmypqc.com free, and what does it keep?",
+      "a": "It is free and open source, with no account. The online checker keeps no logs of the names, addresses or results it checks; your saved services stay in your browser. The private app checks from your own device, and nothing reaches us."
+    },
+    "q17": {
+      "q": "Can I check internal or private servers?",
+      "a": "Yes, with the private app: it runs the same engine on your own device, so it can reach internal services and any port. The online checker only tests public services on common ports, by design."
+    },
+    "q18": {
+      "q": "Can my AI assistant check post-quantum support?",
+      "a": "Yes. checkmypqc.com runs a public MCP server at https://checkmypqc.com/mcp. Add it to Claude, ChatGPT, Cursor or VS Code, then ask, for example, \"Is github.com post-quantum?\" or \"How do I enable X25519MLKEM768 on nginx?\"."
+    },
+    "q19": {
+      "q": "What is ML-KEM?",
+      "a": "ML-KEM is the post-quantum key-encapsulation algorithm standardised by NIST in FIPS 203 (August 2024), derived from Kyber. It comes in three sizes: ML-KEM-512, 768 and 1024. TLS and SSH use it in hybrids such as X25519MLKEM768 and mlkem768x25519-sha256."
+    },
+    "q20": {
+      "q": "Does a post-quantum result for my site mean my origin server is post-quantum?",
+      "a": "Not necessarily. A public check reaches the first server that answers, often a CDN or load balancer edge. The connection from that edge to your origin is separate and may be classical; check the origin directly or ask your provider."
+    }
+  },
+  "glossary": {
+    "title": "Glossary",
+    "lead": "Post-quantum terms in one or two sentences each, with their primary source.",
+    "x25519mlkem768": {
+      "term": "X25519MLKEM768",
+      "def": "The hybrid key exchange for TLS 1.3 that browsers and servers use for post-quantum protection today. It combines classical X25519 with ML-KEM-768 and is secure as long as either holds (RFC 10024, TLS group 0x11EC)."
+    },
+    "ml-kem": {
+      "term": "ML-KEM",
+      "def": "The NIST post-quantum key-encapsulation standard (FIPS 203, August 2024), derived from Kyber, in three sizes: ML-KEM-512, ML-KEM-768 and ML-KEM-1024."
+    },
+    "hybrid-key-exchange": {
+      "term": "Hybrid key exchange",
+      "def": "A key exchange that runs a classical method and a post-quantum one together and combines their secrets. The connection stays secure as long as either of them is unbroken, which is why the transition uses hybrids."
+    },
+    "harvest-now-decrypt-later": {
+      "term": "Harvest now, decrypt later",
+      "def": "Recording encrypted traffic today to decrypt it once a capable quantum computer exists. Post-quantum key exchange protects against it; certificates and signatures do not need to change for this threat."
+    },
+    "mlkem768x25519-sha256": {
+      "term": "mlkem768x25519-sha256",
+      "def": "The hybrid post-quantum key exchange for SSH: ML-KEM-768 with X25519. It is the default in OpenSSH since version 10.0 and is defined in RFC 10042."
+    },
+    "sntrup761x25519-sha512": {
+      "term": "sntrup761x25519-sha512",
+      "def": "OpenSSH's first post-quantum hybrid key exchange (Streamlined NTRU Prime with X25519), the default from OpenSSH 9.0 to 9.8. Still post-quantum, but newer OpenSSH versions prefer ML-KEM."
+    },
+    "p256-ca-distrust": {
+      "term": "Chrome's P-256 CA cutoff",
+      "def": "Chrome has announced that it intends to stop trusting certificate authority keys using ECDSA P-256 on 15 March 2027 and to show a full-page warning for sites whose chain uses one. A site's own P-256 key is not affected, but Chrome encourages moving away from it."
+    },
+    "cnsa-2": {
+      "term": "CNSA 2.0",
+      "def": "The NSA's Commercial National Security Algorithm Suite 2.0 for US national security systems. It requires the largest post-quantum sizes, such as ML-KEM-1024, which current browsers do not offer by default."
+    },
+    "merkle-tree-certificates": {
+      "term": "Merkle Tree Certificates",
+      "def": "An IETF draft for compact post-quantum authentication on the web. Chrome has said it is its route to post-quantum certificates, rather than adding X.509 certificates with post-quantum signatures to its root store."
+    },
+    "tls-1-3": {
+      "term": "TLS 1.3",
+      "def": "The current version of the TLS protocol (RFC 9846, July 2026, replacing RFC 8446). Post-quantum hybrid key exchange is defined only for TLS 1.3; TLS 1.2 connections stay classical."
+    }
+  },
+  "static": {
+    "home": "Home",
+    "faq": "FAQ",
+    "glossary": "Glossary",
+    "findings": "Findings",
+    "checkTitle": "Check your site",
+    "checkBody": "Free, no account: see in seconds whether browsers get post-quantum key exchange with your website or SSH server.",
+    "checkAction": "Check a service",
+    "related": "Related",
+    "language": "Language",
+    "updated": "Updated {date}",
+    "interactive": "Open the interactive version",
+    "stackTitleTls": "Enable post-quantum TLS (X25519MLKEM768) on {name}",
+    "stackTitleSsh": "Enable post-quantum SSH (mlkem768x25519-sha256) on {name}",
+    "stackLeadTls": "How to offer the hybrid post-quantum key exchange X25519MLKEM768 on {name}, from the vendor's documentation, checked on {date}.",
+    "stackLeadSsh": "How to offer the hybrid post-quantum key exchange mlkem768x25519-sha256 on {name}, from the vendor's documentation, checked on {date}.",
+    "steps": "Steps",
+    "step1": "Check the requirements: {needs}.",
+    "step2": "Apply the configuration below.",
+    "step3": "Reload the service and check it again on checkmypqc.com.",
+    "findingsLead": "Every finding checkmypqc.com can report, with its severity, what it means and how to fix it.",
+    "findingFix": "How to fix it",
+    "findingFixConfig": "Apply the recommended configuration for your server, runtime or provider:",
+    "findingNoConfig": "This is not fixed by a server setting: see the explanation above.",
+    "stacksTitle": "Guides by stack",
+    "mcpLine": "Ask your AI assistant: checkmypqc.com runs a public MCP server at https://checkmypqc.com/mcp.",
+    "source": "Source"
   }
 }

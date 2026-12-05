@@ -17,6 +17,7 @@ export function Footer({ engineVersion }: { engineVersion: string }) {
             <a className={link} href={href("/about")}>{t("footer.about")}</a>
             <a className={link} href={href("/privacy")}>{t("footer.privacy")}</a>
             <a className={link} href={href("/contact")}>{t("footer.contact")}</a>
+            <a className={link} href={href("/updates")}>{t("footer.updates")}</a>
             <a className={link} href={href("/data")}>{t("nav.yourData")}</a>
             {__TARGET__ === "site" && (
               <a className={link} href="/llms.txt" title="Plain-text summary of this site for AI assistants">

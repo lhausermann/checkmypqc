@@ -15,6 +15,7 @@ import { WatchlistPage } from "@/features/watchlist/WatchlistPage";
 import { FixGuidesPage } from "@/features/fix/FixGuidesPage";
 import { ReferencesPage } from "@/features/content/ReferencesPage";
 import { AiAssistantsPage } from "@/features/content/AiAssistantsPage";
+import { UpdatesPage } from "@/features/updates/UpdatesPage";
 import { useI18n } from "@/i18n";
 import { useRoute } from "@/lib/router";
 import { useApp } from "@/state/app";
@@ -34,6 +35,7 @@ function Page({ path, params }: { path: string; params: URLSearchParams }) {
     "/privacy": Content.PrivacyPage,
     "/algorithms": Content.AlgorithmsPage,
     "/contact": ContactPage,
+    "/updates": UpdatesPage,
     "/install": InstallPage,
   };
   const app: Record<string, () => JSX.Element> = { "/": CheckPage, "/watchlist": WatchlistPage, "/data": DataPage };

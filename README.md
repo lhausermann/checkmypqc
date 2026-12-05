@@ -113,6 +113,22 @@ is on the website under Learn → "Use with AI assistants" (`/llms/ai.md`). How 
 and what it sends to Matomo (never the target) are in [ARCHITECTURE §6.1](docs/ARCHITECTURE.md). Locally,
 `make dev-server` serves it at `http://127.0.0.1:8787/mcp`.
 
+## Answer pages, sitemap and AI crawlers
+
+The app uses `#` routes, which search engines and AI answer engines cannot read, so the website build also
+writes plain HTML pages at real paths, in all six languages:
+- the Learn topics;
+- `/fix/<stack>/` for each of the 26 guides;
+- `/findings/<ID>/` for each finding;
+- `/glossary/<term>/` and `/faq/`.
+
+Each page answers first and carries structured data (schema.org JSON-LD: FAQPage, HowTo, DefinedTerm,
+TechArticle, BreadcrumbList), a canonical URL, `hreflang` alternates and Open Graph tags. The build also
+writes `sitemap.xml` and a `robots.txt` that welcomes AI crawlers. `scripts/static-pages.ts` builds them
+from the same sources as the app; `tests/static-pages.test.ts` checks them. After a deploy, `make indexnow`
+tells Bing and other IndexNow engines what changed. `docs/aeo.md` lists the 20 questions to track in AI
+answer engines each month.
+
 ## llms.txt
 
 The website publishes plain-text versions of its content for AI assistants and crawlers, because the pages themselves use `#` routes that language models cannot read:
@@ -157,7 +173,7 @@ deploy/vm/         production: Caddy and the check server on one VM
 
 ## Status
 
-- checkmypqc.com runs website 0.3.0 with engine 0.5.0 and the MCP server; the private app is a preview release (0.3.0).
+- checkmypqc.com runs website 0.4.0 with engine 0.5.0, the MCP server and the answer pages; the private app is a preview release (0.4.0).
 - Every result lists findings with stable identifiers (`CMP-…`) and shows how to fix them on 26 web servers, runtimes, SSH servers and cloud providers (Learn → Fix guides).
 - The engine gets all 16 lab servers right; on the 13 benchmarked ones it agrees with KEMtrail and with an OpenSSH 10.6 client ([benchmark](docs/BENCHMARK-KEMTRAIL.md)).
 - The private app's IWA distribution gate (PRD §2) is **open**; see `docs/IWA-GATE.md`.

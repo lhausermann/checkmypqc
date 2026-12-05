@@ -47,7 +47,8 @@
     "initiative": "Een project van {publisher}",
     "openSource": "Open source · Apache-2.0",
     "source": "GitHub",
-    "versions": "Engine {engine} · Register v{registry}"
+    "versions": "Engine {engine} · Register v{registry}",
+    "updates": "Updates ontvangen"
   },
   "check": {
     "title": "Controleer uw website of SSH-server op post-quantumcryptografie.",
@@ -516,7 +517,7 @@
     "noneTitle": "Wat we niet doen",
     "none": "Geen account, geen advertenties, geen crashrapporten en geen cloudback-up. De privé-app bevat geen code van derden.",
     "contactTitle": "Als u contact met ons opneemt",
-    "contact": "Als u het contactformulier gebruikt, ontvangen we alleen wat u erin typt. Het formulier wordt gehost door HubSpot.",
+    "contact": "Als u het contactformulier of het updateformulier gebruikt, ontvangen we alleen wat u invult. Beide formulieren worden gehost door HubSpot.",
     "controlTitle": "Uw controle",
     "control": "U kunt uw gegevens op elk moment exporteren, verwijderen of wissen via Uw gegevens.",
     "controlAction": "Naar Uw gegevens",
@@ -800,7 +801,8 @@
     "ncsc": "De Britse migratiemijlpalen voor 2028, 2031 en 2035.",
     "anssi": "Het standpunt van Frankrijk over de overstap op post-quantum cryptografie met hybride algoritmen.",
     "cisa": "Het advies van Amerikaanse instanties om een inventaris en een migratieplan op te stellen.",
-    "googleCloudEnterprise": "Stappen voor organisaties: eerst cryptografie inventariseren, clients naar TLS 1.3 met X25519MLKEM768 brengen, crypto-agiliteit opbouwen en leveranciers betrekken. Google mikt op 2029 voor de eigen migratie."
+    "googleCloudEnterprise": "Stappen voor organisaties: eerst cryptografie inventariseren, clients naar TLS 1.3 met X25519MLKEM768 brengen, crypto-agiliteit opbouwen en leveranciers betrekken. Google mikt op 2029 voor de eigen migratie.",
+    "anthropicOpenaiCrypto": "Bij het testen van niet-uitgebrachte modellen vonden beide labs zwakheden in een deel van de huidige cryptografie. De post-quantum standaarden van NIST worden niet geraakt; ze steunen de oproep om nu te migreren en vervroegen hun eigen migratie naar de eerste helft van 2027."
   },
   "aiPage": {
     "title": "Gebruiken met AI-assistenten",
@@ -823,5 +825,181 @@
     "privacyTitle": "Wat wordt gedeeld",
     "privacy": "De naam van de service gaat naar onze controle, zoals bij een online controle, en naar de provider van uw assistent, die het gesprek voert. We bewaren geen logboeken van namen, adressen of uitslagen. Onze bezoekstatistieken (Matomo) tellen toolaanroepen met de naam van de assistent, de uitslag en de bevindings-ID's, nooit de gecontroleerde service.",
     "limits": "Alleen openbare services op gangbare poorten kunnen worden gecontroleerd (443, 4443, 8443, 9443 voor TLS; 22, 2022, 2222 voor SSH), met een limiet. Gebruik voor interne services of andere poorten de privé-app."
+  },
+  "cta": {
+    "title": "Hulp nodig bij AI-gedreven veranderingen in cybersecurity?",
+    "body": "PQC is er één van. Krijg advies voor uw organisatie, of updates over deadlines en browserwijzigingen.",
+    "updates": "Updates ontvangen",
+    "advisory": "Advies vragen"
+  },
+  "updates": {
+    "title": "Updates ontvangen",
+    "lead": "Post-quantum deadlines en browserwijzigingen komen snel. Ontvang een korte e-mail als iets uw services kan raken.",
+    "item1": "Wijzigingen in browsers en platforms, zoals het einde van P-256-certificaatautoriteiten in Chrome op 15 maart 2027.",
+    "item2": "Deadlines van overheden en standaarden (NIST, EU, NCSC, ANSSI) zodra ze verschijnen.",
+    "item3": "Nieuwe controles en herstelgidsen op checkmypqc.com, en de maandelijkse PQC-index van grote websites.",
+    "item4": "Kort en niet vaak. Op elk moment af te melden.",
+    "loadForm": "Aanmeldformulier laden (van HubSpot)",
+    "openSite": "Aanmelden op checkmypqc.com",
+    "privacy": "Het formulier wordt gehost door HubSpot voor {publisher}. We ontvangen alleen wat u invult; uw volglijst en uitslagen worden nooit meegestuurd.",
+    "placeholder": "Aanmeldformulier volgt binnenkort"
+  },
+  "static": {
+    "home": "Home",
+    "faq": "Veelgestelde vragen",
+    "glossary": "Woordenlijst",
+    "findings": "Bevindingen",
+    "checkTitle": "Controleer uw site",
+    "checkBody": "Gratis, zonder account: zie binnen enkele seconden of browsers post-quantum sleuteluitwisseling krijgen met uw website of SSH-server.",
+    "checkAction": "Een service controleren",
+    "related": "Zie ook",
+    "language": "Taal",
+    "updated": "Bijgewerkt op {date}",
+    "interactive": "Interactieve versie openen",
+    "stackTitleTls": "Post-quantum TLS (X25519MLKEM768) inschakelen op {name}",
+    "stackTitleSsh": "Post-quantum SSH (mlkem768x25519-sha256) inschakelen op {name}",
+    "stackLeadTls": "Zo biedt u de hybride post-quantum sleuteluitwisseling X25519MLKEM768 aan op {name}, volgens de documentatie van de leverancier, gecontroleerd op {date}.",
+    "stackLeadSsh": "Zo biedt u de hybride post-quantum sleuteluitwisseling mlkem768x25519-sha256 aan op {name}, volgens de documentatie van de leverancier, gecontroleerd op {date}.",
+    "steps": "Stappen",
+    "step1": "Controleer de vereisten: {needs}.",
+    "step2": "Pas de configuratie hieronder toe.",
+    "step3": "Herlaad de service en controleer hem opnieuw op checkmypqc.com.",
+    "findingsLead": "Alle bevindingen die checkmypqc.com kan melden, met ernst, betekenis en hoe u ze herstelt.",
+    "findingFix": "Zo herstelt u het",
+    "findingFixConfig": "Pas de aanbevolen configuratie toe voor uw server, runtime of provider:",
+    "findingNoConfig": "Dit herstelt u niet met een serverinstelling: zie de uitleg hierboven.",
+    "stacksTitle": "Gidsen per technologie",
+    "mcpLine": "Vraag het uw AI-assistent: checkmypqc.com biedt een openbare MCP-server op https://checkmypqc.com/mcp.",
+    "source": "Bron"
+  },
+  "faqPage": {
+    "title": "Post-quantumcryptografie: veelgestelde vragen",
+    "lead": "Korte, directe antwoorden over post-quantum TLS en SSH: wat u controleert, wat u herstelt en wat de deadlines zijn."
+  },
+  "faq": {
+    "q1": {
+      "q": "Hoe controleer ik of mijn website post-quantumcryptografie gebruikt?",
+      "a": "Voer het domein in op checkmypqc.com: binnen enkele seconden ziet u of een huidige browser met uw site een hybride post-quantum sleuteluitwisseling (X25519MLKEM768) krijgt. Het is gratis en u hebt geen account nodig. De controle opent echte TLS-verbindingen en verifieert het Finished-bericht van de server, dus een positieve uitslag betekent dat de uitwisseling echt heeft plaatsgevonden."
+    },
+    "q2": {
+      "q": "Wat is X25519MLKEM768?",
+      "a": "X25519MLKEM768 is de hybride sleuteluitwisseling die browsers en servers vandaag gebruiken voor post-quantum TLS. Ze combineert het klassieke X25519 met ML-KEM-768, de post-quantumstandaard van NIST (FIPS 203), en blijft veilig zolang een van beide standhoudt. Ze is gedefinieerd in RFC 10024."
+    },
+    "q3": {
+      "q": "Is mijn website quantumveilig als die X25519MLKEM768 ondersteunt?",
+      "a": "De sleuteluitwisseling wel: verkeer dat vandaag wordt opgenomen, kan later niet door een quantumcomputer worden ontsleuteld. Het certificaat is nog klassiek, en dat is vandaag normaal, want certificaten bewijzen de identiteit alleen op het moment van verbinden en kunnen niet met terugwerkende kracht worden gebroken. Post-quantumcertificaten zijn een latere stap."
+    },
+    "q4": {
+      "q": "Wat betekent ‘harvest now, decrypt later’?",
+      "a": "Het betekent dat een aanvaller vandaag versleuteld verkeer opneemt en het ontsleutelt zodra er een voldoende krachtige quantumcomputer bestaat. Gegevens die jarenlang vertrouwelijk moeten blijven, lopen nu al risico. Post-quantum sleuteluitwisseling is de bescherming, en daarom is die de eerste stap van de migratie."
+    },
+    "q5": {
+      "q": "Hoe schakel ik post-quantum TLS in op nginx?",
+      "a": "Bouw of draai nginx met OpenSSL 3.5 of nieuwer, dat X25519MLKEM768 standaard aanbiedt en verkiest. Als u ssl_ecdh_curve instelt, gebruik dan X25519MLKEM768/X25519:prime256v1: door de ‘/’ vraagt de server ook om de hybride variant bij clients die alleen een X25519-key share hebben gestuurd. Controleer de site daarna opnieuw."
+    },
+    "q6": {
+      "q": "Ondersteunt Cloudflare post-quantum sleuteluitwisseling?",
+      "a": "Ja. Cloudflare schakelt hybride post-quantum sleuteluitwisseling in voor elke geproxyde hostnaam met TLS 1.3, zonder schakelaar. De verbinding van Cloudflare naar uw oorspronkelijke server staat daar los van: die gebruikt X25519MLKEM768 alleen als uw oorspronkelijke server het ondersteunt."
+    },
+    "q7": {
+      "q": "Hoe schakel ik post-quantum sleuteluitwisseling in OpenSSH in?",
+      "a": "Gebruik OpenSSH 10.0 of nieuwer, dat standaard mlkem768x25519-sha256 gebruikt; OpenSSH 9.0 tot en met 9.8 gebruiken sntrup761x25519-sha512. De meest voorkomende reden dat een server klassiek blijft, is een oude KexAlgorithms-regel in sshd_config: verwijder die of zet mlkem768x25519-sha256 vooraan."
+    },
+    "q8": {
+      "q": "Wat betekent de OpenSSH-waarschuwing ‘connection is not using a post-quantum key exchange algorithm’?",
+      "a": "Clients vanaf OpenSSH 10.1 tonen die als de server geen post-quantum sleuteluitwisseling aanbiedt. De verbinding werkt nog, maar is kwetsbaar voor harvest-now-decrypt-later-aanvallen. Werk OpenSSH op de server bij of corrigeer de KexAlgorithms-instelling ervan."
+    },
+    "q9": {
+      "q": "Vertrouwt Chrome mijn certificaat in maart 2027 niet meer?",
+      "a": "Mogelijk, als een certificaatautoriteit in uw keten een ECDSA P-256-sleutel gebruikt. Chrome heeft aangekondigd dat het P-256-sleutels van certificaatautoriteiten vanaf 15 maart 2027 niet meer wil vertrouwen en in plaats daarvan een paginavullende waarschuwing wil tonen. checkmypqc.com meldt dit als CMP-TLS-CERT-CA-P256; de oplossing is een nieuw certificaat van een CA die geen P-256 gebruikt."
+    },
+    "q10": {
+      "q": "Wat is het verschil tussen ‘PQC gebruikt’ en ‘PQC ondersteund’?",
+      "a": "‘PQC gebruikt’ betekent dat een huidige browser een hybride post-quantumuitwisseling met de server heeft voltooid. ‘PQC ondersteund’ betekent dat de server een post-quantumalgoritme accepteert of adverteert, maar dat een browser het niet standaard krijgt, of dat de uitwisseling niet kon worden voltooid, zoals bij SSH."
+    },
+    "q11": {
+      "q": "Waarom ondersteunt mijn server X25519MLKEM768, maar krijgen browsers nog steeds X25519?",
+      "a": "Omdat de server X25519 verkiest als een browser beide aanbiedt. Zet X25519MLKEM768 bovenaan de groepenlijst en laat de volgorde van de server voorrang krijgen. Met OpenSSL 3.5 is de tuplesyntaxis X25519MLKEM768/X25519 de betrouwbare manier."
+    },
+    "q12": {
+      "q": "Moet ik TLS 1.2 uitschakelen?",
+      "a": "Voor de meeste publieke sites nog niet. TLS 1.2 heeft geen standaard post-quantum sleuteluitwisseling, dus clients die het gebruiken blijven klassiek, maar uitschakelen sluit oudere clients buiten. Houd het aan tijdens de overgang en schakel het uit zodra uw logs laten zien dat clients het niet meer nodig hebben."
+    },
+    "q13": {
+      "q": "Heb ik nu al post-quantumcertificaten nodig?",
+      "a": "Nee. Browsers accepteren nog geen post-quantumcertificaten. Chrome plant post-quantumauthenticatie via Merkle Tree Certificates. Wat nu telt, is post-quantum sleuteluitwisseling en, voor Chrome, een certificaatketen zonder P-256-certificaatautoriteit vóór 15 maart 2027."
+    },
+    "q14": {
+      "q": "Welke browsers ondersteunen post-quantum sleuteluitwisseling?",
+      "a": "Huidige versies van Chrome, Edge en Firefox bieden X25519MLKEM768 standaard aan. Of een bezoeker het ook echt krijgt, hangt af van uw server: checkmypqc.com laat zien wat een huidige browser met uw site onderhandelt."
+    },
+    "q15": {
+      "q": "Wat zijn de deadlines voor de migratie naar post-quantumcryptografie?",
+      "a": "NIST zal quantumkwetsbare public-keyalgoritmen na 2030 afkeuren en na 2035 verbieden. De EU-roadmap vraagt dat systemen met een hoog risico eind 2030 zijn gemigreerd. Het Britse NCSC legt mijlpalen vast in 2028, 2031 en 2035."
+    },
+    "q16": {
+      "q": "Is checkmypqc.com gratis, en wat bewaart het?",
+      "a": "Het is gratis en open source, zonder account. De online checker bewaart geen logs van de namen, adressen of uitslagen die hij controleert; uw opgeslagen services blijven in uw browser. De privé-app controleert vanaf uw eigen apparaat, en er komt niets bij ons terecht."
+    },
+    "q17": {
+      "q": "Kan ik interne of privéservers controleren?",
+      "a": "Ja, met de privé-app: die draait dezelfde engine op uw eigen apparaat en kan dus interne services en elke poort bereiken. De online checker test bewust alleen publieke services op gangbare poorten."
+    },
+    "q18": {
+      "q": "Kan mijn AI-assistent post-quantumondersteuning controleren?",
+      "a": "Ja. checkmypqc.com draait een publieke MCP-server op https://checkmypqc.com/mcp. Voeg die toe aan Claude, ChatGPT, Cursor of VS Code en vraag bijvoorbeeld ‘Is github.com post-quantum?’ of ‘Hoe schakel ik X25519MLKEM768 in op nginx?’."
+    },
+    "q19": {
+      "q": "Wat is ML-KEM?",
+      "a": "ML-KEM is het post-quantumalgoritme voor sleutelinkapseling dat NIST in FIPS 203 (augustus 2024) heeft gestandaardiseerd, afgeleid van Kyber. Het bestaat in drie groottes: ML-KEM-512, 768 en 1024. TLS en SSH gebruiken het in hybride varianten zoals X25519MLKEM768 en mlkem768x25519-sha256."
+    },
+    "q20": {
+      "q": "Betekent een post-quantumuitslag voor mijn site dat mijn oorspronkelijke server post-quantum is?",
+      "a": "Niet per se. Een publieke controle bereikt de eerste server die antwoordt, vaak een CDN-edge of load balancer. De verbinding van die edge naar uw oorspronkelijke server staat daar los van en kan klassiek zijn; controleer de oorspronkelijke server rechtstreeks of vraag het uw provider."
+    }
+  },
+  "glossary": {
+    "title": "Woordenlijst",
+    "lead": "Post-quantumbegrippen in één of twee zinnen per begrip, met hun primaire bron.",
+    "x25519mlkem768": {
+      "term": "X25519MLKEM768",
+      "def": "De hybride sleuteluitwisseling voor TLS 1.3 die browsers en servers vandaag gebruiken voor post-quantumbescherming. Ze combineert het klassieke X25519 met ML-KEM-768 en is veilig zolang een van beide standhoudt (RFC 10024, TLS-groep 0x11EC)."
+    },
+    "ml-kem": {
+      "term": "ML-KEM",
+      "def": "De post-quantumstandaard van NIST voor sleutelinkapseling (FIPS 203, augustus 2024), afgeleid van Kyber, in drie groottes: ML-KEM-512, ML-KEM-768 en ML-KEM-1024."
+    },
+    "hybrid-key-exchange": {
+      "term": "Hybride sleuteluitwisseling",
+      "def": "Een sleuteluitwisseling die een klassieke en een post-quantummethode samen uitvoert en hun geheimen combineert. De verbinding blijft veilig zolang een van beide niet gebroken is; daarom gebruikt de overgang hybride varianten."
+    },
+    "harvest-now-decrypt-later": {
+      "term": "Harvest now, decrypt later",
+      "def": "Vandaag versleuteld verkeer opnemen om het te ontsleutelen zodra er een voldoende krachtige quantumcomputer bestaat. Post-quantum sleuteluitwisseling beschermt daartegen; certificaten en handtekeningen hoeven voor deze dreiging niet te veranderen."
+    },
+    "mlkem768x25519-sha256": {
+      "term": "mlkem768x25519-sha256",
+      "def": "De hybride post-quantum sleuteluitwisseling voor SSH: ML-KEM-768 met X25519. Ze is de standaard in OpenSSH sinds versie 10.0 en is gedefinieerd in RFC 10042."
+    },
+    "sntrup761x25519-sha512": {
+      "term": "sntrup761x25519-sha512",
+      "def": "De eerste hybride post-quantum sleuteluitwisseling van OpenSSH (Streamlined NTRU Prime met X25519), de standaard van OpenSSH 9.0 tot en met 9.8. Nog steeds post-quantum, maar nieuwere OpenSSH-versies verkiezen ML-KEM."
+    },
+    "p256-ca-distrust": {
+      "term": "Chromes stop voor P-256-CA's",
+      "def": "Chrome heeft aangekondigd dat het sleutels van certificaatautoriteiten die ECDSA P-256 gebruiken vanaf 15 maart 2027 niet meer wil vertrouwen en een paginavullende waarschuwing wil tonen voor sites waarvan de keten er een gebruikt. De eigen P-256-sleutel van een site valt hier niet onder, maar Chrome raadt aan ervan af te stappen."
+    },
+    "cnsa-2": {
+      "term": "CNSA 2.0",
+      "def": "De Commercial National Security Algorithm Suite 2.0 van de NSA voor nationale veiligheidssystemen van de VS. Ze vereist de grootste post-quantumgroottes, zoals ML-KEM-1024, die huidige browsers niet standaard aanbieden."
+    },
+    "merkle-tree-certificates": {
+      "term": "Merkle Tree Certificates",
+      "def": "Een IETF-concept voor compacte post-quantumauthenticatie op het web. Chrome heeft gezegd dat dit zijn route naar post-quantumcertificaten is, in plaats van X.509-certificaten met post-quantumhandtekeningen aan zijn root store toe te voegen."
+    },
+    "tls-1-3": {
+      "term": "TLS 1.3",
+      "def": "De huidige versie van het TLS-protocol (RFC 9846, juli 2026, ter vervanging van RFC 8446). Hybride post-quantum sleuteluitwisseling is alleen gedefinieerd voor TLS 1.3; TLS 1.2-verbindingen blijven klassiek."
+    }
   }
 }

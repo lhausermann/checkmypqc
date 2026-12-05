@@ -16,6 +16,10 @@ export interface PublisherConfig {
     hubspotFormId: string;
     hubspotRegion: string;
   };
+  /** "Get updates" sign-up: a second HubSpot form on the same portal as `contact`. Empty shows a placeholder. */
+  updates: {
+    hubspotFormId: string;
+  };
   /** Website visit statistics (Matomo). Empty `matomoUrl` turns analytics off. Never loaded in the private app. */
   analytics: {
     matomoUrl: string;
@@ -37,6 +41,9 @@ export const publisher: PublisherConfig = {
     hubspotPortalId: "142773677",
     hubspotFormId: "2b3448d5-5d8f-4719-942f-fb1e501fae94",
     hubspotRegion: "eu1",
+  },
+  updates: {
+    hubspotFormId: "",
   },
   analytics: {
     matomoUrl: "https://cygoentrepreneurs.matomo.cloud/",

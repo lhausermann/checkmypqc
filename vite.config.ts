@@ -9,6 +9,7 @@ import * as wbnSign from "wbn-sign";
 import { publisher } from "./publisher.config";
 import { buildLlms, type Registry } from "./scripts/llms";
 import { buildCatalog } from "./scripts/catalog";
+import { buildStaticPages, LOCALES } from "./scripts/static-pages";
 
 const pkg = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"));
 
@@ -48,6 +49,37 @@ export function siteCsp(): string {
   ].join("; ");
 }
 
+/** Website only: canonical URL, description, social cards and structured data for the app's home page. */
+function siteHead(): string {
+  const base = publisher.siteUrl.replace(/\/$/, "");
+  const ld = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "Organization", "@id": `${base}/#org`, name: publisher.name, url: publisher.url },
+      { "@type": "WebSite", "@id": `${base}/#site`, url: `${base}/`, name: "checkmypqc.com", publisher: { "@id": `${base}/#org` } },
+      {
+        "@type": "WebApplication",
+        "@id": `${base}/#app`,
+        name: "checkmypqc.com",
+        url: `${base}/`,
+        description: "Check whether a website or SSH server uses post-quantum cryptography, with a live handshake, and how to fix it.",
+        applicationCategory: "SecurityApplication",
+        operatingSystem: "Any",
+        isAccessibleForFree: true,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+        publisher: { "@id": `${base}/#org` },
+      },
+    ],
+  };
+  const desc = "Free post-quantum checker: see whether browsers get post-quantum key exchange (X25519MLKEM768) with your website or SSH server, and how to fix it.";
+  return [
+    `<link rel="canonical" href="${base}/" />`,
+    `<meta name="description" content="${desc}" />`,
+    `<meta property="og:type" content="website" /><meta property="og:title" content="checkmypqc.com: post-quantum checker" /><meta property="og:description" content="${desc}" /><meta property="og:url" content="${base}/" /><meta property="og:image" content="${base}/og.png" /><meta name="twitter:card" content="summary" />`,
+    `<script type="application/ld+json">${JSON.stringify(ld).replaceAll("<", "\\u003c")}</script>`,
+  ].join("\n    ");
+}
+
 function csp(target: "app" | "site", dev: boolean): Plugin {
   return {
     name: "pqc-csp",
@@ -55,7 +87,7 @@ function csp(target: "app" | "site", dev: boolean): Plugin {
       // The app gets its CSP from the signed bundle's headers; the dev server needs inline scripts for HMR.
       const tag =
         target === "site" && !dev
-          ? `<meta http-equiv="Content-Security-Policy" content="${siteCsp()}" />\n    <link rel="alternate" type="text/plain" href="/llms.txt" title="Summary for language models (llms.txt)" />`
+          ? `<meta http-equiv="Content-Security-Policy" content="${siteCsp()}" />\n    <link rel="alternate" type="text/plain" href="/llms.txt" title="Summary for language models (llms.txt)" />\n    ${siteHead()}`
           : "";
       return html.replace("<!--csp-->", tag);
     },
@@ -79,6 +111,10 @@ function llms(): Plugin {
       for (const p of out.pages) emit(`llms/${p.slug}.md`, p.body);
       // Read by the check server's MCP endpoint (server/src/mcp.rs).
       emit("mcp/catalog.json", JSON.stringify(buildCatalog({ en, site: publisher, version: pkg.version }), null, 1) + "\n");
+      // Crawlable answer pages in every language, sitemap.xml, robots.txt (scripts/static-pages.ts).
+      const dicts = Object.fromEntries(LOCALES.map((l) => [l, JSON.parse(readFileSync(new URL(`./src/i18n/locales/${l}.json`, import.meta.url), "utf8"))]));
+      const today = new Date().toISOString().slice(0, 10);
+      for (const f of buildStaticPages({ dicts: dicts as never, registry, site: publisher, version: pkg.version, today, analytics: publisher.analytics })) emit(f.path, f.content);
     },
   };
 }

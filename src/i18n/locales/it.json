@@ -47,7 +47,8 @@
     "initiative": "Un progetto di {publisher}",
     "openSource": "Open source · Apache-2.0",
     "source": "GitHub",
-    "versions": "Motore {engine} · Registro v{registry}"
+    "versions": "Motore {engine} · Registro v{registry}",
+    "updates": "Ricevi aggiornamenti"
   },
   "check": {
     "title": "Verifichi se il Suo sito web o server SSH usa la crittografia post-quantistica.",
@@ -518,7 +519,7 @@
     "noneTitle": "Cosa non facciamo",
     "none": "Nessun account, nessuna pubblicità, nessun rapporto sugli arresti anomali e nessun backup nel cloud. L'app privata non contiene codice di terze parti.",
     "contactTitle": "Quando ci contatta",
-    "contact": "Se usa il modulo di contatto, riceviamo solo ciò che vi scrive. Il modulo è ospitato da HubSpot.",
+    "contact": "Se usa il modulo di contatto o quello degli aggiornamenti, riceviamo solo ciò che vi scrive. Entrambi i moduli sono ospitati da HubSpot.",
     "controlTitle": "Il Suo controllo",
     "control": "Può esportare, rimuovere o cancellare i Suoi dati in qualsiasi momento da I Suoi dati.",
     "controlAction": "Vai a I Suoi dati",
@@ -802,7 +803,8 @@
     "ncsc": "Le tappe di migrazione del Regno Unito per il 2028, il 2031 e il 2035.",
     "anssi": "La posizione della Francia sulla migrazione alla crittografia post-quantistica con algoritmi ibridi.",
     "cisa": "I consigli delle agenzie statunitensi per redigere un inventario e una tabella di marcia della migrazione.",
-    "googleCloudEnterprise": "Passi per le aziende: inventariare prima la crittografia, portare i client a TLS 1.3 con X25519MLKEM768, costruire l'agilità crittografica e coinvolgere i fornitori. Google punta al 2029 per la propria migrazione."
+    "googleCloudEnterprise": "Passi per le aziende: inventariare prima la crittografia, portare i client a TLS 1.3 con X25519MLKEM768, costruire l'agilità crittografica e coinvolgere i fornitori. Google punta al 2029 per la propria migrazione.",
+    "anthropicOpenaiCrypto": "Testando modelli non ancora pubblicati, entrambi i laboratori hanno trovato debolezze in parte della crittografia attuale. Gli standard post-quantistici del NIST non sono interessati; sostengono l'appello a migrare subito e anticipano la propria migrazione al primo semestre 2027."
   },
   "aiPage": {
     "title": "Usare con gli assistenti IA",
@@ -825,5 +827,181 @@
     "privacyTitle": "Cosa viene condiviso",
     "privacy": "Il nome del servizio viene inviato al nostro verificatore, come in una verifica online, e al fornitore del Suo assistente, che gestisce la conversazione. Non conserviamo registri di nomi, indirizzi o risultati. Le nostre statistiche di visita (Matomo) contano le chiamate agli strumenti con il nome dell'assistente, il verdetto e gli identificativi dei risultati, mai il servizio verificato.",
     "limits": "Si possono verificare solo servizi pubblici su porte comuni (443, 4443, 8443, 9443 per TLS; 22, 2022, 2222 per SSH), con un limite di frequenza. Per servizi interni o altre porte, usi l'app privata."
+  },
+  "cta": {
+    "title": "Serve aiuto con i cambiamenti della cybersicurezza guidati dall'IA?",
+    "body": "La PQC è uno di questi. Riceva consulenza per la Sua organizzazione, o aggiornamenti su scadenze e cambiamenti dei browser.",
+    "updates": "Ricevi aggiornamenti",
+    "advisory": "Richiedi consulenza"
+  },
+  "updates": {
+    "title": "Ricevi aggiornamenti",
+    "lead": "Le scadenze post-quantistiche e i cambiamenti dei browser arrivano in fretta. Riceva una breve e-mail quando qualcosa può riguardare i Suoi servizi.",
+    "item1": "Cambiamenti di browser e piattaforme, come la fine delle autorità di certificazione P-256 in Chrome il 15 marzo 2027.",
+    "item2": "Scadenze di autorità e standard (NIST, UE, NCSC, ANSSI) appena pubblicate.",
+    "item3": "Nuove verifiche e guide alla correzione su checkmypqc.com, e l'indice PQC mensile dei principali siti.",
+    "item4": "Brevi e poco frequenti. Disiscrizione in qualsiasi momento.",
+    "loadForm": "Carica il modulo di iscrizione (fornito da HubSpot)",
+    "openSite": "Iscriviti su checkmypqc.com",
+    "privacy": "Il modulo è ospitato da HubSpot per {publisher}. Riceviamo solo ciò che vi scrive; la Sua lista di controllo e i Suoi risultati non vengono mai allegati.",
+    "placeholder": "Modulo di iscrizione in arrivo"
+  },
+  "static": {
+    "home": "Home",
+    "faq": "Domande frequenti",
+    "glossary": "Glossario",
+    "findings": "Risultati",
+    "checkTitle": "Verifichi il Suo sito",
+    "checkBody": "Gratis, senza account: veda in pochi secondi se i browser ottengono uno scambio di chiavi post-quantistico con il Suo sito web o server SSH.",
+    "checkAction": "Verifica un servizio",
+    "related": "Vedi anche",
+    "language": "Lingua",
+    "updated": "Aggiornato il {date}",
+    "interactive": "Apri la versione interattiva",
+    "stackTitleTls": "Attivare TLS post-quantistico (X25519MLKEM768) su {name}",
+    "stackTitleSsh": "Attivare SSH post-quantistico (mlkem768x25519-sha256) su {name}",
+    "stackLeadTls": "Come offrire lo scambio di chiavi ibrido post-quantistico X25519MLKEM768 su {name}, secondo la documentazione del produttore, verificata il {date}.",
+    "stackLeadSsh": "Come offrire lo scambio di chiavi ibrido post-quantistico mlkem768x25519-sha256 su {name}, secondo la documentazione del produttore, verificata il {date}.",
+    "steps": "Passaggi",
+    "step1": "Verifichi i requisiti: {needs}.",
+    "step2": "Applichi la configurazione qui sotto.",
+    "step3": "Ricarichi il servizio e lo verifichi di nuovo su checkmypqc.com.",
+    "findingsLead": "Tutti i risultati che checkmypqc.com può segnalare, con gravità, significato e come correggerli.",
+    "findingFix": "Come correggerlo",
+    "findingFixConfig": "Applichi la configurazione consigliata per il Suo server, ambiente o fornitore:",
+    "findingNoConfig": "Non si corregge con un'impostazione del server: veda la spiegazione sopra.",
+    "stacksTitle": "Guide per tecnologia",
+    "mcpLine": "Chieda al Suo assistente IA: checkmypqc.com offre un server MCP pubblico all'indirizzo https://checkmypqc.com/mcp.",
+    "source": "Fonte"
+  },
+  "faqPage": {
+    "title": "Crittografia post-quantistica: domande frequenti",
+    "lead": "Risposte brevi e dirette su TLS e SSH post-quantistici: cosa verificare, cosa correggere e quali sono le scadenze."
+  },
+  "faq": {
+    "q1": {
+      "q": "Come verifico se il mio sito web usa la crittografia post-quantistica?",
+      "a": "Inserisca il dominio su checkmypqc.com: in pochi secondi mostra se un browser attuale ottiene uno scambio di chiavi ibrido post-quantistico (X25519MLKEM768) con il Suo sito. È gratuito e non richiede un account. La verifica apre connessioni TLS reali e verifica il messaggio Finished del server, quindi un risultato positivo significa che lo scambio è avvenuto davvero."
+    },
+    "q2": {
+      "q": "Che cos'è X25519MLKEM768?",
+      "a": "X25519MLKEM768 è lo scambio di chiavi ibrido che browser e server usano oggi per il TLS post-quantistico. Combina il classico X25519 con ML-KEM-768, lo standard post-quantistico del NIST (FIPS 203), e resta sicuro finché almeno uno dei due regge. È definito nella RFC 10024."
+    },
+    "q3": {
+      "q": "Il mio sito web è protetto dai computer quantistici se supporta X25519MLKEM768?",
+      "a": "Il suo scambio di chiavi sì: il traffico registrato oggi non potrà essere decifrato in futuro da un computer quantistico. Il suo certificato è ancora classico, ed è normale oggi, perché i certificati dimostrano l'identità solo al momento della connessione e non possono essere violati retroattivamente. I certificati post-quantistici sono un passo successivo."
+    },
+    "q4": {
+      "q": "Che cosa significa «raccogli ora, decifra dopo»?",
+      "a": "Significa che un attaccante registra oggi traffico cifrato e lo decifra quando esisterà un computer quantistico sufficientemente potente. I dati che devono restare riservati per anni sono già a rischio. Lo scambio di chiavi post-quantistico è la protezione, ed è per questo che è il primo passo della migrazione."
+    },
+    "q5": {
+      "q": "Come attivo il TLS post-quantistico su nginx?",
+      "a": "Compili o esegua nginx con OpenSSL 3.5 o successivo, che offre e preferisce X25519MLKEM768 per impostazione predefinita. Se imposta ssl_ecdh_curve, usi X25519MLKEM768/X25519:prime256v1: la «/» fa sì che il server chieda l'ibrido anche ai client che hanno inviato solo un key share X25519. Poi verifichi di nuovo il sito."
+    },
+    "q6": {
+      "q": "Cloudflare supporta lo scambio di chiavi post-quantistico?",
+      "a": "Sì. Cloudflare attiva lo scambio di chiavi ibrido post-quantistico per ogni hostname gestito tramite proxy con TLS 1.3, senza alcuna impostazione. La connessione da Cloudflare al Suo server di origine è separata: usa X25519MLKEM768 solo se il Suo server di origine lo supporta."
+    },
+    "q7": {
+      "q": "Come attivo lo scambio di chiavi post-quantistico in OpenSSH?",
+      "a": "Usi OpenSSH 10.0 o successivo, che usa mlkem768x25519-sha256 per impostazione predefinita; OpenSSH da 9.0 a 9.8 usa sntrup761x25519-sha512. Il motivo più comune per cui un server resta classico è una vecchia riga KexAlgorithms in sshd_config: la rimuova o metta mlkem768x25519-sha256 al primo posto."
+    },
+    "q8": {
+      "q": "Che cosa significa l'avviso di OpenSSH «connection is not using a post-quantum key exchange algorithm»?",
+      "a": "I client OpenSSH 10.1 e successivi lo mostrano quando il server non offre alcuno scambio di chiavi post-quantistico. La connessione funziona comunque, ma è esposta ad attacchi di tipo «raccogli ora, decifra dopo». Aggiorni OpenSSH sul server o corregga la sua impostazione KexAlgorithms."
+    },
+    "q9": {
+      "q": "Chrome smetterà di considerare attendibile il mio certificato a marzo 2027?",
+      "a": "È possibile, se un'autorità di certificazione nella Sua catena usa una chiave ECDSA P-256. Chrome ha annunciato l'intenzione di smettere di considerare attendibili le chiavi P-256 delle autorità di certificazione dal 15 marzo 2027 e di mostrare al loro posto un avviso a tutta pagina. checkmypqc.com lo segnala come CMP-TLS-CERT-CA-P256; la soluzione è un nuovo certificato da una CA che non usi P-256."
+    },
+    "q10": {
+      "q": "Qual è la differenza tra «PQC utilizzata» e «PQC supportata»?",
+      "a": "«PQC utilizzata» significa che un browser attuale ha completato uno scambio ibrido post-quantistico con il server. «PQC supportata» significa che il server accetta o annuncia un algoritmo post-quantistico, ma un browser non lo ottiene per impostazione predefinita, oppure non è stato possibile completare lo scambio, come con SSH."
+    },
+    "q11": {
+      "q": "Perché il mio server supporta X25519MLKEM768 ma i browser ottengono ancora X25519?",
+      "a": "Perché il server preferisce X25519 quando un browser li offre entrambi. Metta X25519MLKEM768 al primo posto nell'elenco dei gruppi e faccia prevalere l'ordine del server. Con OpenSSL 3.5, la sintassi a tupla X25519MLKEM768/X25519 è il metodo affidabile."
+    },
+    "q12": {
+      "q": "Devo disattivare TLS 1.2?",
+      "a": "Non ancora, per la maggior parte dei siti pubblici. TLS 1.2 non ha uno scambio di chiavi post-quantistico standard, quindi i client che lo usano restano classici, ma disattivarlo esclude i client più vecchi. Lo mantenga durante la transizione e lo disattivi quando i Suoi log mostrano che i client non ne hanno più bisogno."
+    },
+    "q13": {
+      "q": "Ho bisogno di certificati post-quantistici già adesso?",
+      "a": "No. I browser non accettano ancora certificati post-quantistici. Chrome prevede l'autenticazione post-quantistica tramite i Merkle Tree Certificates. Ciò che conta ora è lo scambio di chiavi post-quantistico e, per Chrome, una catena di certificati senza un'autorità di certificazione P-256 prima del 15 marzo 2027."
+    },
+    "q14": {
+      "q": "Quali browser supportano lo scambio di chiavi post-quantistico?",
+      "a": "Le versioni attuali di Chrome, Edge e Firefox offrono X25519MLKEM768 per impostazione predefinita. Se un visitatore lo ottiene davvero dipende dal Suo server: checkmypqc.com mostra cosa negozia un browser attuale con il Suo sito."
+    },
+    "q15": {
+      "q": "Quali sono le scadenze per la migrazione alla crittografia post-quantistica?",
+      "a": "Il NIST deprecherà gli algoritmi a chiave pubblica vulnerabili ai computer quantistici dopo il 2030 e li vieterà dopo il 2035. La roadmap dell'UE chiede che i sistemi ad alto rischio siano migrati entro la fine del 2030. L'NCSC britannico fissa tappe nel 2028, 2031 e 2035."
+    },
+    "q16": {
+      "q": "checkmypqc.com è gratuito e cosa conserva?",
+      "a": "È gratuito e open source, senza account. Il verificatore online non conserva log dei nomi, degli indirizzi o dei risultati che verifica; i Suoi servizi salvati restano nel Suo browser. L'app privata esegue le verifiche dal Suo dispositivo, e nulla arriva a noi."
+    },
+    "q17": {
+      "q": "Posso verificare server interni o privati?",
+      "a": "Sì, con l'app privata: esegue lo stesso motore sul Suo dispositivo, quindi può raggiungere servizi interni e qualsiasi porta. Il verificatore online testa solo servizi pubblici sulle porte comuni, per scelta progettuale."
+    },
+    "q18": {
+      "q": "Il mio assistente IA può verificare il supporto post-quantistico?",
+      "a": "Sì. checkmypqc.com gestisce un server MCP pubblico all'indirizzo https://checkmypqc.com/mcp. Lo aggiunga a Claude, ChatGPT, Cursor o VS Code, poi chieda ad esempio «github.com è post-quantistico?» oppure «Come attivo X25519MLKEM768 su nginx?»."
+    },
+    "q19": {
+      "q": "Che cos'è ML-KEM?",
+      "a": "ML-KEM è l'algoritmo post-quantistico di incapsulamento delle chiavi standardizzato dal NIST in FIPS 203 (agosto 2024), derivato da Kyber. Esiste in tre dimensioni: ML-KEM-512, 768 e 1024. TLS e SSH lo usano in ibridi come X25519MLKEM768 e mlkem768x25519-sha256."
+    },
+    "q20": {
+      "q": "Un risultato post-quantistico per il mio sito significa che il mio server di origine è post-quantistico?",
+      "a": "Non necessariamente. Una verifica pubblica raggiunge il primo server che risponde, spesso un nodo edge di una CDN o un bilanciatore di carico. La connessione da quel nodo al Suo server di origine è separata e può essere classica; verifichi direttamente il server di origine o chieda al Suo fornitore."
+    }
+  },
+  "glossary": {
+    "title": "Glossario",
+    "lead": "I termini post-quantistici in una o due frasi ciascuno, con la loro fonte primaria.",
+    "x25519mlkem768": {
+      "term": "X25519MLKEM768",
+      "def": "Lo scambio di chiavi ibrido per TLS 1.3 che browser e server usano oggi per la protezione post-quantistica. Combina il classico X25519 con ML-KEM-768 ed è sicuro finché almeno uno dei due regge (RFC 10024, gruppo TLS 0x11EC)."
+    },
+    "ml-kem": {
+      "term": "ML-KEM",
+      "def": "Lo standard post-quantistico del NIST per l'incapsulamento delle chiavi (FIPS 203, agosto 2024), derivato da Kyber, in tre dimensioni: ML-KEM-512, ML-KEM-768 e ML-KEM-1024."
+    },
+    "hybrid-key-exchange": {
+      "term": "Scambio di chiavi ibrido",
+      "def": "Uno scambio di chiavi che esegue insieme un metodo classico e uno post-quantistico e ne combina i segreti. La connessione resta sicura finché almeno uno dei due non è violato, ed è per questo che la transizione usa gli ibridi."
+    },
+    "harvest-now-decrypt-later": {
+      "term": "Raccogli ora, decifra dopo",
+      "def": "Registrare oggi traffico cifrato per decifrarlo quando esisterà un computer quantistico sufficientemente potente. Lo scambio di chiavi post-quantistico protegge da questa minaccia; certificati e firme non devono cambiare per contrastarla."
+    },
+    "mlkem768x25519-sha256": {
+      "term": "mlkem768x25519-sha256",
+      "def": "Lo scambio di chiavi ibrido post-quantistico per SSH: ML-KEM-768 con X25519. È il predefinito in OpenSSH dalla versione 10.0 ed è definito nella RFC 10042."
+    },
+    "sntrup761x25519-sha512": {
+      "term": "sntrup761x25519-sha512",
+      "def": "Il primo scambio di chiavi ibrido post-quantistico di OpenSSH (Streamlined NTRU Prime con X25519), predefinito da OpenSSH 9.0 a 9.8. È ancora post-quantistico, ma le versioni più recenti di OpenSSH preferiscono ML-KEM."
+    },
+    "p256-ca-distrust": {
+      "term": "Stop di Chrome alle CA P-256",
+      "def": "Chrome ha annunciato l'intenzione di smettere di considerare attendibili le chiavi delle autorità di certificazione che usano ECDSA P-256 dal 15 marzo 2027 e di mostrare un avviso a tutta pagina per i siti la cui catena ne usa una. La chiave P-256 propria di un sito non è interessata, ma Chrome incoraggia ad abbandonarla."
+    },
+    "cnsa-2": {
+      "term": "CNSA 2.0",
+      "def": "La Commercial National Security Algorithm Suite 2.0 della NSA per i sistemi di sicurezza nazionale degli Stati Uniti. Richiede le dimensioni post-quantistiche più grandi, come ML-KEM-1024, che i browser attuali non offrono per impostazione predefinita."
+    },
+    "merkle-tree-certificates": {
+      "term": "Merkle Tree Certificates",
+      "def": "Una bozza IETF per un'autenticazione post-quantistica compatta sul web. Chrome ha dichiarato che è la sua strada verso i certificati post-quantistici, invece di aggiungere al proprio root store certificati X.509 con firme post-quantistiche."
+    },
+    "tls-1-3": {
+      "term": "TLS 1.3",
+      "def": "La versione attuale del protocollo TLS (RFC 9846, luglio 2026, che sostituisce la RFC 8446). Lo scambio di chiavi ibrido post-quantistico è definito solo per TLS 1.3; le connessioni TLS 1.2 restano classiche."
+    }
   }
 }

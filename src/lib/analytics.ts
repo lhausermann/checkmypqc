@@ -17,7 +17,7 @@ declare global {
 // Keep in sync with the routes in App.tsx; anything else is reported as "/other".
 const SECTIONS = new Set([
   "/", "/watchlist", "/data", "/algorithms", "/about", "/privacy", "/contact", "/install",
-  "/learn", "/learn/how-it-works", "/learn/why-pqc", "/learn/migration", "/learn/next-steps", "/learn/fix", "/learn/scope", "/learn/references", "/learn/ai",
+  "/learn", "/learn/how-it-works", "/learn/why-pqc", "/learn/migration", "/learn/next-steps", "/learn/fix", "/learn/scope", "/learn/references", "/learn/ai", "/updates",
 ]);
 
 /** Reduce a hash route to a coarse, identifier-free section name. */
@@ -31,6 +31,13 @@ export function sectionOf(hash: string): string {
 function pageUrl(): string {
   const s = sectionOf(location.hash);
   return `${location.origin}${s === "/" ? "/" : s}`;
+}
+
+/** Count a click on a call to action (category `CTA`, action `advisory` or `updates`). Website only. */
+export function trackCta(action: "advisory" | "updates") {
+  if (__TARGET__ !== "site" || !publisher.analytics.matomoUrl || typeof window === "undefined") return;
+  window._paq = window._paq || [];
+  window._paq.push(["trackEvent", "CTA", action]);
 }
 
 export function initAnalytics() {
