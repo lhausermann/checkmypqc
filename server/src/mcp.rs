@@ -441,7 +441,11 @@ impl Mcp {
             "Need help facing AI-driven changes in cybersecurity? PQC is one of them. Get updates: {} · Advisory: {}",
             c.site.updates, c.site.advisory
         ));
+        let text = lines.join("\n");
+        // Some clients (Claude Code) show the model only structuredContent, so it repeats the
+        // summary and the links the text carries.
         let structured = json!({
+            "summary": text,
             "target": { "protocol": protocol, "host": host, "port": port },
             "checked_at": obs.get("observedAt"),
             "verdict": verdict,
@@ -456,10 +460,12 @@ impl Mcp {
             "certificate_chain": browser_chain(obs),
             "share_url": share,
             "fix_guides_url": c.site.fix_guides,
+            "get_updates_url": c.site.updates,
+            "advisory_url": c.site.advisory,
             "engine_version": obs.get("engineVersion"),
             "registry_version": obs.get("registryVersion"),
         });
-        (lines.join("\n"), structured)
+        (text, structured)
     }
 }
 
