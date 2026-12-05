@@ -9,7 +9,7 @@ export interface PublisherConfig {
   sourceUrl: string;
   releasesUrl: string;
   contact: {
-    /** "link": open the hosted form in a new tab (no third-party code). "embed": load HubSpot on the website only, after a click. */
+    /** "link": open the hosted form in a new tab (no third-party code). "embed": load HubSpot on the website only, when the Contact or Get updates page opens. */
     mode: "link" | "embed";
     url: string;
     hubspotPortalId: string;

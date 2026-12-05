@@ -6,7 +6,7 @@ import { Prose } from "@/features/content/pages";
 import { FormPlaceholder, HubSpotForm } from "@/features/contact/HubSpotForm";
 import { useI18n } from "@/i18n";
 
-/** Get updates: PQC deadlines, browser changes and new checks, by email (HubSpot form, on click only). */
+/** Get updates: PQC deadlines, browser changes and new checks, by email (HubSpot form, loaded when the page opens). */
 export function UpdatesPage() {
   const { t } = useI18n();
   const formId = publisher.updates.hubspotFormId;

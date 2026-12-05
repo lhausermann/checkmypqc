@@ -154,7 +154,7 @@ It only needs Docker and Python 3. See **[bench/README.md](bench/README.md)** fo
 
 ## Configuration
 
-`publisher.config.ts` holds the publisher name, links, and the contact form (`mode: "link"` opens a hosted form; `"embed"` loads HubSpot on the website only, and only after the visitor clicks). Empty fields hide the related UI. Nothing is invented.
+`publisher.config.ts` holds the publisher name, links, and the contact form (`mode: "link"` opens a hosted form; `"embed"` loads HubSpot on the website only, when the Contact or Get updates page opens). Empty fields hide the related UI. Nothing is invented.
 
 ## Repository
 

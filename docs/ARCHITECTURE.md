@@ -480,7 +480,7 @@ sees sockets or bytes.
   the app (cookieless, Do Not Track, path only) and clicks on the call to action. The same step writes
   `sitemap.xml` and `robots.txt`.
 - **Get updates and advisory.** `/updates` loads a second HubSpot form (`publisher.updates.hubspotFormId`)
-  only after a click. `AdvisoryCta` ("Get advisory", "Get updates") ends content pages and result cards;
+  when the page opens. `AdvisoryCta` ("Get advisory", "Get updates") ends content pages and result cards;
   clicks are Matomo events (category `CTA`). In the private app it links to the website.
 
 - **llms.txt** (`scripts/llms.ts`): at build time, plain-text and Markdown versions of the Learn pages,
@@ -489,8 +489,9 @@ sees sockets or bytes.
 - **Analytics** (`lib/analytics.ts`, website only): Matomo without cookies, respecting Do Not Track.
   Only a coarse section name (such as `/learn`) is reported. Fragments, query strings, hostnames and
   results are never sent.
-- **Contact** (`publisher.config.ts`): either a link to a hosted form, or a HubSpot embed loaded only after
-  a click. The CSP gains the HubSpot domains only in embed mode.
+- **Contact** (`publisher.config.ts`): either a link to a hosted form, or a HubSpot embed loaded when the
+  Contact or Get updates page opens (no other page loads HubSpot). The CSP gains the HubSpot domains only in
+  embed mode.
 
 ## 8. The private app (Isolated Web App)
 
