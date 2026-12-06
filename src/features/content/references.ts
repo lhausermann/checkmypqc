@@ -115,6 +115,14 @@ export const REFERENCES: Reference[] = [
     url: "https://openssl-library.org/news/openssl-3.5-notes/",
   },
   {
+    id: "csaCisos",
+    group: "guidance",
+    title: "Calm in the Transition to Post-Quantum Cryptography",
+    publisher: "Cloud Security Alliance CISO community",
+    date: "2026-12-06",
+    url: "https://cloudsecurityalliance.org/pqc-cisos",
+  },
+  {
     id: "anthropicOpenaiCrypto",
     group: "guidance",
     title: "Joint statement from Anthropic and OpenAI on recent advances in cryptography",

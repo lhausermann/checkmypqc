@@ -46,6 +46,8 @@ Not used, could not verify: NSA CNSA 2.0 per-category dates (media.defense.gov r
 
 | ecdlp.live: daily leaderboard and canary of classical elliptic-curve discrete-log attacks (Pollard's rho, NFS variants), toy curves up to P-256, Ed25519, secp256k1, BN254, BLS12-381 | https://ecdlp.live/ (living page, no date; by cryptography.consulting, open-source CLI at github.com/grittygrease/ecdlp.live) | Yes. Classical attacks only; no quantum claims. |
 
+| Cloud Security Alliance CISO open letter "Calm in the Transition to Post-Quantum Cryptography": inventory and plan now, vendor evidence, funding, crypto agility; cites Chrome's P-256 CA cutoff on 15 March 2027 | https://cloudsecurityalliance.org/pqc-cisos (6 Dec 2026) | Yes. A second public source for Chrome's P-256 date (it links Google's post). Signatories speak for themselves, not their employers. |
+
 The References page (`src/features/content/references.ts`) lists only sources marked "Yes" here.
 
 ## Fix guides (checked on 2026-12-04)

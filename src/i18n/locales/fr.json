@@ -804,7 +804,8 @@
     "googleCloudEnterprise": "Étapes pour les entreprises : inventorier d'abord la cryptographie, passer les clients à TLS 1.3 avec X25519MLKEM768, viser l'agilité cryptographique et impliquer les fournisseurs. Google vise 2029 pour sa propre migration.",
     "anthropicOpenaiCrypto": "En testant des modèles non publiés, les deux laboratoires ont trouvé des faiblesses dans une partie de la cryptographie actuelle. Les normes post-quantiques du NIST ne sont pas concernées ; ils soutiennent l'appel à migrer dès maintenant et avancent leur propre migration au premier semestre 2027.",
     "mozillaPq": "Firefox propose X25519MLKEM768 et 52 % de ses poignées de main TLS sont déjà post-quantiques. Mozilla recommande l'échange de clés P-384 quand l'hybride n'est pas disponible, et soutient les Merkle Tree Certificates.",
-    "ecdlpLive": "Un classement en direct de la vitesse à laquelle on casse les courbes elliptiques avec les attaques classiques actuelles, des tailles jouets aux courbes de production comme P-256 et Ed25519, qui servent de témoins."
+    "ecdlpLive": "Un classement en direct de la vitesse à laquelle on casse les courbes elliptiques avec les attaques classiques actuelles, des tailles jouets aux courbes de production comme P-256 et Ed25519, qui servent de témoins.",
+    "csaCisos": "Une lettre ouverte de RSSI : commencer dès maintenant l'inventaire et la planification, demander aux fournisseurs critiques la preuve de leur programme PQC, financer le travail et viser l'agilité cryptographique, avec urgence mais sans panique."
   },
   "aiPage": {
     "title": "Utiliser avec un assistant IA",
