@@ -525,7 +525,7 @@
     "shareTitle": "Links zum Teilen",
     "share": "Wenn Sie ein Ergebnis teilen, stehen Dienstname und Ergebnis im Link selbst, nach dem „#“. Browser senden diesen Teil nie an einen Server; das geteilte Ergebnis wird von uns weder gespeichert noch gesehen. Jede Person, der Sie den Link geben, kann es lesen.",
     "mcpTitle": "Über einen KI-Assistenten",
-    "mcp": "Wenn ein Assistent unseren MCP-Server nutzt, geht der Name des Dienstes wie bei einer Online-Prüfung an unsere Prüfung und zusätzlich an den Anbieter des Assistenten. Unsere Prüfung protokolliert ihn nicht. Matomo, betrieben für {publisher}, erhält das genutzte Werkzeug, den Namen des Assistenten, das Ergebnis und die Befund-IDs: nie den Dienst, seine Adresse oder Ihre IP-Adresse (die Anfrage kommt von unserem Server)."
+    "mcp": "Wenn ein Assistent unseren MCP-Server nutzt, geht der Name des Dienstes wie bei einer Online-Prüfung an unsere Prüfung und zusätzlich an den Anbieter des Assistenten. Unsere Prüfung protokolliert ihn nicht. Matomo, betrieben für {publisher}, erhält das genutzte Werkzeug, den Namen des Assistenten, das Ergebnis und die Befund-IDs: nie den Dienst, seine Adresse oder Ihre IP-Adresse (die Anfrage kommt von unserem Server). Unser Server führt ein kurzes technisches Protokoll jedes Aufrufs (Werkzeug, Assistent, Ergebnis, Dauer), ohne den Dienst oder Ihre IP-Adresse, das nach einigen Tagen überschrieben wird."
   },
   "install": {
     "title": "Private App: Prüfungen, die Ihr Gerät nie verlassen",

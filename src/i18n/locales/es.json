@@ -527,7 +527,7 @@
     "shareTitle": "Enlaces para compartir",
     "share": "Cuando comparte un resultado, el nombre del servicio y el resultado van dentro del propio enlace, después de «#». Los navegadores nunca envían esa parte a un servidor, así que nosotros no almacenamos ni vemos el resultado compartido. Cualquier persona a la que dé el enlace puede leerlo.",
     "mcpTitle": "Con un asistente de IA",
-    "mcp": "Cuando un asistente usa nuestro servidor MCP, el nombre del servicio se envía a nuestro comprobador como en una comprobación en línea, y también al proveedor del asistente. Nuestro comprobador no guarda registro. Matomo, operado para {publisher}, recibe la herramienta usada, el nombre del asistente, el veredicto y los identificadores de hallazgos: nunca el servicio, su dirección ni su dirección IP (la solicitud procede de nuestro servidor)."
+    "mcp": "Cuando un asistente usa nuestro servidor MCP, el nombre del servicio se envía a nuestro comprobador como en una comprobación en línea, y también al proveedor del asistente. Nuestro comprobador no guarda registro. Matomo, operado para {publisher}, recibe la herramienta usada, el nombre del asistente, el veredicto y los identificadores de hallazgos: nunca el servicio, su dirección ni su dirección IP (la solicitud procede de nuestro servidor). Nuestro servidor guarda un breve registro técnico de cada llamada (herramienta, asistente, resultado, duración), sin el servicio ni su dirección IP, que se renueva en pocos días."
   },
   "install": {
     "title": "Aplicación privada: comprobaciones que nunca salen de su dispositivo",

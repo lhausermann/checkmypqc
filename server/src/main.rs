@@ -2,7 +2,8 @@
 //!
 //! Serves the static website and one endpoint, `POST /api/check`, which runs the same Rust
 //! engine as the private app. Privacy rules:
-//! - target names, addresses and results are never logged or stored;
+//! - target names, addresses and results are never logged or stored (MCP calls log the tool, the
+//!   client and the outcome category only, see `mcp`);
 //! - client IPs are held in memory only for rate limiting, for at most one window;
 //! - only public addresses on an allowlist of ports can be checked (see `guard`).
 #![forbid(unsafe_code)]

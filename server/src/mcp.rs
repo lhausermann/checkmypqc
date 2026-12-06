@@ -211,31 +211,45 @@ fn request_info(ctx: &RequestContext<RoleServer>, state: &AppState) -> (std::net
 
 /// The site's input rules (src/core/asset.ts `parseAssetInput`): https:// or no scheme is TLS,
 /// ssh:// is SSH, a path is ignored, port 22 alone means SSH.
-pub fn parse_target(raw: &str, port: Option<u16>) -> Result<(&'static str, String, u16), String> {
+/// Errors carry a category for logs and statistics (never the input itself) and a message for the user.
+pub fn parse_target(
+    raw: &str,
+    port: Option<u16>,
+) -> Result<(&'static str, String, u16), (&'static str, String)> {
     let input = raw.trim();
     if input.is_empty() || input.len() > 2048 {
-        return Err("Give a host name, URL or ssh:// address.".into());
+        return Err(("empty", "Give a host name, URL or ssh:// address.".into()));
     }
     let (mut protocol, rest) = match input.split_once("://") {
         Some((s, rest)) => match s.to_ascii_lowercase().as_str() {
             "https" => (Some("tls"), rest),
             "ssh" => (Some("ssh"), rest),
             other => {
-                return Err(format!(
-                    "Scheme \"{other}\" is not supported: use https:// (TLS) or ssh:// (SSH)."
+                return Err((
+                    "scheme",
+                    format!(
+                        "Scheme \"{other}\" is not supported: use https:// (TLS) or ssh:// (SSH)."
+                    ),
                 ))
             }
         },
         None => (None, input),
     };
-    let url = reqwest::Url::parse(&format!("https://{rest}"))
-        .map_err(|_| format!("\"{raw}\" is not a valid host name or address."))?;
+    let url = reqwest::Url::parse(&format!("https://{rest}")).map_err(|_| {
+        (
+            "unparseable",
+            format!("\"{raw}\" is not a valid host name or address."),
+        )
+    })?;
     if !url.username().is_empty() || url.password().is_some() {
-        return Err("Remove the user name or password from the target.".into());
+        return Err((
+            "credentials",
+            "Remove the user name or password from the target.".into(),
+        ));
     }
     let host = url
         .host_str()
-        .ok_or_else(|| format!("\"{raw}\" has no host name."))?
+        .ok_or_else(|| ("no_host", format!("\"{raw}\" has no host name.")))?
         .trim_start_matches('[')
         .trim_end_matches(']')
         .trim_end_matches('.')
@@ -258,7 +272,7 @@ pub fn parse_target(raw: &str, port: Option<u16>) -> Result<(&'static str, Strin
     let protocol = protocol.unwrap_or("tls");
     let port = port.unwrap_or(if protocol == "ssh" { 22 } else { 443 });
     if port == 0 {
-        return Err("Port 0 is not valid.".into());
+        return Err(("port", "Port 0 is not valid.".into()));
     }
     Ok((protocol, host, port))
 }
@@ -273,7 +287,7 @@ fn error_text(e: &CheckError, ports: &[u16]) -> String {
                 ports.iter().map(u16::to_string).collect::<Vec<_>>().join(", ")
             ),
             "not_public" => "This name points to a private or internal address. The online checker only tests public services; the private app (https://checkmypqc.com/#/install) can check internal ones from your network.".into(),
-            "invalid_host" => "That is not a valid host name or IP address.".into(),
+            "invalid_host" => "That is not a valid host name or IP address: give a full domain name such as example.com, or a public IP address.".into(),
             other => format!("The check could not run ({other})."),
         },
     }
@@ -298,6 +312,14 @@ pub fn share_link(
     let d = base64::engine::general_purpose::URL_SAFE_NO_PAD.encode(packed);
     // The site refuses links over 16 KB.
     (d.len() <= 16 * 1024).then(|| format!("{}/#/r?d={d}", base.trim_end_matches('/')))
+}
+
+/// Printable, single-line, bounded: client-supplied text must not forge or flood log lines.
+fn clean(s: &str, max: usize) -> String {
+    s.chars()
+        .filter(|c| c.is_ascii_alphanumeric() || " ._/()+-:;,".contains(*c))
+        .take(max)
+        .collect()
 }
 
 fn severity_label(s: &str) -> &str {
@@ -335,16 +357,44 @@ impl Mcp {
         }
     }
 
+    /// One log line and one statistics hit per tool call. Never the target, its address, the
+    /// share link or the client's IP: only the tool, who called (client name and version as the
+    /// client declares them, its User-Agent), the outcome, a reason category and the duration.
+    #[allow(clippy::too_many_arguments)]
     fn track(
         &self,
         ctx: &RequestContext<RoleServer>,
         ua: &str,
         tool: &str,
-        result: Option<(&str, Vec<String>)>,
+        started: std::time::Instant,
+        outcome: &str,
+        reason: &str,
+        findings: Vec<String>,
     ) {
+        // Legacy stateless calls without an initialize carry no client info; rmcp then reports its
+        // own default ("rmcp"), which is not the caller.
+        let info = ctx.client_info().filter(|c| c.name != "rmcp");
+        let client = info.as_ref().map(|c| c.name.clone()).unwrap_or_default();
+        let assistant = assistant_name(&client, ua);
+        eprintln!(
+            "mcp tool={tool} outcome={outcome} reason={} assistant={assistant} client=\"{}\" proto={} ua=\"{}\" ms={}",
+            if reason.is_empty() { "-" } else { reason },
+            clean(&info.map(|c| format!("{} {}", c.name, c.version)).unwrap_or_default(), 60),
+            ctx.protocol_version().map(|p| p.to_string()).unwrap_or_else(|| "-".into()),
+            clean(ua, 100),
+            started.elapsed().as_millis()
+        );
         if let Some(t) = &self.tracker {
-            let client = ctx.client_info().map(|c| c.name).unwrap_or_default();
-            t.mcp_call(tool, assistant_name(&client, ua), ua, result);
+            // Statistics: checks report the verdict and finding IDs, or the error and its category.
+            let result = (tool == "check_pqc").then(|| {
+                let detail = if findings.is_empty() && !reason.is_empty() {
+                    vec![reason.to_string()]
+                } else {
+                    findings
+                };
+                (outcome, detail)
+            });
+            t.mcp_call(tool, assistant, ua, result);
         }
     }
 
@@ -491,16 +541,25 @@ impl Mcp {
         Parameters(args): Parameters<CheckArgs>,
         ctx: RequestContext<RoleServer>,
     ) -> Result<CallToolResult, ErrorData> {
+        let started = std::time::Instant::now();
         let (ip, ua) = request_info(&ctx, &self.state);
         let (protocol, host, port) = match parse_target(&args.target, args.port) {
             Ok(t) => t,
-            Err(msg) => {
-                self.track(&ctx, &ua, "check_pqc", Some(("invalid_input", vec![])));
+            Err((kind, msg)) => {
+                self.track(
+                    &ctx,
+                    &ua,
+                    "check_pqc",
+                    started,
+                    "invalid_input",
+                    kind,
+                    vec![],
+                );
                 return Ok(CallToolResult::error(vec![ContentBlock::text(msg)]));
             }
         };
         if !crate::mcp_allow(&self.state, ip) {
-            self.track(&ctx, &ua, "check_pqc", Some(("rate_limited", vec![])));
+            self.track(&ctx, &ua, "check_pqc", started, "rate_limited", "", vec![]);
             return Ok(CallToolResult::error(vec![ContentBlock::text(error_text(
                 &CheckError::RateLimited,
                 &self.state.ports,
@@ -521,7 +580,8 @@ impl Mcp {
                             .collect()
                     })
                     .unwrap_or_default();
-                self.track(&ctx, &ua, "check_pqc", Some((&verdict, ids)));
+                let reason = structured["reason"].as_str().unwrap_or("").to_string();
+                self.track(&ctx, &ua, "check_pqc", started, &verdict, &reason, ids);
                 let mut r = CallToolResult::success(vec![ContentBlock::text(text)]);
                 r.structured_content = Some(structured);
                 Ok(r)
@@ -532,7 +592,12 @@ impl Mcp {
                     CheckError::RateLimited => "rate_limited",
                     CheckError::Busy => "busy",
                 };
-                self.track(&ctx, &ua, "check_pqc", Some((code, vec![])));
+                let reason = if code == "invalid_host" {
+                    crate::guard::host_problem(&host)
+                } else {
+                    ""
+                };
+                self.track(&ctx, &ua, "check_pqc", started, code, reason, vec![]);
                 Ok(CallToolResult::error(vec![ContentBlock::text(error_text(
                     &e,
                     &self.state.ports,
@@ -560,10 +625,24 @@ impl Mcp {
         Parameters(args): Parameters<GuideArgs>,
         ctx: RequestContext<RoleServer>,
     ) -> Result<CallToolResult, ErrorData> {
+        let started = std::time::Instant::now();
         let (_, ua) = request_info(&ctx, &self.state);
-        self.track(&ctx, &ua, "get_fix_guide", None);
         let c = &self.catalog;
-        let Some(g) = c.guide(&args.stack) else {
+        let found = c.guide(&args.stack);
+        self.track(
+            &ctx,
+            &ua,
+            "get_fix_guide",
+            started,
+            if found.is_some() {
+                "ok"
+            } else {
+                "unknown_stack"
+            },
+            found.map_or("", |g| g.id.as_str()),
+            vec![],
+        );
+        let Some(g) = found else {
             return Ok(CallToolResult::error(vec![ContentBlock::text(format!(
                 "No guide for \"{}\". Available stacks — {}.",
                 args.stack,
@@ -646,10 +725,24 @@ impl Mcp {
         Parameters(args): Parameters<FindingArgs>,
         ctx: RequestContext<RoleServer>,
     ) -> Result<CallToolResult, ErrorData> {
+        let started = std::time::Instant::now();
         let (_, ua) = request_info(&ctx, &self.state);
-        self.track(&ctx, &ua, "explain_finding", None);
         let c = &self.catalog;
-        let Some(f) = c.finding(&args.finding_id) else {
+        let found = c.finding(&args.finding_id);
+        self.track(
+            &ctx,
+            &ua,
+            "explain_finding",
+            started,
+            if found.is_some() {
+                "ok"
+            } else {
+                "unknown_finding"
+            },
+            found.map_or("", |f| f.id.as_str()),
+            vec![],
+        );
+        let Some(f) = found else {
             let ids: Vec<&str> = c.findings.iter().map(|f| f.id.as_str()).collect();
             return Ok(CallToolResult::error(vec![ContentBlock::text(format!(
                 "Unknown finding \"{}\". Known IDs: {}.",

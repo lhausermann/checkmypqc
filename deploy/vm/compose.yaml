@@ -21,6 +21,10 @@ services:
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     expose: ["8080"]
+    # MCP call lines (never targets or IPs) and start-up lines only; kept small and rotated.
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
 
   caddy:
     image: caddy:2.10-alpine

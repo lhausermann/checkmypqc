@@ -63,6 +63,44 @@ pub fn validate_host(host: &str) -> Result<(), GuardError> {
     }
 }
 
+/// Why `validate_host` refused a host, as a category that does not reveal the host itself
+/// (for logs and statistics): `empty`, `too_long`, `no_dot`, `bad_character`, `bad_label`,
+/// `numeric_tld`, or `ok`.
+pub fn host_problem(host: &str) -> &'static str {
+    if host.parse::<IpAddr>().is_ok() {
+        return "ok";
+    }
+    let h = host.strip_suffix('.').unwrap_or(host);
+    if h.is_empty() {
+        return "empty";
+    }
+    if h.len() > 253 {
+        return "too_long";
+    }
+    if !h.contains('.') {
+        return "no_dot";
+    }
+    if !h
+        .bytes()
+        .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-' || b == b'.')
+    {
+        return "bad_character";
+    }
+    if h.split('.')
+        .any(|l| l.is_empty() || l.len() > 63 || l.starts_with('-') || l.ends_with('-'))
+    {
+        return "bad_label";
+    }
+    if !h
+        .rsplit('.')
+        .next()
+        .is_some_and(|t| t.bytes().any(|b| b.is_ascii_lowercase()))
+    {
+        return "numeric_tld";
+    }
+    "ok"
+}
+
 fn v4_public(ip: Ipv4Addr) -> bool {
     let o = ip.octets();
     !(ip.is_unspecified()
@@ -149,6 +187,23 @@ mod tests {
         }
         for ip in ["1.1.1.1", "140.82.121.4", "2606:4700::6810:84e5"] {
             assert!(is_public(ip.parse().unwrap()), "{ip} must be allowed");
+        }
+    }
+
+    #[test]
+    fn host_problems_are_categories() {
+        for (h, want) in [
+            ("string", "no_dot"),
+            ("", "empty"),
+            ("exa_mple.com", "bad_character"),
+            ("Example.com", "bad_character"),
+            ("a..com", "bad_label"),
+            ("1.2.3.999", "numeric_tld"),
+            ("example.com", "ok"),
+            ("2001:db8::1", "ok"),
+        ] {
+            assert_eq!(host_problem(h), want, "{h}");
+            assert_eq!(validate_host(h).is_ok(), want == "ok", "{h}");
         }
     }
 

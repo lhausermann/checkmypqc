@@ -1,6 +1,6 @@
 [package]
 name = "checkmypqc-server"
-version = "0.6.2"
+version = "0.6.3"
 edition = "2021"
 license = "Apache-2.0"
 description = "Stateless check server for checkmypqc.com: runs the pqc-engine probes, stores and logs nothing about targets"

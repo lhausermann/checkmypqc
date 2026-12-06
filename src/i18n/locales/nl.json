@@ -525,7 +525,7 @@
     "shareTitle": "Deellinks",
     "share": "Als u een resultaat deelt, staan de servicenaam en het resultaat in de link zelf, na het ‘#’. Browsers sturen dat deel nooit naar een server, dus wij slaan het gedeelde resultaat niet op en zien het niet. Iedereen aan wie u de link geeft, kan het lezen.",
     "mcpTitle": "Via een AI-assistent",
-    "mcp": "Als een assistent onze MCP-server gebruikt, gaat de naam van de service naar onze controle zoals bij een online controle, en ook naar de provider van de assistent. Onze controle bewaart er geen spoor van. Matomo, beheerd voor {publisher}, ontvangt de gebruikte tool, de naam van de assistent, de uitslag en de bevindings-ID's: nooit de service, het adres of uw IP-adres (het verzoek komt van onze server)."
+    "mcp": "Als een assistent onze MCP-server gebruikt, gaat de naam van de service naar onze controle zoals bij een online controle, en ook naar de provider van de assistent. Onze controle bewaart er geen spoor van. Matomo, beheerd voor {publisher}, ontvangt de gebruikte tool, de naam van de assistent, de uitslag en de bevindings-ID's: nooit de service, het adres of uw IP-adres (het verzoek komt van onze server). Onze server houdt een kort technisch logboek bij van elke aanroep (tool, assistent, uitkomst, duur), zonder de service of uw IP-adres, dat na enkele dagen wordt overschreven."
   },
   "install": {
     "title": "Privé-app: controles die uw apparaat nooit verlaten",

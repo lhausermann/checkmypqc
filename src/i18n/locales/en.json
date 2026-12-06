@@ -525,7 +525,7 @@
     "shareTitle": "Share links",
     "share": "When you share a result, the service name and result are packed into the link itself, after the “#”. Browsers never send that part to a server, so the shared result is not stored or seen by us. Anyone you give the link to can read it.",
     "mcpTitle": "Through an AI assistant",
-    "mcp": "When an assistant uses our MCP server, the service name goes to our checker as in an online check, and also to the assistant's provider. Our checker keeps no logs of it. Matomo, operated for {publisher}, receives the tool used, the assistant's name, the verdict and the finding IDs: never the service, its address or your IP address (the request comes from our server)."
+    "mcp": "When an assistant uses our MCP server, the service name goes to our checker as in an online check, and also to the assistant's provider. Our checker keeps no logs of it. Matomo, operated for {publisher}, receives the tool used, the assistant's name, the verdict and the finding IDs: never the service, its address or your IP address (the request comes from our server). Our server keeps a short technical log of each call (tool, assistant, outcome, duration), without the service or your IP address, rotated after a few days."
   },
   "install": {
     "title": "Private app: checks that never leave your device",

@@ -368,7 +368,11 @@ What the server does not do:
 
 - It writes no access log and no target log.
 - It stores nothing.
-- It logs only its listening port at start-up.
+- It logs its listening port at start-up and, for each MCP tool call, one line: tool, outcome (verdict
+  or error code), a reason category (such as `no_dot` for an invalid host: never the host itself), the
+  assistant and client name and version as the client declares them, protocol version, User-Agent and
+  duration. Never the target, its address, the share link or the client IP. Docker rotates these logs
+  (3 × 10 MB). `make vm-logs` follows them.
 
 Responses carry `Cache-Control: no-store`. Every page gets a strict CSP (the one the website build wrote
 to `csp.txt`, unless `SITE_CSP` overrides it), HSTS, `nosniff` and `no-referrer`.

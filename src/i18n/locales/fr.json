@@ -525,7 +525,7 @@
     "shareTitle": "Liens de partage",
     "share": "Lorsque vous partagez un résultat, le nom du service et le résultat sont inclus dans le lien lui-même, après le « # ». Les navigateurs n’envoient jamais cette partie à un serveur : le résultat partagé n’est ni stocké ni vu par nous. Toute personne à qui vous donnez le lien peut le lire.",
     "mcpTitle": "Via un assistant IA",
-    "mcp": "Quand un assistant utilise notre serveur MCP, le nom du service est envoyé à notre vérificateur comme pour une vérification en ligne, et aussi au fournisseur de l'assistant. Notre vérificateur n'en garde aucune trace. Matomo, exploité pour {publisher}, reçoit l'outil utilisé, le nom de l'assistant, le verdict et les identifiants de constats : jamais le service, son adresse ni votre adresse IP (la requête provient de notre serveur)."
+    "mcp": "Quand un assistant utilise notre serveur MCP, le nom du service est envoyé à notre vérificateur comme pour une vérification en ligne, et aussi au fournisseur de l'assistant. Notre vérificateur n'en garde aucune trace. Matomo, exploité pour {publisher}, reçoit l'outil utilisé, le nom de l'assistant, le verdict et les identifiants de constats : jamais le service, son adresse ni votre adresse IP (la requête provient de notre serveur). Notre serveur garde un court journal technique de chaque appel (outil, assistant, résultat, durée), sans le service ni votre adresse IP, renouvelé au bout de quelques jours."
   },
   "install": {
     "title": "Application privée : des vérifications qui ne quittent jamais votre appareil",
