@@ -803,7 +803,8 @@
     "cisa": "Het advies van Amerikaanse instanties om een inventaris en een migratieplan op te stellen.",
     "googleCloudEnterprise": "Stappen voor organisaties: eerst cryptografie inventariseren, clients naar TLS 1.3 met X25519MLKEM768 brengen, crypto-agiliteit opbouwen en leveranciers betrekken. Google mikt op 2029 voor de eigen migratie.",
     "anthropicOpenaiCrypto": "Bij het testen van niet-uitgebrachte modellen vonden beide labs zwakheden in een deel van de huidige cryptografie. De post-quantum standaarden van NIST worden niet geraakt; ze steunen de oproep om nu te migreren en vervroegen hun eigen migratie naar de eerste helft van 2027.",
-    "mozillaPq": "Firefox biedt X25519MLKEM768 aan en 52% van zijn TLS-handshakes is al post-quantum. Mozilla raadt P-384-sleuteluitwisseling aan waar de hybride niet beschikbaar is, en steunt Merkle Tree Certificates."
+    "mozillaPq": "Firefox biedt X25519MLKEM768 aan en 52% van zijn TLS-handshakes is al post-quantum. Mozilla raadt P-384-sleuteluitwisseling aan waar de hybride niet beschikbaar is, en steunt Merkle Tree Certificates.",
+    "ecdlpLive": "Een live ranglijst van hoe snel elliptische krommen met de huidige klassieke aanvallen te breken zijn, van speelgoedformaten tot productiekrommen zoals P-256 en Ed25519, die als kanarie dienen."
   },
   "aiPage": {
     "title": "Gebruiken met AI-assistenten",

@@ -803,7 +803,8 @@
     "cisa": "Empfehlungen US-amerikanischer Behörden für eine Bestandsaufnahme und einen Migrationsplan.",
     "googleCloudEnterprise": "Schritte für Unternehmen: zuerst die Kryptografie inventarisieren, Clients auf TLS 1.3 mit X25519MLKEM768 umstellen, Krypto-Agilität aufbauen und Anbieter einbeziehen. Google strebt 2029 für die eigene Migration an.",
     "anthropicOpenaiCrypto": "Beim Testen unveröffentlichter Modelle fanden beide Labore Schwächen in Teilen der heutigen Kryptografie. Die Post-Quanten-Standards des NIST sind nicht betroffen; sie unterstützen den Aufruf, jetzt zu migrieren, und ziehen ihre eigene Migration auf das erste Halbjahr 2027 vor.",
-    "mozillaPq": "Firefox bietet X25519MLKEM768 an, und 52 % seiner TLS-Handshakes sind bereits Post-Quanten-geschützt. Mozilla empfiehlt P-384-Schlüsselaustausch, wo der Hybrid fehlt, und unterstützt Merkle Tree Certificates."
+    "mozillaPq": "Firefox bietet X25519MLKEM768 an, und 52 % seiner TLS-Handshakes sind bereits Post-Quanten-geschützt. Mozilla empfiehlt P-384-Schlüsselaustausch, wo der Hybrid fehlt, und unterstützt Merkle Tree Certificates.",
+    "ecdlpLive": "Eine Live-Rangliste, wie schnell sich elliptische Kurven mit heutigen klassischen Angriffen brechen lassen, von Spielzeuggrößen bis zu Produktionskurven wie P-256 und Ed25519, die als Frühwarnzeichen dienen."
   },
   "aiPage": {
     "title": "Mit KI-Assistenten nutzen",

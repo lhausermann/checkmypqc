@@ -131,6 +131,13 @@ export const REFERENCES: Reference[] = [
     url: "https://cloud.google.com/blog/products/identity-security/moving-to-post-quantum-cryptography-how-enterprises-can-prepare-now",
   },
   {
+    id: "ecdlpLive",
+    group: "software",
+    title: "ecdlp.live: daily elliptic curve speedrun leaderboard and canary",
+    publisher: "cryptography.consulting",
+    url: "https://ecdlp.live/",
+  },
+  {
     id: "nistIr8547",
     group: "guidance",
     title: "NIST IR 8547: Transition to Post-Quantum Cryptography Standards",

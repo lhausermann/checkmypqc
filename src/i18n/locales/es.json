@@ -805,7 +805,8 @@
     "cisa": "Los consejos de las agencias estadounidenses para elaborar un inventario y una hoja de ruta de migración.",
     "googleCloudEnterprise": "Pasos para empresas: inventariar primero la criptografía, pasar los clientes a TLS 1.3 con X25519MLKEM768, lograr agilidad criptográfica e implicar a los proveedores. Google apunta a 2029 para su propia migración.",
     "anthropicOpenaiCrypto": "Al probar modelos no publicados, ambos laboratorios encontraron debilidades en parte de la criptografía actual. Las normas poscuánticas del NIST no se ven afectadas; apoyan el llamamiento a migrar ya y adelantan su propia migración al primer semestre de 2027.",
-    "mozillaPq": "Firefox ofrece X25519MLKEM768 y el 52 % de sus handshakes TLS ya son poscuánticos. Mozilla recomienda el intercambio de claves P-384 donde el híbrido no está disponible, y apoya los Merkle Tree Certificates."
+    "mozillaPq": "Firefox ofrece X25519MLKEM768 y el 52 % de sus handshakes TLS ya son poscuánticos. Mozilla recomienda el intercambio de claves P-384 donde el híbrido no está disponible, y apoya los Merkle Tree Certificates.",
+    "ecdlpLive": "Una clasificación en directo de lo rápido que se rompen las curvas elípticas con los ataques clásicos actuales, desde tamaños de juguete hasta curvas de producción como P-256 y Ed25519, que sirven de canarios."
   },
   "aiPage": {
     "title": "Usar con asistentes de IA",

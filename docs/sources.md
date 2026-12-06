@@ -44,6 +44,8 @@ Not used, could not verify: NSA CNSA 2.0 per-category dates (media.defense.gov r
 
 | Mozilla: Firefox supports X25519MLKEM768 since October 2024, 52% of Firefox TLS handshakes post-quantum; recommends P-384 key exchange where the hybrid is unavailable (works with TLS 1.2); PQ authentication in Firefox for private PKI only, no publicly trusted PQ CA; backs Merkle Tree Certificates; evaluating moving the Web PKI off P-256 (no date) | https://blog.mozilla.org/en/mozilla/post-quantum-transition/ (3 Dec 2026) | Yes. Does not mention Chrome's P-256 date, SSH or Firefox version numbers. |
 
+| ecdlp.live: daily leaderboard and canary of classical elliptic-curve discrete-log attacks (Pollard's rho, NFS variants), toy curves up to P-256, Ed25519, secp256k1, BN254, BLS12-381 | https://ecdlp.live/ (living page, no date; by cryptography.consulting, open-source CLI at github.com/grittygrease/ecdlp.live) | Yes. Classical attacks only; no quantum claims. |
+
 The References page (`src/features/content/references.ts`) lists only sources marked "Yes" here.
 
 ## Fix guides (checked on 2026-12-04)

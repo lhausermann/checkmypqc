@@ -803,7 +803,8 @@
     "cisa": "US agencies' advice to build an inventory and a migration roadmap.",
     "googleCloudEnterprise": "Enterprise steps: inventory cryptography first, move clients to TLS 1.3 with X25519MLKEM768, build crypto agility and involve vendors. Google targets 2029 for its own migration.",
     "anthropicOpenaiCrypto": "While testing unreleased models, both labs found weaknesses in some of today's cryptography. NIST's post-quantum standards are not affected; they back the call to migrate now and move their own migration to the first half of 2027.",
-    "mozillaPq": "Firefox offers X25519MLKEM768 and 52% of its TLS handshakes are already post-quantum. Mozilla recommends P-384 key exchange where the hybrid is unavailable, and backs Merkle Tree Certificates."
+    "mozillaPq": "Firefox offers X25519MLKEM768 and 52% of its TLS handshakes are already post-quantum. Mozilla recommends P-384 key exchange where the hybrid is unavailable, and backs Merkle Tree Certificates.",
+    "ecdlpLive": "A live leaderboard of how fast elliptic curves can be broken with today's classical attacks, from toy sizes up to production curves such as P-256 and Ed25519, which serve as canaries."
   },
   "aiPage": {
     "title": "Use with AI assistants",
