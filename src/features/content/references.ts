@@ -26,6 +26,14 @@ export const REFERENCES: Reference[] = [
     url: "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
   },
   {
+    id: "mozillaPq",
+    group: "browsers",
+    title: "Accelerating our post-quantum transition",
+    publisher: "Mozilla (Dennis Jackson, John Schanck)",
+    date: "2026-12-03",
+    url: "https://blog.mozilla.org/en/mozilla/post-quantum-transition/",
+  },
+  {
     id: "chromeQuantumHttps",
     group: "browsers",
     title: "Cultivating a robust and efficient quantum-safe HTTPS",

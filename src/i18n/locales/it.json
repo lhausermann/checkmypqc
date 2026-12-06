@@ -804,7 +804,8 @@
     "anssi": "La posizione della Francia sulla migrazione alla crittografia post-quantistica con algoritmi ibridi.",
     "cisa": "I consigli delle agenzie statunitensi per redigere un inventario e una tabella di marcia della migrazione.",
     "googleCloudEnterprise": "Passi per le aziende: inventariare prima la crittografia, portare i client a TLS 1.3 con X25519MLKEM768, costruire l'agilità crittografica e coinvolgere i fornitori. Google punta al 2029 per la propria migrazione.",
-    "anthropicOpenaiCrypto": "Testando modelli non ancora pubblicati, entrambi i laboratori hanno trovato debolezze in parte della crittografia attuale. Gli standard post-quantistici del NIST non sono interessati; sostengono l'appello a migrare subito e anticipano la propria migrazione al primo semestre 2027."
+    "anthropicOpenaiCrypto": "Testando modelli non ancora pubblicati, entrambi i laboratori hanno trovato debolezze in parte della crittografia attuale. Gli standard post-quantistici del NIST non sono interessati; sostengono l'appello a migrare subito e anticipano la propria migrazione al primo semestre 2027.",
+    "mozillaPq": "Firefox offre X25519MLKEM768 e il 52% dei suoi handshake TLS è già post-quantistico. Mozilla raccomanda lo scambio di chiavi P-384 dove l'ibrido non è disponibile e sostiene i Merkle Tree Certificates."
   },
   "aiPage": {
     "title": "Usare con gli assistenti IA",
@@ -925,15 +926,15 @@
     },
     "q12": {
       "q": "Devo disattivare TLS 1.2?",
-      "a": "Non ancora, per la maggior parte dei siti pubblici. TLS 1.2 non ha uno scambio di chiavi post-quantistico standard, quindi i client che lo usano restano classici, ma disattivarlo esclude i client più vecchi. Lo mantenga durante la transizione e lo disattivi quando i Suoi log mostrano che i client non ne hanno più bisogno."
+      "a": "Non ancora, per la maggior parte dei siti pubblici. TLS 1.2 non ha uno scambio di chiavi post-quantistico standard, quindi i client che lo usano restano classici, ma disattivarlo esclude i client più vecchi. Lo mantenga durante la transizione e lo disattivi quando i Suoi log mostrano che i client non ne hanno più bisogno. Se un server non può offrire X25519MLKEM768, Mozilla raccomanda di attivare lo scambio di chiavi P-384, che funziona anche con TLS 1.2."
     },
     "q13": {
       "q": "Ho bisogno di certificati post-quantistici già adesso?",
-      "a": "No. I browser non accettano ancora certificati post-quantistici. Chrome prevede l'autenticazione post-quantistica tramite i Merkle Tree Certificates. Ciò che conta ora è lo scambio di chiavi post-quantistico e, per Chrome, una catena di certificati senza un'autorità di certificazione P-256 prima del 15 marzo 2027."
+      "a": "No. Nessuna autorità di certificazione pubblicamente riconosciuta emette ancora certificati post-quantistici; Firefox li accetta solo in infrastrutture di certificati private. Chrome e Mozilla prevedono l'autenticazione post-quantistica con i Merkle Tree Certificates. Ciò che conta ora è lo scambio di chiavi post-quantistico e, per Chrome, una catena di certificati senza autorità P-256 prima del 15 marzo 2027."
     },
     "q14": {
       "q": "Quali browser supportano lo scambio di chiavi post-quantistico?",
-      "a": "Le versioni attuali di Chrome, Edge e Firefox offrono X25519MLKEM768 per impostazione predefinita. Se un visitatore lo ottiene davvero dipende dal Suo server: checkmypqc.com mostra cosa negozia un browser attuale con il Suo sito."
+      "a": "Le versioni attuali di Chrome, Edge e Firefox offrono X25519MLKEM768 per impostazione predefinita. Se un visitatore lo ottiene davvero dipende dal Suo server: checkmypqc.com mostra cosa negozia un browser attuale con il Suo sito. Secondo Mozilla, a dicembre 2026 il 52% degli handshake TLS di Firefox era già post-quantistico."
     },
     "q15": {
       "q": "Quali sono le scadenze per la migrazione alla crittografia post-quantistica?",
@@ -989,7 +990,7 @@
     },
     "p256-ca-distrust": {
       "term": "Stop di Chrome alle CA P-256",
-      "def": "Chrome ha annunciato l'intenzione di smettere di considerare attendibili le chiavi delle autorità di certificazione che usano ECDSA P-256 dal 15 marzo 2027 e di mostrare un avviso a tutta pagina per i siti la cui catena ne usa una. La chiave P-256 propria di un sito non è interessata, ma Chrome incoraggia ad abbandonarla."
+      "def": "Chrome ha annunciato l'intenzione di smettere di considerare attendibili le chiavi delle autorità di certificazione che usano ECDSA P-256 dal 15 marzo 2027 e di mostrare un avviso a tutta pagina per i siti la cui catena ne usa una. La chiave P-256 propria di un sito non è interessata, ma Chrome incoraggia ad abbandonarla. Anche Mozilla sta valutando come allontanare la PKI del web da P-256."
     },
     "cnsa-2": {
       "term": "CNSA 2.0",
@@ -997,7 +998,7 @@
     },
     "merkle-tree-certificates": {
       "term": "Merkle Tree Certificates",
-      "def": "Una bozza IETF per un'autenticazione post-quantistica compatta sul web. Chrome ha dichiarato che è la sua strada verso i certificati post-quantistici, invece di aggiungere al proprio root store certificati X.509 con firme post-quantistiche."
+      "def": "Una bozza IETF per un'autenticazione post-quantistica compatta sul web. Chrome e Mozilla l'hanno indicata come la loro strada verso i certificati post-quantistici sul web pubblico."
     },
     "tls-1-3": {
       "term": "TLS 1.3",

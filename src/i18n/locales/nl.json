@@ -802,7 +802,8 @@
     "anssi": "Het standpunt van Frankrijk over de overstap op post-quantum cryptografie met hybride algoritmen.",
     "cisa": "Het advies van Amerikaanse instanties om een inventaris en een migratieplan op te stellen.",
     "googleCloudEnterprise": "Stappen voor organisaties: eerst cryptografie inventariseren, clients naar TLS 1.3 met X25519MLKEM768 brengen, crypto-agiliteit opbouwen en leveranciers betrekken. Google mikt op 2029 voor de eigen migratie.",
-    "anthropicOpenaiCrypto": "Bij het testen van niet-uitgebrachte modellen vonden beide labs zwakheden in een deel van de huidige cryptografie. De post-quantum standaarden van NIST worden niet geraakt; ze steunen de oproep om nu te migreren en vervroegen hun eigen migratie naar de eerste helft van 2027."
+    "anthropicOpenaiCrypto": "Bij het testen van niet-uitgebrachte modellen vonden beide labs zwakheden in een deel van de huidige cryptografie. De post-quantum standaarden van NIST worden niet geraakt; ze steunen de oproep om nu te migreren en vervroegen hun eigen migratie naar de eerste helft van 2027.",
+    "mozillaPq": "Firefox biedt X25519MLKEM768 aan en 52% van zijn TLS-handshakes is al post-quantum. Mozilla raadt P-384-sleuteluitwisseling aan waar de hybride niet beschikbaar is, en steunt Merkle Tree Certificates."
   },
   "aiPage": {
     "title": "Gebruiken met AI-assistenten",
@@ -923,15 +924,15 @@
     },
     "q12": {
       "q": "Moet ik TLS 1.2 uitschakelen?",
-      "a": "Voor de meeste publieke sites nog niet. TLS 1.2 heeft geen standaard post-quantum sleuteluitwisseling, dus clients die het gebruiken blijven klassiek, maar uitschakelen sluit oudere clients buiten. Houd het aan tijdens de overgang en schakel het uit zodra uw logs laten zien dat clients het niet meer nodig hebben."
+      "a": "Voor de meeste publieke sites nog niet. TLS 1.2 heeft geen standaard post-quantum sleuteluitwisseling, dus clients die het gebruiken blijven klassiek, maar uitschakelen sluit oudere clients buiten. Houd het aan tijdens de overgang en schakel het uit zodra uw logs laten zien dat clients het niet meer nodig hebben. Als een server X25519MLKEM768 niet kan aanbieden, raadt Mozilla aan P-384-sleuteluitwisseling in te schakelen, die zelfs met TLS 1.2 werkt."
     },
     "q13": {
       "q": "Heb ik nu al post-quantumcertificaten nodig?",
-      "a": "Nee. Browsers accepteren nog geen post-quantumcertificaten. Chrome plant post-quantumauthenticatie via Merkle Tree Certificates. Wat nu telt, is post-quantum sleuteluitwisseling en, voor Chrome, een certificaatketen zonder P-256-certificaatautoriteit vóór 15 maart 2027."
+      "a": "Nee. Nog geen enkele publiek vertrouwde certificaatautoriteit geeft post-quantum certificaten uit; Firefox accepteert ze alleen in private certificaatinfrastructuren. Chrome en Mozilla plannen post-quantum authenticatie via Merkle Tree Certificates. Wat nu telt is post-quantum sleuteluitwisseling en, voor Chrome, een certificaatketen zonder P-256-certificaatautoriteit vóór 15 maart 2027."
     },
     "q14": {
       "q": "Welke browsers ondersteunen post-quantum sleuteluitwisseling?",
-      "a": "Huidige versies van Chrome, Edge en Firefox bieden X25519MLKEM768 standaard aan. Of een bezoeker het ook echt krijgt, hangt af van uw server: checkmypqc.com laat zien wat een huidige browser met uw site onderhandelt."
+      "a": "Huidige versies van Chrome, Edge en Firefox bieden X25519MLKEM768 standaard aan. Of een bezoeker het ook echt krijgt, hangt af van uw server: checkmypqc.com laat zien wat een huidige browser met uw site onderhandelt. Volgens Mozilla was in december 2026 al 52% van de TLS-handshakes van Firefox post-quantum."
     },
     "q15": {
       "q": "Wat zijn de deadlines voor de migratie naar post-quantumcryptografie?",
@@ -987,7 +988,7 @@
     },
     "p256-ca-distrust": {
       "term": "Chromes stop voor P-256-CA's",
-      "def": "Chrome heeft aangekondigd dat het sleutels van certificaatautoriteiten die ECDSA P-256 gebruiken vanaf 15 maart 2027 niet meer wil vertrouwen en een paginavullende waarschuwing wil tonen voor sites waarvan de keten er een gebruikt. De eigen P-256-sleutel van een site valt hier niet onder, maar Chrome raadt aan ervan af te stappen."
+      "def": "Chrome heeft aangekondigd dat het sleutels van certificaatautoriteiten die ECDSA P-256 gebruiken vanaf 15 maart 2027 niet meer wil vertrouwen en een paginavullende waarschuwing wil tonen voor sites waarvan de keten er een gebruikt. De eigen P-256-sleutel van een site valt hier niet onder, maar Chrome raadt aan ervan af te stappen. Ook Mozilla onderzoekt hoe de web-PKI van P-256 af kan."
     },
     "cnsa-2": {
       "term": "CNSA 2.0",
@@ -995,7 +996,7 @@
     },
     "merkle-tree-certificates": {
       "term": "Merkle Tree Certificates",
-      "def": "Een IETF-concept voor compacte post-quantumauthenticatie op het web. Chrome heeft gezegd dat dit zijn route naar post-quantumcertificaten is, in plaats van X.509-certificaten met post-quantumhandtekeningen aan zijn root store toe te voegen."
+      "def": "Een IETF-concept voor compacte post-quantum authenticatie op het web. Chrome en Mozilla noemen het hun route naar post-quantum certificaten op het openbare web."
     },
     "tls-1-3": {
       "term": "TLS 1.3",

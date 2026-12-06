@@ -804,7 +804,8 @@
     "anssi": "La posición de Francia sobre la migración a la criptografía poscuántica con algoritmos híbridos.",
     "cisa": "Los consejos de las agencias estadounidenses para elaborar un inventario y una hoja de ruta de migración.",
     "googleCloudEnterprise": "Pasos para empresas: inventariar primero la criptografía, pasar los clientes a TLS 1.3 con X25519MLKEM768, lograr agilidad criptográfica e implicar a los proveedores. Google apunta a 2029 para su propia migración.",
-    "anthropicOpenaiCrypto": "Al probar modelos no publicados, ambos laboratorios encontraron debilidades en parte de la criptografía actual. Las normas poscuánticas del NIST no se ven afectadas; apoyan el llamamiento a migrar ya y adelantan su propia migración al primer semestre de 2027."
+    "anthropicOpenaiCrypto": "Al probar modelos no publicados, ambos laboratorios encontraron debilidades en parte de la criptografía actual. Las normas poscuánticas del NIST no se ven afectadas; apoyan el llamamiento a migrar ya y adelantan su propia migración al primer semestre de 2027.",
+    "mozillaPq": "Firefox ofrece X25519MLKEM768 y el 52 % de sus handshakes TLS ya son poscuánticos. Mozilla recomienda el intercambio de claves P-384 donde el híbrido no está disponible, y apoya los Merkle Tree Certificates."
   },
   "aiPage": {
     "title": "Usar con asistentes de IA",
@@ -925,15 +926,15 @@
     },
     "q12": {
       "q": "¿Debo desactivar TLS 1.2?",
-      "a": "Todavía no, en la mayoría de los sitios públicos. TLS 1.2 no tiene un intercambio de claves poscuántico estándar, así que los clientes que lo usan siguen siendo clásicos, pero desactivarlo deja fuera a los clientes más antiguos. Manténgalo durante la transición y desactívelo cuando sus registros muestren que los clientes ya no lo necesitan."
+      "a": "Todavía no, en la mayoría de los sitios públicos. TLS 1.2 no tiene un intercambio de claves poscuántico estándar, así que los clientes que lo usan siguen siendo clásicos, pero desactivarlo deja fuera a los clientes más antiguos. Manténgalo durante la transición y desactívelo cuando sus registros muestren que los clientes ya no lo necesitan. Si un servidor no puede ofrecer X25519MLKEM768, Mozilla recomienda activar el intercambio de claves P-384, que funciona incluso con TLS 1.2."
     },
     "q13": {
       "q": "¿Necesito certificados poscuánticos ya?",
-      "a": "No. Los navegadores todavía no aceptan certificados poscuánticos. Chrome prevé la autenticación poscuántica mediante Merkle Tree Certificates. Lo que importa ahora es el intercambio de claves poscuántico y, para Chrome, una cadena de certificados sin autoridad de certificación P-256 antes del 15 de marzo de 2027."
+      "a": "No. Ninguna autoridad de certificación de confianza pública emite todavía certificados poscuánticos; Firefox solo los acepta en infraestructuras de certificados privadas. Chrome y Mozilla prevén la autenticación poscuántica con Merkle Tree Certificates. Lo importante ahora es el intercambio de claves poscuántico y, para Chrome, una cadena de certificados sin autoridad P-256 antes del 15 de marzo de 2027."
     },
     "q14": {
       "q": "¿Qué navegadores admiten el intercambio de claves poscuántico?",
-      "a": "Las versiones actuales de Chrome, Edge y Firefox ofrecen X25519MLKEM768 por defecto. Que un visitante lo obtenga realmente depende de su servidor: checkmypqc.com muestra lo que un navegador actual negocia con su sitio."
+      "a": "Las versiones actuales de Chrome, Edge y Firefox ofrecen X25519MLKEM768 por defecto. Que un visitante lo obtenga realmente depende de su servidor: checkmypqc.com muestra lo que un navegador actual negocia con su sitio. Según Mozilla, el 52 % de los handshakes TLS de Firefox ya eran poscuánticos en diciembre de 2026."
     },
     "q15": {
       "q": "¿Cuáles son los plazos para migrar a la criptografía poscuántica?",
@@ -989,7 +990,7 @@
     },
     "p256-ca-distrust": {
       "term": "Fin de la confianza de Chrome en las CA P-256",
-      "def": "Chrome ha anunciado su intención de dejar de confiar en las claves de autoridades de certificación que usan ECDSA P-256 el 15 de marzo de 2027 y de mostrar una advertencia a página completa en los sitios cuya cadena use una. La clave P-256 propia de un sitio no se ve afectada, pero Chrome anima a abandonarla."
+      "def": "Chrome ha anunciado su intención de dejar de confiar en las claves de autoridades de certificación que usan ECDSA P-256 el 15 de marzo de 2027 y de mostrar una advertencia a página completa en los sitios cuya cadena use una. La clave P-256 propia de un sitio no se ve afectada, pero Chrome anima a abandonarla. Mozilla también estudia cómo alejar la PKI web de P-256."
     },
     "cnsa-2": {
       "term": "CNSA 2.0",
@@ -997,7 +998,7 @@
     },
     "merkle-tree-certificates": {
       "term": "Merkle Tree Certificates",
-      "def": "Un borrador del IETF para una autenticación poscuántica compacta en la web. Chrome ha dicho que es su vía hacia los certificados poscuánticos, en lugar de añadir a su almacén raíz certificados X.509 con firmas poscuánticas."
+      "def": "Un borrador del IETF para una autenticación poscuántica compacta en la web. Chrome y Mozilla han dicho que es su camino hacia los certificados poscuánticos en la web pública."
     },
     "tls-1-3": {
       "term": "TLS 1.3",

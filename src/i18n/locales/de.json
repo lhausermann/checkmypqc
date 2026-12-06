@@ -802,7 +802,8 @@
     "anssi": "Frankreichs Position zur Migration auf Post-Quanten-Kryptografie mit hybriden Verfahren.",
     "cisa": "Empfehlungen US-amerikanischer Behörden für eine Bestandsaufnahme und einen Migrationsplan.",
     "googleCloudEnterprise": "Schritte für Unternehmen: zuerst die Kryptografie inventarisieren, Clients auf TLS 1.3 mit X25519MLKEM768 umstellen, Krypto-Agilität aufbauen und Anbieter einbeziehen. Google strebt 2029 für die eigene Migration an.",
-    "anthropicOpenaiCrypto": "Beim Testen unveröffentlichter Modelle fanden beide Labore Schwächen in Teilen der heutigen Kryptografie. Die Post-Quanten-Standards des NIST sind nicht betroffen; sie unterstützen den Aufruf, jetzt zu migrieren, und ziehen ihre eigene Migration auf das erste Halbjahr 2027 vor."
+    "anthropicOpenaiCrypto": "Beim Testen unveröffentlichter Modelle fanden beide Labore Schwächen in Teilen der heutigen Kryptografie. Die Post-Quanten-Standards des NIST sind nicht betroffen; sie unterstützen den Aufruf, jetzt zu migrieren, und ziehen ihre eigene Migration auf das erste Halbjahr 2027 vor.",
+    "mozillaPq": "Firefox bietet X25519MLKEM768 an, und 52 % seiner TLS-Handshakes sind bereits Post-Quanten-geschützt. Mozilla empfiehlt P-384-Schlüsselaustausch, wo der Hybrid fehlt, und unterstützt Merkle Tree Certificates."
   },
   "aiPage": {
     "title": "Mit KI-Assistenten nutzen",
@@ -923,15 +924,15 @@
     },
     "q12": {
       "q": "Sollte ich TLS 1.2 abschalten?",
-      "a": "Für die meisten öffentlichen Websites noch nicht. TLS 1.2 hat keinen standardisierten Post-Quanten-Schlüsselaustausch, sodass Clients, die es verwenden, klassisch bleiben; das Abschalten sperrt jedoch ältere Clients aus. Behalten Sie es während der Umstellung bei und schalten Sie es ab, sobald Ihre Logs zeigen, dass Clients es nicht mehr benötigen."
+      "a": "Für die meisten öffentlichen Websites noch nicht. TLS 1.2 hat keinen standardisierten Post-Quanten-Schlüsselaustausch, sodass Clients, die es verwenden, klassisch bleiben; das Abschalten sperrt jedoch ältere Clients aus. Behalten Sie es während der Umstellung bei und schalten Sie es ab, sobald Ihre Logs zeigen, dass Clients es nicht mehr benötigen. Kann ein Server X25519MLKEM768 nicht anbieten, empfiehlt Mozilla, den P-384-Schlüsselaustausch zu aktivieren, der sogar mit TLS 1.2 funktioniert."
     },
     "q13": {
       "q": "Brauche ich jetzt schon Post-Quanten-Zertifikate?",
-      "a": "Nein. Browser akzeptieren noch keine Post-Quanten-Zertifikate. Chrome plant die Post-Quanten-Authentifizierung über Merkle Tree Certificates. Wichtig ist jetzt der Post-Quanten-Schlüsselaustausch und, für Chrome, eine Zertifikatskette ohne P-256-Zertifizierungsstelle vor dem 15. März 2027."
+      "a": "Nein. Noch keine öffentlich anerkannte Zertifizierungsstelle stellt Post-Quanten-Zertifikate aus; Firefox akzeptiert sie nur in privaten Zertifikatsinfrastrukturen. Chrome und Mozilla planen Post-Quanten-Authentifizierung mit Merkle Tree Certificates. Wichtig ist jetzt der Post-Quanten-Schlüsselaustausch und, für Chrome, eine Zertifikatskette ohne P-256-Zertifizierungsstelle vor dem 15. März 2027."
     },
     "q14": {
       "q": "Welche Browser unterstützen den Post-Quanten-Schlüsselaustausch?",
-      "a": "Aktuelle Versionen von Chrome, Edge und Firefox bieten X25519MLKEM768 standardmäßig an. Ob ein Besucher ihn tatsächlich erhält, hängt von Ihrem Server ab: checkmypqc.com zeigt, was ein aktueller Browser mit Ihrer Website aushandelt."
+      "a": "Aktuelle Versionen von Chrome, Edge und Firefox bieten X25519MLKEM768 standardmäßig an. Ob ein Besucher ihn tatsächlich erhält, hängt von Ihrem Server ab: checkmypqc.com zeigt, was ein aktueller Browser mit Ihrer Website aushandelt. Laut Mozilla waren im Dezember 2026 bereits 52 % der TLS-Handshakes von Firefox Post-Quanten-geschützt."
     },
     "q15": {
       "q": "Welche Fristen gelten für die Migration zur Post-Quanten-Kryptografie?",
@@ -987,7 +988,7 @@
     },
     "p256-ca-distrust": {
       "term": "Chromes Aus für P-256-Zertifizierungsstellen",
-      "def": "Chrome hat angekündigt, Schlüsseln von Zertifizierungsstellen mit ECDSA P-256 ab dem 15. März 2027 nicht mehr vertrauen und für Websites, deren Kette einen solchen Schlüssel nutzt, eine ganzseitige Warnung anzeigen zu wollen. Der eigene P-256-Schlüssel einer Website ist nicht betroffen, Chrome empfiehlt jedoch, davon abzurücken."
+      "def": "Chrome hat angekündigt, Schlüsseln von Zertifizierungsstellen mit ECDSA P-256 ab dem 15. März 2027 nicht mehr vertrauen und für Websites, deren Kette einen solchen Schlüssel nutzt, eine ganzseitige Warnung anzeigen zu wollen. Der eigene P-256-Schlüssel einer Website ist nicht betroffen, Chrome empfiehlt jedoch, davon abzurücken. Auch Mozilla prüft, wie die Web-PKI von P-256 wegkommen kann."
     },
     "cnsa-2": {
       "term": "CNSA 2.0",
@@ -995,7 +996,7 @@
     },
     "merkle-tree-certificates": {
       "term": "Merkle Tree Certificates",
-      "def": "Ein IETF-Entwurf für kompakte Post-Quanten-Authentifizierung im Web. Chrome hat erklärt, dass dies sein Weg zu Post-Quanten-Zertifikaten ist, statt X.509-Zertifikate mit Post-Quanten-Signaturen in seinen Root Store aufzunehmen."
+      "def": "Ein IETF-Entwurf für kompakte Post-Quanten-Authentifizierung im Web. Chrome und Mozilla bezeichnen ihn als ihren Weg zu Post-Quanten-Zertifikaten im öffentlichen Web."
     },
     "tls-1-3": {
       "term": "TLS 1.3",

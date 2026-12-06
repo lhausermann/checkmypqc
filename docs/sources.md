@@ -42,6 +42,8 @@ Not used, could not verify: NSA CNSA 2.0 per-category dates (media.defense.gov r
 
 | Anthropic and OpenAI joint statement: weaknesses found in some current cryptography while testing unreleased models; NIST post-quantum standards not affected; both support accelerating the migration and move their own to the first half of 2027; follow the NSA's steps | https://www.anthropic.com/news/joint-statement-cryptography (5 Dec 2026) | Yes. Also corroborates the NSA announcement of 2 Dec 2026 (date and call to accelerate), not its 2027 acquisition detail. Names no algorithms. |
 
+| Mozilla: Firefox supports X25519MLKEM768 since October 2024, 52% of Firefox TLS handshakes post-quantum; recommends P-384 key exchange where the hybrid is unavailable (works with TLS 1.2); PQ authentication in Firefox for private PKI only, no publicly trusted PQ CA; backs Merkle Tree Certificates; evaluating moving the Web PKI off P-256 (no date) | https://blog.mozilla.org/en/mozilla/post-quantum-transition/ (3 Dec 2026) | Yes. Does not mention Chrome's P-256 date, SSH or Firefox version numbers. |
+
 The References page (`src/features/content/references.ts`) lists only sources marked "Yes" here.
 
 ## Fix guides (checked on 2026-12-04)
