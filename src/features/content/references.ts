@@ -2,7 +2,7 @@
 // Each entry's one-line description is translated under `refs.<id>` in the locale files.
 // Only sources we read ourselves go here; see docs/sources.md for the full audit trail.
 
-export const REFERENCE_GROUPS = ["browsers", "ssh", "standards", "software", "guidance"] as const;
+export const REFERENCE_GROUPS = ["browsers", "ssh", "standards", "software", "guidance", "context"] as const;
 export type ReferenceGroup = (typeof REFERENCE_GROUPS)[number];
 
 export interface Reference {
@@ -184,5 +184,13 @@ export const REFERENCES: Reference[] = [
     publisher: "CISA, NSA, NIST",
     date: "2023-08-21",
     url: "https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography",
+  },
+  {
+    id: "grubbsEssay",
+    group: "context",
+    title: "Un cri de cœur chiffré: why restricting LLM usage for cryptography research is bad",
+    publisher: "Paul Grubbs",
+    date: "2026-12-08",
+    url: "https://web.eecs.umich.edu/~paulgrub/essay.html",
   },
 ];

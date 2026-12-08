@@ -780,7 +780,8 @@
       "ssh": "SSH",
       "standards": "Standaarden",
       "software": "Software",
-      "guidance": "Richtlijnen van overheden"
+      "guidance": "Richtlijnen van overheden",
+      "context": "Context en debat"
     }
   },
   "refs": {
@@ -805,7 +806,8 @@
     "anthropicOpenaiCrypto": "Bij het testen van niet-uitgebrachte modellen vonden beide labs zwakheden in een deel van de huidige cryptografie. De post-quantum standaarden van NIST worden niet geraakt; ze steunen de oproep om nu te migreren en vervroegen hun eigen migratie naar de eerste helft van 2027.",
     "mozillaPq": "Firefox biedt X25519MLKEM768 aan en 52% van zijn TLS-handshakes is al post-quantum. Mozilla raadt P-384-sleuteluitwisseling aan waar de hybride niet beschikbaar is, en steunt Merkle Tree Certificates.",
     "ecdlpLive": "Een live ranglijst van hoe snel elliptische krommen met de huidige klassieke aanvallen te breken zijn, van speelgoedformaten tot productiekrommen zoals P-256 en Ed25519, die als kanarie dienen.",
-    "csaCisos": "Een open brief van CISO's: begin nu met inventarisatie en planning, vraag kritieke leveranciers om bewijs van hun PQC-programma, financier het werk en streef naar crypto-agiliteit, met urgentie maar zonder paniek."
+    "csaCisos": "Een open brief van CISO's: begin nu met inventarisatie en planning, vraag kritieke leveranciers om bewijs van hun PQC-programma, financier het werk en streef naar crypto-agiliteit, met urgentie maar zonder paniek.",
+    "grubbsEssay": "Een opiniestuk van een cryptograaf: AI-modellen beperken voor cryptoanalyseonderzoek, na de ontdekkingen van deze maand, zou het openbare cryptografieonderzoek schaden. Het zet de gebeurtenissen van begin december 2026 op een rij."
   },
   "aiPage": {
     "title": "Gebruiken met AI-assistenten",

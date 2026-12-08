@@ -782,7 +782,8 @@
       "ssh": "SSH",
       "standards": "Normas",
       "software": "Software",
-      "guidance": "Recomendaciones de las autoridades"
+      "guidance": "Recomendaciones de las autoridades",
+      "context": "Contexto y debate"
     }
   },
   "refs": {
@@ -807,7 +808,8 @@
     "anthropicOpenaiCrypto": "Al probar modelos no publicados, ambos laboratorios encontraron debilidades en parte de la criptografía actual. Las normas poscuánticas del NIST no se ven afectadas; apoyan el llamamiento a migrar ya y adelantan su propia migración al primer semestre de 2027.",
     "mozillaPq": "Firefox ofrece X25519MLKEM768 y el 52 % de sus handshakes TLS ya son poscuánticos. Mozilla recomienda el intercambio de claves P-384 donde el híbrido no está disponible, y apoya los Merkle Tree Certificates.",
     "ecdlpLive": "Una clasificación en directo de lo rápido que se rompen las curvas elípticas con los ataques clásicos actuales, desde tamaños de juguete hasta curvas de producción como P-256 y Ed25519, que sirven de canarios.",
-    "csaCisos": "Una carta abierta de CISO: empezar ya el inventario y la planificación, pedir a los proveedores críticos pruebas de su programa PQC, financiar el trabajo y buscar la agilidad criptográfica, con urgencia pero sin pánico."
+    "csaCisos": "Una carta abierta de CISO: empezar ya el inventario y la planificación, pedir a los proveedores críticos pruebas de su programa PQC, financiar el trabajo y buscar la agilidad criptográfica, con urgencia pero sin pánico.",
+    "grubbsEssay": "Un ensayo de opinión de un criptógrafo: restringir los modelos de IA para la investigación en criptoanálisis, tras los descubrimientos de este mes, perjudicaría a la investigación pública en criptografía. Repasa los hechos de principios de diciembre de 2026."
   },
   "aiPage": {
     "title": "Usar con asistentes de IA",

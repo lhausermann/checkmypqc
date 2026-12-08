@@ -48,6 +48,8 @@ Not used, could not verify: NSA CNSA 2.0 per-category dates (media.defense.gov r
 
 | Cloud Security Alliance CISO open letter "Calm in the Transition to Post-Quantum Cryptography": inventory and plan now, vendor evidence, funding, crypto agility; cites Chrome's P-256 CA cutoff on 15 March 2027 | https://cloudsecurityalliance.org/pqc-cisos (6 Dec 2026) | Yes. A second public source for Chrome's P-256 date (it links Google's post). Signatories speak for themselves, not their employers. |
 
+| Paul Grubbs, opinion essay "Un cri de cœur chiffré": against restricting LLM use for cryptanalysis research; timeline of 2–8 Dec 2026 events (NSA call, Anthropic/OpenAI statement, press reports) | https://web.eecs.umich.edu/~paulgrub/essay.html (8 Dec 2026) | Yes, as opinion (References group "Context and debate"). Its press-report events are second-hand; the site cites none of them as fact. Makes no claim about NIST standards, X25519MLKEM768 or Chrome's P-256 date. |
+
 The References page (`src/features/content/references.ts`) lists only sources marked "Yes" here.
 
 ## Fix guides (checked on 2026-12-04)

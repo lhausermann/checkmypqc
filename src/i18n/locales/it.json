@@ -782,7 +782,8 @@
       "ssh": "SSH",
       "standards": "Standard",
       "software": "Software",
-      "guidance": "Raccomandazioni delle autorità"
+      "guidance": "Raccomandazioni delle autorità",
+      "context": "Contesto e dibattito"
     }
   },
   "refs": {
@@ -807,7 +808,8 @@
     "anthropicOpenaiCrypto": "Testando modelli non ancora pubblicati, entrambi i laboratori hanno trovato debolezze in parte della crittografia attuale. Gli standard post-quantistici del NIST non sono interessati; sostengono l'appello a migrare subito e anticipano la propria migrazione al primo semestre 2027.",
     "mozillaPq": "Firefox offre X25519MLKEM768 e il 52% dei suoi handshake TLS è già post-quantistico. Mozilla raccomanda lo scambio di chiavi P-384 dove l'ibrido non è disponibile e sostiene i Merkle Tree Certificates.",
     "ecdlpLive": "Una classifica in tempo reale di quanto velocemente si rompono le curve ellittiche con gli attacchi classici attuali, dalle dimensioni giocattolo alle curve di produzione come P-256 ed Ed25519, che fanno da campanello d'allarme.",
-    "csaCisos": "Una lettera aperta di CISO: avviare subito inventario e pianificazione, chiedere ai fornitori critici prove del loro programma PQC, finanziare il lavoro e puntare all'agilità crittografica, con urgenza ma senza panico."
+    "csaCisos": "Una lettera aperta di CISO: avviare subito inventario e pianificazione, chiedere ai fornitori critici prove del loro programma PQC, finanziare il lavoro e puntare all'agilità crittografica, con urgenza ma senza panico.",
+    "grubbsEssay": "Un saggio d'opinione di un crittografo: limitare i modelli di IA per la ricerca in crittoanalisi, dopo le scoperte di questo mese, danneggerebbe la ricerca pubblica in crittografia. Ripercorre gli eventi di inizio dicembre 2026."
   },
   "aiPage": {
     "title": "Usare con gli assistenti IA",
