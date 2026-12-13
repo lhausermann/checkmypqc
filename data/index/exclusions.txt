@@ -1,0 +1,3 @@
+# Domains excluded from the monthly PQC index: not scanned and not listed.
+# One domain per line (the bare domain as it appears in the Tranco list). Lines starting with # are comments.
+# To be added, use the contact page on https://checkmypqc.com (see docs/index-methodology.md).

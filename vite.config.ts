@@ -114,7 +114,12 @@ function llms(): Plugin {
       // Crawlable answer pages in every language, sitemap.xml, robots.txt (scripts/static-pages.ts).
       const dicts = Object.fromEntries(LOCALES.map((l) => [l, JSON.parse(readFileSync(new URL(`./src/i18n/locales/${l}.json`, import.meta.url), "utf8"))]));
       const today = new Date().toISOString().slice(0, 10);
-      for (const f of buildStaticPages({ dicts: dicts as never, registry, site: publisher, version: pkg.version, today, analytics: publisher.analytics })) emit(f.path, f.content);
+      // Monthly PQC index data (scripts/index/run.mjs); none yet means no index pages.
+      const indexDir = new URL("./data/index/", import.meta.url);
+      const index = existsSync(indexDir)
+        ? readdirSync(indexDir).filter((f) => /^\d{4}-\d{2}\.json$/.test(f)).map((f) => JSON.parse(readFileSync(new URL(f, indexDir), "utf8")))
+        : [];
+      for (const f of buildStaticPages({ dicts: dicts as never, registry, site: publisher, version: pkg.version, today, analytics: publisher.analytics, index })) emit(f.path, f.content);
     },
   };
 }

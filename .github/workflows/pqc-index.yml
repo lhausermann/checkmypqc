@@ -1,0 +1,57 @@
+# Monthly PQC index (docs/index-methodology.md): checks TLS on port 443 for the top sites of the Tranco list
+# with the native probe, writes data/index/YYYY-MM.json and opens a pull request for review. Nothing is
+# published until that pull request is merged and the site is deployed.
+#
+# Needs: Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
+# Runs on GitHub's network (never our VM or the checker). Per-domain results beyond the top 100 are not
+# kept: the raw results stay on the runner and are deleted with it.
+name: pqc-index
+on:
+  schedule:
+    - cron: "0 5 1 * *"   # 05:00 UTC on the 1st of each month
+  workflow_dispatch:
+    inputs:
+      top:
+        description: "How many top sites to scan (use 50 for a dry run)"
+        default: "1000"
+permissions:
+  contents: write
+  pull-requests: write
+concurrency: { group: pqc-index, cancel-in-progress: false }
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build the probe
+        run: cargo build --release --example probe --manifest-path engine/Cargo.toml
+      - name: Scan
+        id: scan
+        run: |
+          MONTH=$(date -u +%Y-%m)
+          echo "month=$MONTH" >> "$GITHUB_OUTPUT"
+          node scripts/index/run.mjs --top "${TOP}" --workers 8 --month "$MONTH" --raw "$RUNNER_TEMP/raw.jsonl"
+        env:
+          TOP: ${{ inputs.top || '1000' }}
+          PROBE: engine/target/release/examples/probe
+      - name: Open a pull request with the month's results
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MONTH: ${{ steps.scan.outputs.month }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BRANCH="index/$MONTH"
+          git switch -C "$BRANCH"
+          git add "data/index/$MONTH.json"
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+          git commit -m "PQC index $MONTH"
+          git push --force origin "HEAD:refs/heads/$BRANCH"
+          if [ -z "$(gh pr list --head "$BRANCH" --json number --jq '.[0].number')" ]; then
+            gh pr create --base main --head "$BRANCH" --title "PQC index $MONTH" \
+              --body "Monthly PQC index results for $MONTH (docs/index-methodology.md). Review the numbers and the top 100 table before merging; merging does not publish, the website deploy does."
+          fi

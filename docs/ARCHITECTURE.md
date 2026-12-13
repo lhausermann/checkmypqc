@@ -471,6 +471,13 @@ sees sockets or bytes.
 
 ### 7.4 Website extras
 
+- **Monthly PQC index** (`scripts/index/`, `scripts/index-pages.ts`). `run.mjs` scans the Tranco top N with the
+  native probe, `aggregate.mjs` reduces each site to a compact record and the month to counts, and
+  `.github/workflows/pqc-index.yml` opens a pull request with `data/index/YYYY-MM.json` (totals plus the top 100
+  sites). The site build turns those files into `/index/` (latest and history), `/index/YYYY-MM/`, JSON and CSV
+  downloads, a `Dataset` JSON-LD block and `/llms/pqc-index.md`. With no data files there are no index pages.
+  Method: [index-methodology.md](index-methodology.md).
+
 - **Answer pages (`scripts/static-pages.ts`).** The website build writes about 65 plain HTML pages per
   language under real paths, for search engines and AI answer engines that cannot read `#` routes:
   - Learn topics, rendered from the same markdown as the llms pages, in each language;

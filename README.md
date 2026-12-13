@@ -129,6 +129,15 @@ from the same sources as the app; `tests/static-pages.test.ts` checks them. Afte
 tells Bing and other IndexNow engines what changed. `docs/aeo.md` lists the 20 questions to track in AI
 answer engines each month.
 
+## Monthly PQC index
+
+Once a month a GitHub workflow (`.github/workflows/pqc-index.yml`) checks the top sites of the
+[Tranco list](https://tranco-list.eu/) with the native probe and opens a pull request with the results
+(`data/index/YYYY-MM.json`). After review, the website publishes them at `/index/`: shares of sites where a
+browser gets post-quantum key exchange, TLS 1.2 still accepted, and certificate chains with a P-256 CA before
+Chrome's cutoff on 15 March 2027, with downloads. Totals cover every site scanned; only the top 100 are listed.
+`make index TOP=50` runs a dry run locally. Method, limits and how to be excluded: [docs/index-methodology.md](docs/index-methodology.md).
+
 ## llms.txt
 
 The website publishes plain-text versions of its content for AI assistants and crawlers, because the pages themselves use `#` routes that language models cannot read:

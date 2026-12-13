@@ -13,6 +13,8 @@ import { FINDING_IDS, FINDINGS } from "../src/features/fix/findings";
 import { GUIDES, GUIDE_GROUPS, type Guide } from "../src/features/fix/guides";
 import { FAQ_IDS, TERMS } from "../src/features/content/glossary";
 import { MCP_URL } from "../src/features/content/mcp-setup";
+import type { IndexMonth } from "./index/aggregate.mjs";
+import { INDEX_CSS, indexMarkdown, indexPages } from "./index-pages";
 
 type Dict = { [key: string]: Dict | string };
 
@@ -27,6 +29,8 @@ export interface StaticInput {
   /** Build date, YYYY-MM-DD: `dateModified` and sitemap `lastmod` for pages without a checked date. */
   today: string;
   analytics: { matomoUrl: string; matomoScript: string; matomoSiteId: string };
+  /** Monthly PQC index data (data/index/YYYY-MM.json); no data, no index pages. */
+  index?: IndexMonth[];
 }
 
 export interface StaticFile {
@@ -34,12 +38,12 @@ export interface StaticFile {
   content: string;
 }
 
-interface Crumb {
+export interface Crumb {
   name: string;
   path: string;
 }
 
-interface Page {
+export interface Page {
   /** Same across languages: links the hreflang alternates. */
   key: string;
   /** Path without the language prefix, with a trailing slash. */
@@ -144,6 +148,7 @@ export function buildStaticPages(input: StaticInput): StaticFile[] {
   const base = site.siteUrl.replace(/\/$/, "");
   const files: StaticFile[] = [];
   const pagesByLocale: Record<string, Page[]> = {};
+  let indexFiles: StaticFile[] = [];
 
   for (const loc of LOCALES) {
     const d = dicts[loc];
@@ -386,6 +391,10 @@ export function buildStaticPages(input: StaticInput): StaticFile[] {
       updated: today,
     });
 
+    // ---- Monthly PQC index (only when data/index has data) ----
+    const ix = indexPages({ loc, get, months: input.index ?? [], base, home, prefix: loc === "en" ? "" : `/${loc}` });
+    pages.push(...ix.pages);
+    if (loc === "en") indexFiles = ix.files;
     pagesByLocale[loc] = pages;
   }
 
@@ -441,6 +450,7 @@ export function buildStaticPages(input: StaticInput): StaticFile[] {
         [get("static.faq"), link("/faq/")],
         [get("glossary.title"), link("/glossary/")],
         [get("learnMenu.ai"), link("/learn/ai/")],
+        ...(indexFiles.length ? [[get("index.navLabel"), link("/index/")]] : []),
       ]
         .map(([t, h]) => `<a href="${h}">${esc(t)}</a>`)
         .join("");
@@ -468,7 +478,7 @@ ${p.markdown && loc === "en" ? `<link rel="alternate" type="text/markdown" href=
 <meta property="og:locale" content="${loc}">
 <meta property="og:image" content="${base}/og.png">
 <meta name="twitter:card" content="summary">
-<style>${CSS}</style>
+<style>${CSS}${INDEX_CSS}</style>
 <script type="application/ld+json">${ld}</script>
 <script src="/static/analytics.js" defer></script>
 </head>
@@ -496,6 +506,20 @@ ${related}
 `;
       files.push({ path: `${prefix(loc).slice(1)}${prefix(loc) ? "/" : ""}${p.path.slice(1)}index.html`, content: html });
     }
+  }
+
+  // ---- PQC index data files (JSON, CSV) and the markdown summary for language models ----
+  files.push(...indexFiles);
+  if (indexFiles.length) {
+    const en = dicts.en;
+    const getEn = (key: string, vars: Record<string, string> = {}): string => {
+      let cur: Dict | string | undefined = en;
+      for (const part of key.split(".")) cur = typeof cur === "object" ? cur[part] : undefined;
+      let s = String(cur ?? key);
+      for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, v);
+      return s;
+    };
+    files.push({ path: "llms/pqc-index.md", content: indexMarkdown({ en: getEn, months: input.index ?? [], base }) });
   }
 
   // ---- sitemap.xml: every page in every language, with hreflang alternates ----

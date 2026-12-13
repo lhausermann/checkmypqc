@@ -13,3 +13,5 @@ server/target/
 bench/lab/certs/
 bench/results/raw-*.jsonl
 bench/results/*.log
+data/index/raw.jsonl
+.index-dry/
