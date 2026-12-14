@@ -31,7 +31,7 @@ export interface PublisherConfig {
 export const publisher: PublisherConfig = {
   name: "CyGO Entrepreneurs",
   url: "https://cygo-entrepreneurs.com",
-  contactEmail: "",
+  contactEmail: "contact@cygo-entrepreneurs.com",
   siteUrl: "https://checkmypqc.com",
   sourceUrl: "https://github.com/lhausermann/checkmypqc",
   releasesUrl: "https://github.com/lhausermann/checkmypqc/releases",

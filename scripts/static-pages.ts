@@ -24,7 +24,7 @@ export type Locale = (typeof LOCALES)[number];
 export interface StaticInput {
   dicts: Record<Locale, Dict>;
   registry: Registry;
-  site: { name: string; url: string; siteUrl: string; sourceUrl: string; releasesUrl: string };
+  site: { name: string; url: string; siteUrl: string; sourceUrl: string; releasesUrl: string; contactEmail?: string };
   version: string;
   /** Build date, YYYY-MM-DD: `dateModified` and sitemap `lastmod` for pages without a checked date. */
   today: string;
@@ -392,7 +392,7 @@ export function buildStaticPages(input: StaticInput): StaticFile[] {
     });
 
     // ---- Monthly PQC index (only when data/index has data) ----
-    const ix = indexPages({ loc, get, months: input.index ?? [], base, home, prefix: loc === "en" ? "" : `/${loc}` });
+    const ix = indexPages({ email: site.contactEmail, loc, get, months: input.index ?? [], base, home, prefix: loc === "en" ? "" : `/${loc}` });
     pages.push(...ix.pages);
     if (loc === "en") indexFiles = ix.files;
     pagesByLocale[loc] = pages;

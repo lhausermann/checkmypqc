@@ -29,7 +29,7 @@ function csv(m: IndexMonth): string {
   return [head, ...rows].join("\n") + "\n";
 }
 
-export function indexPages(a: { loc: string; get: Get; months: IndexMonth[]; base: string; home: Crumb; prefix: string }): { pages: Page[]; files: StaticFile[] } {
+export function indexPages(a: { email?: string; loc: string; get: Get; months: IndexMonth[]; base: string; home: Crumb; prefix: string }): { pages: Page[]; files: StaticFile[] } {
   const { loc, get, base, home } = a;
   const months = sortMonths(a.months);
   if (!months.length) return { pages: [], files: [] };
@@ -95,7 +95,7 @@ export function indexPages(a: { loc: string; get: Get; months: IndexMonth[]; bas
       `<h2>${esc(get("index.topTitle"))}</h2><p>${esc(get("index.topLead"))}</p><div class="tbl"><table><thead><tr><th>${esc(get("index.colRank"))}</th><th>${esc(get("index.colSite"))}</th><th>${esc(get("index.colResult"))}</th><th>${esc(get("index.colBrowser"))}</th><th>${esc(get("index.colLeaf"))}</th><th>${esc(get("index.colChain"))}</th></tr></thead><tbody>${top}</tbody></table></div>`,
       `<h2>${esc(get("index.methodTitle"))}</h2><ul>${[1, 2, 3, 4, 5, 6].map((n) => `<li>${esc(get(`index.m${n}`, methodVars))}</li>`).join("")}</ul><p class="meta"><a href="${TRANCO}">Tranco</a> · <a href="${CUTOFF_SOURCE}">${esc(get("static.source"))}: Chrome</a> · <a href="${base}/#/learn/how-it-works">${esc(get("learnMenu.howItWorks"))}</a></p>`,
       `<h2>${esc(get("index.downloadTitle"))}</h2><p>${esc(get("index.downloadLead"))}</p><ul><li><a href="${dataPath(m, "json")}">${esc(get("index.downloadJson"))}</a></li><li><a href="${dataPath(m, "csv")}">${esc(get("index.downloadCsv"))}</a></li></ul>`,
-      `<h2>${esc(get("index.correctionsTitle"))}</h2><p>${esc(get("index.corrections"))} <a href="/#/contact">${esc(get("footer.contact"))}</a></p>`,
+      `<h2>${esc(get("index.correctionsTitle"))}</h2><p>${esc(get("index.corrections"))} <a href="/#/contact">${esc(get("footer.contact"))}</a>${a.email ? ` · <a href="mailto:${esc(a.email)}">${esc(a.email)}</a>` : ""}</p>`,
     ].join("\n");
 
     const dataset = {
