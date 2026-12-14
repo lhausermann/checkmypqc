@@ -1,0 +1,1563 @@
+{
+ "schema": 1,
+ "month": "2026-12",
+ "generated": "2026-12-14",
+ "engine": "0.5.0",
+ "registry": "2",
+ "tranco": {
+  "id": "8PNXV",
+  "date": "2026-12-13",
+  "top": 2000,
+  "excluded": 0
+ },
+ "scanned": 2000,
+ "summary": {
+  "scanned": 2000,
+  "reachable": 1404,
+  "unreachable": {
+   "total": 596,
+   "byReason": {
+    "dns": 346,
+    "refused": 9,
+    "incomplete_evidence": 166,
+    "timeout": 73,
+    "unreachable": 1,
+    "silent": 1
+   }
+  },
+  "verdicts": {
+   "pqc_used": 1026,
+   "pqc_supported": 1,
+   "classical": 377,
+   "experimental": 0
+  },
+  "browserPq": 1025,
+  "browserGroups": {
+   "X25519MLKEM768": 1025
+  },
+  "tls12": {
+   "accepted": 1396,
+   "tested": 1403
+  },
+  "findings": {
+   "CMP-TLS-CERT-CA-P256": 372,
+   "CMP-TLS-TLS12-ACCEPTED": 1305,
+   "CMP-TLS-CERT-LEAF-P256": 576,
+   "CMP-TLS-KX-DRAFT-ENABLED": 423,
+   "CMP-TLS-KX-CLASSICAL": 285,
+   "CMP-TLS-NO-TLS13": 92,
+   "CMP-TLS-KX-NOT-PREFERRED": 1
+  },
+  "p256": {
+   "caCertain": 372,
+   "caLikely": 0,
+   "leaf": 576
+  },
+  "leafKeys": {
+   "ECDSA P-256": 576,
+   "RSA 2048": 662,
+   "ECDSA P-384": 35,
+   "RSA 4096": 34,
+   "RSA 3072": 5
+  },
+  "caKeys": {
+   "ECDSA P-256": 372,
+   "ECDSA P-384": 578,
+   "RSA 2048": 606,
+   "RSA 4096": 363,
+   "RSA 3072": 76
+  }
+ },
+ "sites": [
+  {
+   "rank": 1,
+   "domain": "google.com",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-CERT-CA-P256",
+    "CMP-TLS-TLS12-ACCEPTED",
+    "CMP-TLS-CERT-LEAF-P256"
+   ],
+   "leaf": "ECDSA P-256",
+   "cas": [
+    "ECDSA P-256",
+    "ECDSA P-384"
+   ]
+  },
+  {
+   "rank": 2,
+   "domain": "cloudflare.com",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-CERT-CA-P256",
+    "CMP-TLS-KX-DRAFT-ENABLED",
+    "CMP-TLS-TLS12-ACCEPTED",
+    "CMP-TLS-CERT-LEAF-P256"
+   ],
+   "leaf": "ECDSA P-256",
+   "cas": [
+    "ECDSA P-256",
+    "ECDSA P-384"
+   ]
+  },
+  {
+   "rank": 3,
+   "domain": "ezviz7.com",
+   "verdict": "unknown",
+   "reason": "dns",
+   "browser": null,
+   "tls12": null,
+   "findings": [],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 4,
+   "domain": "amazonaws.com",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-TLS12-ACCEPTED"
+   ],
+   "leaf": "RSA 2048",
+   "cas": [
+    "RSA 2048",
+    "RSA 2048"
+   ]
+  },
+  {
+   "rank": 5,
+   "domain": "facebook.com",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-TLS12-ACCEPTED",
+    "CMP-TLS-CERT-LEAF-P256"
+   ],
+   "leaf": "ECDSA P-256",
+   "cas": [
+    "RSA 2048"
+   ]
+  },
+  {
+   "rank": 6,
+   "domain": "fbcdn.net",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-TLS12-ACCEPTED"
+   ],
+   "leaf": "RSA 2048",
+   "cas": [
+    "RSA 2048"
+   ]
+  },
+  {
+   "rank": 7,
+   "domain": "googleapis.com",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-CERT-CA-P256",
+    "CMP-TLS-TLS12-ACCEPTED",
+    "CMP-TLS-CERT-LEAF-P256"
+   ],
+   "leaf": "ECDSA P-256",
+   "cas": [
+    "ECDSA P-256",
+    "ECDSA P-384"
+   ]
+  },
+  {
+   "rank": 8,
+   "domain": "gstatic.com",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-CERT-CA-P256",
+    "CMP-TLS-TLS12-ACCEPTED",
+    "CMP-TLS-CERT-LEAF-P256"
+   ],
+   "leaf": "ECDSA P-256",
+   "cas": [
+    "ECDSA P-256",
+    "ECDSA P-384"
+   ]
+  },
+  {
+   "rank": 9,
+   "domain": "youtube.com",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-CERT-CA-P256",
+    "CMP-TLS-TLS12-ACCEPTED",
+    "CMP-TLS-CERT-LEAF-P256"
+   ],
+   "leaf": "ECDSA P-256",
+   "cas": [
+    "ECDSA P-256",
+    "ECDSA P-384"
+   ]
+  },
+  {
+   "rank": 10,
+   "domain": "microsoft.com",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-TLS12-ACCEPTED"
+   ],
+   "leaf": "RSA 2048",
+   "cas": [
+    "RSA 4096",
+    "RSA 4096",
+    "RSA 2048"
+   ]
+  },
+  {
+   "rank": 11,
+   "domain": "akamai.net",
+   "verdict": "unknown",
+   "reason": "dns",
+   "browser": null,
+   "tls12": null,
+   "findings": [],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 12,
+   "domain": "apple.com",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-CERT-CA-P256",
+    "CMP-TLS-TLS12-ACCEPTED",
+    "CMP-TLS-CERT-LEAF-P256"
+   ],
+   "leaf": "ECDSA P-256",
+   "cas": [
+    "ECDSA P-256",
+    "ECDSA P-384"
+   ]
+  },
+  {
+   "rank": 13,
+   "domain": "hicloudcam.com",
+   "verdict": "unknown",
+   "reason": "dns",
+   "browser": null,
+   "tls12": null,
+   "findings": [],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 14,
+   "domain": "instagram.com",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-TLS12-ACCEPTED",
+    "CMP-TLS-CERT-LEAF-P256"
+   ],
+   "leaf": "ECDSA P-256",
+   "cas": [
+    "RSA 2048"
+   ]
+  },
+  {
+   "rank": 15,
+   "domain": "akamaiedge.net",
+   "verdict": "unknown",
+   "reason": "dns",
+   "browser": null,
+   "tls12": null,
+   "findings": [],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 16,
+   "domain": "centinel-analytica.com",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-CERT-CA-P256",
+    "CMP-TLS-KX-DRAFT-ENABLED",
+    "CMP-TLS-TLS12-ACCEPTED",
+    "CMP-TLS-CERT-LEAF-P256"
+   ],
+   "leaf": "ECDSA P-256",
+   "cas": [
+    "ECDSA P-256",
+    "ECDSA P-384"
+   ]
+  },
+  {
+   "rank": 17,
+   "domain": "linkedin.com",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-TLS12-ACCEPTED"
+   ],
+   "leaf": "RSA 2048",
+   "cas": [
+    "RSA 2048",
+    "RSA 2048"
+   ]
+  },
+  {
+   "rank": 18,
+   "domain": "azure.com",
+   "verdict": "classical",
+   "reason": "classical_only",
+   "browser": "x25519",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-KX-CLASSICAL",
+    "CMP-TLS-TLS12-ACCEPTED"
+   ],
+   "leaf": "RSA 2048",
+   "cas": [
+    "RSA 4096",
+    "RSA 4096"
+   ]
+  },
+  {
+   "rank": 19,
+   "domain": "twitter.com",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-KX-DRAFT-ENABLED",
+    "CMP-TLS-TLS12-ACCEPTED"
+   ],
+   "leaf": "RSA 2048",
+   "cas": [
+    "RSA 2048",
+    "RSA 4096"
+   ]
+  },
+  {
+   "rank": 20,
+   "domain": "gwfb.net",
+   "verdict": "unknown",
+   "reason": "dns",
+   "browser": null,
+   "tls12": null,
+   "findings": [],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 21,
+   "domain": "appsflyersdk.com",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-TLS12-ACCEPTED"
+   ],
+   "leaf": "RSA 2048",
+   "cas": [
+    "RSA 2048",
+    "RSA 2048"
+   ]
+  },
+  {
+   "rank": 22,
+   "domain": "akadns.net",
+   "verdict": "unknown",
+   "reason": "dns",
+   "browser": null,
+   "tls12": null,
+   "findings": [],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 23,
+   "domain": "mail.ru",
+   "verdict": "classical",
+   "reason": "tls13_unavailable",
+   "browser": null,
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-NO-TLS13"
+   ],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 24,
+   "domain": "googletagmanager.com",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-CERT-CA-P256",
+    "CMP-TLS-TLS12-ACCEPTED",
+    "CMP-TLS-CERT-LEAF-P256"
+   ],
+   "leaf": "ECDSA P-256",
+   "cas": [
+    "ECDSA P-256",
+    "ECDSA P-384"
+   ]
+  },
+  {
+   "rank": 25,
+   "domain": "googlevideo.com",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-TLS12-ACCEPTED"
+   ],
+   "leaf": "RSA 2048",
+   "cas": [
+    "RSA 2048",
+    "RSA 4096"
+   ]
+  },
+  {
+   "rank": 26,
+   "domain": "cloudfront.net",
+   "verdict": "unknown",
+   "reason": "dns",
+   "browser": null,
+   "tls12": null,
+   "findings": [],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 27,
+   "domain": "triplinkintl.com",
+   "verdict": "classical",
+   "reason": "tls13_unavailable",
+   "browser": null,
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-NO-TLS13"
+   ],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 28,
+   "domain": "domaincontrol.com",
+   "verdict": "unknown",
+   "reason": "refused",
+   "browser": null,
+   "tls12": null,
+   "findings": [],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 29,
+   "domain": "amazon.com",
+   "verdict": "classical",
+   "reason": "classical_only",
+   "browser": "x25519",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-KX-CLASSICAL",
+    "CMP-TLS-TLS12-ACCEPTED"
+   ],
+   "leaf": "RSA 2048",
+   "cas": [
+    "RSA 2048",
+    "RSA 2048"
+   ]
+  },
+  {
+   "rank": 30,
+   "domain": "github.com",
+   "verdict": "classical",
+   "reason": "classical_only",
+   "browser": "x25519",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-KX-CLASSICAL",
+    "CMP-TLS-CERT-CA-P256",
+    "CMP-TLS-TLS12-ACCEPTED",
+    "CMP-TLS-CERT-LEAF-P256"
+   ],
+   "leaf": "ECDSA P-256",
+   "cas": [
+    "ECDSA P-256",
+    "ECDSA P-384"
+   ]
+  },
+  {
+   "rank": 31,
+   "domain": "aaplimg.com",
+   "verdict": "unknown",
+   "reason": "dns",
+   "browser": null,
+   "tls12": null,
+   "findings": [],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 32,
+   "domain": "office.com",
+   "verdict": "unknown",
+   "reason": "incomplete_evidence",
+   "browser": "secp384r1",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-TLS12-ACCEPTED"
+   ],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 33,
+   "domain": "dzen.ru",
+   "verdict": "classical",
+   "reason": "classical_only",
+   "browser": "x25519",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-KX-CLASSICAL",
+    "CMP-TLS-TLS12-ACCEPTED",
+    "CMP-TLS-CERT-LEAF-P256"
+   ],
+   "leaf": "ECDSA P-256",
+   "cas": [
+    "ECDSA P-384",
+    "ECDSA P-384"
+   ]
+  },
+  {
+   "rank": 34,
+   "domain": "sharepoint.com",
+   "verdict": "unknown",
+   "reason": "incomplete_evidence",
+   "browser": "secp384r1",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-TLS12-ACCEPTED"
+   ],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 35,
+   "domain": "gtld-servers.net",
+   "verdict": "unknown",
+   "reason": "dns",
+   "browser": null,
+   "tls12": null,
+   "findings": [],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 36,
+   "domain": "trafficmanager.net",
+   "verdict": "unknown",
+   "reason": "dns",
+   "browser": null,
+   "tls12": null,
+   "findings": [],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 37,
+   "domain": "wikipedia.org",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-TLS12-ACCEPTED",
+    "CMP-TLS-CERT-LEAF-P256"
+   ],
+   "leaf": "ECDSA P-256",
+   "cas": [
+    "ECDSA P-384",
+    "ECDSA P-384",
+    "ECDSA P-384"
+   ]
+  },
+  {
+   "rank": 38,
+   "domain": "live.com",
+   "verdict": "unknown",
+   "reason": "incomplete_evidence",
+   "browser": "secp384r1",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-TLS12-ACCEPTED"
+   ],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 39,
+   "domain": "cloud.microsoft",
+   "verdict": "classical",
+   "reason": "classical_only",
+   "browser": "x25519",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-KX-CLASSICAL",
+    "CMP-TLS-TLS12-ACCEPTED"
+   ],
+   "leaf": "RSA 2048",
+   "cas": [
+    "RSA 4096",
+    "RSA 4096"
+   ]
+  },
+  {
+   "rank": 40,
+   "domain": "netflix.com",
+   "verdict": "classical",
+   "reason": "classical_only",
+   "browser": "x25519",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-KX-CLASSICAL",
+    "CMP-TLS-TLS12-ACCEPTED",
+    "CMP-TLS-CERT-LEAF-P256"
+   ],
+   "leaf": "ECDSA P-256",
+   "cas": [
+    "ECDSA P-384"
+   ]
+  },
+  {
+   "rank": 41,
+   "domain": "fastly.net",
+   "verdict": "classical",
+   "reason": "tls13_unavailable",
+   "browser": null,
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-NO-TLS13"
+   ],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 42,
+   "domain": "apple-dns.net",
+   "verdict": "unknown",
+   "reason": "dns",
+   "browser": null,
+   "tls12": null,
+   "findings": [],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 43,
+   "domain": "office.net",
+   "verdict": "unknown",
+   "reason": "dns",
+   "browser": null,
+   "tls12": null,
+   "findings": [],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 44,
+   "domain": "whatsapp.net",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-TLS12-ACCEPTED",
+    "CMP-TLS-CERT-LEAF-P256"
+   ],
+   "leaf": "ECDSA P-256",
+   "cas": [
+    "RSA 2048"
+   ]
+  },
+  {
+   "rank": 45,
+   "domain": "h264.io",
+   "verdict": "unknown",
+   "reason": "dns",
+   "browser": null,
+   "tls12": null,
+   "findings": [],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 46,
+   "domain": "x.com",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-KX-DRAFT-ENABLED",
+    "CMP-TLS-TLS12-ACCEPTED"
+   ],
+   "leaf": "RSA 2048",
+   "cas": [
+    "RSA 2048",
+    "RSA 4096"
+   ]
+  },
+  {
+   "rank": 47,
+   "domain": "pv-cdn.net",
+   "verdict": "unknown",
+   "reason": "dns",
+   "browser": null,
+   "tls12": null,
+   "findings": [],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 48,
+   "domain": "bing.com",
+   "verdict": "unknown",
+   "reason": "incomplete_evidence",
+   "browser": "secp384r1",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-TLS12-ACCEPTED"
+   ],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 49,
+   "domain": "youtu.be",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-CERT-CA-P256",
+    "CMP-TLS-TLS12-ACCEPTED",
+    "CMP-TLS-CERT-LEAF-P256"
+   ],
+   "leaf": "ECDSA P-256",
+   "cas": [
+    "ECDSA P-256",
+    "ECDSA P-384"
+   ]
+  },
+  {
+   "rank": 50,
+   "domain": "doubleclick.net",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-CERT-CA-P256",
+    "CMP-TLS-TLS12-ACCEPTED",
+    "CMP-TLS-CERT-LEAF-P256"
+   ],
+   "leaf": "ECDSA P-256",
+   "cas": [
+    "ECDSA P-256",
+    "ECDSA P-384"
+   ]
+  },
+  {
+   "rank": 51,
+   "domain": "googleusercontent.com",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-CERT-CA-P256",
+    "CMP-TLS-TLS12-ACCEPTED",
+    "CMP-TLS-CERT-LEAF-P256"
+   ],
+   "leaf": "ECDSA P-256",
+   "cas": [
+    "ECDSA P-256",
+    "ECDSA P-384"
+   ]
+  },
+  {
+   "rank": 52,
+   "domain": "windows.net",
+   "verdict": "classical",
+   "reason": "classical_only",
+   "browser": "x25519",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-KX-CLASSICAL",
+    "CMP-TLS-TLS12-ACCEPTED"
+   ],
+   "leaf": "RSA 2048",
+   "cas": [
+    "RSA 4096",
+    "RSA 4096"
+   ]
+  },
+  {
+   "rank": 53,
+   "domain": "googlesyndication.com",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-CERT-CA-P256",
+    "CMP-TLS-TLS12-ACCEPTED",
+    "CMP-TLS-CERT-LEAF-P256"
+   ],
+   "leaf": "ECDSA P-256",
+   "cas": [
+    "ECDSA P-256",
+    "ECDSA P-384"
+   ]
+  },
+  {
+   "rank": 54,
+   "domain": "pinterest.com",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-TLS12-ACCEPTED"
+   ],
+   "leaf": "RSA 2048",
+   "cas": [
+    "RSA 2048"
+   ]
+  },
+  {
+   "rank": 55,
+   "domain": "cloudflare.net",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-KX-DRAFT-ENABLED",
+    "CMP-TLS-TLS12-ACCEPTED",
+    "CMP-TLS-CERT-LEAF-P256"
+   ],
+   "leaf": "ECDSA P-256",
+   "cas": [
+    "ECDSA P-384",
+    "ECDSA P-384",
+    "ECDSA P-384"
+   ]
+  },
+  {
+   "rank": 56,
+   "domain": "goo.gl",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-CERT-CA-P256",
+    "CMP-TLS-TLS12-ACCEPTED",
+    "CMP-TLS-CERT-LEAF-P256"
+   ],
+   "leaf": "ECDSA P-256",
+   "cas": [
+    "ECDSA P-256",
+    "ECDSA P-384"
+   ]
+  },
+  {
+   "rank": 57,
+   "domain": "zoom.us",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-KX-DRAFT-ENABLED",
+    "CMP-TLS-TLS12-ACCEPTED"
+   ],
+   "leaf": "RSA 2048",
+   "cas": [
+    "RSA 2048",
+    "RSA 2048"
+   ]
+  },
+  {
+   "rank": 58,
+   "domain": "wa.me",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-TLS12-ACCEPTED",
+    "CMP-TLS-CERT-LEAF-P256"
+   ],
+   "leaf": "ECDSA P-256",
+   "cas": [
+    "RSA 2048"
+   ]
+  },
+  {
+   "rank": 59,
+   "domain": "icloud.com",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-CERT-CA-P256",
+    "CMP-TLS-TLS12-ACCEPTED",
+    "CMP-TLS-CERT-LEAF-P256"
+   ],
+   "leaf": "ECDSA P-256",
+   "cas": [
+    "ECDSA P-256",
+    "ECDSA P-384"
+   ]
+  },
+  {
+   "rank": 60,
+   "domain": "whatsapp.com",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-TLS12-ACCEPTED",
+    "CMP-TLS-CERT-LEAF-P256"
+   ],
+   "leaf": "ECDSA P-256",
+   "cas": [
+    "RSA 2048"
+   ]
+  },
+  {
+   "rank": 61,
+   "domain": "wordpress.org",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-TLS12-ACCEPTED"
+   ],
+   "leaf": "ECDSA P-384",
+   "cas": [
+    "ECDSA P-384",
+    "ECDSA P-384",
+    "ECDSA P-384"
+   ]
+  },
+  {
+   "rank": 62,
+   "domain": "adobe.com",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-TLS12-ACCEPTED",
+    "CMP-TLS-CERT-LEAF-P256"
+   ],
+   "leaf": "ECDSA P-256",
+   "cas": [
+    "ECDSA P-384"
+   ]
+  },
+  {
+   "rank": 63,
+   "domain": "tiktok.com",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-TLS12-ACCEPTED",
+    "CMP-TLS-CERT-LEAF-P256"
+   ],
+   "leaf": "ECDSA P-256",
+   "cas": [
+    "RSA 2048",
+    "RSA 2048"
+   ]
+  },
+  {
+   "rank": 64,
+   "domain": "gvt1.com",
+   "verdict": "unknown",
+   "reason": "dns",
+   "browser": null,
+   "tls12": null,
+   "findings": [],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 65,
+   "domain": "googledomains.com",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-CERT-CA-P256",
+    "CMP-TLS-TLS12-ACCEPTED",
+    "CMP-TLS-CERT-LEAF-P256"
+   ],
+   "leaf": "ECDSA P-256",
+   "cas": [
+    "ECDSA P-256",
+    "ECDSA P-384"
+   ]
+  },
+  {
+   "rank": 66,
+   "domain": "gandi.net",
+   "verdict": "classical",
+   "reason": "classical_only",
+   "browser": "x25519",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-KX-CLASSICAL",
+    "CMP-TLS-TLS12-ACCEPTED"
+   ],
+   "leaf": "RSA 4096",
+   "cas": [
+    "RSA 4096",
+    "RSA 2048"
+   ]
+  },
+  {
+   "rank": 67,
+   "domain": "myfritz.net",
+   "verdict": "classical",
+   "reason": "classical_only",
+   "browser": "x25519",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-KX-CLASSICAL",
+    "CMP-TLS-TLS12-ACCEPTED"
+   ],
+   "leaf": "RSA 2048",
+   "cas": [
+    "RSA 2048"
+   ]
+  },
+  {
+   "rank": 68,
+   "domain": "yahoo.com",
+   "verdict": "classical",
+   "reason": "classical_only",
+   "browser": "x25519",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-KX-CLASSICAL",
+    "CMP-TLS-TLS12-ACCEPTED",
+    "CMP-TLS-CERT-LEAF-P256"
+   ],
+   "leaf": "ECDSA P-256",
+   "cas": [
+    "RSA 2048"
+   ]
+  },
+  {
+   "rank": 69,
+   "domain": "microsoftonline.com",
+   "verdict": "unknown",
+   "reason": "dns",
+   "browser": null,
+   "tls12": null,
+   "findings": [],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 70,
+   "domain": "windowsupdate.com",
+   "verdict": "unknown",
+   "reason": "dns",
+   "browser": null,
+   "tls12": null,
+   "findings": [],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 71,
+   "domain": "lsrelayaccess.com",
+   "verdict": "unknown",
+   "reason": "timeout",
+   "browser": null,
+   "tls12": null,
+   "findings": [],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 72,
+   "domain": "skype.com",
+   "verdict": "classical",
+   "reason": "classical_only",
+   "browser": "x25519",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-KX-CLASSICAL",
+    "CMP-TLS-TLS12-ACCEPTED"
+   ],
+   "leaf": "RSA 2048",
+   "cas": [
+    "RSA 4096",
+    "RSA 4096"
+   ]
+  },
+  {
+   "rank": 73,
+   "domain": "a2z.com",
+   "verdict": "unknown",
+   "reason": "dns",
+   "browser": null,
+   "tls12": null,
+   "findings": [],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 74,
+   "domain": "tiktokcdn.com",
+   "verdict": "unknown",
+   "reason": "dns",
+   "browser": null,
+   "tls12": null,
+   "findings": [],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 75,
+   "domain": "edgekey.net",
+   "verdict": "unknown",
+   "reason": "dns",
+   "browser": null,
+   "tls12": null,
+   "findings": [],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 76,
+   "domain": "dotaplabs.net",
+   "verdict": "unknown",
+   "reason": "dns",
+   "browser": null,
+   "tls12": null,
+   "findings": [],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 77,
+   "domain": "digicert.com",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-TLS12-ACCEPTED"
+   ],
+   "leaf": "RSA 3072",
+   "cas": [
+    "RSA 4096",
+    "RSA 4096",
+    "RSA 4096",
+    "RSA 2048"
+   ]
+  },
+  {
+   "rank": 78,
+   "domain": "spotify.com",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-TLS12-ACCEPTED"
+   ],
+   "leaf": "RSA 2048",
+   "cas": [
+    "RSA 2048"
+   ]
+  },
+  {
+   "rank": 79,
+   "domain": "opera.com",
+   "verdict": "classical",
+   "reason": "classical_only",
+   "browser": "x25519",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-KX-CLASSICAL",
+    "CMP-TLS-TLS12-ACCEPTED",
+    "CMP-TLS-CERT-LEAF-P256"
+   ],
+   "leaf": "ECDSA P-256",
+   "cas": [
+    "RSA 2048",
+    "RSA 2048"
+   ]
+  },
+  {
+   "rank": 80,
+   "domain": "amazonvideo.com",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-TLS12-ACCEPTED"
+   ],
+   "leaf": "RSA 2048",
+   "cas": [
+    "RSA 2048",
+    "RSA 2048"
+   ]
+  },
+  {
+   "rank": 81,
+   "domain": "roblox.com",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-TLS12-ACCEPTED"
+   ],
+   "leaf": "RSA 2048",
+   "cas": [
+    "RSA 3072",
+    "RSA 4096"
+   ]
+  },
+  {
+   "rank": 82,
+   "domain": "b-cdn.net",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-TLS12-ACCEPTED"
+   ],
+   "leaf": "RSA 2048",
+   "cas": [
+    "RSA 3072",
+    "RSA 4096"
+   ]
+  },
+  {
+   "rank": 83,
+   "domain": "vimeo.com",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-CERT-CA-P256",
+    "CMP-TLS-KX-DRAFT-ENABLED",
+    "CMP-TLS-TLS12-ACCEPTED",
+    "CMP-TLS-CERT-LEAF-P256"
+   ],
+   "leaf": "ECDSA P-256",
+   "cas": [
+    "ECDSA P-256",
+    "ECDSA P-384"
+   ]
+  },
+  {
+   "rank": 84,
+   "domain": "aws.dev",
+   "verdict": "unknown",
+   "reason": "dns",
+   "browser": null,
+   "tls12": null,
+   "findings": [],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 85,
+   "domain": "baidu.com",
+   "verdict": "classical",
+   "reason": "tls13_unavailable",
+   "browser": null,
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-NO-TLS13"
+   ],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 86,
+   "domain": "qq.com",
+   "verdict": "classical",
+   "reason": "tls13_unavailable",
+   "browser": null,
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-NO-TLS13"
+   ],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 87,
+   "domain": "cdninstagram.com",
+   "verdict": "unknown",
+   "reason": "dns",
+   "browser": null,
+   "tls12": null,
+   "findings": [],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 88,
+   "domain": "epicgames.com",
+   "verdict": "classical",
+   "reason": "classical_only",
+   "browser": "x25519",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-KX-CLASSICAL",
+    "CMP-TLS-TLS12-ACCEPTED"
+   ],
+   "leaf": "RSA 2048",
+   "cas": [
+    "RSA 2048",
+    "RSA 2048"
+   ]
+  },
+  {
+   "rank": 89,
+   "domain": "supertms.com",
+   "verdict": "unknown",
+   "reason": "dns",
+   "browser": null,
+   "tls12": null,
+   "findings": [],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 90,
+   "domain": "ntp.org",
+   "verdict": "unknown",
+   "reason": "incomplete_evidence",
+   "browser": null,
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-TLS12-ACCEPTED"
+   ],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 91,
+   "domain": "tiktokv.com",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-TLS12-ACCEPTED",
+    "CMP-TLS-CERT-LEAF-P256"
+   ],
+   "leaf": "ECDSA P-256",
+   "cas": [
+    "RSA 2048",
+    "RSA 2048"
+   ]
+  },
+  {
+   "rank": 92,
+   "domain": "3gppnetwork.org",
+   "verdict": "unknown",
+   "reason": "dns",
+   "browser": null,
+   "tls12": null,
+   "findings": [],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 93,
+   "domain": "astrumu.io",
+   "verdict": "classical",
+   "reason": "classical_only",
+   "browser": "x25519",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-KX-CLASSICAL",
+    "CMP-TLS-TLS12-ACCEPTED",
+    "CMP-TLS-CERT-LEAF-P256"
+   ],
+   "leaf": "ECDSA P-256",
+   "cas": [
+    "ECDSA P-384",
+    "ECDSA P-384",
+    "ECDSA P-384"
+   ]
+  },
+  {
+   "rank": 94,
+   "domain": "nginx.org",
+   "verdict": "classical",
+   "reason": "tls13_unavailable",
+   "browser": null,
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-NO-TLS13"
+   ],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 95,
+   "domain": "mozilla.org",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-TLS12-ACCEPTED"
+   ],
+   "leaf": "RSA 2048",
+   "cas": [
+    "RSA 2048",
+    "RSA 4096"
+   ]
+  },
+  {
+   "rank": 96,
+   "domain": "cdn77.org",
+   "verdict": "unknown",
+   "reason": "dns",
+   "browser": null,
+   "tls12": null,
+   "findings": [],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 97,
+   "domain": "virginm.net",
+   "verdict": "unknown",
+   "reason": "dns",
+   "browser": null,
+   "tls12": null,
+   "findings": [],
+   "leaf": null,
+   "cas": []
+  },
+  {
+   "rank": 98,
+   "domain": "intuit.com",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-TLS12-ACCEPTED"
+   ],
+   "leaf": "RSA 2048",
+   "cas": [
+    "RSA 2048"
+   ]
+  },
+  {
+   "rank": 99,
+   "domain": "f5.com",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-TLS12-ACCEPTED"
+   ],
+   "leaf": "RSA 2048",
+   "cas": [
+    "RSA 3072",
+    "RSA 4096",
+    "RSA 4096"
+   ]
+  },
+  {
+   "rank": 100,
+   "domain": "blogspot.com",
+   "verdict": "pqc_used",
+   "reason": "pq_exchange_completed",
+   "browser": "X25519MLKEM768",
+   "tls12": true,
+   "findings": [
+    "CMP-TLS-CERT-CA-P256",
+    "CMP-TLS-TLS12-ACCEPTED",
+    "CMP-TLS-CERT-LEAF-P256"
+   ],
+   "leaf": "ECDSA P-256",
+   "cas": [
+    "ECDSA P-256",
+    "ECDSA P-384"
+   ]
+  }
+ ],
+ "publishedTop": 100
+}
