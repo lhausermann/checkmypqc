@@ -1050,6 +1050,8 @@
     "correctionsTitle": "Correcciones y exclusiones",
     "corrections": "Si un resultado le parece erróneo, o si gestiona un sitio listado y desea que se excluya de las próximas ejecuciones, díganoslo en la página de contacto. Lo comprobamos y lo corregimos, o retiramos el sitio, para la próxima ejecución.",
     "datasetDescription": "Resultados mensuales de las comprobaciones de intercambio de claves poscuántico y de cadenas de certificados de los sitios web principales, de checkmypqc.com.",
-    "colLeaf": "Clave del servidor"
+    "colLeaf": "Clave del servidor",
+    "notWebsitesTitle": "Por qué algunos sitios no responden",
+    "notWebsites": "Tranco clasifica nombres de dominio según cuánto se consultan y se enlazan, no sitios web: combina Cisco Umbrella (consultas DNS), Majestic (enlaces), Cloudflare Radar y la telemetría de Chrome durante 30 días. Por eso gran parte de la lista es infraestructura que nadie abre en un navegador: nombres de CDN y de nube (akamai.net, cloudfront.net), servicios de dispositivos y de actualización, nombres DNS y de telecomunicaciones. Muchos solo funcionan mediante subdominios y no tienen dirección en el nombre desnudo. De los {scanned} dominios analizados, {dns} no tienen dirección en el DNS y {other} más no dieron una respuesta utilizable en el puerto 443. No los contamos como clásicos: no hay nada que probar, así que los porcentajes anteriores se calculan sobre los {reachable} dominios que respondieron."
   }
 }

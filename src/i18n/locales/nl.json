@@ -1048,6 +1048,8 @@
     "correctionsTitle": "Correcties en uitsluitingen",
     "corrections": "Als een uitslag onjuist lijkt, of als u een vermelde site beheert en die wilt laten uitsluiten van toekomstige runs, laat het ons weten via de contactpagina. Wij controleren en corrigeren de uitslag, of verwijderen de site, voor de volgende run.",
     "datasetDescription": "Maandelijkse uitslagen van de controles op post-quantum sleuteluitwisseling en certificaatketens voor de populairste websites, van checkmypqc.com.",
-    "colLeaf": "Serversleutel"
+    "colLeaf": "Serversleutel",
+    "notWebsitesTitle": "Waarom sommige sites niet antwoorden",
+    "notWebsites": "Tranco rangschikt domeinnamen op hoe vaak ze worden opgevraagd en gelinkt, geen websites: de lijst combineert Cisco Umbrella (DNS-queries), Majestic (links), Cloudflare Radar en Chrome-telemetrie over 30 dagen. Een groot deel van de lijst is dus infrastructuur die niemand in een browser opent: CDN- en cloudnamen (akamai.net, cloudfront.net), apparaat- en updatediensten, DNS- en telecomnamen. Veel ervan werken alleen via subdomeinen en hebben geen adres op de kale naam. Van de {scanned} gescande domeinen hebben er {dns} geen adres in DNS en gaven er {other} geen bruikbaar antwoord op poort 443. We tellen ze niet als klassiek: er is niets te testen, dus de percentages hierboven zijn berekend over de {reachable} domeinen die antwoordden."
   }
 }

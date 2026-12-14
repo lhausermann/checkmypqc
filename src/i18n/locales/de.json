@@ -1048,6 +1048,8 @@
     "correctionsTitle": "Korrekturen und Ausschlüsse",
     "corrections": "Wenn ein Ergebnis falsch aussieht oder Sie eine gelistete Website betreiben und für künftige Durchläufe ausgeschlossen haben möchten, teilen Sie es uns über die Kontaktseite mit. Wir prüfen und korrigieren das Ergebnis oder entfernen die Website für den nächsten Durchlauf.",
     "datasetDescription": "Monatliche Ergebnisse der Prüfungen auf Post-Quanten-Schlüsselaustausch und Zertifikatsketten für die Top-Websites, von checkmypqc.com.",
-    "colLeaf": "Serverschlüssel"
+    "colLeaf": "Serverschlüssel",
+    "notWebsitesTitle": "Warum manche Websites nicht antworten",
+    "notWebsites": "Tranco ordnet Domainnamen danach, wie oft sie abgefragt und verlinkt werden, nicht Websites: Die Liste kombiniert Cisco Umbrella (DNS-Abfragen), Majestic (Links), Cloudflare Radar und Chrome-Telemetrie über 30 Tage. Ein großer Teil der Liste ist daher Infrastruktur, die niemand im Browser öffnet: CDN- und Cloud-Namen (akamai.net, cloudfront.net), Geräte- und Update-Dienste, DNS- und Telekom-Namen. Viele funktionieren nur über Subdomains und haben für den reinen Namen keine Adresse. Von den {scanned} geprüften Domains haben {dns} keine Adresse im DNS, und {other} weitere lieferten auf Port 443 keine verwertbare Antwort. Wir zählen sie nicht als klassisch: Es gibt nichts zu testen, daher beziehen sich die obigen Anteile auf die {reachable} Domains, die geantwortet haben."
   }
 }

@@ -1048,6 +1048,8 @@
     "correctionsTitle": "Corrections and exclusions",
     "corrections": "If a result looks wrong, or you run a listed site and want it excluded from future runs, tell us on the contact page. We check and correct it, or remove the site, for the next run.",
     "datasetDescription": "Monthly results of post-quantum key exchange and certificate chain checks for the top websites, from checkmypqc.com.",
-    "colLeaf": "Server key"
+    "colLeaf": "Server key",
+    "notWebsitesTitle": "Why some of the sites do not answer",
+    "notWebsites": "Tranco ranks domain names by how much they are queried and linked to, not websites: it combines Cisco Umbrella (DNS queries), Majestic (links), Cloudflare Radar and Chrome telemetry over 30 days. So a large share of the list is infrastructure that nobody opens in a browser: CDN and cloud names (akamai.net, cloudfront.net), device and update services, DNS and telecom names. Many of them work only through subdomains and have no address record on the bare name. Of the {scanned} domains scanned, {dns} have no address in DNS and {other} others gave no usable answer on port 443. We do not count them as classical: there is nothing to test, so the shares above are computed on the {reachable} domains that answered."
   }
 }

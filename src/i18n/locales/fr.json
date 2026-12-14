@@ -1048,6 +1048,8 @@
     "correctionsTitle": "Corrections et exclusions",
     "corrections": "Si un résultat vous paraît erroné, ou si vous gérez un site listé et souhaitez qu'il soit exclu des prochaines analyses, dites-le-nous sur la page de contact. Nous vérifions et corrigeons, ou retirons le site, pour la prochaine analyse.",
     "datasetDescription": "Résultats mensuels des vérifications d'échange de clés post-quantique et de chaînes de certificats pour les sites web les plus visités, par checkmypqc.com.",
-    "colLeaf": "Clé du serveur"
+    "colLeaf": "Clé du serveur",
+    "notWebsitesTitle": "Pourquoi certains sites ne répondent pas",
+    "notWebsites": "Tranco classe des noms de domaine selon la fréquence à laquelle ils sont interrogés et référencés, pas des sites web : la liste combine Cisco Umbrella (requêtes DNS), Majestic (liens), Cloudflare Radar et la télémétrie de Chrome sur 30 jours. Une grande part de la liste est donc de l'infrastructure que personne n'ouvre dans un navigateur : noms de CDN et de cloud (akamai.net, cloudfront.net), services d'appareils et de mises à jour, noms DNS et télécoms. Beaucoup ne fonctionnent que via des sous-domaines et n'ont aucune adresse sur le nom nu. Sur les {scanned} domaines analysés, {dns} n'ont aucune adresse dans le DNS et {other} autres n'ont donné aucune réponse exploitable sur le port 443. Nous ne les comptons pas comme classiques : il n'y a rien à tester, donc les parts ci-dessus sont calculées sur les {reachable} domaines qui ont répondu."
   }
 }
