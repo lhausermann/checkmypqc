@@ -36,7 +36,11 @@
     "references": "Referencias",
     "referencesDesc": "Las normas, anuncios de los navegadores y recomendaciones en los que se basa el comprobador.",
     "ai": "Usar con asistentes de IA",
-    "aiDesc": "Pida a Claude, ChatGPT o su asistente de programación que compruebe un servicio y lo corrija, con nuestro servidor MCP."
+    "aiDesc": "Pida a Claude, ChatGPT o su asistente de programación que compruebe un servicio y lo corrija, con nuestro servidor MCP.",
+    "faq": "Preguntas frecuentes",
+    "faqDesc": "Respuestas directas sobre TLS y SSH poscuánticos: qué comprobar, qué corregir y cuándo.",
+    "glossary": "Glosario",
+    "glossaryDesc": "Términos poscuánticos en una o dos frases, con su fuente."
   },
   "footer": {
     "howItWorks": "Cómo funciona",
@@ -1053,5 +1057,9 @@
     "colLeaf": "Clave del servidor",
     "notWebsitesTitle": "Por qué algunos sitios no responden",
     "notWebsites": "Tranco clasifica nombres de dominio según cuánto se consultan y se enlazan, no sitios web: combina Cisco Umbrella (consultas DNS), Majestic (enlaces), Cloudflare Radar y la telemetría de Chrome durante 30 días. Por eso gran parte de la lista es infraestructura que nadie abre en un navegador: nombres de CDN y de nube (akamai.net, cloudfront.net), servicios de dispositivos y de actualización, nombres DNS y de telecomunicaciones. Muchos solo funcionan mediante subdominios y no tienen dirección en el nombre desnudo. De los {scanned} dominios analizados, {dns} no tienen dirección en el DNS y {other} más no dieron una respuesta utilizable en el puerto 443. No los contamos como clásicos: no hay nada que probar, así que los porcentajes anteriores se calculan sobre los {reachable} dominios que respondieron."
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "lead": "Esta página no existe o se ha movido. Compruebe un servicio o consulte las guías."
   }
 }

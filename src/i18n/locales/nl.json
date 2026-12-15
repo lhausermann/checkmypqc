@@ -36,7 +36,11 @@
     "references": "Bronnen",
     "referencesDesc": "De standaarden, browseraankondigingen en richtlijnen waarop de controle steunt.",
     "ai": "Gebruiken met AI-assistenten",
-    "aiDesc": "Laat Claude, ChatGPT of uw codeassistent een service controleren en herstellen, via onze MCP-server."
+    "aiDesc": "Laat Claude, ChatGPT of uw codeassistent een service controleren en herstellen, via onze MCP-server.",
+    "faq": "Veelgestelde vragen",
+    "faqDesc": "Directe antwoorden over post-quantum TLS en SSH: wat controleren, wat oplossen en wanneer.",
+    "glossary": "Woordenlijst",
+    "glossaryDesc": "Post-quantumbegrippen in één of twee zinnen, met hun bron."
   },
   "footer": {
     "howItWorks": "Hoe het werkt",
@@ -1051,5 +1055,9 @@
     "colLeaf": "Serversleutel",
     "notWebsitesTitle": "Waarom sommige sites niet antwoorden",
     "notWebsites": "Tranco rangschikt domeinnamen op hoe vaak ze worden opgevraagd en gelinkt, geen websites: de lijst combineert Cisco Umbrella (DNS-queries), Majestic (links), Cloudflare Radar en Chrome-telemetrie over 30 dagen. Een groot deel van de lijst is dus infrastructuur die niemand in een browser opent: CDN- en cloudnamen (akamai.net, cloudfront.net), apparaat- en updatediensten, DNS- en telecomnamen. Veel ervan werken alleen via subdomeinen en hebben geen adres op de kale naam. Van de {scanned} gescande domeinen hebben er {dns} geen adres in DNS en gaven er {other} geen bruikbaar antwoord op poort 443. We tellen ze niet als klassiek: er is niets te testen, dus de percentages hierboven zijn berekend over de {reachable} domeinen die antwoordden."
+  },
+  "notFound": {
+    "title": "Pagina niet gevonden",
+    "lead": "Deze pagina bestaat niet of is verplaatst. Controleer een dienst of bekijk de handleidingen."
   }
 }

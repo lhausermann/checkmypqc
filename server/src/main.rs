@@ -14,6 +14,7 @@ mod matomo;
 mod mcp;
 
 use axum::extract::{ConnectInfo, Request, State};
+use axum::handler::HandlerWithoutStateExt;
 use axum::http::{header, HeaderMap, HeaderName, HeaderValue, StatusCode};
 use axum::middleware::{self, Next};
 use axum::response::{IntoResponse, Response};
@@ -31,7 +32,7 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 use tokio::sync::Semaphore;
 use tower_http::limit::RequestBodyLimitLayer;
-use tower_http::services::{ServeDir, ServeFile};
+use tower_http::services::ServeDir;
 use tower_http::set_header::SetResponseHeaderLayer;
 
 const WINDOW: Duration = Duration::from_secs(600);
@@ -197,6 +198,38 @@ async fn check_handler(
     }
 }
 
+/// Routes that exist only in the browser: the watchlist, local data, saved services and shared results
+/// (their data stays in the URL fragment). With or without a language prefix and trailing slash.
+fn is_app_route(path: &str) -> bool {
+    let p = path.trim_end_matches('/');
+    let p = ["/fr", "/de", "/es", "/it", "/nl"]
+        .iter()
+        .find_map(|l| {
+            p.strip_prefix(l)
+                .filter(|rest| rest.is_empty() || rest.starts_with('/'))
+        })
+        .unwrap_or(p);
+    matches!(p, "" | "/watchlist" | "/data" | "/r") || p.starts_with("/asset/")
+}
+
+/// The website's app shell (the prerendered home page) for paths with no file.
+async fn app_shell(site_dir: &str, path: &str) -> Response {
+    let status = if is_app_route(path) {
+        StatusCode::OK
+    } else {
+        StatusCode::NOT_FOUND
+    };
+    match tokio::fs::read(format!("{site_dir}/index.html")).await {
+        Ok(body) => (
+            status,
+            [(header::CONTENT_TYPE, "text/html; charset=utf-8")],
+            body,
+        )
+            .into_response(),
+        Err(_) => StatusCode::NOT_FOUND.into_response(),
+    }
+}
+
 /// Matomo AI chatbot tracking: report page requests from known AI assistants (never the API or MCP).
 async fn ai_fetch(
     State(tracker): State<Option<Arc<matomo::Tracker>>>,
@@ -246,8 +279,15 @@ async fn main() {
         mcp_global_limit: env("MCP_GLOBAL_LIMIT", 2000u32),
     });
     let site_dir: String = env("SITE_DIR", "dist/site".to_string());
-    let static_files = ServeDir::new(&site_dir)
-        .not_found_service(ServeFile::new(format!("{site_dir}/index.html")));
+    // Every public page is a prerendered file; browser-only routes get the app shell (200), anything else
+    // the shell with a real 404 so search engines do not index it (the app shows "page not found").
+    let shell_dir = site_dir.clone();
+    let shell = (move |uri: axum::http::Uri| {
+        let dir = shell_dir.clone();
+        async move { app_shell(&dir, uri.path()).await }
+    })
+    .into_service();
+    let static_files = ServeDir::new(&site_dir).fallback(shell);
 
     let site_url: String = env("SITE_URL", "https://checkmypqc.com".to_string());
     let tracker = matomo::Tracker::from_env(&site_url).map(Arc::new);
@@ -370,6 +410,31 @@ async fn main() {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn app_routes_get_the_shell_and_unknown_paths_a_404() {
+        for p in [
+            "/watchlist",
+            "/watchlist/",
+            "/fr/watchlist/",
+            "/data/",
+            "/asset/3f2a",
+            "/nl/asset/3f2a/",
+            "/r",
+            "/fr/",
+        ] {
+            assert!(super::is_app_route(p), "{p}");
+        }
+        for p in [
+            "/nope/",
+            "/french/watchlist",
+            "/frwatchlist",
+            "/fix/unknown-stack/",
+            "/wp-login.php",
+        ] {
+            assert!(!super::is_app_route(p), "{p}");
+        }
+    }
+
     use super::*;
 
     #[test]

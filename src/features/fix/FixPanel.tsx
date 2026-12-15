@@ -173,7 +173,7 @@ export function FixPanel({ findings, protocol }: { findings: Finding[]; protocol
           ))}
           <p className="text-xs text-muted-foreground">
             {t("fix.allGuides")}{" "}
-            <a className="text-primary hover:underline" href={href("/learn/fix")}>
+            <a className="text-primary hover:underline" href={href("/fix")}>
               {t("learnMenu.fix")}
             </a>
           </p>

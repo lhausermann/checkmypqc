@@ -3,6 +3,8 @@ import { useI18n } from "@/i18n";
 import { FINDING_IDS, FINDINGS } from "./findings";
 import { FindingItem, GuideBody } from "./FixPanel";
 import { GUIDES, GUIDE_GROUPS } from "./guides";
+import { pageHref } from "@/features/seo/PageFrame";
+import { stackTitle } from "@/features/seo/pages";
 
 /** Learn → Fix guides: every finding the checker can report, and every stack's configuration. */
 export function FixGuidesPage() {
@@ -33,6 +35,9 @@ export function FixGuidesPage() {
             <details key={g.id} id={`stack-${g.id}`} className="group rounded-xl border bg-card p-4">
               <summary className="cursor-pointer font-medium">{g.name}</summary>
               <div className="mt-3 flex flex-col gap-4">
+                <a className="self-start text-sm text-primary hover:underline" href={pageHref(`/fix/${g.id}/`)}>
+                  {stackTitle(t, g)}
+                </a>
                 <div className="flex flex-col gap-2">
                   <p className="text-sm font-medium">{t("fix.mode.transition")}</p>
                   <GuideBody guide={g} mode="transition" />

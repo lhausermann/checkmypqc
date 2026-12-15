@@ -1,4 +1,4 @@
-// Glossary terms and FAQ entries for the static answer pages (scripts/static-pages.ts) and the
+// Glossary terms and FAQ entries for the answer pages (src/features/seo/pages.ts) and the
 // AEO question list (docs/aeo.md). Texts are in the locale files: `glossary.<id>.term|def` and
 // `faq.<id>.q|a`. Each term links its primary source, like every claim on the site.
 

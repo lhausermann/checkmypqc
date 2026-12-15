@@ -236,7 +236,7 @@ export function buildLlms({ en, registry, site, version, locale = "en" }: LlmsIn
       `## Check a service`,
       list(
         `- [Online check](${base}/): enter a website or SSH server and read the result.`,
-        `- [Private app](${base}/#/install): checks that never leave your device (Chrome, preview).`,
+        `- [Private app](${base}/install/): checks that never leave your device (Chrome, preview).`,
       ),
       `## Learn`,
       list(...bySlug("how-it-works", "why-pqc", "migration", "next-steps", "fix", "ai", "scope", "references").map(line)),

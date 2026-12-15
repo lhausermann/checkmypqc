@@ -36,7 +36,11 @@
     "references": "Références",
     "referencesDesc": "Les normes, annonces des navigateurs et recommandations sur lesquelles repose le vérificateur.",
     "ai": "Utiliser avec un assistant IA",
-    "aiDesc": "Demandez à Claude, ChatGPT ou votre assistant de code de vérifier un service et de le corriger, grâce à notre serveur MCP."
+    "aiDesc": "Demandez à Claude, ChatGPT ou votre assistant de code de vérifier un service et de le corriger, grâce à notre serveur MCP.",
+    "faq": "FAQ",
+    "faqDesc": "Des réponses directes sur TLS et SSH post-quantiques : quoi vérifier, quoi corriger et quand.",
+    "glossary": "Glossaire",
+    "glossaryDesc": "Les termes post-quantiques en une ou deux phrases, avec leur source."
   },
   "footer": {
     "howItWorks": "Fonctionnement",
@@ -1051,5 +1055,9 @@
     "colLeaf": "Clé du serveur",
     "notWebsitesTitle": "Pourquoi certains sites ne répondent pas",
     "notWebsites": "Tranco classe des noms de domaine selon la fréquence à laquelle ils sont interrogés et référencés, pas des sites web : la liste combine Cisco Umbrella (requêtes DNS), Majestic (liens), Cloudflare Radar et la télémétrie de Chrome sur 30 jours. Une grande part de la liste est donc de l'infrastructure que personne n'ouvre dans un navigateur : noms de CDN et de cloud (akamai.net, cloudfront.net), services d'appareils et de mises à jour, noms DNS et télécoms. Beaucoup ne fonctionnent que via des sous-domaines et n'ont aucune adresse sur le nom nu. Sur les {scanned} domaines analysés, {dns} n'ont aucune adresse dans le DNS et {other} autres n'ont donné aucune réponse exploitable sur le port 443. Nous ne les comptons pas comme classiques : il n'y a rien à tester, donc les parts ci-dessus sont calculées sur les {reachable} domaines qui ont répondu."
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "lead": "Cette page n'existe pas ou a été déplacée. Vérifiez un service ou parcourez les guides."
   }
 }

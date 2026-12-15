@@ -1,11 +1,12 @@
 // Website visit statistics with Matomo (website build only; the private app never loads it).
 // Privacy rules:
 // - no cookies, and the browser's Do Not Track setting is respected;
-// - only the page section is reported (e.g. "/learn"). The URL fragment is never sent: it can
-//   hold a shared result, and asset routes carry local ids. Query strings are never sent either;
+// - only the page is reported (e.g. "/fr/learn/why-pqc"), from a fixed list of public pages. The URL
+//   fragment is never sent: it can hold a shared result or a service name, and asset routes carry local
+//   ids. Query strings are never sent either;
 // - links whose URL could contain a checked service (mailto share) carry the `matomo_ignore` class.
 import { publisher } from "@publisher";
-import { parseHash } from "./router";
+import { onRouteChange, parseHash, parsePath } from "./router";
 
 type Cmd = unknown[];
 declare global {
@@ -16,21 +17,30 @@ declare global {
 
 // Keep in sync with the routes in App.tsx; anything else is reported as "/other".
 const SECTIONS = new Set([
-  "/", "/watchlist", "/data", "/algorithms", "/about", "/privacy", "/contact", "/install",
-  "/learn", "/learn/how-it-works", "/learn/why-pqc", "/learn/migration", "/learn/next-steps", "/learn/fix", "/learn/scope", "/learn/references", "/learn/ai", "/updates",
+  "/", "/watchlist", "/data", "/algorithms", "/about", "/privacy", "/contact", "/install", "/updates",
+  "/learn", "/learn/how-it-works", "/learn/why-pqc", "/learn/migration", "/learn/next-steps", "/learn/scope", "/learn/references", "/learn/ai",
+  "/fix", "/findings", "/glossary", "/faq", "/index",
 ]);
+/** Public pages with a public id: fix guides, findings, glossary terms, index months. */
+const PUBLIC_DETAIL = /^\/(fix|findings|glossary|index)\/[\w.-]+$/;
 
-/** Reduce a hash route to a coarse, identifier-free section name. */
-export function sectionOf(hash: string): string {
-  const { path } = parseHash(hash);
-  if (path === "/r") return "/shared-result";
-  if (path.startsWith("/asset/")) return "/asset";
-  return SECTIONS.has(path) ? path : "/other";
+/**
+ * Reduce a location to a coarse, identifier-free page name: the language prefix, then a known page.
+ * Shared results, local asset ids and anything unknown never appear.
+ */
+export function sectionOf(loc: { pathname: string; hash: string }): string {
+  const { locale, path: fromPath } = parsePath(loc.pathname);
+  // App routes in the fragment (the private app, shared results, old `#/…` links).
+  const path = loc.hash.startsWith("#/") ? parseHash(loc.hash).path : fromPath;
+  const lang = locale === "en" ? "" : `/${locale}`;
+  if (path === "/r") return `${lang}/shared-result`;
+  if (path.startsWith("/asset/")) return `${lang}/asset`;
+  const known = SECTIONS.has(path) || PUBLIC_DETAIL.test(path) ? path : "/other";
+  return known === "/" ? `${lang}/` : `${lang}${known}`;
 }
 
 function pageUrl(): string {
-  const s = sectionOf(location.hash);
-  return `${location.origin}${s === "/" ? "/" : s}`;
+  return `${location.origin}${sectionOf(location)}`;
 }
 
 /** Count a click on a call to action (category `CTA`, action `advisory` or `updates`). Website only. */
@@ -55,7 +65,7 @@ export function initAnalytics() {
   paq.push(["setSiteId", a.matomoSiteId]);
 
   let last = pageUrl();
-  addEventListener("hashchange", () => {
+  onRouteChange(() => {
     const url = pageUrl();
     if (url === last) return;
     paq.push(["setReferrerUrl", last]);

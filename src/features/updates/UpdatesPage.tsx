@@ -10,7 +10,7 @@ import { useI18n } from "@/i18n";
 export function UpdatesPage() {
   const { t } = useI18n();
   const formId = publisher.updates.hubspotFormId;
-  const siteLink = `${(publisher.siteUrl || "https://checkmypqc.com").replace(/\/$/, "")}/#/updates`;
+  const siteLink = `${(publisher.siteUrl || "https://checkmypqc.com").replace(/\/$/, "")}/updates/`;
   let body;
   if (__TARGET__ === "app")
     body = (

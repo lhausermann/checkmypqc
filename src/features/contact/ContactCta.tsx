@@ -7,7 +7,7 @@ import { href } from "@/lib/router";
 
 /** Website routes; the private app opens them on the public website (it never embeds third-party code). */
 function siteLink(path: string): { href: string; external: boolean } {
-  if (__TARGET__ === "app") return { href: `${(publisher.siteUrl || "https://checkmypqc.com").replace(/\/$/, "")}/#${path}`, external: true };
+  if (__TARGET__ === "app") return { href: `${(publisher.siteUrl || "https://checkmypqc.com").replace(/\/$/, "")}${path}/`, external: true };
   return { href: href(path), external: false };
 }
 

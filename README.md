@@ -115,19 +115,25 @@ and what it sends to Matomo (never the target) are in [ARCHITECTURE §6.1](docs/
 
 ## Answer pages, sitemap and AI crawlers
 
-The app uses `#` routes, which search engines and AI answer engines cannot read, so the website build also
-writes plain HTML pages at real paths, in all six languages:
-- the Learn topics;
-- `/fix/<stack>/` for each of the 26 guides;
-- `/findings/<ID>/` for each finding;
-- `/glossary/<term>/` and `/faq/`.
+The website is one site: the React app, served at real paths and prerendered at build time. Every public
+page exists as an HTML file in all six languages (English at the root, others under `/fr/`, `/de/`, `/es/`,
+`/it/`, `/nl/`), so people, search engines and AI assistants read the same light pages; in the browser the
+app then takes over the page. Pages include:
+- the Learn topics, About, Privacy, Contact, Get updates and the private app page;
+- `/fix/` and `/fix/<stack>/` for each of the 26 guides;
+- `/findings/` and `/findings/<ID>/` for each finding;
+- `/glossary/`, `/glossary/<term>/` and `/faq/`;
+- `/index/` and `/index/YYYY-MM/` (the monthly PQC index).
 
-Each page answers first and carries structured data (schema.org JSON-LD: FAQPage, HowTo, DefinedTerm,
-TechArticle, BreadcrumbList), a canonical URL, `hreflang` alternates and Open Graph tags. The build also
-writes `sitemap.xml` and a `robots.txt` that welcomes AI crawlers. `scripts/static-pages.ts` builds them
-from the same sources as the app; `tests/static-pages.test.ts` checks them. After a deploy, `make indexnow`
-tells Bing and other IndexNow engines what changed. `docs/aeo.md` lists the 20 questions to track in AI
-answer engines each month.
+Each page answers first and carries its own `<head>`: title, description, canonical URL, `hreflang`
+alternates, Open Graph tags, a link to the matching markdown for language models, and structured data
+(schema.org JSON-LD: FAQPage, HowTo, DefinedTerm, TechArticle, Dataset, BreadcrumbList). The build also
+writes `sitemap.xml` and a `robots.txt` that welcomes AI crawlers. The page list is
+`src/features/seo/pages.ts`; `scripts/prerender.ts` writes the files; `tests/prerender.test.ts` checks every
+page in every language. The private app keeps `#` routes. Shared results stay in the URL fragment
+(`/#/r?d=…`) on the website too, so they never reach the server. After a deploy, `make indexnow` tells Bing
+and other IndexNow engines what changed. `docs/aeo.md` lists the 20 questions to track in AI answer
+engines each month.
 
 ## Monthly PQC index
 

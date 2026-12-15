@@ -36,7 +36,11 @@
     "references": "Quellen",
     "referencesDesc": "Die Standards, Browser-Ankündigungen und Empfehlungen, auf die sich die Prüfung stützt.",
     "ai": "Mit KI-Assistenten nutzen",
-    "aiDesc": "Lassen Sie Claude, ChatGPT oder Ihren Coding-Assistenten einen Dienst prüfen und beheben, über unseren MCP-Server."
+    "aiDesc": "Lassen Sie Claude, ChatGPT oder Ihren Coding-Assistenten einen Dienst prüfen und beheben, über unseren MCP-Server.",
+    "faq": "FAQ",
+    "faqDesc": "Direkte Antworten zu Post-Quanten-TLS und -SSH: was prüfen, was beheben und bis wann.",
+    "glossary": "Glossar",
+    "glossaryDesc": "Post-Quanten-Begriffe in ein, zwei Sätzen, mit ihrer Quelle."
   },
   "footer": {
     "howItWorks": "So funktioniert es",
@@ -1051,5 +1055,9 @@
     "colLeaf": "Serverschlüssel",
     "notWebsitesTitle": "Warum manche Websites nicht antworten",
     "notWebsites": "Tranco ordnet Domainnamen danach, wie oft sie abgefragt und verlinkt werden, nicht Websites: Die Liste kombiniert Cisco Umbrella (DNS-Abfragen), Majestic (Links), Cloudflare Radar und Chrome-Telemetrie über 30 Tage. Ein großer Teil der Liste ist daher Infrastruktur, die niemand im Browser öffnet: CDN- und Cloud-Namen (akamai.net, cloudfront.net), Geräte- und Update-Dienste, DNS- und Telekom-Namen. Viele funktionieren nur über Subdomains und haben für den reinen Namen keine Adresse. Von den {scanned} geprüften Domains haben {dns} keine Adresse im DNS, und {other} weitere lieferten auf Port 443 keine verwertbare Antwort. Wir zählen sie nicht als klassisch: Es gibt nichts zu testen, daher beziehen sich die obigen Anteile auf die {reachable} Domains, die geantwortet haben."
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "lead": "Diese Seite gibt es nicht oder sie wurde verschoben. Prüfen Sie einen Dienst oder lesen Sie die Anleitungen."
   }
 }

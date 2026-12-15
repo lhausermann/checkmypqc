@@ -36,7 +36,11 @@
     "references": "References",
     "referencesDesc": "The standards, browser announcements and guidance the checker relies on.",
     "ai": "Use with AI assistants",
-    "aiDesc": "Ask Claude, ChatGPT or your coding assistant to check a service and fix it, through our MCP server."
+    "aiDesc": "Ask Claude, ChatGPT or your coding assistant to check a service and fix it, through our MCP server.",
+    "faq": "FAQ",
+    "faqDesc": "Direct answers about post-quantum TLS and SSH: what to check, fix and when.",
+    "glossary": "Glossary",
+    "glossaryDesc": "Post-quantum terms in one or two sentences, with their source."
   },
   "footer": {
     "howItWorks": "How it works",
@@ -1051,5 +1055,9 @@
     "colLeaf": "Server key",
     "notWebsitesTitle": "Why some of the sites do not answer",
     "notWebsites": "Tranco ranks domain names by how much they are queried and linked to, not websites: it combines Cisco Umbrella (DNS queries), Majestic (links), Cloudflare Radar and Chrome telemetry over 30 days. So a large share of the list is infrastructure that nobody opens in a browser: CDN and cloud names (akamai.net, cloudfront.net), device and update services, DNS and telecom names. Many of them work only through subdomains and have no address record on the bare name. Of the {scanned} domains scanned, {dns} have no address in DNS and {other} others gave no usable answer on port 443. We do not count them as classical: there is nothing to test, so the shares above are computed on the {reachable} domains that answered."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "lead": "This page does not exist, or it has moved. Check a service or browse the guides instead."
   }
 }

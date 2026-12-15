@@ -10,6 +10,7 @@ import { useApp } from "@/state/app";
 import { GitHubMark, sourceUrl } from "@/components/github";
 import { LanguageSelect } from "./LanguageSelect";
 import { LEARN_ITEMS } from "./nav";
+import { INDEX_MONTHS } from "@/features/pqc-index/data";
 
 function Wordmark() {
   const { t } = useI18n();
@@ -48,8 +49,9 @@ export function Header({ path }: { path: string }) {
   const primary = [
     { to: "/", label: t("nav.check") },
     { to: "/watchlist", label: t("nav.watchlist"), count: assets.length },
+    ...(!isApp && INDEX_MONTHS.length ? [{ to: "/index", label: t("index.navLabel") }] : []),
   ];
-  const learnActive = path.startsWith("/learn");
+  const learnActive = /^\/(learn|fix|findings|faq|glossary)(\/|$)/.test(path);
 
   return (
     <header className="sticky top-0 z-40 border-b bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/85">
@@ -60,7 +62,7 @@ export function Header({ path }: { path: string }) {
         <Wordmark />
         <nav aria-label="Main" className="ml-6 hidden items-center gap-1 md:flex">
           {primary.map((p) => (
-            <NavLink key={p.to} to={p.to} current={path === p.to}>
+            <NavLink key={p.to} to={p.to} current={path === p.to || (p.to !== "/" && path.startsWith(p.to + "/"))}>
               {p.label}
               {"count" in p && p.count ? (
                 <span className="rounded-full bg-muted px-1.5 text-xs tabular-nums text-muted-foreground">{p.count}</span>

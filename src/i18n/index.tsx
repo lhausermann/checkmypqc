@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import en from "./locales/en.json";
+import { onRouteChange, parsePath, PATH_MODE, setLinkLocale } from "@/lib/router";
 
 type Dict = Record<string, unknown>;
 
@@ -12,6 +13,7 @@ export const SUPPORTED = ["en", "fr", "de", "es", "it", "nl"].filter((l) => l in
 const STORAGE_KEY = "pqc-check.locale";
 
 export function savedLocale(): string | undefined {
+  if (typeof localStorage === "undefined") return undefined;
   try {
     const v = localStorage.getItem(STORAGE_KEY);
     return v && SUPPORTED.includes(v) ? v : undefined;
@@ -21,7 +23,7 @@ export function savedLocale(): string | undefined {
 }
 
 /** explicit → saved → first navigator.languages subtag match → en (PRD §13). Never IP-based. */
-export function resolveLocale(explicit?: string, saved = savedLocale(), langs: readonly string[] = navigator.languages ?? []): string {
+export function resolveLocale(explicit?: string, saved = savedLocale(), langs: readonly string[] = typeof navigator === "undefined" ? [] : navigator.languages ?? []): string {
   if (explicit && SUPPORTED.includes(explicit)) return explicit;
   if (saved) return saved;
   for (const l of langs) {
@@ -47,38 +49,63 @@ interface I18n {
   formatNumber(n: number): string;
 }
 
+/** The `t` function of one language (also used at build time to prerender pages). */
+export function translator(locale: string): TFn {
+  const dict = LOCALES[locale] ?? en;
+  const plural = new Intl.PluralRules(locale);
+  return (key, vars) => {
+    let k = key;
+    if (vars && typeof vars.count === "number") {
+      const pk = `${key}_${plural.select(vars.count)}`;
+      k = lookup(dict, pk) !== undefined || lookup(en, pk) !== undefined ? pk : `${key}_other`;
+    }
+    const raw = lookup(dict, k) ?? lookup(en, k);
+    if (typeof raw !== "string") return key;
+    return vars ? raw.replace(/\{(\w+)\}/g, (_, v) => (v in vars ? String(vars[v]) : `{${v}}`)) : raw;
+  };
+}
+
 const Ctx = createContext<I18n | null>(null);
 
-export function I18nProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState(() => resolveLocale());
+/** Remember the visitor's explicit language choice. */
+export function saveLocale(l: string) {
+  try {
+    localStorage.setItem(STORAGE_KEY, l);
+  } catch {
+    /* storage blocked: keep for this session */
+  }
+}
+
+/**
+ * On the website the language comes from the URL (`initialLocale`, then the route); the app resolves it
+ * from the saved choice and the browser's languages.
+ */
+export function I18nProvider({ children, initialLocale }: { children: ReactNode; initialLocale?: string }) {
+  const [locale, setLocaleState] = useState(() => resolveLocale(initialLocale));
+  // Links rendered below keep this language (website paths carry the /<lang>/ prefix).
+  if (PATH_MODE) setLinkLocale(locale);
 
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
 
+  // Website: following a link to /fr/… switches the language (without saving it as a choice).
+  useEffect(() => {
+    if (!PATH_MODE) return;
+    return onRouteChange(() => {
+      const l = parsePath(location.pathname).locale;
+      if (SUPPORTED.includes(l)) setLocaleState(l);
+    });
+  }, []);
+
   const setLocale = useCallback((l: string) => {
     if (!SUPPORTED.includes(l)) return;
-    try {
-      localStorage.setItem(STORAGE_KEY, l);
-    } catch {
-      /* storage blocked: keep for this session */
-    }
+    saveLocale(l);
     setLocaleState(l);
   }, []);
 
   const value = useMemo<I18n>(() => {
-    const dict = LOCALES[locale] ?? en;
-    const plural = new Intl.PluralRules(locale);
-    const t: TFn = (key, vars) => {
-      let k = key;
-      if (vars && typeof vars.count === "number") {
-        const pk = `${key}_${plural.select(vars.count)}`;
-        k = lookup(dict, pk) !== undefined || lookup(en, pk) !== undefined ? pk : `${key}_other`;
-      }
-      const raw = lookup(dict, k) ?? lookup(en, k);
-      if (typeof raw !== "string") return key;
-      return vars ? raw.replace(/\{(\w+)\}/g, (_, v) => (v in vars ? String(vars[v]) : `{${v}}`)) : raw;
-    };
+    const t = translator(locale);
     const dtf = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" });
     const rtf = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
     const nf = new Intl.NumberFormat(locale);

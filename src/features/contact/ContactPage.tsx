@@ -11,7 +11,7 @@ export function ContactPage() {
   const name = publisher.name || t("contact.fallbackPublisher");
   const { mode, url } = publisher.contact;
   // The app never embeds third-party code: it sends people to the website's contact page.
-  const appLink = publisher.siteUrl ? `${publisher.siteUrl.replace(/\/$/, "")}/#/contact` : "";
+  const appLink = publisher.siteUrl ? `${publisher.siteUrl.replace(/\/$/, "")}/contact/` : "";
 
   let body;
   if (__TARGET__ === "app") body = appLink ? <LinkOut href={appLink} /> : <FormPlaceholder />;

@@ -9,7 +9,9 @@ import * as wbnSign from "wbn-sign";
 import { publisher } from "./publisher.config";
 import { buildLlms, type Registry } from "./scripts/llms";
 import { buildCatalog } from "./scripts/catalog";
-import { buildStaticPages, LOCALES } from "./scripts/static-pages";
+import { indexFiles, indexMarkdown } from "./scripts/index-pages";
+import { prerender, type SsrModule } from "./scripts/prerender";
+import { pathToFileURL } from "node:url";
 
 const pkg = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"));
 
@@ -49,37 +51,6 @@ export function siteCsp(): string {
   ].join("; ");
 }
 
-/** Website only: canonical URL, description, social cards and structured data for the app's home page. */
-function siteHead(): string {
-  const base = publisher.siteUrl.replace(/\/$/, "");
-  const ld = {
-    "@context": "https://schema.org",
-    "@graph": [
-      { "@type": "Organization", "@id": `${base}/#org`, name: publisher.name, url: publisher.url },
-      { "@type": "WebSite", "@id": `${base}/#site`, url: `${base}/`, name: "checkmypqc.com", publisher: { "@id": `${base}/#org` } },
-      {
-        "@type": "WebApplication",
-        "@id": `${base}/#app`,
-        name: "checkmypqc.com",
-        url: `${base}/`,
-        description: "Check whether a website or SSH server uses post-quantum cryptography, with a live handshake, and how to fix it.",
-        applicationCategory: "SecurityApplication",
-        operatingSystem: "Any",
-        isAccessibleForFree: true,
-        offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
-        publisher: { "@id": `${base}/#org` },
-      },
-    ],
-  };
-  const desc = "Free post-quantum checker: see whether browsers get post-quantum key exchange (X25519MLKEM768) with your website or SSH server, and how to fix it.";
-  return [
-    `<link rel="canonical" href="${base}/" />`,
-    `<meta name="description" content="${desc}" />`,
-    `<meta property="og:type" content="website" /><meta property="og:title" content="checkmypqc.com: post-quantum checker" /><meta property="og:description" content="${desc}" /><meta property="og:url" content="${base}/" /><meta property="og:image" content="${base}/og.png" /><meta name="twitter:card" content="summary" />`,
-    `<script type="application/ld+json">${JSON.stringify(ld).replaceAll("<", "\\u003c")}</script>`,
-  ].join("\n    ");
-}
-
 function csp(target: "app" | "site", dev: boolean): Plugin {
   return {
     name: "pqc-csp",
@@ -87,12 +58,52 @@ function csp(target: "app" | "site", dev: boolean): Plugin {
       // The app gets its CSP from the signed bundle's headers; the dev server needs inline scripts for HMR.
       const tag =
         target === "site" && !dev
-          ? `<meta http-equiv="Content-Security-Policy" content="${siteCsp()}" />\n    <link rel="alternate" type="text/plain" href="/llms.txt" title="Summary for language models (llms.txt)" />\n    ${siteHead()}`
+          ? `<meta http-equiv="Content-Security-Policy" content="${siteCsp()}" />\n    <link rel="alternate" type="text/plain" href="/llms.txt" title="Summary for language models (llms.txt)" />\n    <!--seo-->`
           : "";
       return html.replace("<!--csp-->", tag);
     },
     generateBundle() {
       if (target === "site" && !dev) this.emitFile({ type: "asset", fileName: "csp.txt", source: siteCsp() + "; frame-ancestors 'none'\n" });
+    },
+  };
+}
+
+/** Monthly PQC index data (scripts/index/run.mjs); none yet means no index pages. */
+function indexData() {
+  const dir = new URL("./data/index/", import.meta.url);
+  return existsSync(dir)
+    ? readdirSync(dir)
+        .filter((f) => /^\d{4}-\d{2}\.json$/.test(f))
+        .map((f) => JSON.parse(readFileSync(new URL(f, dir), "utf8")))
+    : [];
+}
+
+/**
+ * Website only: after the client build, render every public page in every language from the React app
+ * (src/entry-server.tsx, built for Node into dist/ssr) and write it as HTML with its own <head>, plus
+ * sitemap.xml and robots.txt (scripts/prerender.ts).
+ */
+function prerenderPages(): Plugin {
+  let outDir = "";
+  return {
+    name: "pqc-prerender",
+    apply: "build",
+    configResolved(c) {
+      outDir = resolve(c.root, c.build.outDir);
+    },
+    async closeBundle() {
+      const { build } = await import("vite");
+      const ssrDir = resolve(outDir, "../ssr");
+      process.env.PQC_SSR_BUILD = "1";
+      try {
+        await build({ mode: "site", logLevel: "warn", publicDir: false, build: { ssr: "src/entry-server.tsx", outDir: ssrDir, emptyOutDir: true } });
+      } finally {
+        delete process.env.PQC_SSR_BUILD;
+      }
+      const ssr = (await import(pathToFileURL(join(ssrDir, "entry-server.js")).href + `?t=${Date.now()}`)) as SsrModule;
+      const today = new Date().toISOString().slice(0, 10);
+      const { pages } = prerender({ ssr, outDir, site: publisher, today });
+      console.log(`Prerendered ${pages} pages`);
     },
   };
 }
@@ -111,15 +122,17 @@ function llms(): Plugin {
       for (const p of out.pages) emit(`llms/${p.slug}.md`, p.body);
       // Read by the check server's MCP endpoint (server/src/mcp.rs).
       emit("mcp/catalog.json", JSON.stringify(buildCatalog({ en, site: publisher, version: pkg.version }), null, 1) + "\n");
-      // Crawlable answer pages in every language, sitemap.xml, robots.txt (scripts/static-pages.ts).
-      const dicts = Object.fromEntries(LOCALES.map((l) => [l, JSON.parse(readFileSync(new URL(`./src/i18n/locales/${l}.json`, import.meta.url), "utf8"))]));
-      const today = new Date().toISOString().slice(0, 10);
-      // Monthly PQC index data (scripts/index/run.mjs); none yet means no index pages.
-      const indexDir = new URL("./data/index/", import.meta.url);
-      const index = existsSync(indexDir)
-        ? readdirSync(indexDir).filter((f) => /^\d{4}-\d{2}\.json$/.test(f)).map((f) => JSON.parse(readFileSync(new URL(f, indexDir), "utf8")))
-        : [];
-      for (const f of buildStaticPages({ dicts: dicts as never, registry, site: publisher, version: pkg.version, today, analytics: publisher.analytics, index })) emit(f.path, f.content);
+      // Monthly PQC index: data downloads and the markdown summary (the pages are prerendered React pages).
+      const months = indexData();
+      for (const f of indexFiles(months)) emit(f.path, f.content);
+      if (months.length) {
+        const t = (key: string, vars: Record<string, string> = {}) => {
+          let s = String(key.split(".").reduce<unknown>((o, k) => (o && typeof o === "object" ? (o as Record<string, unknown>)[k] : undefined), en) ?? key);
+          for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, v);
+          return s;
+        };
+        emit("llms/pqc-index.md", indexMarkdown({ en: t, months, base: publisher.siteUrl.replace(/\/$/, "") }));
+      }
     },
   };
 }
@@ -178,7 +191,7 @@ export default defineConfig(({ mode, command }) => {
   const enginePkg = new URL("./src/engine-pkg/pqc_engine.js", import.meta.url);
   const engine = target === "app" && existsSync(enginePkg) ? "./src/core/engine-entry.ts" : "./src/core/engine-stub.ts";
   return {
-    plugins: [react(), tailwindcss(), csp(target, command === "serve"), ...(target === "site" && command === "build" ? [llms()] : []), ...(target === "app" && command === "build" ? signedBundle() : [])],
+    plugins: [react(), tailwindcss(), csp(target, command === "serve"), ...(target === "site" && command === "build" && !process.env.PQC_SSR_BUILD ? [llms(), prerenderPages()] : []), ...(target === "app" && command === "build" ? signedBundle() : [])],
     resolve: {
       alias: {
         "@engine": fileURLToPath(new URL(engine, import.meta.url)),

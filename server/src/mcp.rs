@@ -283,10 +283,10 @@ fn error_text(e: &CheckError, ports: &[u16]) -> String {
         CheckError::Busy => "The checker is busy. Try again in a moment.".into(),
         CheckError::Guard(code) => match *code {
             "port_not_allowed" => format!(
-                "That port is not checked by the online checker. Allowed ports: {}. The private app (https://checkmypqc.com/#/install) can check any port from your own device.",
+                "That port is not checked by the online checker. Allowed ports: {}. The private app (https://checkmypqc.com/install/) can check any port from your own device.",
                 ports.iter().map(u16::to_string).collect::<Vec<_>>().join(", ")
             ),
-            "not_public" => "This name points to a private or internal address. The online checker only tests public services; the private app (https://checkmypqc.com/#/install) can check internal ones from your network.".into(),
+            "not_public" => "This name points to a private or internal address. The online checker only tests public services; the private app (https://checkmypqc.com/install/) can check internal ones from your network.".into(),
             "invalid_host" => "That is not a valid host name or IP address: give a full domain name such as example.com, or a public IP address.".into(),
             other => format!("The check could not run ({other})."),
         },

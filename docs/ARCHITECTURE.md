@@ -462,7 +462,9 @@ sees sockets or bytes.
 
 ### 7.3 UI
 
-- Routing is hash-based (`lib/router.ts`), so the site is static files and fragments never reach the server.
+- Routing (`lib/router.ts`): real paths on the website, `#` routes in the private app. Whatever could
+  name a checked service stays in the fragment on both (`#/r?d=…` shared results, `#/?target=…` pre-filled
+  checks), so it never reaches the server. Old `#/learn/…` links are rewritten to their path.
 - Components are [shadcn/ui](https://ui.shadcn.com) (Radix) with Tailwind.
 - `features/check/ResultCard.tsx` turns an observation into the result card: verdict, reason sentence,
   browser group, TLS 1.2 note, per-probe rows, certificate chain, the SSH client table and OpenSSH hints.
@@ -474,29 +476,37 @@ sees sockets or bytes.
 - **Monthly PQC index** (`scripts/index/`, `scripts/index-pages.ts`). `run.mjs` scans the Tranco top N with the
   native probe, `aggregate.mjs` reduces each site to a compact record and the month to counts, and
   `.github/workflows/pqc-index.yml` opens a pull request with `data/index/YYYY-MM.json` (totals plus the top 100
-  sites). The site build turns those files into `/index/` (latest and history), `/index/YYYY-MM/`, JSON and CSV
-  downloads, a `Dataset` JSON-LD block and `/llms/pqc-index.md`. With no data files there are no index pages.
+  sites). The site bundles those files (`src/features/pqc-index/data.ts`) and prerenders `/index/` (latest and
+  history) and `/index/YYYY-MM/` with a `Dataset` JSON-LD block; `scripts/index-pages.ts` writes the JSON and
+  CSV downloads and `/llms/pqc-index.md`. With no data files there are no index pages.
   Method: [index-methodology.md](index-methodology.md).
 
-- **Answer pages (`scripts/static-pages.ts`).** The website build writes about 65 plain HTML pages per
-  language under real paths, for search engines and AI answer engines that cannot read `#` routes:
-  - Learn topics, rendered from the same markdown as the llms pages, in each language;
+- **One site, prerendered (`src/entry-server.tsx`, `scripts/prerender.ts`).** The website uses real paths
+  (`/learn/why-pqc/`, `/fr/fix/nginx/`); the private app keeps `#` routes. After the client build, the
+  website build compiles `src/entry-server.tsx` for Node and renders every public page in every language
+  with the React app itself, into `dist/site/<path>/index.html`. Each file gets its own `<head>`
+  (title, description, canonical, `hreflang`, Open Graph, markdown alternate, JSON-LD). In the browser,
+  `main.tsx` hydrates a prerendered page in place; other routes (watchlist, saved services, shared results)
+  render from scratch. The page list and its metadata are in `src/features/seo/pages.ts`, used by both the
+  app (breadcrumbs, related links, "updated" date: `PageFrame.tsx`) and the build (head, sitemap). Pages:
+  - Learn topics, About, Privacy, Algorithms, Contact, Get updates, Install;
   - `/fix/` and `/fix/<stack>/` (HowTo);
-  - `/findings/<ID>/`;
-  - `/glossary/<term>/` (DefinedTerm; terms and sources in `src/features/content/glossary.ts`);
-  - `/faq/` (FAQPage).
+  - `/findings/` and `/findings/<ID>/`;
+  - `/glossary/` and `/glossary/<term>/` (DefinedTerm; terms and sources in `src/features/content/glossary.ts`);
+  - `/faq/` (FAQPage);
+  - `/index/` and `/index/YYYY-MM/` (Dataset).
 
-  English is at the root, other languages under `/<lang>/`, linked by `hreflang`. The pages use inline CSS
-  and no inline script, so the site CSP holds. `/static/analytics.js` counts visits with the same rules as
-  the app (cookieless, Do Not Track, path only) and clicks on the call to action. The same step writes
-  `sitemap.xml` and `robots.txt`.
+  English is at the root, other languages under `/<lang>/`, linked by `hreflang`. On the bare home page,
+  a visitor whose saved or browser language is another one is sent to that language's home. The server
+  answers browser-only routes (`/watchlist/`, `/data/`, `/asset/…`) with the app shell and status 200, and
+  unknown paths with the shell and a real 404. The same build step writes `sitemap.xml` and `robots.txt`.
 - **Get updates and advisory.** `/updates` loads a HubSpot form (`publisher.updates.hubspotFormId`, currently the same form as Contact)
   when the page opens. `AdvisoryCta` ("Get advisory", "Get updates") ends content pages and result cards;
   clicks are Matomo events (category `CTA`). In the private app it links to the website.
 
 - **llms.txt** (`scripts/llms.ts`): at build time, plain-text and Markdown versions of the Learn pages,
   the registry and the result meanings are generated from the same sources the pages use. They are
-  needed because language models cannot read the `#` routes.
+  kept as clean text for language models, next to the prerendered pages.
 - **Analytics** (`lib/analytics.ts`, website only): Matomo without cookies, respecting Do Not Track.
   Only a coarse section name (such as `/learn`) is reported. Fragments, query strings, hostnames and
   results are never sent.

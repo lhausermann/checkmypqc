@@ -36,7 +36,11 @@
     "references": "Riferimenti",
     "referencesDesc": "Gli standard, gli annunci dei browser e le raccomandazioni su cui si basa la verifica.",
     "ai": "Usare con gli assistenti IA",
-    "aiDesc": "Chieda a Claude, ChatGPT o al Suo assistente di programmazione di verificare un servizio e correggerlo, con il nostro server MCP."
+    "aiDesc": "Chieda a Claude, ChatGPT o al Suo assistente di programmazione di verificare un servizio e correggerlo, con il nostro server MCP.",
+    "faq": "Domande frequenti",
+    "faqDesc": "Risposte dirette su TLS e SSH post-quantistici: cosa verificare, cosa correggere e quando.",
+    "glossary": "Glossario",
+    "glossaryDesc": "I termini post-quantistici in una o due frasi, con la loro fonte."
   },
   "footer": {
     "howItWorks": "Come funziona",
@@ -1053,5 +1057,9 @@
     "colLeaf": "Chiave del server",
     "notWebsitesTitle": "Perché alcuni siti non rispondono",
     "notWebsites": "Tranco classifica nomi di dominio in base a quanto sono interrogati e collegati, non siti web: combina Cisco Umbrella (query DNS), Majestic (link), Cloudflare Radar e la telemetria di Chrome su 30 giorni. Gran parte dell'elenco è quindi infrastruttura che nessuno apre in un browser: nomi di CDN e di cloud (akamai.net, cloudfront.net), servizi di dispositivi e aggiornamenti, nomi DNS e di telecomunicazioni. Molti funzionano solo tramite sottodomini e non hanno un indirizzo sul nome semplice. Dei {scanned} domini analizzati, {dns} non hanno alcun indirizzo nel DNS e altri {other} non hanno dato una risposta utilizzabile sulla porta 443. Non li contiamo come classici: non c'è nulla da verificare, quindi le percentuali sopra sono calcolate sui {reachable} domini che hanno risposto."
+  },
+  "notFound": {
+    "title": "Pagina non trovata",
+    "lead": "Questa pagina non esiste o è stata spostata. Verifichi un servizio o consulti le guide."
   }
 }
