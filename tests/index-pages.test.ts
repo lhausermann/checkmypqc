@@ -47,6 +47,10 @@ describe("PQC index files", () => {
     expect(md).toContain("1 of them (33%)");
     expect(md).toContain("73 days after this scan");
     expect(md).toContain("https://checkmypqc.com/index/2027-01/");
+    // Empty rows are left out; classical is explained.
+    expect(md).not.toContain(get("verdict.experimental.label"));
+    expect(md).not.toContain(get("finding.CMP-TLS-CERT-CA-P256-LIKELY.title"));
+    expect(md).toContain(get("index.hintClassical"));
     expect(md).not.toMatch(/\{[a-z]+\}/);
   });
 });

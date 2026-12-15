@@ -1021,7 +1021,7 @@
     "keyExchangeTitle": "Échange de clés",
     "keyExchangeLead": "Ce qu'obtient un navigateur actuel à la connexion, parmi les sites qui ont répondu.",
     "rowBrowserPq": "Le navigateur obtient un échange de clés post-quantique",
-    "rowPqOther": "Post-quantique pris en charge, mais pas ce que reçoit un navigateur",
+    "rowPqOther": "Post-quantique pris en charge, mais un navigateur obtient du classique",
     "chainTitle": "Certificats et transition",
     "chainLead": "Constats sur les sites qui ont répondu. Une autorité de certification P-256 dans la chaîne est ce en quoi Chrome prévoit de ne plus avoir confiance le 15 mars 2027.",
     "trendTitle": "Mois par mois",
@@ -1054,7 +1054,12 @@
     "datasetDescription": "Résultats mensuels des vérifications d'échange de clés post-quantique et de chaînes de certificats pour les sites web les plus visités, par checkmypqc.com.",
     "colLeaf": "Clé du serveur",
     "notWebsitesTitle": "Pourquoi certains sites ne répondent pas",
-    "notWebsites": "Tranco classe des noms de domaine selon la fréquence à laquelle ils sont interrogés et référencés, pas des sites web : la liste combine Cisco Umbrella (requêtes DNS), Majestic (liens), Cloudflare Radar et la télémétrie de Chrome sur 30 jours. Une grande part de la liste est donc de l'infrastructure que personne n'ouvre dans un navigateur : noms de CDN et de cloud (akamai.net, cloudfront.net), services d'appareils et de mises à jour, noms DNS et télécoms. Beaucoup ne fonctionnent que via des sous-domaines et n'ont aucune adresse sur le nom nu. Sur les {scanned} domaines analysés, {dns} n'ont aucune adresse dans le DNS et {other} autres n'ont donné aucune réponse exploitable sur le port 443. Nous ne les comptons pas comme classiques : il n'y a rien à tester, donc les parts ci-dessus sont calculées sur les {reachable} domaines qui ont répondu."
+    "notWebsites": "Tranco classe des noms de domaine selon la fréquence à laquelle ils sont interrogés et référencés, pas des sites web : la liste combine Cisco Umbrella (requêtes DNS), Majestic (liens), Cloudflare Radar et la télémétrie de Chrome sur 30 jours. Une grande part de la liste est donc de l'infrastructure que personne n'ouvre dans un navigateur : noms de CDN et de cloud (akamai.net, cloudfront.net), services d'appareils et de mises à jour, noms DNS et télécoms. Beaucoup ne fonctionnent que via des sous-domaines et n'ont aucune adresse sur le nom nu. Sur les {scanned} domaines analysés, {dns} n'ont aucune adresse dans le DNS et {other} autres n'ont donné aucune réponse exploitable sur le port 443. Nous ne les comptons pas comme classiques : il n'y a rien à tester, donc les parts ci-dessus sont calculées sur les {reachable} domaines qui ont répondu.",
+    "hintBrowserPq": "Notre poignée de main imitant un navigateur proposait X25519MLKEM768 et X25519, et le site a choisi X25519MLKEM768.",
+    "hintPqOther": "Le site a mené à bien ou accepté un échange de clés post-quantique dans une de nos autres poignées de main, mais pas dans celle qui imite un navigateur. En général, son ordre de groupes place X25519 en premier.",
+    "hintExperimental": "Le site n'a accepté qu'un algorithme post-quantique provisoire, antérieur à la norme.",
+    "hintClassical": "Le site a répondu mais a refusé tous les groupes post-quantiques proposés : ses clés de session reposent uniquement sur un échange de clés classique (X25519 ou ECDHE). Un trafic enregistré aujourd'hui pourrait être déchiffré quand un ordinateur quantique assez puissant existera (« récolter maintenant, déchiffrer plus tard »).",
+    "hintNoTls13": "{n} d'entre eux ne proposent pas TLS 1.3, nécessaire à l'échange de clés post-quantique."
   },
   "notFound": {
     "title": "Page introuvable",

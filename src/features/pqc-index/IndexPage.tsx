@@ -11,8 +11,10 @@ import { CUTOFF_SOURCE, formatPct, INDEX_MONTHS, indexHeadline, LICENSE, monthLa
 type Tone = "good" | "warn" | "mid" | "mute";
 const FILL: Record<Tone, string> = { good: "bg-primary", warn: "bg-destructive", mid: "bg-amber-500", mute: "bg-slate-400" };
 
-function Bar({ label, n, of, tone = "good" }: { label: string; n: number; of: number; tone?: Tone }) {
+function Bar({ label, n, of, tone = "good", hint }: { label: string; n: number; of: number; tone?: Tone; hint?: string }) {
   const { locale } = useI18n();
+  // A row with nothing in it says nothing; the method section says what is checked.
+  if (n === 0) return null;
   const pct = formatPct(n, of, locale);
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_6rem] items-center gap-x-3 gap-y-1">
@@ -23,6 +25,7 @@ function Bar({ label, n, of, tone = "good" }: { label: string; n: number; of: nu
       <span className="text-right text-sm tabular-nums">
         {pct} <span className="text-muted-foreground">({n})</span>
       </span>
+      {hint && <span className="col-span-2 text-xs text-muted-foreground">{hint}</span>}
     </div>
   );
 }
@@ -36,6 +39,8 @@ function Month({ m }: { m: IndexMonth }) {
   const s = m.summary;
   const pqOther = Math.max(0, s.verdicts.pqc_used + s.verdicts.pqc_supported - s.browserPq);
   const dns = s.unreachable.byReason.dns ?? 0;
+  const noTls13 = s.findings["CMP-TLS-NO-TLS13"] ?? 0;
+  const classicalHint = t("index.hintClassical") + (noTls13 ? " " + t("index.hintNoTls13", { n: noTls13 }) : "");
   const fmtDate = (iso: string) => new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(new Date(iso + "T00:00:00Z"));
   const methodVars = { top: String(m.tranco.top), id: m.tranco.id, date: fmtDate(m.tranco.date), workers: "8" };
   const section = "flex flex-col gap-3";
@@ -55,10 +60,10 @@ function Month({ m }: { m: IndexMonth }) {
         <h2 className={h2}>{t("index.keyExchangeTitle")}</h2>
         <p className="text-sm text-muted-foreground">{t("index.keyExchangeLead")}</p>
         <div className="flex flex-col gap-3 rounded-xl border bg-card p-5">
-          <Bar label={t("index.rowBrowserPq")} n={s.browserPq} of={s.reachable} />
-          <Bar label={t("index.rowPqOther")} n={pqOther} of={s.reachable} tone="mute" />
-          <Bar label={t("verdict.experimental.label")} n={s.verdicts.experimental} of={s.reachable} tone="mid" />
-          <Bar label={t("verdict.classical.label")} n={s.verdicts.classical} of={s.reachable} tone="warn" />
+          <Bar label={t("index.rowBrowserPq")} n={s.browserPq} of={s.reachable} hint={t("index.hintBrowserPq")} />
+          <Bar label={t("index.rowPqOther")} n={pqOther} of={s.reachable} tone="mute" hint={t("index.hintPqOther")} />
+          <Bar label={t("verdict.experimental.label")} n={s.verdicts.experimental} of={s.reachable} tone="mid" hint={t("index.hintExperimental")} />
+          <Bar label={t("verdict.classical.label")} n={s.verdicts.classical} of={s.reachable} tone="warn" hint={classicalHint} />
         </div>
       </section>
 

@@ -1021,7 +1021,7 @@
     "keyExchangeTitle": "Key exchange",
     "keyExchangeLead": "What a current browser gets when it connects, among the sites that answered.",
     "rowBrowserPq": "Browser gets post-quantum key exchange",
-    "rowPqOther": "Post-quantum supported, but not what a browser gets",
+    "rowPqOther": "Supports post-quantum, but a browser gets classical",
     "chainTitle": "Certificates and transition",
     "chainLead": "Findings on the sites that answered. A P-256 certificate authority in the chain is what Chrome intends to stop trusting on 15 March 2027.",
     "trendTitle": "Month by month",
@@ -1054,7 +1054,12 @@
     "datasetDescription": "Monthly results of post-quantum key exchange and certificate chain checks for the top websites, from checkmypqc.com.",
     "colLeaf": "Server key",
     "notWebsitesTitle": "Why some of the sites do not answer",
-    "notWebsites": "Tranco ranks domain names by how much they are queried and linked to, not websites: it combines Cisco Umbrella (DNS queries), Majestic (links), Cloudflare Radar and Chrome telemetry over 30 days. So a large share of the list is infrastructure that nobody opens in a browser: CDN and cloud names (akamai.net, cloudfront.net), device and update services, DNS and telecom names. Many of them work only through subdomains and have no address record on the bare name. Of the {scanned} domains scanned, {dns} have no address in DNS and {other} others gave no usable answer on port 443. We do not count them as classical: there is nothing to test, so the shares above are computed on the {reachable} domains that answered."
+    "notWebsites": "Tranco ranks domain names by how much they are queried and linked to, not websites: it combines Cisco Umbrella (DNS queries), Majestic (links), Cloudflare Radar and Chrome telemetry over 30 days. So a large share of the list is infrastructure that nobody opens in a browser: CDN and cloud names (akamai.net, cloudfront.net), device and update services, DNS and telecom names. Many of them work only through subdomains and have no address record on the bare name. Of the {scanned} domains scanned, {dns} have no address in DNS and {other} others gave no usable answer on port 443. We do not count them as classical: there is nothing to test, so the shares above are computed on the {reachable} domains that answered.",
+    "hintBrowserPq": "Our browser-like handshake offered X25519MLKEM768 and X25519, and the site chose X25519MLKEM768.",
+    "hintPqOther": "The site completed or accepted a post-quantum key exchange in one of our other handshakes, but not in the browser-like one. Usually its group order puts X25519 first.",
+    "hintExperimental": "The site accepted only a draft, pre-standard post-quantum algorithm.",
+    "hintClassical": "The site answered but refused every post-quantum group we offered, so its session keys rest on classical key exchange (X25519 or ECDHE) alone. Traffic recorded today could be decrypted once a large enough quantum computer exists (\"harvest now, decrypt later\").",
+    "hintNoTls13": "{n} of them do not offer TLS 1.3, which post-quantum key exchange needs."
   },
   "notFound": {
     "title": "Page not found",

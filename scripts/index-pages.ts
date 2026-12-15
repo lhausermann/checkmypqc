@@ -47,6 +47,15 @@ export function indexMarkdown(a: { en: Get; months: IndexMonth[]; base: string }
   const days = daysToCutoff(m.generated);
   const p256 = s.p256.caCertain + s.p256.caLikely;
   const g = a.en;
+  const pqOther = Math.max(0, s.verdicts.pqc_used + s.verdicts.pqc_supported - s.browserPq);
+  const noTls13 = s.findings["CMP-TLS-NO-TLS13"] ?? 0;
+  const classicalHint = g("index.hintClassical") + (noTls13 ? " " + g("index.hintNoTls13", { n: String(noTls13) }) : "");
+  // Rows with a zero count are left out, as on the page.
+  const rows = (r: [string, number, number, string?][]) =>
+    r
+      .filter(([, n]) => n > 0)
+      .map(([label, n, of, hint]) => `- ${label}: ${pct(n, of)} (${n})${hint ? ` — ${hint}` : ""}`)
+      .join("\n");
   return [
     `# ${g("index.title")}`,
     `> ${g("index.lead")}`,
@@ -54,14 +63,19 @@ export function indexMarkdown(a: { en: Get; months: IndexMonth[]; base: string }
     g("index.headlineP256", { n: String(p256), pct: ((p256 / (s.reachable || 1)) * 100).toFixed(0), days: String(Math.abs(days)) }) + ` Source: ${CUTOFF_SOURCE}`,
     g("index.scanned", { scanned: String(s.scanned), reachable: String(s.reachable), unreachable: String(s.unreachable.total) }),
     `## ${g("index.keyExchangeTitle")}`,
-    [`- ${g("index.rowBrowserPq")}: ${pct(s.browserPq, s.reachable)} (${s.browserPq})`, `- ${g("verdict.classical.label")}: ${pct(s.verdicts.classical, s.reachable)} (${s.verdicts.classical})`].join("\n"),
+    rows([
+      [g("index.rowBrowserPq"), s.browserPq, s.reachable, g("index.hintBrowserPq")],
+      [g("index.rowPqOther"), pqOther, s.reachable, g("index.hintPqOther")],
+      [g("verdict.experimental.label"), s.verdicts.experimental, s.reachable, g("index.hintExperimental")],
+      [g("verdict.classical.label"), s.verdicts.classical, s.reachable, classicalHint],
+    ]),
     `## ${g("index.chainTitle")}`,
-    [
-      `- ${g("finding.CMP-TLS-CERT-CA-P256.title")}: ${pct(s.p256.caCertain, s.reachable)} (${s.p256.caCertain})`,
-      `- ${g("finding.CMP-TLS-CERT-CA-P256-LIKELY.title")}: ${pct(s.p256.caLikely, s.reachable)} (${s.p256.caLikely})`,
-      `- ${g("finding.CMP-TLS-CERT-LEAF-P256.title")}: ${pct(s.p256.leaf, s.reachable)} (${s.p256.leaf})`,
-      `- ${g("finding.CMP-TLS-TLS12-ACCEPTED.title")}: ${pct(s.tls12.accepted, s.tls12.tested)} (${s.tls12.accepted})`,
-    ].join("\n"),
+    rows([
+      [g("finding.CMP-TLS-CERT-CA-P256.title"), s.p256.caCertain, s.reachable],
+      [g("finding.CMP-TLS-CERT-CA-P256-LIKELY.title"), s.p256.caLikely, s.reachable],
+      [g("finding.CMP-TLS-CERT-LEAF-P256.title"), s.p256.leaf, s.reachable],
+      [g("finding.CMP-TLS-TLS12-ACCEPTED.title"), s.tls12.accepted, s.tls12.tested],
+    ]),
     `## ${g("index.methodTitle")}`,
     [1, 2, 3, 4, 5, 6].map((n) => `- ${g(`index.m${n}`, { top: String(m.tranco.top), id: m.tranco.id, date: m.tranco.date, workers: "8" })}`).join("\n"),
     `Data: ${a.base}/index/data/latest.json · ${a.base}/index/${m.month}/ (${LICENSE})`,

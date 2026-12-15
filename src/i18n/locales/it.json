@@ -1023,7 +1023,7 @@
     "keyExchangeTitle": "Scambio di chiavi",
     "keyExchangeLead": "Ciò che ottiene un browser attuale quando si connette, tra i siti che hanno risposto.",
     "rowBrowserPq": "Il browser ottiene lo scambio di chiavi post-quantistico",
-    "rowPqOther": "Post-quantistico supportato, ma non ciò che ottiene un browser",
+    "rowPqOther": "Post-quantistico supportato, ma un browser ottiene classico",
     "chainTitle": "Certificati e transizione",
     "chainLead": "Rilievi sui siti che hanno risposto. Una autorità di certificazione P-256 nella catena è ciò che Chrome prevede di non considerare più attendibile dal 15 marzo 2027.",
     "trendTitle": "Mese per mese",
@@ -1056,7 +1056,12 @@
     "datasetDescription": "Risultati mensili delle verifiche di scambio di chiavi post-quantistico e di catene di certificati per i siti web principali, da checkmypqc.com.",
     "colLeaf": "Chiave del server",
     "notWebsitesTitle": "Perché alcuni siti non rispondono",
-    "notWebsites": "Tranco classifica nomi di dominio in base a quanto sono interrogati e collegati, non siti web: combina Cisco Umbrella (query DNS), Majestic (link), Cloudflare Radar e la telemetria di Chrome su 30 giorni. Gran parte dell'elenco è quindi infrastruttura che nessuno apre in un browser: nomi di CDN e di cloud (akamai.net, cloudfront.net), servizi di dispositivi e aggiornamenti, nomi DNS e di telecomunicazioni. Molti funzionano solo tramite sottodomini e non hanno un indirizzo sul nome semplice. Dei {scanned} domini analizzati, {dns} non hanno alcun indirizzo nel DNS e altri {other} non hanno dato una risposta utilizzabile sulla porta 443. Non li contiamo come classici: non c'è nulla da verificare, quindi le percentuali sopra sono calcolate sui {reachable} domini che hanno risposto."
+    "notWebsites": "Tranco classifica nomi di dominio in base a quanto sono interrogati e collegati, non siti web: combina Cisco Umbrella (query DNS), Majestic (link), Cloudflare Radar e la telemetria di Chrome su 30 giorni. Gran parte dell'elenco è quindi infrastruttura che nessuno apre in un browser: nomi di CDN e di cloud (akamai.net, cloudfront.net), servizi di dispositivi e aggiornamenti, nomi DNS e di telecomunicazioni. Molti funzionano solo tramite sottodomini e non hanno un indirizzo sul nome semplice. Dei {scanned} domini analizzati, {dns} non hanno alcun indirizzo nel DNS e altri {other} non hanno dato una risposta utilizzabile sulla porta 443. Non li contiamo come classici: non c'è nulla da verificare, quindi le percentuali sopra sono calcolate sui {reachable} domini che hanno risposto.",
+    "hintBrowserPq": "Il nostro handshake simile a un browser offriva X25519MLKEM768 e X25519, e il sito ha scelto X25519MLKEM768.",
+    "hintPqOther": "Il sito ha completato o accettato uno scambio di chiavi post-quantistico in un altro dei nostri handshake, ma non in quello simile a un browser. Di solito il suo ordine dei gruppi mette X25519 per primo.",
+    "hintExperimental": "Il sito ha accettato solo un algoritmo post-quantistico provvisorio, precedente allo standard.",
+    "hintClassical": "Il sito ha risposto ma ha rifiutato ogni gruppo post-quantistico offerto, quindi le sue chiavi di sessione si basano solo su uno scambio di chiavi classico (X25519 o ECDHE). Il traffico registrato oggi potrebbe essere decifrato quando esisterà un computer quantistico abbastanza grande («raccogli ora, decifra dopo»).",
+    "hintNoTls13": "{n} di questi non offrono TLS 1.3, necessario per lo scambio di chiavi post-quantistico."
   },
   "notFound": {
     "title": "Pagina non trovata",

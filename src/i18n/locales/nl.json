@@ -1021,7 +1021,7 @@
     "keyExchangeTitle": "Sleuteluitwisseling",
     "keyExchangeLead": "Wat een actuele browser krijgt bij het verbinden, onder de sites die antwoordden.",
     "rowBrowserPq": "Browser krijgt post-quantum sleuteluitwisseling",
-    "rowPqOther": "Post-quantum ondersteund, maar niet wat een browser krijgt",
+    "rowPqOther": "Ondersteunt post-quantum, maar een browser krijgt klassiek",
     "chainTitle": "Certificaten en overgang",
     "chainLead": "Bevindingen over de sites die antwoordden. Een P-256-certificeringsinstantie in de keten is wat Chrome van plan is vanaf 15 maart 2027 niet meer te vertrouwen.",
     "trendTitle": "Maand voor maand",
@@ -1054,7 +1054,12 @@
     "datasetDescription": "Maandelijkse uitslagen van de controles op post-quantum sleuteluitwisseling en certificaatketens voor de populairste websites, van checkmypqc.com.",
     "colLeaf": "Serversleutel",
     "notWebsitesTitle": "Waarom sommige sites niet antwoorden",
-    "notWebsites": "Tranco rangschikt domeinnamen op hoe vaak ze worden opgevraagd en gelinkt, geen websites: de lijst combineert Cisco Umbrella (DNS-queries), Majestic (links), Cloudflare Radar en Chrome-telemetrie over 30 dagen. Een groot deel van de lijst is dus infrastructuur die niemand in een browser opent: CDN- en cloudnamen (akamai.net, cloudfront.net), apparaat- en updatediensten, DNS- en telecomnamen. Veel ervan werken alleen via subdomeinen en hebben geen adres op de kale naam. Van de {scanned} gescande domeinen hebben er {dns} geen adres in DNS en gaven er {other} geen bruikbaar antwoord op poort 443. We tellen ze niet als klassiek: er is niets te testen, dus de percentages hierboven zijn berekend over de {reachable} domeinen die antwoordden."
+    "notWebsites": "Tranco rangschikt domeinnamen op hoe vaak ze worden opgevraagd en gelinkt, geen websites: de lijst combineert Cisco Umbrella (DNS-queries), Majestic (links), Cloudflare Radar en Chrome-telemetrie over 30 dagen. Een groot deel van de lijst is dus infrastructuur die niemand in een browser opent: CDN- en cloudnamen (akamai.net, cloudfront.net), apparaat- en updatediensten, DNS- en telecomnamen. Veel ervan werken alleen via subdomeinen en hebben geen adres op de kale naam. Van de {scanned} gescande domeinen hebben er {dns} geen adres in DNS en gaven er {other} geen bruikbaar antwoord op poort 443. We tellen ze niet als klassiek: er is niets te testen, dus de percentages hierboven zijn berekend over de {reachable} domeinen die antwoordden.",
+    "hintBrowserPq": "Onze browserachtige handshake bood X25519MLKEM768 en X25519 aan, en de site koos X25519MLKEM768.",
+    "hintPqOther": "De site voltooide of accepteerde een post-quantum sleuteluitwisseling in een van onze andere handshakes, maar niet in de browserachtige. Meestal zet de groepsvolgorde X25519 voorop.",
+    "hintExperimental": "De site accepteerde alleen een voorlopig, pre-standaard post-quantum algoritme.",
+    "hintClassical": "De site antwoordde maar weigerde elke aangeboden post-quantum groep, dus de sessiesleutels berusten alleen op klassieke sleuteluitwisseling (X25519 of ECDHE). Verkeer dat vandaag wordt opgenomen, kan worden ontsleuteld zodra er een groot genoeg quantumcomputer bestaat (\"nu oogsten, later ontsleutelen\").",
+    "hintNoTls13": "{n} daarvan bieden geen TLS 1.3, dat nodig is voor post-quantum sleuteluitwisseling."
   },
   "notFound": {
     "title": "Pagina niet gevonden",

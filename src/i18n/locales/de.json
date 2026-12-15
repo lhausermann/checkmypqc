@@ -1021,7 +1021,7 @@
     "keyExchangeTitle": "Schlüsselaustausch",
     "keyExchangeLead": "Was ein aktueller Browser beim Verbindungsaufbau erhält, unter den Websites, die geantwortet haben.",
     "rowBrowserPq": "Browser erhält Post-Quanten-Schlüsselaustausch",
-    "rowPqOther": "Post-Quanten unterstützt, aber nicht das, was ein Browser erhält",
+    "rowPqOther": "Post-Quanten unterstützt, aber ein Browser bekommt klassisch",
     "chainTitle": "Zertifikate und Umstellung",
     "chainLead": "Befunde zu den Websites, die geantwortet haben. Einer P-256-Zertifizierungsstelle in der Kette will Chrome ab dem 15. März 2027 nicht mehr vertrauen.",
     "trendTitle": "Monat für Monat",
@@ -1054,7 +1054,12 @@
     "datasetDescription": "Monatliche Ergebnisse der Prüfungen auf Post-Quanten-Schlüsselaustausch und Zertifikatsketten für die Top-Websites, von checkmypqc.com.",
     "colLeaf": "Serverschlüssel",
     "notWebsitesTitle": "Warum manche Websites nicht antworten",
-    "notWebsites": "Tranco ordnet Domainnamen danach, wie oft sie abgefragt und verlinkt werden, nicht Websites: Die Liste kombiniert Cisco Umbrella (DNS-Abfragen), Majestic (Links), Cloudflare Radar und Chrome-Telemetrie über 30 Tage. Ein großer Teil der Liste ist daher Infrastruktur, die niemand im Browser öffnet: CDN- und Cloud-Namen (akamai.net, cloudfront.net), Geräte- und Update-Dienste, DNS- und Telekom-Namen. Viele funktionieren nur über Subdomains und haben für den reinen Namen keine Adresse. Von den {scanned} geprüften Domains haben {dns} keine Adresse im DNS, und {other} weitere lieferten auf Port 443 keine verwertbare Antwort. Wir zählen sie nicht als klassisch: Es gibt nichts zu testen, daher beziehen sich die obigen Anteile auf die {reachable} Domains, die geantwortet haben."
+    "notWebsites": "Tranco ordnet Domainnamen danach, wie oft sie abgefragt und verlinkt werden, nicht Websites: Die Liste kombiniert Cisco Umbrella (DNS-Abfragen), Majestic (Links), Cloudflare Radar und Chrome-Telemetrie über 30 Tage. Ein großer Teil der Liste ist daher Infrastruktur, die niemand im Browser öffnet: CDN- und Cloud-Namen (akamai.net, cloudfront.net), Geräte- und Update-Dienste, DNS- und Telekom-Namen. Viele funktionieren nur über Subdomains und haben für den reinen Namen keine Adresse. Von den {scanned} geprüften Domains haben {dns} keine Adresse im DNS, und {other} weitere lieferten auf Port 443 keine verwertbare Antwort. Wir zählen sie nicht als klassisch: Es gibt nichts zu testen, daher beziehen sich die obigen Anteile auf die {reachable} Domains, die geantwortet haben.",
+    "hintBrowserPq": "Unser browserähnlicher Handshake bot X25519MLKEM768 und X25519 an, und die Website wählte X25519MLKEM768.",
+    "hintPqOther": "Die Website hat in einem unserer anderen Handshakes einen Post-Quanten-Schlüsselaustausch abgeschlossen oder akzeptiert, aber nicht im browserähnlichen. Meist steht X25519 in ihrer Gruppenreihenfolge zuerst.",
+    "hintExperimental": "Die Website akzeptierte nur einen vorläufigen, vorstandardisierten Post-Quanten-Algorithmus.",
+    "hintClassical": "Die Website antwortete, lehnte aber jede angebotene Post-Quanten-Gruppe ab; ihre Sitzungsschlüssel beruhen also allein auf klassischem Schlüsselaustausch (X25519 oder ECDHE). Heute aufgezeichneter Verkehr könnte entschlüsselt werden, sobald es einen ausreichend großen Quantencomputer gibt („jetzt speichern, später entschlüsseln“).",
+    "hintNoTls13": "{n} davon bieten kein TLS 1.3 an, das für Post-Quanten-Schlüsselaustausch nötig ist."
   },
   "notFound": {
     "title": "Seite nicht gefunden",

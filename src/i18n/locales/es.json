@@ -1023,7 +1023,7 @@
     "keyExchangeTitle": "Intercambio de claves",
     "keyExchangeLead": "Lo que obtiene un navegador actual al conectarse, entre los sitios que respondieron.",
     "rowBrowserPq": "El navegador obtiene intercambio de claves poscuántico",
-    "rowPqOther": "Poscuántico admitido, pero no lo que obtiene un navegador",
+    "rowPqOther": "Admite poscuántico, pero un navegador obtiene clásico",
     "chainTitle": "Certificados y transición",
     "chainLead": "Hallazgos sobre los sitios que respondieron. Una autoridad de certificación P-256 en la cadena es aquella en la que Chrome tiene previsto dejar de confiar el 15 de marzo de 2027.",
     "trendTitle": "Mes a mes",
@@ -1056,7 +1056,12 @@
     "datasetDescription": "Resultados mensuales de las comprobaciones de intercambio de claves poscuántico y de cadenas de certificados de los sitios web principales, de checkmypqc.com.",
     "colLeaf": "Clave del servidor",
     "notWebsitesTitle": "Por qué algunos sitios no responden",
-    "notWebsites": "Tranco clasifica nombres de dominio según cuánto se consultan y se enlazan, no sitios web: combina Cisco Umbrella (consultas DNS), Majestic (enlaces), Cloudflare Radar y la telemetría de Chrome durante 30 días. Por eso gran parte de la lista es infraestructura que nadie abre en un navegador: nombres de CDN y de nube (akamai.net, cloudfront.net), servicios de dispositivos y de actualización, nombres DNS y de telecomunicaciones. Muchos solo funcionan mediante subdominios y no tienen dirección en el nombre desnudo. De los {scanned} dominios analizados, {dns} no tienen dirección en el DNS y {other} más no dieron una respuesta utilizable en el puerto 443. No los contamos como clásicos: no hay nada que probar, así que los porcentajes anteriores se calculan sobre los {reachable} dominios que respondieron."
+    "notWebsites": "Tranco clasifica nombres de dominio según cuánto se consultan y se enlazan, no sitios web: combina Cisco Umbrella (consultas DNS), Majestic (enlaces), Cloudflare Radar y la telemetría de Chrome durante 30 días. Por eso gran parte de la lista es infraestructura que nadie abre en un navegador: nombres de CDN y de nube (akamai.net, cloudfront.net), servicios de dispositivos y de actualización, nombres DNS y de telecomunicaciones. Muchos solo funcionan mediante subdominios y no tienen dirección en el nombre desnudo. De los {scanned} dominios analizados, {dns} no tienen dirección en el DNS y {other} más no dieron una respuesta utilizable en el puerto 443. No los contamos como clásicos: no hay nada que probar, así que los porcentajes anteriores se calculan sobre los {reachable} dominios que respondieron.",
+    "hintBrowserPq": "Nuestro handshake de tipo navegador ofreció X25519MLKEM768 y X25519, y el sitio eligió X25519MLKEM768.",
+    "hintPqOther": "El sitio completó o aceptó un intercambio de claves poscuántico en otro de nuestros handshakes, pero no en el de tipo navegador. Normalmente su orden de grupos pone X25519 primero.",
+    "hintExperimental": "El sitio solo aceptó un algoritmo poscuántico provisional, anterior al estándar.",
+    "hintClassical": "El sitio respondió pero rechazó todos los grupos poscuánticos ofrecidos, así que sus claves de sesión dependen solo de un intercambio de claves clásico (X25519 o ECDHE). El tráfico grabado hoy podría descifrarse cuando exista un ordenador cuántico lo bastante grande («recolectar ahora, descifrar después»).",
+    "hintNoTls13": "{n} de ellos no ofrecen TLS 1.3, necesario para el intercambio de claves poscuántico."
   },
   "notFound": {
     "title": "Página no encontrada",
