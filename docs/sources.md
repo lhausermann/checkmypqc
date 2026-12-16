@@ -79,6 +79,8 @@ Each entry in `src/features/fix/guides.ts` links its vendor source and the date 
 | Azure Front Door, App Service | https://learn.microsoft.com/en-us/azure/frontdoor/tls-key-exchange-policy · https://learn.microsoft.com/en-us/azure/app-service/overview-tls |
 | Akamai, Fastly | https://techdocs.akamai.com/terraform/docs/pqc-client-to-edge · https://www.fastly.com/documentation/guides/getting-started/domains/securing-domains/tls-prerequisites-and-limitations/ |
 | Scaleway (no post-quantum TLS documented) | https://www.scaleway.com/en/docs/changelog/ |
+| Certbot 5.11.0: P-384 default for ECDSA keys (read 2026-12-16) | https://github.com/certbot/certbot/releases/tag/v5.11.0 |
+| Amazon Trust Services roots, ACM trust stores and pinning, acm:KeyAlgorithm, CAA (read 2026-12-16) | https://www.amazontrust.com/repository · https://docs.aws.amazon.com/acm/latest/userguide/acm-bestpractices.html#best-practices-custom-trust-stores · https://docs.aws.amazon.com/acm/latest/userguide/acm-conditions.html · https://docs.aws.amazon.com/acm/latest/userguide/setup.html#setup-caa |
 
 Not verified at the source and therefore not stated on the site: the JDK 27 GA date, whether `Enable-TlsEccCurve` needs a reboot, Akamai Standard TLS coverage (Akamai's blog and its Terraform docs disagree), and post-quantum support on Azure Application Gateway.
 

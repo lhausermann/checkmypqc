@@ -781,6 +781,7 @@
     "more": "La documentation de chaque serveur, environnement et fournisseur est liée depuis les guides de correction, avec la date de notre vérification.",
     "group": {
       "browsers": "Navigateurs et certificats",
+      "certificates": "Autorités de certification et outils",
       "ssh": "SSH",
       "standards": "Normes",
       "software": "Logiciels",
@@ -811,7 +812,12 @@
     "mozillaPq": "Firefox propose X25519MLKEM768 et 52 % de ses poignées de main TLS sont déjà post-quantiques. Mozilla recommande l'échange de clés P-384 quand l'hybride n'est pas disponible, et soutient les Merkle Tree Certificates.",
     "ecdlpLive": "Un classement en direct de la vitesse à laquelle on casse les courbes elliptiques avec les attaques classiques actuelles, des tailles jouets aux courbes de production comme P-256 et Ed25519, qui servent de témoins.",
     "csaCisos": "Une lettre ouverte de RSSI : commencer dès maintenant l'inventaire et la planification, demander aux fournisseurs critiques la preuve de leur programme PQC, financer le travail et viser l'agilité cryptographique, avec urgence mais sans panique.",
-    "grubbsEssay": "Un essai d'opinion d'un cryptographe : restreindre les modèles d'IA pour la recherche en cryptanalyse, après les découvertes de ce mois, nuirait à la recherche publique en cryptographie. Il retrace les événements de début décembre 2026."
+    "grubbsEssay": "Un essai d'opinion d'un cryptographe : restreindre les modèles d'IA pour la recherche en cryptanalyse, après les découvertes de ce mois, nuirait à la recherche publique en cryptographie. Il retrace les événements de début décembre 2026.",
+    "certbot511": "Certbot crée désormais par défaut des certificats ECDSA à clé P-384, en citant l'avis de la NSA selon lequel P-256 n'est plus recommandé. Les renouvellements basculent automatiquement ; --elliptic-curve secp256r1 conserve P-256.",
+    "amazonTrustRepo": "Les autorités racines d'Amazon et leurs types de clé (RSA, ECDSA P-256 et P-384), avec les retraits de racines annoncés et les dates de retrait des navigateurs.",
+    "acmTrustStores": "Si vous gérez votre propre magasin de confiance, incluez toutes les racines Amazon, qui utilisent des types de clé différents. AWS déconseille d'épingler les certificats ACM, car le renouvellement crée une nouvelle clé.",
+    "acmKeyAlgorithm": "La clé de condition IAM acm:KeyAlgorithm peut limiter les nouveaux certificats ACM à un type de clé, par exemple ECDSA P-384 (EC_secp384r1).",
+    "acmCaa": "Si votre domaine a un enregistrement CAA, il doit nommer une AC Amazon (amazon.com, amazontrust.com, awstrust.com ou amazonaws.com), sinon ACM ne peut ni émettre ni renouveler le certificat."
   },
   "aiPage": {
     "title": "Utiliser avec un assistant IA",

@@ -781,6 +781,7 @@
     "more": "Die Dokumentation der Hersteller für jeden Server, jede Laufzeitumgebung und jeden Anbieter ist in den Anleitungen zur Behebung verlinkt, mit dem Datum unserer Prüfung.",
     "group": {
       "browsers": "Browser und Zertifikate",
+      "certificates": "Zertifizierungsstellen und Werkzeuge",
       "ssh": "SSH",
       "standards": "Standards",
       "software": "Software",
@@ -811,7 +812,12 @@
     "mozillaPq": "Firefox bietet X25519MLKEM768 an, und 52 % seiner TLS-Handshakes sind bereits Post-Quanten-geschützt. Mozilla empfiehlt P-384-Schlüsselaustausch, wo der Hybrid fehlt, und unterstützt Merkle Tree Certificates.",
     "ecdlpLive": "Eine Live-Rangliste, wie schnell sich elliptische Kurven mit heutigen klassischen Angriffen brechen lassen, von Spielzeuggrößen bis zu Produktionskurven wie P-256 und Ed25519, die als Frühwarnzeichen dienen.",
     "csaCisos": "Ein offener Brief von CISOs: jetzt mit Bestandsaufnahme und Planung beginnen, von kritischen Anbietern Nachweise ihres PQC-Programms verlangen, die Arbeit finanzieren und Krypto-Agilität anstreben, dringlich, aber ohne Panik.",
-    "grubbsEssay": "Ein Meinungsessay eines Kryptografen: KI-Modelle für die Kryptoanalyse-Forschung nach den Entdeckungen dieses Monats einzuschränken, würde der öffentlichen Kryptografieforschung schaden. Er zeichnet die Ereignisse von Anfang Dezember 2026 nach."
+    "grubbsEssay": "Ein Meinungsessay eines Kryptografen: KI-Modelle für die Kryptoanalyse-Forschung nach den Entdeckungen dieses Monats einzuschränken, würde der öffentlichen Kryptografieforschung schaden. Er zeichnet die Ereignisse von Anfang Dezember 2026 nach.",
+    "certbot511": "Certbot erstellt jetzt standardmäßig ECDSA-Zertifikate mit P-384-Schlüsseln und verweist auf die NSA-Empfehlung, P-256 nicht mehr zu verwenden. Verlängerungen wechseln automatisch; --elliptic-curve secp256r1 behält P-256.",
+    "amazonTrustRepo": "Die Stammzertifizierungsstellen von Amazon und ihre Schlüsseltypen (RSA, ECDSA P-256 und P-384), mit angekündigten Abkündigungen und Entfernungsdaten der Browser.",
+    "acmTrustStores": "Wer einen eigenen Trust Store pflegt, sollte alle Amazon-Wurzeln aufnehmen, die unterschiedliche Schlüsseltypen verwenden. AWS rät vom Pinning von ACM-Zertifikaten ab, da jede Verlängerung einen neuen Schlüssel erzeugt.",
+    "acmKeyAlgorithm": "Der IAM-Bedingungsschlüssel acm:KeyAlgorithm kann neue ACM-Zertifikate auf einen Schlüsseltyp beschränken, zum Beispiel ECDSA P-384 (EC_secp384r1).",
+    "acmCaa": "Hat Ihre Domain einen CAA-Eintrag, muss er eine Amazon-CA nennen (amazon.com, amazontrust.com, awstrust.com oder amazonaws.com), sonst kann ACM das Zertifikat weder ausstellen noch verlängern."
   },
   "aiPage": {
     "title": "Mit KI-Assistenten nutzen",

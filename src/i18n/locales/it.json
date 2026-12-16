@@ -783,6 +783,7 @@
     "more": "La documentazione di ogni server, ambiente e fornitore è collegata dalle guide alla correzione, con la data in cui l'abbiamo verificata.",
     "group": {
       "browsers": "Browser e certificati",
+      "certificates": "Autorità di certificazione e strumenti",
       "ssh": "SSH",
       "standards": "Standard",
       "software": "Software",
@@ -813,7 +814,12 @@
     "mozillaPq": "Firefox offre X25519MLKEM768 e il 52% dei suoi handshake TLS è già post-quantistico. Mozilla raccomanda lo scambio di chiavi P-384 dove l'ibrido non è disponibile e sostiene i Merkle Tree Certificates.",
     "ecdlpLive": "Una classifica in tempo reale di quanto velocemente si rompono le curve ellittiche con gli attacchi classici attuali, dalle dimensioni giocattolo alle curve di produzione come P-256 ed Ed25519, che fanno da campanello d'allarme.",
     "csaCisos": "Una lettera aperta di CISO: avviare subito inventario e pianificazione, chiedere ai fornitori critici prove del loro programma PQC, finanziare il lavoro e puntare all'agilità crittografica, con urgenza ma senza panico.",
-    "grubbsEssay": "Un saggio d'opinione di un crittografo: limitare i modelli di IA per la ricerca in crittoanalisi, dopo le scoperte di questo mese, danneggerebbe la ricerca pubblica in crittografia. Ripercorre gli eventi di inizio dicembre 2026."
+    "grubbsEssay": "Un saggio d'opinione di un crittografo: limitare i modelli di IA per la ricerca in crittoanalisi, dopo le scoperte di questo mese, danneggerebbe la ricerca pubblica in crittografia. Ripercorre gli eventi di inizio dicembre 2026.",
+    "certbot511": "Certbot ora crea per impostazione predefinita certificati ECDSA con chiavi P-384, citando la raccomandazione della NSA di non usare più P-256. I rinnovi passano automaticamente; --elliptic-curve secp256r1 mantiene P-256.",
+    "amazonTrustRepo": "Le autorità radice di Amazon e i loro tipi di chiave (RSA, ECDSA P-256 e P-384), con le dismissioni annunciate e le date di rimozione dai browser.",
+    "acmTrustStores": "Se gestite un vostro trust store, includete tutte le radici Amazon, che usano tipi di chiave diversi. AWS sconsiglia il pinning dei certificati ACM, perché ogni rinnovo crea una nuova chiave.",
+    "acmKeyAlgorithm": "La chiave di condizione IAM acm:KeyAlgorithm può limitare i nuovi certificati ACM a un tipo di chiave, per esempio ECDSA P-384 (EC_secp384r1).",
+    "acmCaa": "Se il dominio ha un record CAA, deve indicare una CA Amazon (amazon.com, amazontrust.com, awstrust.com o amazonaws.com), altrimenti ACM non può emettere né rinnovare il certificato."
   },
   "aiPage": {
     "title": "Usare con gli assistenti IA",

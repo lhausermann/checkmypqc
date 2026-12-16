@@ -2,7 +2,7 @@
 // Each entry's one-line description is translated under `refs.<id>` in the locale files.
 // Only sources we read ourselves go here; see docs/sources.md for the full audit trail.
 
-export const REFERENCE_GROUPS = ["browsers", "ssh", "standards", "software", "guidance", "context"] as const;
+export const REFERENCE_GROUPS = ["browsers", "certificates", "ssh", "standards", "software", "guidance", "context"] as const;
 export type ReferenceGroup = (typeof REFERENCE_GROUPS)[number];
 
 export interface Reference {
@@ -55,6 +55,42 @@ export const REFERENCES: Reference[] = [
     title: "Merkle Tree Certificates (draft-ietf-plants-merkle-tree-certs)",
     publisher: "IETF",
     url: "https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/",
+  },
+  {
+    id: "certbot511",
+    group: "certificates",
+    title: "Certbot 5.11.0 release notes",
+    publisher: "Certbot (EFF)",
+    date: "2026-12-09",
+    url: "https://github.com/certbot/certbot/releases/tag/v5.11.0",
+  },
+  {
+    id: "amazonTrustRepo",
+    group: "certificates",
+    title: "Amazon Trust Services repository",
+    publisher: "Amazon Trust Services",
+    url: "https://www.amazontrust.com/repository",
+  },
+  {
+    id: "acmTrustStores",
+    group: "certificates",
+    title: "AWS Certificate Manager best practices: custom trust stores and certificate pinning",
+    publisher: "Amazon Web Services",
+    url: "https://docs.aws.amazon.com/acm/latest/userguide/acm-bestpractices.html#best-practices-custom-trust-stores",
+  },
+  {
+    id: "acmKeyAlgorithm",
+    group: "certificates",
+    title: "Use condition keys with ACM",
+    publisher: "Amazon Web Services",
+    url: "https://docs.aws.amazon.com/acm/latest/userguide/acm-conditions.html",
+  },
+  {
+    id: "acmCaa",
+    group: "certificates",
+    title: "AWS Certificate Manager setup: configure a CAA record",
+    publisher: "Amazon Web Services",
+    url: "https://docs.aws.amazon.com/acm/latest/userguide/setup.html#setup-caa",
   },
   {
     id: "opensshPq",

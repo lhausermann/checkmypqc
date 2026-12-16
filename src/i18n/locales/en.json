@@ -781,6 +781,7 @@
     "more": "Vendor documentation for each server, runtime and provider is linked from the Fix guides, with the date we checked it.",
     "group": {
       "browsers": "Browsers and certificates",
+      "certificates": "Certificate authorities and tooling",
       "ssh": "SSH",
       "standards": "Standards",
       "software": "Software",
@@ -811,7 +812,12 @@
     "mozillaPq": "Firefox offers X25519MLKEM768 and 52% of its TLS handshakes are already post-quantum. Mozilla recommends P-384 key exchange where the hybrid is unavailable, and backs Merkle Tree Certificates.",
     "ecdlpLive": "A live leaderboard of how fast elliptic curves can be broken with today's classical attacks, from toy sizes up to production curves such as P-256 and Ed25519, which serve as canaries.",
     "csaCisos": "An open letter from CISOs: start inventory and planning now, ask critical vendors for evidence of their PQC programme, fund the work and aim for crypto agility, with urgency but without panic.",
-    "grubbsEssay": "An opinion essay by a cryptographer: restricting AI models for cryptanalysis research, after this month's discoveries, would harm public cryptography research. It gives a timeline of the events of early December 2026."
+    "grubbsEssay": "An opinion essay by a cryptographer: restricting AI models for cryptanalysis research, after this month's discoveries, would harm public cryptography research. It gives a timeline of the events of early December 2026.",
+    "certbot511": "Certbot now creates ECDSA certificates with P-384 keys by default, citing the NSA's advice that P-256 is no longer recommended. Renewals switch automatically; --elliptic-curve secp256r1 keeps P-256.",
+    "amazonTrustRepo": "Amazon's root certificate authorities and their key types (RSA, ECDSA P-256 and P-384), with announced root deprecations and browser removal dates.",
+    "acmTrustStores": "If you keep your own trust store, include all Amazon roots, which use different key types. AWS advises against pinning ACM certificates, because renewal creates a new key.",
+    "acmKeyAlgorithm": "The acm:KeyAlgorithm IAM condition key can restrict new ACM certificates to one key type, for example ECDSA P-384 (EC_secp384r1).",
+    "acmCaa": "If your domain has a CAA record, it must name an Amazon CA (amazon.com, amazontrust.com, awstrust.com or amazonaws.com), or ACM cannot issue or renew the certificate."
   },
   "aiPage": {
     "title": "Use with AI assistants",

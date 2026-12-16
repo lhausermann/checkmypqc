@@ -781,6 +781,7 @@
     "more": "De documentatie van elke server, runtime en provider staat in de herstelgidsen, met de datum waarop we die controleerden.",
     "group": {
       "browsers": "Browsers en certificaten",
+      "certificates": "Certificaatautoriteiten en tools",
       "ssh": "SSH",
       "standards": "Standaarden",
       "software": "Software",
@@ -811,7 +812,12 @@
     "mozillaPq": "Firefox biedt X25519MLKEM768 aan en 52% van zijn TLS-handshakes is al post-quantum. Mozilla raadt P-384-sleuteluitwisseling aan waar de hybride niet beschikbaar is, en steunt Merkle Tree Certificates.",
     "ecdlpLive": "Een live ranglijst van hoe snel elliptische krommen met de huidige klassieke aanvallen te breken zijn, van speelgoedformaten tot productiekrommen zoals P-256 en Ed25519, die als kanarie dienen.",
     "csaCisos": "Een open brief van CISO's: begin nu met inventarisatie en planning, vraag kritieke leveranciers om bewijs van hun PQC-programma, financier het werk en streef naar crypto-agiliteit, met urgentie maar zonder paniek.",
-    "grubbsEssay": "Een opiniestuk van een cryptograaf: AI-modellen beperken voor cryptoanalyseonderzoek, na de ontdekkingen van deze maand, zou het openbare cryptografieonderzoek schaden. Het zet de gebeurtenissen van begin december 2026 op een rij."
+    "grubbsEssay": "Een opiniestuk van een cryptograaf: AI-modellen beperken voor cryptoanalyseonderzoek, na de ontdekkingen van deze maand, zou het openbare cryptografieonderzoek schaden. Het zet de gebeurtenissen van begin december 2026 op een rij.",
+    "certbot511": "Certbot maakt nu standaard ECDSA-certificaten met P-384-sleutels, met verwijzing naar het NSA-advies dat P-256 niet meer wordt aanbevolen. Verlengingen schakelen automatisch over; --elliptic-curve secp256r1 behoudt P-256.",
+    "amazonTrustRepo": "De rootcertificaatautoriteiten van Amazon en hun sleuteltypen (RSA, ECDSA P-256 en P-384), met aangekondigde uitfaseringen en verwijderdata in browsers.",
+    "acmTrustStores": "Beheert u een eigen trust store, neem dan alle Amazon-roots op; die gebruiken verschillende sleuteltypen. AWS raadt pinning van ACM-certificaten af, omdat elke verlenging een nieuwe sleutel maakt.",
+    "acmKeyAlgorithm": "De IAM-conditiesleutel acm:KeyAlgorithm kan nieuwe ACM-certificaten beperken tot één sleuteltype, bijvoorbeeld ECDSA P-384 (EC_secp384r1).",
+    "acmCaa": "Heeft uw domein een CAA-record, dan moet dat een Amazon-CA noemen (amazon.com, amazontrust.com, awstrust.com of amazonaws.com), anders kan ACM het certificaat niet uitgeven of verlengen."
   },
   "aiPage": {
     "title": "Gebruiken met AI-assistenten",
