@@ -182,6 +182,14 @@ export const REFERENCES: Reference[] = [
     url: "https://ecdlp.live/",
   },
   {
+    id: "nsaImmediate",
+    group: "guidance",
+    title: "Immediate Actions to Push Toward Post-Quantum (Cybersecurity Advisory PP-26-4956)",
+    publisher: "NSA",
+    date: "2026-12-02",
+    url: "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+  },
+  {
     id: "nistIr8547",
     group: "guidance",
     title: "NIST IR 8547: Transition to Post-Quantum Cryptography Standards",

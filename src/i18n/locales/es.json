@@ -458,8 +458,8 @@
         "body": "Empiece ya: elabore una hoja de ruta de preparación cuántica, inventaríe dónde se usa la criptografía, evalúe la cadena de suministro y pregunte a los proveedores por sus planes de PQC."
       },
       "nsa": {
-        "title": "La NSA recomienda la transición inmediata a la PQC",
-        "body": "La NSA pidió a los propietarios, operadores y proveedores de sistemas de seguridad nacional de EE. UU. que aceleren ya su migración a la criptografía poscuántica, antes de los requisitos de CNSA 2.0 para nuevas adquisiciones a partir de 2027."
+        "title": "La NSA recomienda medidas inmediatas hacia la PQC",
+        "body": "Para los sistemas de seguridad nacional de EE. UU., la NSA enumera medidas inmediatas: inventariar dónde se usa criptografía; pasar TLS a 1.3 con intercambio de claves poscuántico (híbridos según la RFC 10024); usar raíces RSA-3072 o P-384; sustituir certificados y volver a firmar el código; actualizar el software; aislar y vigilar lo que no se pueda actualizar. CNSA 2.0 exige ML-KEM-1024."
       },
       "eu": {
         "title": "Hoja de ruta coordinada de la UE para la transición",
@@ -815,11 +815,12 @@
     "ecdlpLive": "Una clasificación en directo de lo rápido que se rompen las curvas elípticas con los ataques clásicos actuales, desde tamaños de juguete hasta curvas de producción como P-256 y Ed25519, que sirven de canarios.",
     "csaCisos": "Una carta abierta de CISO: empezar ya el inventario y la planificación, pedir a los proveedores críticos pruebas de su programa PQC, financiar el trabajo y buscar la agilidad criptográfica, con urgencia pero sin pánico.",
     "grubbsEssay": "Un ensayo de opinión de un criptógrafo: restringir los modelos de IA para la investigación en criptoanálisis, tras los descubrimientos de este mes, perjudicaría a la investigación pública en criptografía. Repasa los hechos de principios de diciembre de 2026.",
-    "certbot511": "Certbot crea ahora por defecto certificados ECDSA con claves P-384, citando la recomendación de la NSA de dejar de usar P-256. Las renovaciones cambian automáticamente; --elliptic-curve secp256r1 mantiene P-256.",
+    "certbot511": "Certbot crea ahora por defecto certificados ECDSA con claves P-384, citando el aviso de la NSA de diciembre de 2026 (las suites de la NSA aprueban P-384, no P-256). Las renovaciones cambian automáticamente; --elliptic-curve secp256r1 mantiene P-256.",
     "amazonTrustRepo": "Las autoridades raíz de Amazon y sus tipos de clave (RSA, ECDSA P-256 y P-384), con las retiradas de raíces anunciadas y las fechas de retirada de los navegadores.",
     "acmTrustStores": "Si mantiene su propio almacén de confianza, incluya todas las raíces de Amazon, que usan tipos de clave distintos. AWS desaconseja fijar (pinning) certificados de ACM, porque cada renovación crea una clave nueva.",
     "acmKeyAlgorithm": "La clave de condición de IAM acm:KeyAlgorithm puede limitar los nuevos certificados de ACM a un tipo de clave, por ejemplo ECDSA P-384 (EC_secp384r1).",
-    "acmCaa": "Si su dominio tiene un registro CAA, debe nombrar una CA de Amazon (amazon.com, amazontrust.com, awstrust.com o amazonaws.com); si no, ACM no puede emitir ni renovar el certificado."
+    "acmCaa": "Si su dominio tiene un registro CAA, debe nombrar una CA de Amazon (amazon.com, amazontrust.com, awstrust.com o amazonaws.com); si no, ACM no puede emitir ni renovar el certificado.",
+    "nsaImmediate": "El aviso de la NSA de diciembre de 2026 para sistemas de seguridad nacional: seis medidas inmediatas, desde el inventario y TLS 1.3 con híbridos poscuánticos (RFC 10024) hasta raíces RSA-3072 o P-384. Su anexo enumera los algoritmos CNSA 2.0 (ML-KEM-1024, ML-DSA-87) y CNSA 1.0 (solo P-384 para ECDH y ECDSA)."
   },
   "aiPage": {
     "title": "Usar con asistentes de IA",

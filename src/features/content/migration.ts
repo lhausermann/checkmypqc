@@ -22,7 +22,7 @@ export const MIGRATION: { group: "groupStandards" | "groupUs" | "groupEurope"; i
   {
     group: "groupUs",
     items: [
-      { key: "nsa", issuer: "NSA", date: "2026-12-02", url: "https://breakingdefense.com/2026/12/nsa-urges-immediate-shift-to-post-quantum-encryption-for-national-security-systems/", secondary: true },
+      { key: "nsa", issuer: "NSA", date: "2026-12-02", url: "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF" },
       { key: "usEo", issuer: "The White House", date: "2026-06-22", url: "https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/" },
       { key: "omb", issuer: "OMB M-26-15", date: "2026-06-24", url: "https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf" },
       { key: "cisa", issuer: "CISA · NSA · NIST", date: "2023-08-21", url: "https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography" },

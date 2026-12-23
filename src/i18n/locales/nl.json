@@ -456,8 +456,8 @@
         "body": "Begin nu: stel een roadmap voor quantumgereedheid op, breng in kaart waar cryptografie wordt gebruikt, beoordeel de toeleveringsketen en vraag leveranciers naar hun PQC-plannen."
       },
       "nsa": {
-        "title": "NSA adviseert onmiddellijke overstap op PQC",
-        "body": "De NSA heeft eigenaren, beheerders en leveranciers van Amerikaanse nationale veiligheidssystemen opgeroepen hun overstap op post-quantumcryptografie nu te versnellen, vooruitlopend op de CNSA 2.0-eisen voor nieuwe aanschaffen vanaf 2027."
+        "title": "NSA adviseert directe stappen richting PQC",
+        "body": "Voor Amerikaanse nationale veiligheidssystemen noemt de NSA directe stappen: inventariseren waar cryptografie wordt gebruikt; TLS naar 1.3 met post-quantum sleuteluitwisseling (hybrides volgens RFC 10024); roots met RSA-3072 of P-384 gebruiken; certificaten vervangen en code opnieuw ondertekenen; software bijwerken; wat niet kan worden bijgewerkt isoleren en bewaken. CNSA 2.0 vereist ML-KEM-1024."
       },
       "eu": {
         "title": "Gecoördineerde EU-roadmap voor de overgang",
@@ -813,11 +813,12 @@
     "ecdlpLive": "Een live ranglijst van hoe snel elliptische krommen met de huidige klassieke aanvallen te breken zijn, van speelgoedformaten tot productiekrommen zoals P-256 en Ed25519, die als kanarie dienen.",
     "csaCisos": "Een open brief van CISO's: begin nu met inventarisatie en planning, vraag kritieke leveranciers om bewijs van hun PQC-programma, financier het werk en streef naar crypto-agiliteit, met urgentie maar zonder paniek.",
     "grubbsEssay": "Een opiniestuk van een cryptograaf: AI-modellen beperken voor cryptoanalyseonderzoek, na de ontdekkingen van deze maand, zou het openbare cryptografieonderzoek schaden. Het zet de gebeurtenissen van begin december 2026 op een rij.",
-    "certbot511": "Certbot maakt nu standaard ECDSA-certificaten met P-384-sleutels, met verwijzing naar het NSA-advies dat P-256 niet meer wordt aanbevolen. Verlengingen schakelen automatisch over; --elliptic-curve secp256r1 behoudt P-256.",
+    "certbot511": "Certbot maakt nu standaard ECDSA-certificaten met P-384-sleutels, met verwijzing naar het NSA-advies van december 2026 (de NSA-suites keuren P-384 goed, niet P-256). Verlengingen schakelen automatisch over; --elliptic-curve secp256r1 behoudt P-256.",
     "amazonTrustRepo": "De rootcertificaatautoriteiten van Amazon en hun sleuteltypen (RSA, ECDSA P-256 en P-384), met aangekondigde uitfaseringen en verwijderdata in browsers.",
     "acmTrustStores": "Beheert u een eigen trust store, neem dan alle Amazon-roots op; die gebruiken verschillende sleuteltypen. AWS raadt pinning van ACM-certificaten af, omdat elke verlenging een nieuwe sleutel maakt.",
     "acmKeyAlgorithm": "De IAM-conditiesleutel acm:KeyAlgorithm kan nieuwe ACM-certificaten beperken tot één sleuteltype, bijvoorbeeld ECDSA P-384 (EC_secp384r1).",
-    "acmCaa": "Heeft uw domein een CAA-record, dan moet dat een Amazon-CA noemen (amazon.com, amazontrust.com, awstrust.com of amazonaws.com), anders kan ACM het certificaat niet uitgeven of verlengen."
+    "acmCaa": "Heeft uw domein een CAA-record, dan moet dat een Amazon-CA noemen (amazon.com, amazontrust.com, awstrust.com of amazonaws.com), anders kan ACM het certificaat niet uitgeven of verlengen.",
+    "nsaImmediate": "Het NSA-advies van december 2026 voor nationale veiligheidssystemen: zes directe stappen, van inventaris en TLS 1.3 met post-quantum hybrides (RFC 10024) tot roots met RSA-3072 of P-384. De bijlage noemt de CNSA 2.0-algoritmen (ML-KEM-1024, ML-DSA-87) en CNSA 1.0 (alleen P-384 voor ECDH en ECDSA)."
   },
   "aiPage": {
     "title": "Gebruiken met AI-assistenten",

@@ -11,13 +11,13 @@ Recheck before each release and update `src/features/content/migration.ts`.
 | US executive order "Securing the Nation Against Advanced Cryptographic Attacks" (22 Jun 2026) | https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/ | Yes. EO number is cited as 14412 by NIST IR 8547 but 14409 by some blogs, so the site omits the number. |
 | OMB M-26-15 (24 Jun 2026) | https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf | Yes |
 | CISA/NSA/NIST Quantum-Readiness factsheet (21 Aug 2023) | https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography | Yes |
-| NSA advises immediate transition to PQC (2 Dec 2026) | https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/ | **No.** nsa.gov returns 403 to automated fetches. Content is taken from Breaking Defense and Quantum Computing Report. These two disagree on whether the deadline is 1 Jan 2027 or just "2027". **Verify manually.** |
+| NSA Cybersecurity Advisory "Immediate Actions to Push Toward Post-Quantum" (PP-26-4956, December 2026; announced 2 Dec 2026) | https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF | Yes, read in a browser on 2026-12-23 (automated fetches get 403). Six actions; hybrids per RFC 10024; roots RSA-3072 or P-384; appendix: CNSA 2.0 = AES-256, ML-KEM-1024, ML-DSA-87, SHA-384/512, LMS/XMSS; CNSA 1.0 = P-384 ECDH/ECDSA, RSA/DH 3072+. It states no 2027 date, so the site no longer gives one. It does not literally say "P-256 is no longer recommended" (Certbot's wording); it lists curves other than P-384/P-521 as not approved. |
 | EU coordinated implementation roadmap (23 Jun 2025) | https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography | Yes |
 | NCSC PQC migration timelines (20 Mar 2025) | https://www.ncsc.gov.uk/guidance/pqc-migration-timelines | Yes |
 | ANSSI opinion on PQC migration (15 Jan 2024) | https://messervices.cyber.gouv.fr/guides/avis-de-lanssi-sur-la-migration-vers-la-cryptographie-post-quantique-0 | Yes. Reported 2027 certification and 2030 purchasing dates are press-only (The Quantum Insider, citing Reuters), so the site omits them. |
 | German national PQC guideline (12 Oct 2026) | https://www.it-daily.net/shortnews/post-quanten-kryptografie-leitlinie | **No.** Secondary source only; the BSI original was not found. |
 
-Not used, could not verify: NSA CNSA 2.0 per-category dates (media.defense.gov returned 403), OMB M-23-02, NSM-10 text, BSI TR-02102-1 dates.
+Not used, could not verify: NSA CNSA 2.0 per-category dates (the CNSA 2.0 FAQ the advisory cites was not read), OMB M-23-02, NSM-10 text, BSI TR-02102-1 dates.
 
 ## Protocol and registry sources (algorithm registry v2, checked on 2026-12-04)
 

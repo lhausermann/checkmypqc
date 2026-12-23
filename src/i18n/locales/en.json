@@ -456,8 +456,8 @@
         "body": "Start now: build a quantum-readiness roadmap, inventory where cryptography is used, assess the supply chain and ask vendors about their PQC plans."
       },
       "nsa": {
-        "title": "NSA advises immediate transition to PQC",
-        "body": "NSA told owners, operators and vendors of US national security systems to accelerate their move to post-quantum cryptography now, ahead of CNSA 2.0 requirements for new acquisitions from 2027."
+        "title": "NSA advises immediate steps toward PQC",
+        "body": "For US national security systems, NSA lists immediate steps: inventory where cryptography is used; move TLS to 1.3 with post-quantum key exchange (hybrids as in RFC 10024); use RSA-3072 or P-384 roots; replace certificates and re-sign code; update software; isolate and monitor what cannot be upgraded. CNSA 2.0 requires ML-KEM-1024."
       },
       "eu": {
         "title": "EU coordinated roadmap for the transition",
@@ -813,11 +813,12 @@
     "ecdlpLive": "A live leaderboard of how fast elliptic curves can be broken with today's classical attacks, from toy sizes up to production curves such as P-256 and Ed25519, which serve as canaries.",
     "csaCisos": "An open letter from CISOs: start inventory and planning now, ask critical vendors for evidence of their PQC programme, fund the work and aim for crypto agility, with urgency but without panic.",
     "grubbsEssay": "An opinion essay by a cryptographer: restricting AI models for cryptanalysis research, after this month's discoveries, would harm public cryptography research. It gives a timeline of the events of early December 2026.",
-    "certbot511": "Certbot now creates ECDSA certificates with P-384 keys by default, citing the NSA's advice that P-256 is no longer recommended. Renewals switch automatically; --elliptic-curve secp256r1 keeps P-256.",
+    "certbot511": "Certbot now creates ECDSA certificates with P-384 keys by default, citing NSA's December 2026 advisory (NSA's suites approve P-384, not P-256). Renewals switch automatically; --elliptic-curve secp256r1 keeps P-256.",
     "amazonTrustRepo": "Amazon's root certificate authorities and their key types (RSA, ECDSA P-256 and P-384), with announced root deprecations and browser removal dates.",
     "acmTrustStores": "If you keep your own trust store, include all Amazon roots, which use different key types. AWS advises against pinning ACM certificates, because renewal creates a new key.",
     "acmKeyAlgorithm": "The acm:KeyAlgorithm IAM condition key can restrict new ACM certificates to one key type, for example ECDSA P-384 (EC_secp384r1).",
-    "acmCaa": "If your domain has a CAA record, it must name an Amazon CA (amazon.com, amazontrust.com, awstrust.com or amazonaws.com), or ACM cannot issue or renew the certificate."
+    "acmCaa": "If your domain has a CAA record, it must name an Amazon CA (amazon.com, amazontrust.com, awstrust.com or amazonaws.com), or ACM cannot issue or renew the certificate.",
+    "nsaImmediate": "NSA's December 2026 advisory for national security systems: six immediate steps, from inventory and TLS 1.3 with post-quantum hybrids (RFC 10024) to RSA-3072 or P-384 roots. Its appendix lists the CNSA 2.0 algorithms (ML-KEM-1024, ML-DSA-87) and CNSA 1.0 (P-384 only for ECDH and ECDSA)."
   },
   "aiPage": {
     "title": "Use with AI assistants",
