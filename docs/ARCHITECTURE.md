@@ -278,7 +278,11 @@ P-256 key, which is reported as likely, not certain.
 | `CMP-SSH-KX-UNRECOGNISED` | info | `unrecognised_algorithm` |
 | `CMP-TLS-CERT-CA-P256` | high | a CA certificate in the chain (any after the first, a sent root included) has a P-256 key |
 | `CMP-TLS-CERT-CA-P256-LIKELY` | medium | otherwise, the last certificate sent is not a root and is signed with ECDSA-SHA256 |
-| `CMP-TLS-CERT-LEAF-P256` | low | the server's own key is P-256 (Chrome encourages moving away; not distrusted) |
+| `CMP-TLS-CERT-LEAF-P256` | high | the server's own key is P-256 (US government statement of 30 Dec 2026: migrate on an accelerated timeline; raised from low in engine 0.6) |
+| `CMP-TLS-CERT-LEAF-ED25519` | high | the server's own key is Ed25519 (same statement) |
+| `CMP-SSH-HOSTKEY-EC` | high | the server offers an `ssh-ed25519` or `ecdsa-sha2-nistp256` host key (certificate and `sk-` variants included); without the list, the key it signed with |
+
+The classification also carries `cnsa2_accepted` and `cnsa2_group` (engine 0.6): whether the single-group probes for SecP384r1MLKEM1024 or MLKEM1024 completed (or got a HelloRetryRequest), `false` only when every such probe got a definite refusal. It is shown on the result card, not as a finding, because almost no public site offers it.
 
 Identifiers are a public interface (result cards, exports, share links, CI): never rename or reuse one.
 The front end maps each identifier to its texts (`finding.<ID>` in the locales) and to the configuration

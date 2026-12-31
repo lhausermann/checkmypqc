@@ -269,6 +269,16 @@ export function ResultCard({
             <span className="font-mono text-[13px]">{obs.classification.browser_group}</span>
           </p>
         )}
+        {obs.classification.cnsa2_accepted !== undefined && (
+          <p className="text-sm">
+            <span className="text-muted-foreground">{t("result.cnsa2")}: </span>
+            {obs.classification.cnsa2_accepted ? (
+              <span className="font-mono text-[13px]">{t("result.cnsa2Yes", { group: obs.classification.cnsa2_group ?? "ML-KEM-1024" })}</span>
+            ) : (
+              <span>{t("result.cnsa2No")}</span>
+            )}
+          </p>
+        )}
         {asset.protocol === "tls" && v !== "unknown" && <p className="text-xs text-muted-foreground">{t("result.cdnNote")}</p>}
         <Collapsible open={open} onOpenChange={setOpen}>
           <CollapsibleTrigger asChild>

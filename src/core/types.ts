@@ -40,6 +40,10 @@ export interface Classification {
   browser_group?: string;
   /** TLS: whether a TLS 1.2-only client is still accepted (classical fallback), when tested. */
   tls12_accepted?: boolean;
+  /** TLS: whether a CNSA 2.0 key exchange (ML-KEM-1024) is accepted, when the probes say so clearly. */
+  cnsa2_accepted?: boolean;
+  /** TLS: the CNSA 2.0 group accepted (SecP384r1MLKEM1024 or MLKEM1024). */
+  cnsa2_group?: string;
   /** Most severe first. Absent on observations made before engine 0.4. */
   findings?: Finding[];
 }

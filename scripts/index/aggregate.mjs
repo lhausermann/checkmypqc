@@ -5,7 +5,7 @@
 /** The month Chrome intends to stop trusting P-256 CA keys (blog.google, 3 December 2026). */
 export const P256_CUTOFF = "2027-03-15";
 
-/** @typedef {{rank:number, domain:string, verdict:string, reason:string, browser:string|null, tls12:boolean|null, findings:string[], leaf:string|null, cas:string[]}} SiteRecord */
+/** @typedef {{rank:number, domain:string, verdict:string, reason:string, browser:string|null, tls12:boolean|null, findings:string[], leaf:string|null, cas:string[], cnsa2?:boolean|null}} SiteRecord */
 
 /**
  * One domain's compact record from `probe --json tls <domain> 443` output.
@@ -14,7 +14,7 @@ export const P256_CUTOFF = "2027-03-15";
  */
 export function compact(out, rank, domain) {
   const c = out?.classification;
-  if (!c) return { rank, domain, verdict: "unknown", reason: "probe_failed", browser: null, tls12: null, findings: [], leaf: null, cas: [] };
+  if (!c) return { rank, domain, verdict: "unknown", reason: "probe_failed", browser: null, tls12: null, findings: [], leaf: null, cas: [], cnsa2: null };
   // The certificates a browser would see: the browser-like probe, else any probe that got them.
   const probes = Array.isArray(out.probes) ? out.probes : [];
   const has = (p) => Array.isArray(p.certificate_chain) && p.certificate_chain.length > 0;
@@ -29,6 +29,8 @@ export function compact(out, rank, domain) {
     findings: (c.findings ?? []).map((f) => f.id),
     leaf: chain[0]?.key ?? null,
     cas: chain.slice(1).map((x) => x.key),
+    // CNSA 2.0 key exchange (ML-KEM-1024) accepted; null when the engine (before 0.6) or the probes did not say.
+    cnsa2: typeof c.cnsa2_accepted === "boolean" ? c.cnsa2_accepted : null,
   };
 }
 
@@ -51,6 +53,7 @@ export function summarise(records) {
     browserPq: 0,
     browserGroups: {},
     tls12: { accepted: 0, tested: 0 },
+    cnsa2: { accepted: 0, tested: 0 },
     findings: {},
     p256: { caCertain: 0, caLikely: 0, leaf: 0 },
     leafKeys: {},
@@ -67,6 +70,10 @@ export function summarise(records) {
     if (r.browser && /MLKEM/i.test(r.browser)) {
       s.browserPq++;
       bump(s.browserGroups, r.browser);
+    }
+    if (typeof r.cnsa2 === "boolean") {
+      s.cnsa2.tested++;
+      if (r.cnsa2) s.cnsa2.accepted++;
     }
     if (r.tls12 !== null) {
       s.tls12.tested++;

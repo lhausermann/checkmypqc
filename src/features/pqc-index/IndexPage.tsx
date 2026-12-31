@@ -64,6 +64,7 @@ function Month({ m }: { m: IndexMonth }) {
           <Bar label={t("index.rowPqOther")} n={pqOther} of={s.reachable} tone="mute" hint={t("index.hintPqOther")} />
           <Bar label={t("verdict.experimental.label")} n={s.verdicts.experimental} of={s.reachable} tone="mid" hint={t("index.hintExperimental")} />
           <Bar label={t("verdict.classical.label")} n={s.verdicts.classical} of={s.reachable} tone="warn" hint={classicalHint} />
+          <Bar label={t("index.rowCnsa2")} n={s.cnsa2?.accepted ?? 0} of={s.cnsa2?.tested ?? 0} tone="mute" hint={t("index.hintCnsa2")} />
         </div>
       </section>
 
@@ -72,8 +73,8 @@ function Month({ m }: { m: IndexMonth }) {
         <p className="text-sm text-muted-foreground">{t("index.chainLead")}</p>
         <div className="flex flex-col gap-3 rounded-xl border bg-card p-5">
           <Bar label={t("finding.CMP-TLS-CERT-CA-P256.title")} n={s.p256.caCertain} of={s.reachable} tone="warn" />
+          <Bar label={t("finding.CMP-TLS-CERT-LEAF-P256.title")} n={s.p256.leaf} of={s.reachable} tone="warn" hint={t("index.hintLeafP256")} />
           <Bar label={t("finding.CMP-TLS-CERT-CA-P256-LIKELY.title")} n={s.p256.caLikely} of={s.reachable} tone="mid" />
-          <Bar label={t("finding.CMP-TLS-CERT-LEAF-P256.title")} n={s.p256.leaf} of={s.reachable} tone="mute" />
           <Bar label={t("finding.CMP-TLS-TLS12-ACCEPTED.title")} n={s.tls12.accepted} of={s.tls12.tested} tone="mute" />
         </div>
       </section>

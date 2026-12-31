@@ -9,6 +9,8 @@ export interface SiteRecord {
   findings: string[];
   leaf: string | null;
   cas: string[];
+  /** CNSA 2.0 key exchange accepted; absent in months scanned before engine 0.6. */
+  cnsa2?: boolean | null;
 }
 export interface IndexSummary {
   scanned: number;
@@ -18,6 +20,8 @@ export interface IndexSummary {
   browserPq: number;
   browserGroups: Record<string, number>;
   tls12: { accepted: number; tested: number };
+  /** Absent in months scanned before engine 0.6. */
+  cnsa2?: { accepted: number; tested: number };
   findings: Record<string, number>;
   p256: { caCertain: number; caLikely: number; leaf: number };
   leafKeys: Record<string, number>;

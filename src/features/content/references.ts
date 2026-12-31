@@ -182,6 +182,22 @@ export const REFERENCES: Reference[] = [
     url: "https://ecdlp.live/",
   },
   {
+    id: "usgFollowUp",
+    group: "guidance",
+    title: "USG Follow-Up Joint Statement on Post-Quantum Cryptography",
+    publisher: "ODNI, ONCD, NSA, CISA and NIST",
+    date: "2026-12-30",
+    url: "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/",
+  },
+  {
+    id: "nsaPressDec2",
+    group: "guidance",
+    title: "NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems",
+    publisher: "NSA",
+    date: "2026-12-02",
+    url: "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+  },
+  {
     id: "nsaImmediate",
     group: "guidance",
     title: "Immediate Actions to Push Toward Post-Quantum (Cybersecurity Advisory PP-26-4956)",

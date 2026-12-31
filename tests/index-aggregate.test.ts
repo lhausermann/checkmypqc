@@ -12,7 +12,7 @@ describe("monthly index: one site", () => {
   it("keeps what the index needs and reads the browser's chain", () => {
     const r = compact(
       probeOut(
-        { verdict: "pqc_used", browser_group: "X25519MLKEM768", tls12_accepted: true, findings: [{ id: "CMP-TLS-CERT-CA-P256", severity: "high" }] },
+        { verdict: "pqc_used", browser_group: "X25519MLKEM768", tls12_accepted: true, cnsa2_accepted: true, findings: [{ id: "CMP-TLS-CERT-CA-P256", severity: "high" }] },
         chain("ECDSA P-256", "ECDSA P-256", "ECDSA P-384"),
       ),
       7,
@@ -28,6 +28,7 @@ describe("monthly index: one site", () => {
       findings: ["CMP-TLS-CERT-CA-P256"],
       leaf: "ECDSA P-256",
       cas: ["ECDSA P-256", "ECDSA P-384"],
+      cnsa2: true,
     });
   });
 

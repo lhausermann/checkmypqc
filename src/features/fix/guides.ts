@@ -367,7 +367,7 @@ export const GUIDES: Guide[] = [
     needs: "OpenSSH 10.0+ uses mlkem768x25519-sha256 by default (offered since 9.9; sntrup761 since 9.0)",
     transition: {
       file: "/etc/ssh/sshd_config",
-      code: "# OpenSSH 10.0+: the default list already starts with mlkem768x25519-sha256.\n# Remove any KexAlgorithms line that drops it, or put post-quantum first:\nKexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512\n\n# then check and reload:\n#   sshd -T | grep -i kexalgorithms\n#   systemctl reload ssh",
+      code: "# OpenSSH 10.0+: the default list already starts with mlkem768x25519-sha256.\n# Remove any KexAlgorithms line that drops it, or put post-quantum first:\nKexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512\n\n# Host key (US government statement, 30 Dec 2026): add a P-384 key next to the others,\n#   ssh-keygen -t ecdsa -b 384 -f /etc/ssh/ssh_host_ecdsa384_key -N ''\nHostKey /etc/ssh/ssh_host_ecdsa384_key\nHostKey /etc/ssh/ssh_host_rsa_key\nHostKey /etc/ssh/ssh_host_ecdsa_key\nHostKey /etc/ssh/ssh_host_ed25519_key\n# OpenSSH clients learn added host keys (UpdateHostKeys, OpenSSH 8.5+). Once they have,\n# remove the last two lines (P-256 and Ed25519).\n\n# then check and reload:\n#   sshd -T | grep -iE 'kexalgorithms|hostkey'\n#   systemctl reload ssh",
       note: true,
     },
     require: {

@@ -1,6 +1,6 @@
 # AEO: questions to track in AI answer engines
 
-These are the 20 questions our audience asks. Each has a direct answer on https://checkmypqc.com/faq/ (six
+These are the 22 questions our audience asks. Each has a direct answer on https://checkmypqc.com/faq/ (six
 languages), and most have a dedicated page (`/fix/<stack>/`, `/findings/<ID>/`, `/glossary/<term>/`).
 
 **Monthly routine** (first Monday, about 30 minutes):
@@ -34,6 +34,8 @@ languages), and most have a dedicated page (`/fix/<stack>/`, `/findings/<ID>/`, 
 18. Can my AI assistant check post-quantum support?
 19. What is ML-KEM?
 20. Does a post-quantum result for my site mean my origin server is post-quantum?
+21. Is X25519 still safe after the US government's December 2026 statement?
+22. Do I need to replace my P-256 certificate?
 
 ## Citation log
 

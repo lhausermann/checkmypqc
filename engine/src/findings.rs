@@ -12,8 +12,9 @@ use serde::Serialize;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Severity {
-    /// Clients do not get post-quantum key exchange (or only a pre-standard one), or a browser has
-    /// announced that it will refuse the certificate chain.
+    /// Clients do not get post-quantum key exchange (or only a pre-standard one), a browser has
+    /// announced that it will refuse the certificate chain, or the US government advises an accelerated
+    /// migration away from the server's key (joint statement of 30 December 2026).
     High,
     /// Post-quantum works, but some ordinary clients are refused or affected.
     Medium,
@@ -47,7 +48,11 @@ pub const CATALOG: &[Finding] = &[
     // (https://blog.google/security/keeping-https-connections-safe-in-chrome/, 3 December 2026).
     f("CMP-TLS-CERT-CA-P256", Severity::High),
     f("CMP-TLS-CERT-CA-P256-LIKELY", Severity::Medium),
-    f("CMP-TLS-CERT-LEAF-P256", Severity::Low),
+    // Raised from Low: the US government's joint statement of 30 December 2026 lists ECDSA P-256 and
+    // Ed25519 among the algorithms to migrate away from on an accelerated timeline.
+    f("CMP-TLS-CERT-LEAF-P256", Severity::High),
+    f("CMP-TLS-CERT-LEAF-ED25519", Severity::High),
+    f("CMP-SSH-HOSTKEY-EC", Severity::High),
 ];
 
 const fn f(id: &'static str, severity: Severity) -> Finding {
@@ -110,8 +115,33 @@ pub fn certificates(chain: &[CertInfo]) -> Vec<Finding> {
     }
     if leaf.key == P256 {
         v.push(get("CMP-TLS-CERT-LEAF-P256"));
+    } else if leaf.key == "Ed25519" {
+        v.push(get("CMP-TLS-CERT-LEAF-ED25519"));
     }
     v
+}
+
+/// SSH host key types on elliptic curves the US government advises leaving (Ed25519, P-256),
+/// certificate and security-key variants included.
+fn weak_host_key(name: &str) -> bool {
+    let n = name.strip_prefix("sk-").unwrap_or(name);
+    n.starts_with("ssh-ed25519") || n.starts_with("ecdsa-sha2-nistp256")
+}
+
+/// Findings from the host key types the server offers. Current OpenSSH clients pick Ed25519, then
+/// ECDSA P-256, first, so offering one is enough for clients to use it. When the server's list is
+/// unknown, the key it signed our exchange with stands in.
+pub fn ssh_host_keys(offered: &[String], exchanged: Option<&str>) -> Vec<Finding> {
+    let weak = if offered.is_empty() {
+        exchanged.is_some_and(weak_host_key)
+    } else {
+        offered.iter().any(|k| weak_host_key(k))
+    };
+    if weak {
+        vec![get("CMP-SSH-HOSTKEY-EC")]
+    } else {
+        vec![]
+    }
 }
 
 /// Findings for an SSH classification, most severe first.
@@ -129,6 +159,46 @@ pub fn ssh(c: &Classification) -> Vec<Finding> {
         _ => {}
     }
     v
+}
+
+#[cfg(test)]
+mod host_key_tests {
+    use super::*;
+
+    fn ids(v: Vec<Finding>) -> Vec<&'static str> {
+        v.into_iter().map(|f| f.id).collect()
+    }
+
+    #[test]
+    fn ec_host_keys_are_reported() {
+        let s = |v: &[&str]| v.iter().map(|x| x.to_string()).collect::<Vec<_>>();
+        assert_eq!(
+            ids(ssh_host_keys(&s(&["rsa-sha2-512", "ssh-ed25519"]), None)),
+            ["CMP-SSH-HOSTKEY-EC"]
+        );
+        assert_eq!(
+            ids(ssh_host_keys(&s(&["ecdsa-sha2-nistp256"]), None)),
+            ["CMP-SSH-HOSTKEY-EC"]
+        );
+        assert_eq!(
+            ids(ssh_host_keys(&s(&["sk-ssh-ed25519@openssh.com"]), None)),
+            ["CMP-SSH-HOSTKEY-EC"]
+        );
+        assert!(ssh_host_keys(&s(&["ecdsa-sha2-nistp384", "rsa-sha2-512"]), None).is_empty());
+        // Without the list, the key the server signed with.
+        assert_eq!(
+            ids(ssh_host_keys(&[], Some("ssh-ed25519"))),
+            ["CMP-SSH-HOSTKEY-EC"]
+        );
+        assert!(ssh_host_keys(&[], Some("ssh-rsa (rsa-sha2-512)")).is_empty());
+        assert!(ssh_host_keys(&[], None).is_empty());
+    }
+
+    #[test]
+    fn server_key_severities() {
+        assert_eq!(get("CMP-TLS-CERT-LEAF-P256").severity, Severity::High);
+        assert_eq!(get("CMP-TLS-CERT-LEAF-ED25519").severity, Severity::High);
+    }
 }
 
 #[cfg(test)]

@@ -238,7 +238,10 @@
     "sshNoCommon": "kein gemeinsames Verfahren",
     "sshVersion": "Serverversion (laut Banner)",
     "opensshBefore90": "Das Banner nennt OpenSSH {version}, älter als 9.0: standardmäßig kein Post-Quanten-Schlüsselaustausch. Ein Update behebt das (Distributionen portieren manchmal Änderungen zurück, prüfen Sie also auch die Konfiguration).",
-    "openssh90to98": "Das Banner nennt OpenSSH {version}: Post-Quanten-Austausch nur über sntrup761. OpenSSH ab 9.9 bietet zusätzlich ML-KEM (mlkem768x25519-sha256)."
+    "openssh90to98": "Das Banner nennt OpenSSH {version}: Post-Quanten-Austausch nur über sntrup761. OpenSSH ab 9.9 bietet zusätzlich ML-KEM (mlkem768x25519-sha256).",
+    "cnsa2": "CNSA-2.0-Schlüsselaustausch (ML-KEM-1024)",
+    "cnsa2Yes": "akzeptiert: {group}",
+    "cnsa2No": "nicht akzeptiert"
   },
   "watchlist": {
     "title": "Beobachtungsliste",
@@ -414,9 +417,9 @@
   },
   "why": {
     "title": "Warum Post-Quanten-Kryptografie",
-    "p1": "Ein künftiger Quantencomputer könnte weit verbreitete Public-Key-Kryptografie brechen. PQC-Algorithmen sind darauf ausgelegt, dieser Bedrohung standzuhalten. Hybrider Schlüsselaustausch kombiniert klassische und Post-Quanten-Verfahren. Diese Prüfung bewertet die für einen Dienst verfügbaren Nachweise; sie ist keine Sicherheitszertifizierung.",
+    "p1": "Ein künftiger Quantencomputer könnte verbreitete Public-Key-Kryptografie brechen, und im Dezember 2026 meldete die US-Regierung, dass Fortschritte von KI-Laboren Teile davon schon heute gefährden. PQC-Algorithmen sollen beidem standhalten. Hybrider Schlüsselaustausch kombiniert klassische und Post-Quanten-Verfahren. Diese Prüfung bewertet die verfügbaren Belege für einen Dienst; sie ist keine Sicherheitszertifizierung.",
     "hndlTitle": "Jetzt speichern, später entschlüsseln",
-    "hndl": "Heute aufgezeichneter Datenverkehr kann gespeichert und später entschlüsselt werden, sobald ein ausreichend leistungsfähiger Quantencomputer existiert. Deshalb wird zuerst der Schlüsselaustausch umgestellt, der die Vertraulichkeit einer Verbindung schützt.",
+    "hndl": "Heute aufgezeichneter Verkehr kann gespeichert und später entschlüsselt werden, sobald ein leistungsfähiger Quantencomputer oder die von der US-Regierung im Dezember 2026 gemeldeten mathematischen Fortschritte seinen Schlüsselaustausch brechen können. Deshalb ist der Schlüsselaustausch, der die Vertraulichkeit einer Verbindung schützt, das Erste, was aktualisiert werden sollte.",
     "kexTitle": "Schlüsselaustausch und Signaturen sind verschiedene Dinge",
     "kex": "Beim Schlüsselaustausch wird das Geheimnis vereinbart, mit dem eine Verbindung verschlüsselt wird. Signaturen (Zertifikate, SSH-Host-Schlüssel) belegen, mit wem Sie kommunizieren. Die aktuelle Migration beginnt beim Schlüsselaustausch; Post-Quanten-Signaturen folgen später.",
     "hybridTitle": "Was hybrid bedeutet",
@@ -474,6 +477,10 @@
       "de": {
         "title": "Nationale PQC-Leitlinie für Deutschland",
         "body": "Die Leitlinie des Bundes setzt den EU-Fahrplan um: Anwendungen mit hohem Risiko sollen bis Ende 2030 quantensicher sein, die meisten anderen bis 2035."
+      },
+      "usgFollowUp": {
+        "title": "US-Regierung: P-256 und Ed25519 rasch ablösen",
+        "body": "ODNI, ONCD, NSA, CISA und NIST fordern, DSA, veraltete Diffie-Hellman-Gruppen, Pairing-basierte Kryptografie und elliptische Kurven außer P-384 und P-521 (etwa ECDH und ECDSA P-256 oder Ed25519) beschleunigt abzulösen, nachdem KI-Labore Fortschritte gegen Teile der Public-Key-Kryptografie gemeldet hatten. Zwischenschritt: von NIST weiterhin zugelassene Algorithmen; nationale Sicherheitssysteme: CNSA 2.0, bis dahin CNSA 1.0."
       }
     }
   },
@@ -583,7 +590,7 @@
   "finding": {
     "CMP-TLS-KX-CLASSICAL": {
       "title": "Kein Post-Quanten-Schlüsselaustausch",
-      "body": "Der Server schließt TLS-1.3-Handshakes nur mit klassischen Gruppen ab. Heute aufgezeichneter Verkehr könnte später von einem Quantencomputer entschlüsselt werden. Aktivieren Sie die hybride Gruppe X25519MLKEM768 und setzen Sie sie an die erste Stelle."
+      "body": "Der Server schließt TLS-1.3-Handshakes nur mit klassischen Gruppen ab. Heute aufgezeichneter Verkehr könnte später entschlüsselt werden, durch einen Quantencomputer oder durch die von der US-Regierung im Dezember 2026 gemeldeten Fortschritte gegen klassische Kryptografie. Aktivieren Sie die hybride Gruppe X25519MLKEM768 und setzen Sie sie an die erste Stelle."
     },
     "CMP-TLS-NO-TLS13": {
       "title": "TLS 1.3 ist nicht aktiviert",
@@ -640,9 +647,19 @@
       "source": "Ankündigung von Chrome (3. Dezember 2026)"
     },
     "CMP-TLS-CERT-LEAF-P256": {
-      "title": "Der eigene Schlüssel des Servers ist P-256",
-      "body": "Chrome plant nicht, P-256-Serverschlüsseln das Vertrauen zu entziehen, empfiehlt aber den Umstieg. Ziehen Sie bei der nächsten Erneuerung des Zertifikats einen P-384-Schlüssel in Betracht.",
-      "source": "Ankündigung von Chrome (3. Dezember 2026)"
+      "title": "Der Schlüssel des Servers ist P-256",
+      "body": "Das Zertifikat des Servers hat einen ECDSA-P-256-Schlüssel. Am 30. Dezember 2026 hat die US-Regierung (ODNI, ONCD, NSA, CISA und NIST) ECDSA P-256 zu den Algorithmen gezählt, die beschleunigt abgelöst werden sollen, nachdem KI-Labore Fortschritte gegen Teile der Public-Key-Kryptografie gemeldet hatten. Browser akzeptieren das Zertifikat weiterhin, heute bricht also nichts. Ersetzen Sie es jetzt durch einen P-384- oder RSA-3072-Schlüssel: die meisten Zertifizierungsstellen und ACME-Clients können das ausstellen (Certbot: --key-type ecdsa --elliptic-curve secp384r1).",
+      "source": "Gemeinsame Erklärung der US-Regierung (30. Dezember 2026)"
+    },
+    "CMP-TLS-CERT-LEAF-ED25519": {
+      "title": "Der Schlüssel des Servers ist Ed25519",
+      "body": "Das Zertifikat des Servers hat einen Ed25519-Schlüssel. Die Erklärung der US-Regierung vom 30. Dezember 2026 nennt Ed25519 unter den Algorithmen, die beschleunigt abgelöst werden sollen. Ersetzen Sie das Zertifikat durch eines mit P-384- oder RSA-3072-Schlüssel.",
+      "source": "Gemeinsame Erklärung der US-Regierung (30. Dezember 2026)"
+    },
+    "CMP-SSH-HOSTKEY-EC": {
+      "title": "Der Server bietet einen Ed25519- oder ECDSA-P-256-Hostschlüssel an",
+      "body": "Aktuelle OpenSSH-Clients wählen zuerst einen Ed25519- oder ECDSA-P-256-Hostschlüssel, wenn der Server einen anbietet. Die Erklärung der US-Regierung vom 30. Dezember 2026 zählt beide zu den Algorithmen, die beschleunigt abgelöst werden sollen. Solange Ihre SSH-Software keine Post-Quanten-Hostschlüssel anbietet, fügen Sie einen ECDSA-P-384-Hostschlüssel hinzu (ssh-keygen -t ecdsa -b 384) und bieten die Ed25519- und P-256-Schlüssel nicht mehr an, sobald Ihre Clients den neuen kennen. Die OpenSSH-Anleitung zeigt, wie.",
+      "source": "Gemeinsame Erklärung der US-Regierung (30. Dezember 2026)"
     }
   },
   "fix": {
@@ -818,7 +835,9 @@
     "acmTrustStores": "Wer einen eigenen Trust Store pflegt, sollte alle Amazon-Wurzeln aufnehmen, die unterschiedliche Schlüsseltypen verwenden. AWS rät vom Pinning von ACM-Zertifikaten ab, da jede Verlängerung einen neuen Schlüssel erzeugt.",
     "acmKeyAlgorithm": "Der IAM-Bedingungsschlüssel acm:KeyAlgorithm kann neue ACM-Zertifikate auf einen Schlüsseltyp beschränken, zum Beispiel ECDSA P-384 (EC_secp384r1).",
     "acmCaa": "Hat Ihre Domain einen CAA-Eintrag, muss er eine Amazon-CA nennen (amazon.com, amazontrust.com, awstrust.com oder amazonaws.com), sonst kann ACM das Zertifikat weder ausstellen noch verlängern.",
-    "nsaImmediate": "Die NSA-Empfehlung vom Dezember 2026 für nationale Sicherheitssysteme: sechs sofortige Schritte, von Inventar und TLS 1.3 mit Post-Quanten-Hybriden (RFC 10024) bis zu Wurzeln mit RSA-3072 oder P-384. Der Anhang listet die CNSA-2.0-Algorithmen (ML-KEM-1024, ML-DSA-87) und CNSA 1.0 (nur P-384 für ECDH und ECDSA)."
+    "nsaImmediate": "Die NSA-Empfehlung vom Dezember 2026 für nationale Sicherheitssysteme: sechs sofortige Schritte, von Inventar und TLS 1.3 mit Post-Quanten-Hybriden (RFC 10024) bis zu Wurzeln mit RSA-3072 oder P-384. Der Anhang listet die CNSA-2.0-Algorithmen (ML-KEM-1024, ML-DSA-87) und CNSA 1.0 (nur P-384 für ECDH und ECDSA).",
+    "usgFollowUp": "Fortsetzung der Erklärung vom 2. Dezember: welche Algorithmen beschleunigt abzulösen sind (DSA, veraltete DH-Gruppen, Pairings, elliptische Kurven außer P-384 und P-521 wie P-256 und Ed25519) und wie zu priorisieren ist.",
+    "nsaPressDec2": "Mitteilung der NSA vom 2. Dezember 2026: KI-Labore haben Entdeckungen gemeldet, die Teile der eingesetzten Kryptografie betreffen; nationale Sicherheitssysteme müssen den Wechsel zu CNSA 2.0 beschleunigen."
   },
   "aiPage": {
     "title": "Mit KI-Assistenten nutzen",
@@ -903,11 +922,11 @@
     },
     "q3": {
       "q": "Ist meine Website quantensicher, wenn sie X25519MLKEM768 unterstützt?",
-      "a": "Ihr Schlüsselaustausch ist es: Heute aufgezeichneter Datenverkehr kann später nicht von einem Quantencomputer entschlüsselt werden. Ihr Zertifikat ist weiterhin klassisch, was heute zu erwarten ist, denn Zertifikate belegen die Identität nur zum Zeitpunkt der Verbindung und können nicht rückwirkend gebrochen werden. Post-Quanten-Zertifikate sind ein späterer Schritt."
+      "a": "Ihr Schlüsselaustausch ist es, solange ML-KEM hält: heute aufgezeichneter Verkehr kann später nicht entschlüsselt werden. Ihr Zertifikat ist noch klassisch, was heute normal ist, denn Zertifikate belegen die Identität nur beim Verbindungsaufbau und können nicht rückwirkend gebrochen werden. Prüfen Sie trotzdem den Schlüssel des Zertifikats: die US-Regierung fordert jetzt, P-256- und Ed25519-Schlüssel rasch abzulösen, übergangsweise durch P-384 oder RSA-3072. Post-Quanten-Zertifikate folgen später."
     },
     "q4": {
       "q": "Was bedeutet „Jetzt speichern, später entschlüsseln“?",
-      "a": "Es bedeutet, dass ein Angreifer heute verschlüsselten Datenverkehr aufzeichnet und ihn entschlüsselt, sobald ein ausreichend leistungsfähiger Quantencomputer existiert. Daten, die über Jahre vertraulich bleiben müssen, sind bereits gefährdet. Der Post-Quanten-Schlüsselaustausch ist der Schutz dagegen und deshalb der erste Schritt der Migration."
+      "a": "Ein Angreifer zeichnet heute verschlüsselten Verkehr auf und entschlüsselt ihn später, sobald es einen leistungsfähigen Quantencomputer gibt oder der klassische Schlüsselaustausch auf anderem Weg gebrochen wird. Im Dezember 2026 meldete die US-Regierung Fortschritte von KI-Laboren gegen Teile der Public-Key-Kryptografie. Daten, die jahrelang vertraulich bleiben müssen, sind schon heute gefährdet. Post-Quanten-Schlüsselaustausch ist der Schutz, deshalb ist er der erste Schritt der Migration."
     },
     "q5": {
       "q": "Wie aktiviere ich Post-Quanten-TLS auf nginx?",
@@ -972,6 +991,14 @@
     "q20": {
       "q": "Bedeutet ein Post-Quanten-Ergebnis für meine Website, dass mein Ursprungsserver post-quanten-sicher ist?",
       "a": "Nicht unbedingt. Eine öffentliche Prüfung erreicht den ersten Server, der antwortet, oft einen CDN-Edge oder Load Balancer. Die Verbindung von diesem Edge zu Ihrem Ursprungsserver ist davon getrennt und kann klassisch sein; prüfen Sie den Ursprungsserver direkt oder fragen Sie Ihren Anbieter."
+    },
+    "q21": {
+      "q": "Ist X25519 nach der Erklärung der US-Regierung vom Dezember 2026 noch sicher?",
+      "a": "In einem Hybrid ja: X25519MLKEM768 bleibt sicher, solange ML-KEM hält, deshalb empfehlen Browser und die NSA-Empfehlung weiterhin Hybride. Allein nicht mehr lange: die Erklärung vom 30. Dezember 2026 fordert, elliptische Kurven außer P-384 und P-521 beschleunigt abzulösen, und X25519 gehört dazu, auch wenn es nicht genannt wird. Wenn Ihr Server noch reines X25519 aushandelt, aktivieren Sie X25519MLKEM768."
+    },
+    "q22": {
+      "q": "Muss ich mein P-256-Zertifikat ersetzen?",
+      "a": "Ja, bald. Chrome will Zertifizierungsstellen mit P-256 ab dem 15. März 2027 nicht mehr vertrauen, und die US-Regierung zählt ECDSA-P-256-Schlüssel jetzt zu den Algorithmen, die beschleunigt abgelöst werden sollen. Browser akzeptieren einen P-256-Serverschlüssel weiterhin, heute bricht also nichts, aber beantragen Sie jetzt ein Zertifikat mit P-384- oder RSA-3072-Schlüssel statt erst bei der Verlängerung. Die Prüfung meldet beide Fälle."
     }
   },
   "glossary": {
@@ -991,7 +1018,7 @@
     },
     "harvest-now-decrypt-later": {
       "term": "Jetzt speichern, später entschlüsseln",
-      "def": "Das Aufzeichnen von verschlüsseltem Datenverkehr heute, um ihn zu entschlüsseln, sobald ein ausreichend leistungsfähiger Quantencomputer existiert. Der Post-Quanten-Schlüsselaustausch schützt davor; Zertifikate und Signaturen müssen für diese Bedrohung nicht geändert werden."
+      "def": "Verschlüsselten Verkehr heute aufzeichnen, um ihn später zu entschlüsseln, sobald ein Quantencomputer oder ein mathematischer Fortschritt seinen klassischen Schlüsselaustausch bricht. Post-Quanten-Schlüsselaustausch schützt davor; Zertifikate und Signaturen müssen sich für diese Bedrohung nicht ändern."
     },
     "mlkem768x25519-sha256": {
       "term": "mlkem768x25519-sha256",
@@ -1003,11 +1030,11 @@
     },
     "p256-ca-distrust": {
       "term": "Chromes Aus für P-256-Zertifizierungsstellen",
-      "def": "Chrome hat angekündigt, Schlüsseln von Zertifizierungsstellen mit ECDSA P-256 ab dem 15. März 2027 nicht mehr vertrauen und für Websites, deren Kette einen solchen Schlüssel nutzt, eine ganzseitige Warnung anzeigen zu wollen. Der eigene P-256-Schlüssel einer Website ist nicht betroffen, Chrome empfiehlt jedoch, davon abzurücken. Auch Mozilla prüft, wie die Web-PKI von P-256 wegkommen kann."
+      "def": "Chrome hat angekündigt, Schlüsseln von Zertifizierungsstellen mit ECDSA P-256 ab dem 15. März 2027 nicht mehr zu vertrauen und für Websites, deren Kette einen solchen nutzt, eine ganzseitige Warnung zu zeigen. Den eigenen P-256-Schlüssel einer Website lehnt Chrome nicht ab, doch die Erklärung der US-Regierung vom 30. Dezember 2026 fordert, P-256-Schlüssel beschleunigt abzulösen. Auch Mozilla prüft, wie die Web-PKI von P-256 wegkommen kann."
     },
     "cnsa-2": {
       "term": "CNSA 2.0",
-      "def": "Die Commercial National Security Algorithm Suite 2.0 der NSA für nationale Sicherheitssysteme der USA. Sie verlangt die größten Post-Quanten-Parametersätze, etwa ML-KEM-1024, die aktuelle Browser nicht standardmäßig anbieten."
+      "def": "Die Commercial National Security Algorithm Suite 2.0 der NSA für nationale Sicherheitssysteme der USA. Sie verlangt ML-KEM-1024 für den Schlüsselaustausch und ML-DSA-87 für Signaturen, die aktuelle Browser standardmäßig nicht anbieten. Bis sie nutzbar ist, verwenden diese Systeme CNSA 1.0."
     },
     "merkle-tree-certificates": {
       "term": "Merkle Tree Certificates",
@@ -1016,6 +1043,14 @@
     "tls-1-3": {
       "term": "TLS 1.3",
       "def": "Die aktuelle Version des TLS-Protokolls (RFC 9846, Juli 2026, ersetzt RFC 8446). Der hybride Post-Quanten-Schlüsselaustausch ist nur für TLS 1.3 definiert; TLS-1.2-Verbindungen bleiben klassisch."
+    },
+    "ed25519-x25519": {
+      "term": "Ed25519 und X25519",
+      "def": "Elliptische-Kurven-Verfahren auf Curve25519: Ed25519 für Signaturen (SSH-Hostschlüssel, manche Zertifikate) und X25519 für den Schlüsselaustausch. Die Erklärung der US-Regierung vom 30. Dezember 2026 zählt Ed25519, ECDSA P-256 und andere Kurven über Primkörpern außer P-384 und P-521 zu den Algorithmen, die beschleunigt abgelöst werden sollen; X25519 nutzt dieselbe Art von Kurve, wird aber nicht genannt. In einem Hybrid wie X25519MLKEM768 schützt ML-KEM den Austausch weiterhin."
+    },
+    "cnsa-1": {
+      "term": "CNSA 1.0",
+      "def": "Die frühere Suite der NSA für nationale Sicherheitssysteme der USA (2016): AES-256, SHA-384, ECDH und ECDSA nur auf P-384, RSA oder Diffie-Hellman mit Schlüsseln ab 3072 Bit. NSA und US-Regierung nennen sie als Zwischenschritt, bis CNSA 2.0 nutzbar ist."
     }
   },
   "index": {
@@ -1065,8 +1100,11 @@
     "hintBrowserPq": "Unser browserähnlicher Handshake bot X25519MLKEM768 und X25519 an, und die Website wählte X25519MLKEM768.",
     "hintPqOther": "Die Website hat in einem unserer anderen Handshakes einen Post-Quanten-Schlüsselaustausch abgeschlossen oder akzeptiert, aber nicht im browserähnlichen. Meist steht X25519 in ihrer Gruppenreihenfolge zuerst.",
     "hintExperimental": "Die Website akzeptierte nur einen vorläufigen, vorstandardisierten Post-Quanten-Algorithmus.",
-    "hintClassical": "Die Website antwortete, lehnte aber jede angebotene Post-Quanten-Gruppe ab; ihre Sitzungsschlüssel beruhen also allein auf klassischem Schlüsselaustausch (X25519 oder ECDHE). Heute aufgezeichneter Verkehr könnte entschlüsselt werden, sobald es einen ausreichend großen Quantencomputer gibt („jetzt speichern, später entschlüsseln“).",
-    "hintNoTls13": "{n} davon bieten kein TLS 1.3 an, das für Post-Quanten-Schlüsselaustausch nötig ist."
+    "hintClassical": "Die Website antwortete, lehnte aber jede angebotene Post-Quanten-Gruppe ab; ihre Sitzungsschlüssel beruhen also allein auf klassischem Schlüsselaustausch (X25519 oder ECDHE). Heute aufgezeichneter Verkehr könnte später entschlüsselt werden, durch einen ausreichend großen Quantencomputer oder durch die von der US-Regierung im Dezember 2026 gemeldeten Fortschritte gegen klassische Kryptografie („jetzt speichern, später entschlüsseln“).",
+    "hintNoTls13": "{n} davon bieten kein TLS 1.3 an, das für Post-Quanten-Schlüsselaustausch nötig ist.",
+    "rowCnsa2": "CNSA-2.0-Schlüsselaustausch akzeptiert (ML-KEM-1024)",
+    "hintCnsa2": "Anteil der darauf getesteten Websites, die SecP384r1MLKEM1024 oder MLKEM1024 akzeptieren, den Schlüsselaustausch für nationale Sicherheitssysteme der USA. Browser bieten ihn standardmäßig nicht an.",
+    "hintLeafP256": "Browser akzeptieren einen P-256-Serverschlüssel weiterhin, doch die Erklärung der US-Regierung vom 30. Dezember 2026 fordert, ihn beschleunigt abzulösen."
   },
   "notFound": {
     "title": "Seite nicht gefunden",

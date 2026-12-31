@@ -238,7 +238,10 @@
     "sshNoCommon": "geen gemeenschappelijke methode",
     "sshVersion": "Serverversie (volgens de banner)",
     "opensshBefore90": "De banner meldt OpenSSH {version}, ouder dan 9.0: standaard geen post-kwantum sleuteluitwisseling. Bijwerken lost dit op (distributies passen soms wijzigingen achteraf toe, controleer dus ook de configuratie).",
-    "openssh90to98": "De banner meldt OpenSSH {version}: post-kwantum uitwisseling alleen via sntrup761. OpenSSH 9.9 en nieuwer voegen ML-KEM toe (mlkem768x25519-sha256)."
+    "openssh90to98": "De banner meldt OpenSSH {version}: post-kwantum uitwisseling alleen via sntrup761. OpenSSH 9.9 en nieuwer voegen ML-KEM toe (mlkem768x25519-sha256).",
+    "cnsa2": "CNSA 2.0-sleuteluitwisseling (ML-KEM-1024)",
+    "cnsa2Yes": "geaccepteerd: {group}",
+    "cnsa2No": "niet geaccepteerd"
   },
   "watchlist": {
     "title": "Volglijst",
@@ -414,9 +417,9 @@
   },
   "why": {
     "title": "Waarom post-quantumcryptografie",
-    "p1": "Een toekomstige quantumcomputer zou veelgebruikte public-keycryptografie kunnen breken. PQC-algoritmen zijn ontworpen om die dreiging te weerstaan. Hybride sleuteluitwisseling combineert klassieke en post-quantummethoden. Deze controle beoordeelt het beschikbare bewijs voor één service; het is geen beveiligingscertificering.",
+    "p1": "Een toekomstige quantumcomputer zou veelgebruikte publieke-sleutelcryptografie kunnen breken, en in december 2026 meldde de Amerikaanse overheid dat vooruitgang van AI-labs een deel ervan nu al in gevaar brengt. PQC-algoritmen zijn ontworpen om tegen beide bestand te zijn. Hybride sleuteluitwisseling combineert klassieke en post-quantum methoden. Deze controle beoordeelt het beschikbare bewijs voor één dienst; het is geen beveiligingscertificering.",
     "hndlTitle": "Harvest now, decrypt later",
-    "hndl": "Verkeer dat vandaag wordt opgenomen, kan worden bewaard en later worden ontsleuteld zodra er een voldoende krachtige quantumcomputer bestaat. Daarom is sleuteluitwisseling, die de vertrouwelijkheid van een verbinding beschermt, het eerste wat u moet upgraden.",
+    "hndl": "Verkeer dat vandaag wordt opgenomen, kan worden bewaard en later ontsleuteld, zodra een krachtige quantumcomputer of de wiskundige vooruitgang die de Amerikaanse overheid in december 2026 meldde, de sleuteluitwisseling kan breken. Daarom is de sleuteluitwisseling, die de vertrouwelijkheid van een verbinding beschermt, het eerste dat moet worden bijgewerkt.",
     "kexTitle": "Sleuteluitwisseling en handtekeningen zijn verschillend",
     "kex": "Sleuteluitwisseling spreekt het geheim af waarmee een verbinding wordt versleuteld. Handtekeningen (certificaten, SSH-hostsleutels) bewijzen met wie u communiceert. De huidige migratie begint bij sleuteluitwisseling; post-quantumhandtekeningen volgen later.",
     "hybridTitle": "Wat hybride betekent",
@@ -474,6 +477,10 @@
       "de": {
         "title": "Duitse nationale PQC-richtlijn",
         "body": "De Duitse federale richtlijn, die de EU-roadmap uitvoert, stelt dat toepassingen met een hoog risico eind 2030 quantumveilig zouden moeten zijn en de meeste andere in 2035."
+      },
+      "usgFollowUp": {
+        "title": "Amerikaanse overheid: P-256 en Ed25519 snel uitfaseren",
+        "body": "ODNI, ONCD, NSA, CISA en NIST vragen DSA, verouderde Diffie-Hellman-groepen, op pairings gebaseerde cryptografie en elliptische krommen anders dan P-384 en P-521 (zoals ECDH en ECDSA P-256, of Ed25519) versneld uit te faseren, nadat AI-labs vooruitgang tegen een deel van de publieke-sleutelcryptografie meldden. Tussenstap: algoritmen die NIST nog goedkeurt; nationale veiligheidssystemen: CNSA 2.0, of tot die tijd CNSA 1.0."
       }
     }
   },
@@ -583,7 +590,7 @@
   "finding": {
     "CMP-TLS-KX-CLASSICAL": {
       "title": "Geen post-quantum sleuteluitwisseling",
-      "body": "De server voltooit TLS 1.3-handshakes alleen met klassieke groepen, dus verkeer dat vandaag wordt opgenomen, kan later door een quantumcomputer worden ontsleuteld. Schakel de hybride groep X25519MLKEM768 in en zet die bovenaan."
+      "body": "De server voltooit TLS 1.3-handshakes alleen met klassieke groepen, dus verkeer dat vandaag wordt opgenomen, kan later worden ontsleuteld, door een quantumcomputer of via de vooruitgang tegen klassieke cryptografie die de Amerikaanse overheid in december 2026 meldde. Schakel de hybride groep X25519MLKEM768 in en zet die vooraan."
     },
     "CMP-TLS-NO-TLS13": {
       "title": "TLS 1.3 is niet ingeschakeld",
@@ -640,9 +647,19 @@
       "source": "Aankondiging van Chrome (3 december 2026)"
     },
     "CMP-TLS-CERT-LEAF-P256": {
-      "title": "De eigen sleutel van de server is P-256",
-      "body": "Chrome is niet van plan P-256-serversleutels niet meer te vertrouwen, maar raadt aan ervan af te stappen. Overweeg bij de volgende verlenging van het certificaat een P-384-sleutel.",
-      "source": "Aankondiging van Chrome (3 december 2026)"
+      "title": "De sleutel van de server is P-256",
+      "body": "Het certificaat van de server heeft een ECDSA P-256-sleutel. Op 30 december 2026 heeft de Amerikaanse overheid (ODNI, ONCD, NSA, CISA en NIST) ECDSA P-256 opgenomen in de algoritmen die versneld moeten worden uitgefaseerd, nadat AI-labs vooruitgang tegen een deel van de publieke-sleutelcryptografie meldden. Browsers accepteren het certificaat nog, dus vandaag gaat er niets stuk. Vervang het nu door een P-384- of RSA-3072-sleutel: de meeste certificaatautoriteiten en ACME-clients kunnen die uitgeven (Certbot: --key-type ecdsa --elliptic-curve secp384r1).",
+      "source": "Gezamenlijke verklaring van de Amerikaanse overheid (30 december 2026)"
+    },
+    "CMP-TLS-CERT-LEAF-ED25519": {
+      "title": "De sleutel van de server is Ed25519",
+      "body": "Het certificaat van de server heeft een Ed25519-sleutel. De verklaring van de Amerikaanse overheid van 30 december 2026 noemt Ed25519 bij de algoritmen die versneld moeten worden uitgefaseerd. Vervang het certificaat door een met een P-384- of RSA-3072-sleutel.",
+      "source": "Gezamenlijke verklaring van de Amerikaanse overheid (30 december 2026)"
+    },
+    "CMP-SSH-HOSTKEY-EC": {
+      "title": "De server biedt een Ed25519- of ECDSA P-256-hostsleutel aan",
+      "body": "Huidige OpenSSH-clients kiezen eerst een Ed25519- of ECDSA P-256-hostsleutel als de server er een aanbiedt. De verklaring van de Amerikaanse overheid van 30 december 2026 noemt beide bij de algoritmen die versneld moeten worden uitgefaseerd. Zolang uw SSH-software geen post-quantum hostsleutels aanbiedt, voegt u een ECDSA P-384-hostsleutel toe (ssh-keygen -t ecdsa -b 384) en stopt u, zodra uw clients die kennen, met het aanbieden van de Ed25519- en P-256-sleutels. De OpenSSH-handleiding laat zien hoe.",
+      "source": "Gezamenlijke verklaring van de Amerikaanse overheid (30 december 2026)"
     }
   },
   "fix": {
@@ -818,7 +835,9 @@
     "acmTrustStores": "Beheert u een eigen trust store, neem dan alle Amazon-roots op; die gebruiken verschillende sleuteltypen. AWS raadt pinning van ACM-certificaten af, omdat elke verlenging een nieuwe sleutel maakt.",
     "acmKeyAlgorithm": "De IAM-conditiesleutel acm:KeyAlgorithm kan nieuwe ACM-certificaten beperken tot één sleuteltype, bijvoorbeeld ECDSA P-384 (EC_secp384r1).",
     "acmCaa": "Heeft uw domein een CAA-record, dan moet dat een Amazon-CA noemen (amazon.com, amazontrust.com, awstrust.com of amazonaws.com), anders kan ACM het certificaat niet uitgeven of verlengen.",
-    "nsaImmediate": "Het NSA-advies van december 2026 voor nationale veiligheidssystemen: zes directe stappen, van inventaris en TLS 1.3 met post-quantum hybrides (RFC 10024) tot roots met RSA-3072 of P-384. De bijlage noemt de CNSA 2.0-algoritmen (ML-KEM-1024, ML-DSA-87) en CNSA 1.0 (alleen P-384 voor ECDH en ECDSA)."
+    "nsaImmediate": "Het NSA-advies van december 2026 voor nationale veiligheidssystemen: zes directe stappen, van inventaris en TLS 1.3 met post-quantum hybrides (RFC 10024) tot roots met RSA-3072 of P-384. De bijlage noemt de CNSA 2.0-algoritmen (ML-KEM-1024, ML-DSA-87) en CNSA 1.0 (alleen P-384 voor ECDH en ECDSA).",
+    "usgFollowUp": "Vervolg op de verklaring van 2 december: welke algoritmen versneld moeten worden uitgefaseerd (DSA, verouderde DH-groepen, pairings, elliptische krommen anders dan P-384 en P-521 zoals P-256 en Ed25519) en hoe te prioriteren.",
+    "nsaPressDec2": "Aankondiging van de NSA van 2 december 2026: AI-labs hebben ontdekkingen gemeld die een deel van de gebruikte cryptografie raken; nationale veiligheidssystemen moeten de overstap naar CNSA 2.0 versnellen."
   },
   "aiPage": {
     "title": "Gebruiken met AI-assistenten",
@@ -903,11 +922,11 @@
     },
     "q3": {
       "q": "Is mijn website quantumveilig als die X25519MLKEM768 ondersteunt?",
-      "a": "De sleuteluitwisseling wel: verkeer dat vandaag wordt opgenomen, kan later niet door een quantumcomputer worden ontsleuteld. Het certificaat is nog klassiek, en dat is vandaag normaal, want certificaten bewijzen de identiteit alleen op het moment van verbinden en kunnen niet met terugwerkende kracht worden gebroken. Post-quantumcertificaten zijn een latere stap."
+      "a": "De sleuteluitwisseling wel, zolang ML-KEM standhoudt: verkeer dat vandaag wordt opgenomen, kan later niet worden ontsleuteld. Het certificaat is nog klassiek, wat vandaag normaal is, want een certificaat bewijst de identiteit alleen bij het verbinden en kan niet achteraf worden gebroken. Controleer toch de sleutel van het certificaat: de Amerikaanse overheid vraagt nu P-256- en Ed25519-sleutels snel uit te faseren, in de tussentijd naar P-384 of RSA-3072. Post-quantum certificaten volgen later."
     },
     "q4": {
       "q": "Wat betekent ‘harvest now, decrypt later’?",
-      "a": "Het betekent dat een aanvaller vandaag versleuteld verkeer opneemt en het ontsleutelt zodra er een voldoende krachtige quantumcomputer bestaat. Gegevens die jarenlang vertrouwelijk moeten blijven, lopen nu al risico. Post-quantum sleuteluitwisseling is de bescherming, en daarom is die de eerste stap van de migratie."
+      "a": "Een aanvaller neemt vandaag versleuteld verkeer op en ontsleutelt het later, zodra er een krachtige quantumcomputer bestaat of de klassieke sleuteluitwisseling op een andere manier wordt gebroken. In december 2026 meldde de Amerikaanse overheid vooruitgang van AI-labs tegen een deel van de publieke-sleutelcryptografie. Gegevens die jarenlang vertrouwelijk moeten blijven, lopen nu al risico. Post-quantum sleuteluitwisseling is de bescherming, daarom is het de eerste stap van de migratie."
     },
     "q5": {
       "q": "Hoe schakel ik post-quantum TLS in op nginx?",
@@ -972,6 +991,14 @@
     "q20": {
       "q": "Betekent een post-quantumuitslag voor mijn site dat mijn oorspronkelijke server post-quantum is?",
       "a": "Niet per se. Een publieke controle bereikt de eerste server die antwoordt, vaak een CDN-edge of load balancer. De verbinding van die edge naar uw oorspronkelijke server staat daar los van en kan klassiek zijn; controleer de oorspronkelijke server rechtstreeks of vraag het uw provider."
+    },
+    "q21": {
+      "q": "Is X25519 nog veilig na de verklaring van de Amerikaanse overheid van december 2026?",
+      "a": "In een hybride wel: X25519MLKEM768 blijft veilig zolang ML-KEM standhoudt, daarom blijven browsers en het NSA-advies hybrides aanbevelen. Alleen niet lang meer: de verklaring van 30 december 2026 vraagt elliptische krommen anders dan P-384 en P-521 versneld uit te faseren, en X25519 is er een van, al wordt het niet genoemd. Onderhandelt uw server nog alleen X25519, schakel dan X25519MLKEM768 in."
+    },
+    "q22": {
+      "q": "Moet ik mijn P-256-certificaat vervangen?",
+      "a": "Ja, binnenkort. Chrome is van plan certificaatautoriteiten met P-256 vanaf 15 maart 2027 niet meer te vertrouwen, en de Amerikaanse overheid rekent ECDSA P-256-sleutels nu tot de algoritmen die versneld moeten worden uitgefaseerd. Browsers accepteren een P-256-serversleutel nog, dus vandaag gaat er niets stuk, maar vraag nu een certificaat met een P-384- of RSA-3072-sleutel aan in plaats van bij de verlenging. De controle meldt beide gevallen."
     }
   },
   "glossary": {
@@ -991,7 +1018,7 @@
     },
     "harvest-now-decrypt-later": {
       "term": "Harvest now, decrypt later",
-      "def": "Vandaag versleuteld verkeer opnemen om het te ontsleutelen zodra er een voldoende krachtige quantumcomputer bestaat. Post-quantum sleuteluitwisseling beschermt daartegen; certificaten en handtekeningen hoeven voor deze dreiging niet te veranderen."
+      "def": "Versleuteld verkeer vandaag opnemen om het later te ontsleutelen, zodra een quantumcomputer of een wiskundige doorbraak de klassieke sleuteluitwisseling breekt. Post-quantum sleuteluitwisseling beschermt hiertegen; certificaten en handtekeningen hoeven voor deze dreiging niet te veranderen."
     },
     "mlkem768x25519-sha256": {
       "term": "mlkem768x25519-sha256",
@@ -1003,11 +1030,11 @@
     },
     "p256-ca-distrust": {
       "term": "Chromes stop voor P-256-CA's",
-      "def": "Chrome heeft aangekondigd dat het sleutels van certificaatautoriteiten die ECDSA P-256 gebruiken vanaf 15 maart 2027 niet meer wil vertrouwen en een paginavullende waarschuwing wil tonen voor sites waarvan de keten er een gebruikt. De eigen P-256-sleutel van een site valt hier niet onder, maar Chrome raadt aan ervan af te stappen. Ook Mozilla onderzoekt hoe de web-PKI van P-256 af kan."
+      "def": "Chrome heeft aangekondigd dat het van plan is certificaatautoriteitsleutels met ECDSA P-256 vanaf 15 maart 2027 niet meer te vertrouwen en een paginavullende waarschuwing te tonen voor sites waarvan de keten er een gebruikt. Chrome trekt het vertrouwen in de eigen P-256-sleutel van een site niet in, maar de verklaring van de Amerikaanse overheid van 30 december 2026 vraagt P-256-sleutels versneld uit te faseren. Ook Mozilla onderzoekt hoe de web-PKI van P-256 af kan."
     },
     "cnsa-2": {
       "term": "CNSA 2.0",
-      "def": "De Commercial National Security Algorithm Suite 2.0 van de NSA voor nationale veiligheidssystemen van de VS. Ze vereist de grootste post-quantumgroottes, zoals ML-KEM-1024, die huidige browsers niet standaard aanbieden."
+      "def": "De Commercial National Security Algorithm Suite 2.0 van de NSA voor Amerikaanse nationale veiligheidssystemen. Ze vereist ML-KEM-1024 voor sleuteluitwisseling en ML-DSA-87 voor handtekeningen, die huidige browsers standaard niet aanbieden. Tot ze bruikbaar is, gebruiken deze systemen CNSA 1.0."
     },
     "merkle-tree-certificates": {
       "term": "Merkle Tree Certificates",
@@ -1016,6 +1043,14 @@
     "tls-1-3": {
       "term": "TLS 1.3",
       "def": "De huidige versie van het TLS-protocol (RFC 9846, juli 2026, ter vervanging van RFC 8446). Hybride post-quantum sleuteluitwisseling is alleen gedefinieerd voor TLS 1.3; TLS 1.2-verbindingen blijven klassiek."
+    },
+    "ed25519-x25519": {
+      "term": "Ed25519 en X25519",
+      "def": "Elliptische-kromme-algoritmen op Curve25519: Ed25519 voor handtekeningen (SSH-hostsleutels, sommige certificaten) en X25519 voor sleuteluitwisseling. De verklaring van de Amerikaanse overheid van 30 december 2026 noemt Ed25519, ECDSA P-256 en andere krommen over priemvelden behalve P-384 en P-521 bij de algoritmen die versneld moeten worden uitgefaseerd; X25519 gebruikt hetzelfde soort kromme, al wordt het niet genoemd. In een hybride zoals X25519MLKEM768 beschermt ML-KEM de uitwisseling nog steeds."
+    },
+    "cnsa-1": {
+      "term": "CNSA 1.0",
+      "def": "De eerdere suite van de NSA voor Amerikaanse nationale veiligheidssystemen (2016): AES-256, SHA-384, ECDH en ECDSA alleen op P-384, en RSA of Diffie-Hellman met sleutels van 3072 bits of meer. De NSA en de Amerikaanse overheid noemen haar als tussenstap tot CNSA 2.0 bruikbaar is."
     }
   },
   "index": {
@@ -1065,8 +1100,11 @@
     "hintBrowserPq": "Onze browserachtige handshake bood X25519MLKEM768 en X25519 aan, en de site koos X25519MLKEM768.",
     "hintPqOther": "De site voltooide of accepteerde een post-quantum sleuteluitwisseling in een van onze andere handshakes, maar niet in de browserachtige. Meestal zet de groepsvolgorde X25519 voorop.",
     "hintExperimental": "De site accepteerde alleen een voorlopig, pre-standaard post-quantum algoritme.",
-    "hintClassical": "De site antwoordde maar weigerde elke aangeboden post-quantum groep, dus de sessiesleutels berusten alleen op klassieke sleuteluitwisseling (X25519 of ECDHE). Verkeer dat vandaag wordt opgenomen, kan worden ontsleuteld zodra er een groot genoeg quantumcomputer bestaat (\"nu oogsten, later ontsleutelen\").",
-    "hintNoTls13": "{n} daarvan bieden geen TLS 1.3, dat nodig is voor post-quantum sleuteluitwisseling."
+    "hintClassical": "De site antwoordde maar weigerde elke aangeboden post-quantum groep, dus de sessiesleutels berusten alleen op klassieke sleuteluitwisseling (X25519 of ECDHE). Verkeer dat vandaag wordt opgenomen, kan later worden ontsleuteld, door een groot genoeg quantumcomputer of via de vooruitgang tegen klassieke cryptografie die de Amerikaanse overheid in december 2026 meldde (\"nu oogsten, later ontsleutelen\").",
+    "hintNoTls13": "{n} daarvan bieden geen TLS 1.3, dat nodig is voor post-quantum sleuteluitwisseling.",
+    "rowCnsa2": "CNSA 2.0-sleuteluitwisseling geaccepteerd (ML-KEM-1024)",
+    "hintCnsa2": "Aandeel van de geteste sites dat SecP384r1MLKEM1024 of MLKEM1024 accepteert, de sleuteluitwisseling die Amerikaanse nationale veiligheidssystemen moeten gebruiken. Browsers bieden die standaard niet aan.",
+    "hintLeafP256": "Browsers accepteren een P-256-serversleutel nog, maar de verklaring van de Amerikaanse overheid van 30 december 2026 vraagt die versneld uit te faseren."
   },
   "notFound": {
     "title": "Pagina niet gevonden",

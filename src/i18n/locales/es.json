@@ -238,7 +238,10 @@
     "sshNoCommon": "ningún método en común",
     "sshVersion": "Versión del servidor (según su banner)",
     "opensshBefore90": "El banner indica OpenSSH {version}, anterior a 9.0: sin intercambio de claves poscuántico por defecto. La solución es actualizar (las distribuciones a veces aplican cambios hacia atrás, así que revise también la configuración).",
-    "openssh90to98": "El banner indica OpenSSH {version}: intercambio poscuántico solo mediante sntrup761. OpenSSH 9.9 y posteriores añaden ML-KEM (mlkem768x25519-sha256)."
+    "openssh90to98": "El banner indica OpenSSH {version}: intercambio poscuántico solo mediante sntrup761. OpenSSH 9.9 y posteriores añaden ML-KEM (mlkem768x25519-sha256).",
+    "cnsa2": "Intercambio de claves CNSA 2.0 (ML-KEM-1024)",
+    "cnsa2Yes": "aceptado: {group}",
+    "cnsa2No": "no aceptado"
   },
   "watchlist": {
     "title": "Lista de seguimiento",
@@ -416,9 +419,9 @@
   },
   "why": {
     "title": "Por qué la criptografía poscuántica",
-    "p1": "Un futuro ordenador cuántico podría romper la criptografía de clave pública de uso generalizado. Los algoritmos PQC están diseñados para resistir esa amenaza. El intercambio de claves híbrido combina métodos clásicos y poscuánticos. Esta comprobación evalúa la evidencia disponible para un servicio; no es una certificación de seguridad.",
+    "p1": "Un futuro ordenador cuántico podría romper la criptografía de clave pública más extendida, y en diciembre de 2026 el Gobierno de EE. UU. informó de que avances de laboratorios de IA ya ponen en riesgo parte de ella. Los algoritmos PQC están diseñados para resistir ambas cosas. El intercambio de claves híbrido combina métodos clásicos y poscuánticos. Esta comprobación evalúa la evidencia disponible para un servicio; no es una certificación de seguridad.",
     "hndlTitle": "Recolectar ahora, descifrar después",
-    "hndl": "El tráfico registrado hoy puede almacenarse y descifrarse más adelante, cuando exista un ordenador cuántico capaz. Por eso el intercambio de claves, que protege la confidencialidad de una conexión, es lo primero que hay que actualizar.",
+    "hndl": "El tráfico grabado hoy puede guardarse y descifrarse más adelante, cuando un ordenador cuántico capaz, o los avances matemáticos de los que informó el Gobierno de EE. UU. en diciembre de 2026, puedan romper su intercambio de claves. Por eso el intercambio de claves, que protege la confidencialidad de una conexión, es lo primero que hay que actualizar.",
     "kexTitle": "El intercambio de claves y las firmas son cosas distintas",
     "kex": "El intercambio de claves acuerda el secreto que cifra una conexión. Las firmas (certificados, claves de host SSH) demuestran con quién se está comunicando. La migración actual empieza por el intercambio de claves; las firmas poscuánticas vendrán después.",
     "hybridTitle": "Qué significa híbrido",
@@ -476,6 +479,10 @@
       "de": {
         "title": "Directriz nacional alemana sobre PQC",
         "body": "La directriz federal de Alemania, que aplica la hoja de ruta de la UE, establece que las aplicaciones de alto riesgo deberían ser resistentes a la computación cuántica antes de que termine 2030, y la mayoría de las demás antes de 2035."
+      },
+      "usgFollowUp": {
+        "title": "El Gobierno de EE. UU. pide abandonar pronto P-256 y Ed25519",
+        "body": "ODNI, ONCD, NSA, CISA y NIST piden abandonar con un calendario acelerado DSA, los grupos Diffie-Hellman obsoletos, la criptografía basada en emparejamientos y las curvas elípticas distintas de P-384 y P-521 (como ECDH y ECDSA P-256, o Ed25519), después de que laboratorios de IA informaran de avances contra parte de la criptografía de clave pública. Paso intermedio: algoritmos que el NIST sigue aprobando; sistemas de seguridad nacional: CNSA 2.0, o CNSA 1.0 mientras tanto."
       }
     }
   },
@@ -585,7 +592,7 @@
   "finding": {
     "CMP-TLS-KX-CLASSICAL": {
       "title": "Sin intercambio de claves poscuántico",
-      "body": "El servidor completa los handshakes TLS 1.3 solo con grupos clásicos, así que el tráfico grabado hoy podría descifrarse más tarde con un ordenador cuántico. Active el grupo híbrido X25519MLKEM768 y póngalo en primer lugar."
+      "body": "El servidor solo completa handshakes TLS 1.3 con grupos clásicos, así que el tráfico grabado hoy podría descifrarse más adelante, con un ordenador cuántico o mediante los avances contra la criptografía clásica de los que informó el Gobierno de EE. UU. en diciembre de 2026. Active el grupo híbrido X25519MLKEM768 y póngalo el primero."
     },
     "CMP-TLS-NO-TLS13": {
       "title": "TLS 1.3 no está activado",
@@ -642,9 +649,19 @@
       "source": "Anuncio de Chrome (3 de diciembre de 2026)"
     },
     "CMP-TLS-CERT-LEAF-P256": {
-      "title": "La clave propia del servidor es P-256",
-      "body": "Chrome no tiene previsto dejar de confiar en claves de servidor P-256, pero recomienda abandonarlas. Cuando renueve el certificado, considere una clave P-384.",
-      "source": "Anuncio de Chrome (3 de diciembre de 2026)"
+      "title": "La clave del servidor es P-256",
+      "body": "El certificado del servidor tiene una clave ECDSA P-256. El 30 de diciembre de 2026, el Gobierno de EE. UU. (ODNI, ONCD, NSA, CISA y NIST) incluyó ECDSA P-256 entre los algoritmos que hay que abandonar con un calendario acelerado, después de que laboratorios de IA informaran de avances contra parte de la criptografía de clave pública. Los navegadores siguen aceptando el certificado, así que hoy no se rompe nada. Sustitúyalo ya por una clave P-384 o RSA-3072: la mayoría de autoridades de certificación y clientes ACME pueden emitirla (Certbot: --key-type ecdsa --elliptic-curve secp384r1).",
+      "source": "Declaración conjunta del Gobierno de EE. UU. (30 de diciembre de 2026)"
+    },
+    "CMP-TLS-CERT-LEAF-ED25519": {
+      "title": "La clave del servidor es Ed25519",
+      "body": "El certificado del servidor tiene una clave Ed25519. La declaración del Gobierno de EE. UU. del 30 de diciembre de 2026 nombra Ed25519 entre los algoritmos que hay que abandonar con un calendario acelerado. Sustituya el certificado por uno con clave P-384 o RSA-3072.",
+      "source": "Declaración conjunta del Gobierno de EE. UU. (30 de diciembre de 2026)"
+    },
+    "CMP-SSH-HOSTKEY-EC": {
+      "title": "El servidor ofrece una clave de host Ed25519 o ECDSA P-256",
+      "body": "Los clientes OpenSSH actuales eligen primero una clave de host Ed25519 o ECDSA P-256 cuando el servidor ofrece una. La declaración del Gobierno de EE. UU. del 30 de diciembre de 2026 incluye ambas entre los algoritmos que hay que abandonar con un calendario acelerado. Mientras su software SSH no ofrezca claves de host poscuánticas, añada una clave de host ECDSA P-384 (ssh-keygen -t ecdsa -b 384) y, cuando sus clientes la conozcan, deje de ofrecer las claves Ed25519 y P-256. La guía de OpenSSH explica cómo.",
+      "source": "Declaración conjunta del Gobierno de EE. UU. (30 de diciembre de 2026)"
     }
   },
   "fix": {
@@ -820,7 +837,9 @@
     "acmTrustStores": "Si mantiene su propio almacén de confianza, incluya todas las raíces de Amazon, que usan tipos de clave distintos. AWS desaconseja fijar (pinning) certificados de ACM, porque cada renovación crea una clave nueva.",
     "acmKeyAlgorithm": "La clave de condición de IAM acm:KeyAlgorithm puede limitar los nuevos certificados de ACM a un tipo de clave, por ejemplo ECDSA P-384 (EC_secp384r1).",
     "acmCaa": "Si su dominio tiene un registro CAA, debe nombrar una CA de Amazon (amazon.com, amazontrust.com, awstrust.com o amazonaws.com); si no, ACM no puede emitir ni renovar el certificado.",
-    "nsaImmediate": "El aviso de la NSA de diciembre de 2026 para sistemas de seguridad nacional: seis medidas inmediatas, desde el inventario y TLS 1.3 con híbridos poscuánticos (RFC 10024) hasta raíces RSA-3072 o P-384. Su anexo enumera los algoritmos CNSA 2.0 (ML-KEM-1024, ML-DSA-87) y CNSA 1.0 (solo P-384 para ECDH y ECDSA)."
+    "nsaImmediate": "El aviso de la NSA de diciembre de 2026 para sistemas de seguridad nacional: seis medidas inmediatas, desde el inventario y TLS 1.3 con híbridos poscuánticos (RFC 10024) hasta raíces RSA-3072 o P-384. Su anexo enumera los algoritmos CNSA 2.0 (ML-KEM-1024, ML-DSA-87) y CNSA 1.0 (solo P-384 para ECDH y ECDSA).",
+    "usgFollowUp": "Continuación de la declaración del 2 de diciembre: los algoritmos que hay que abandonar con un calendario acelerado (DSA, grupos DH obsoletos, emparejamientos, curvas elípticas distintas de P-384 y P-521 como P-256 y Ed25519) y cómo priorizar.",
+    "nsaPressDec2": "Anuncio de la NSA del 2 de diciembre de 2026: laboratorios de IA han comunicado descubrimientos que afectan a parte de la criptografía en uso; los sistemas de seguridad nacional deben acelerar el paso a CNSA 2.0."
   },
   "aiPage": {
     "title": "Usar con asistentes de IA",
@@ -905,11 +924,11 @@
     },
     "q3": {
       "q": "¿Mi sitio web está protegido frente a la computación cuántica si admite X25519MLKEM768?",
-      "a": "Su intercambio de claves sí: el tráfico registrado hoy no podrá descifrarse más adelante con un ordenador cuántico. Su certificado sigue siendo clásico, lo cual es lo esperado hoy, porque los certificados solo demuestran la identidad en el momento de la conexión y no pueden romperse de forma retroactiva. Los certificados poscuánticos son un paso posterior."
+      "a": "Su intercambio de claves lo es, mientras ML-KEM resista: el tráfico grabado hoy no podrá descifrarse más adelante. Su certificado sigue siendo clásico, lo que hoy es normal, porque un certificado solo prueba la identidad al conectar y no puede romperse de forma retroactiva. Aun así, revise la clave del certificado: el Gobierno de EE. UU. pide ahora abandonar rápido las claves P-256 y Ed25519, pasando entretanto a P-384 o RSA-3072. Los certificados poscuánticos llegarán después."
     },
     "q4": {
       "q": "¿Qué significa «recolectar ahora, descifrar después»?",
-      "a": "Significa que un atacante registra hoy tráfico cifrado y lo descifra cuando exista un ordenador cuántico capaz. Los datos que deben seguir siendo confidenciales durante años ya están en riesgo. El intercambio de claves poscuántico es la protección, y por eso es el primer paso de la migración."
+      "a": "Significa que un atacante graba hoy tráfico cifrado y lo descifra más adelante, cuando exista un ordenador cuántico capaz o el intercambio de claves clásico se rompa de otra forma. En diciembre de 2026, el Gobierno de EE. UU. informó de avances de laboratorios de IA contra parte de la criptografía de clave pública. Los datos que deben seguir siendo confidenciales durante años ya están en riesgo. El intercambio de claves poscuántico es la protección, por eso es el primer paso de la migración."
     },
     "q5": {
       "q": "¿Cómo activo TLS poscuántico en nginx?",
@@ -974,6 +993,14 @@
     "q20": {
       "q": "¿Un resultado poscuántico para mi sitio significa que mi servidor de origen es poscuántico?",
       "a": "No necesariamente. Una comprobación pública llega al primer servidor que responde, a menudo un nodo perimetral de CDN o un balanceador de carga. La conexión de ese nodo a su servidor de origen es independiente y puede ser clásica; compruebe el servidor de origen directamente o consulte a su proveedor."
+    },
+    "q21": {
+      "q": "¿Sigue siendo seguro X25519 tras la declaración del Gobierno de EE. UU. de diciembre de 2026?",
+      "a": "Dentro de un híbrido, sí: X25519MLKEM768 sigue siendo seguro mientras ML-KEM resista, por eso los navegadores y el aviso de la NSA siguen recomendando híbridos. Solo, no por mucho tiempo: la declaración del 30 de diciembre de 2026 pide abandonar con un calendario acelerado las curvas elípticas distintas de P-384 y P-521, y X25519 es una de ellas, aunque no se nombra. Si su servidor aún negocia X25519 solo, active X25519MLKEM768."
+    },
+    "q22": {
+      "q": "¿Tengo que sustituir mi certificado P-256?",
+      "a": "Sí, pronto. Chrome prevé dejar de confiar en las autoridades de certificación P-256 el 15 de marzo de 2027, y el Gobierno de EE. UU. incluye ahora las claves ECDSA P-256 entre los algoritmos que hay que abandonar con un calendario acelerado. Los navegadores siguen aceptando una clave de servidor P-256, así que hoy no se rompe nada, pero pida ya un certificado con clave P-384 o RSA-3072 en lugar de esperar a la renovación. El comprobador informa de ambos casos."
     }
   },
   "glossary": {
@@ -993,7 +1020,7 @@
     },
     "harvest-now-decrypt-later": {
       "term": "Recolectar ahora, descifrar después",
-      "def": "Registrar hoy tráfico cifrado para descifrarlo cuando exista un ordenador cuántico capaz. El intercambio de claves poscuántico protege frente a ello; los certificados y las firmas no necesitan cambiar para esta amenaza."
+      "def": "Grabar hoy tráfico cifrado para descifrarlo más adelante, cuando un ordenador cuántico o un avance matemático rompa su intercambio de claves clásico. El intercambio de claves poscuántico protege contra ello; los certificados y las firmas no necesitan cambiar para esta amenaza."
     },
     "mlkem768x25519-sha256": {
       "term": "mlkem768x25519-sha256",
@@ -1005,11 +1032,11 @@
     },
     "p256-ca-distrust": {
       "term": "Fin de la confianza de Chrome en las CA P-256",
-      "def": "Chrome ha anunciado su intención de dejar de confiar en las claves de autoridades de certificación que usan ECDSA P-256 el 15 de marzo de 2027 y de mostrar una advertencia a página completa en los sitios cuya cadena use una. La clave P-256 propia de un sitio no se ve afectada, pero Chrome anima a abandonarla. Mozilla también estudia cómo alejar la PKI web de P-256."
+      "def": "Chrome ha anunciado que tiene previsto dejar de confiar en las claves de autoridad de certificación ECDSA P-256 el 15 de marzo de 2027 y mostrar un aviso a pantalla completa en los sitios cuya cadena use una. Chrome no retira la confianza en la clave P-256 propia de un sitio, pero la declaración del Gobierno de EE. UU. del 30 de diciembre de 2026 pide abandonar las claves P-256 con un calendario acelerado. Mozilla también estudia cómo alejar la PKI web de P-256."
     },
     "cnsa-2": {
       "term": "CNSA 2.0",
-      "def": "La Commercial National Security Algorithm Suite 2.0 de la NSA para los sistemas de seguridad nacional de EE. UU. Exige los mayores tamaños poscuánticos, como ML-KEM-1024, que los navegadores actuales no ofrecen por defecto."
+      "def": "La Commercial National Security Algorithm Suite 2.0 de la NSA para los sistemas de seguridad nacional de EE. UU. Exige ML-KEM-1024 para el intercambio de claves y ML-DSA-87 para las firmas, que los navegadores actuales no ofrecen por defecto. Hasta poder usarla, esos sistemas emplean CNSA 1.0."
     },
     "merkle-tree-certificates": {
       "term": "Merkle Tree Certificates",
@@ -1018,6 +1045,14 @@
     "tls-1-3": {
       "term": "TLS 1.3",
       "def": "La versión actual del protocolo TLS (RFC 9846, julio de 2026, que sustituye al RFC 8446). El intercambio de claves híbrido poscuántico solo está definido para TLS 1.3; las conexiones TLS 1.2 siguen siendo clásicas."
+    },
+    "ed25519-x25519": {
+      "term": "Ed25519 y X25519",
+      "def": "Algoritmos de curva elíptica sobre Curve25519: Ed25519 para firmas (claves de host SSH, algunos certificados) y X25519 para el intercambio de claves. La declaración del Gobierno de EE. UU. del 30 de diciembre de 2026 incluye Ed25519, ECDSA P-256 y otras curvas sobre cuerpos primos salvo P-384 y P-521 entre los algoritmos que hay que abandonar con un calendario acelerado; X25519 usa el mismo tipo de curva, aunque no se nombra. Dentro de un híbrido como X25519MLKEM768, ML-KEM sigue protegiendo el intercambio."
+    },
+    "cnsa-1": {
+      "term": "CNSA 1.0",
+      "def": "La suite anterior de la NSA para los sistemas de seguridad nacional de EE. UU. (2016): AES-256, SHA-384, ECDH y ECDSA solo sobre P-384, y RSA o Diffie-Hellman con claves de 3072 bits o más. La NSA y el Gobierno de EE. UU. la señalan como paso intermedio hasta poder usar CNSA 2.0."
     }
   },
   "index": {
@@ -1067,8 +1102,11 @@
     "hintBrowserPq": "Nuestro handshake de tipo navegador ofreció X25519MLKEM768 y X25519, y el sitio eligió X25519MLKEM768.",
     "hintPqOther": "El sitio completó o aceptó un intercambio de claves poscuántico en otro de nuestros handshakes, pero no en el de tipo navegador. Normalmente su orden de grupos pone X25519 primero.",
     "hintExperimental": "El sitio solo aceptó un algoritmo poscuántico provisional, anterior al estándar.",
-    "hintClassical": "El sitio respondió pero rechazó todos los grupos poscuánticos ofrecidos, así que sus claves de sesión dependen solo de un intercambio de claves clásico (X25519 o ECDHE). El tráfico grabado hoy podría descifrarse cuando exista un ordenador cuántico lo bastante grande («recolectar ahora, descifrar después»).",
-    "hintNoTls13": "{n} de ellos no ofrecen TLS 1.3, necesario para el intercambio de claves poscuántico."
+    "hintClassical": "El sitio respondió pero rechazó todos los grupos poscuánticos ofrecidos, así que sus claves de sesión dependen solo de un intercambio de claves clásico (X25519 o ECDHE). El tráfico grabado hoy podría descifrarse más adelante, con un ordenador cuántico lo bastante grande o mediante los avances contra la criptografía clásica de los que informó el Gobierno de EE. UU. en diciembre de 2026 («recolectar ahora, descifrar después»).",
+    "hintNoTls13": "{n} de ellos no ofrecen TLS 1.3, necesario para el intercambio de claves poscuántico.",
+    "rowCnsa2": "Intercambio de claves CNSA 2.0 aceptado (ML-KEM-1024)",
+    "hintCnsa2": "Porcentaje de los sitios probados que aceptan SecP384r1MLKEM1024 o MLKEM1024, el intercambio de claves exigido a los sistemas de seguridad nacional de EE. UU. Los navegadores no lo ofrecen por defecto.",
+    "hintLeafP256": "Los navegadores siguen aceptando una clave de servidor P-256, pero la declaración del Gobierno de EE. UU. del 30 de diciembre de 2026 pide abandonarla con un calendario acelerado."
   },
   "notFound": {
     "title": "Página no encontrada",

@@ -17,10 +17,12 @@ export const TERMS: Term[] = [
   { id: "mlkem768x25519-sha256", source: "https://www.rfc-editor.org/rfc/rfc10042", related: ["sntrup761x25519-sha512", "ml-kem", "fix:openssh"] },
   { id: "sntrup761x25519-sha512", source: "https://www.openssh.org/pq.html", related: ["mlkem768x25519-sha256", "finding:CMP-SSH-KX-NO-MLKEM", "fix:openssh"] },
   { id: "p256-ca-distrust", source: "https://blog.google/security/keeping-https-connections-safe-in-chrome/", related: ["finding:CMP-TLS-CERT-CA-P256", "merkle-tree-certificates", "finding:CMP-TLS-CERT-LEAF-P256"] },
-  { id: "cnsa-2", source: "https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF", related: ["ml-kem", "finding:CMP-TLS-KX-BROWSER-REFUSED"] },
+  { id: "cnsa-2", source: "https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF", related: ["ml-kem", "cnsa-1", "finding:CMP-TLS-KX-BROWSER-REFUSED"] },
+  { id: "cnsa-1", source: "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF", related: ["cnsa-2", "finding:CMP-TLS-CERT-LEAF-P256"] },
+  { id: "ed25519-x25519", source: "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/", related: ["x25519mlkem768", "finding:CMP-SSH-HOSTKEY-EC", "finding:CMP-TLS-CERT-LEAF-P256"] },
   { id: "merkle-tree-certificates", source: "https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/", related: ["p256-ca-distrust", "x25519mlkem768"] },
   { id: "tls-1-3", source: "https://www.rfc-editor.org/rfc/rfc9846", related: ["x25519mlkem768", "finding:CMP-TLS-TLS12-ACCEPTED", "finding:CMP-TLS-NO-TLS13"] },
 ];
 
-/** FAQ entries in display order; also the 20 questions tracked in docs/aeo.md. */
-export const FAQ_IDS = Array.from({ length: 20 }, (_, i) => `q${i + 1}`);
+/** FAQ entries in display order; also the questions tracked in docs/aeo.md. */
+export const FAQ_IDS = Array.from({ length: 22 }, (_, i) => `q${i + 1}`);

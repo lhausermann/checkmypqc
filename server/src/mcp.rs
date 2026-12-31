@@ -434,6 +434,29 @@ impl Mcp {
         if let Some(g) = class.get("browser_group").and_then(Value::as_str) {
             lines.push(format!("What a current browser negotiates: {g}."));
         }
+        match class.get("cnsa2_accepted").and_then(Value::as_bool) {
+            Some(true) => lines.push(format!(
+                "CNSA 2.0 key exchange (ML-KEM-1024): accepted ({}).",
+                class
+                    .get("cnsa2_group")
+                    .and_then(Value::as_str)
+                    .unwrap_or("ML-KEM-1024")
+            )),
+            Some(false) => lines.push("CNSA 2.0 key exchange (ML-KEM-1024): not accepted.".into()),
+            None => {}
+        }
+        let ssh_obs = obs.get("ssh");
+        let host_keys: Vec<&str> = ssh_obs
+            .and_then(|s| s.get("host_key_algorithms"))
+            .and_then(Value::as_array)
+            .map(|a| a.iter().filter_map(Value::as_str).collect())
+            .unwrap_or_default();
+        if !host_keys.is_empty() {
+            lines.push(format!(
+                "SSH host key types offered: {}.",
+                host_keys.join(", ")
+            ));
+        }
         let findings: Vec<Value> = class
             .get("findings")
             .and_then(Value::as_array)
@@ -504,6 +527,10 @@ impl Mcp {
             "reason_text": c.reasons.get(reason),
             "browser_group": class.get("browser_group"),
             "tls12_accepted": class.get("tls12_accepted"),
+            "cnsa2_accepted": class.get("cnsa2_accepted"),
+            "cnsa2_group": class.get("cnsa2_group"),
+            "ssh_host_key_algorithms": ssh_obs.and_then(|s| s.get("host_key_algorithms")),
+            "ssh_exchange_host_key": ssh_obs.and_then(|s| s.get("exchange_host_key")),
             "pq_algorithms": class.get("pq_algorithms"),
             "classical_algorithms": class.get("classical_algorithms"),
             "findings": found,

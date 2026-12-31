@@ -54,6 +54,14 @@
         "--strictPort"
       ],
       "port": 5193
+    },
+    {
+      "name": "server",
+      "runtimeExecutable": "make",
+      "runtimeArgs": [
+        "dev-server"
+      ],
+      "port": 8787
     }
   ]
 }

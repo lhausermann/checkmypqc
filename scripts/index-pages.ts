@@ -19,8 +19,8 @@ function sortMonths(months: IndexMonth[]): IndexMonth[] {
 
 function csv(m: IndexMonth): string {
   const q = (v: string | number | boolean | null) => (v === null ? "" : /[",\n;]/.test(String(v)) ? `"${String(v).replaceAll('"', '""')}"` : String(v));
-  const head = "rank,domain,verdict,reason,browser_group,tls12_accepted,leaf_key,ca_keys,findings";
-  const rows = m.sites.map((s: SiteRecord) => [s.rank, s.domain, s.verdict, s.reason, s.browser, s.tls12, s.leaf, s.cas.join(";"), s.findings.join(";")].map(q).join(","));
+  const head = "rank,domain,verdict,reason,browser_group,tls12_accepted,leaf_key,ca_keys,findings,cnsa2_accepted";
+  const rows = m.sites.map((s: SiteRecord) => [s.rank, s.domain, s.verdict, s.reason, s.browser, s.tls12, s.leaf, s.cas.join(";"), s.findings.join(";"), s.cnsa2 ?? null].map(q).join(","));
   return [head, ...rows].join("\n") + "\n";
 }
 
@@ -68,12 +68,13 @@ export function indexMarkdown(a: { en: Get; months: IndexMonth[]; base: string }
       [g("index.rowPqOther"), pqOther, s.reachable, g("index.hintPqOther")],
       [g("verdict.experimental.label"), s.verdicts.experimental, s.reachable, g("index.hintExperimental")],
       [g("verdict.classical.label"), s.verdicts.classical, s.reachable, classicalHint],
+      [g("index.rowCnsa2"), s.cnsa2?.accepted ?? 0, s.cnsa2?.tested ?? 0, g("index.hintCnsa2")],
     ]),
     `## ${g("index.chainTitle")}`,
     rows([
       [g("finding.CMP-TLS-CERT-CA-P256.title"), s.p256.caCertain, s.reachable],
-      [g("finding.CMP-TLS-CERT-CA-P256-LIKELY.title"), s.p256.caLikely, s.reachable],
       [g("finding.CMP-TLS-CERT-LEAF-P256.title"), s.p256.leaf, s.reachable],
+      [g("finding.CMP-TLS-CERT-CA-P256-LIKELY.title"), s.p256.caLikely, s.reachable],
       [g("finding.CMP-TLS-TLS12-ACCEPTED.title"), s.tls12.accepted, s.tls12.tested],
     ]),
     `## ${g("index.methodTitle")}`,

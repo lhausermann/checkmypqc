@@ -9,6 +9,9 @@ export type FixMode = "transition" | "require" | null;
 /** Chrome's announcement that it intends to stop trusting P-256 CA keys on 15 March 2027. */
 export const CHROME_P256 = "https://blog.google/security/keeping-https-connections-safe-in-chrome/";
 
+/** US government joint statement (30 December 2026): migrate away from P-256, Ed25519 and other curves except P-384/P-521. */
+export const USG_FOLLOWUP = "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/";
+
 /** `source`: the primary source a finding rests on, linked from the result. */
 export const FINDINGS: Record<string, { protocol: Protocol; severity: Severity; fix: FixMode; source?: string }> = {
   "CMP-TLS-KX-CLASSICAL": { protocol: "tls", severity: "high", fix: "transition" },
@@ -26,7 +29,10 @@ export const FINDINGS: Record<string, { protocol: Protocol; severity: Severity; 
   // Certificates: the fix is a new certificate from the CA, not a server setting, so no stack guide.
   "CMP-TLS-CERT-CA-P256": { protocol: "tls", severity: "high", fix: null, source: CHROME_P256 },
   "CMP-TLS-CERT-CA-P256-LIKELY": { protocol: "tls", severity: "medium", fix: null, source: CHROME_P256 },
-  "CMP-TLS-CERT-LEAF-P256": { protocol: "tls", severity: "low", fix: null, source: CHROME_P256 },
+  "CMP-TLS-CERT-LEAF-P256": { protocol: "tls", severity: "high", fix: null, source: USG_FOLLOWUP },
+  "CMP-TLS-CERT-LEAF-ED25519": { protocol: "tls", severity: "high", fix: null, source: USG_FOLLOWUP },
+  // The fix is a new host key, shown in the OpenSSH guide; not a key exchange mode.
+  "CMP-SSH-HOSTKEY-EC": { protocol: "ssh", severity: "high", fix: null, source: USG_FOLLOWUP },
 };
 
 export const FINDING_IDS = Object.keys(FINDINGS);

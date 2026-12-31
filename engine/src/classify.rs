@@ -45,6 +45,10 @@ pub struct SshInput {
     pub result: String,
     #[serde(default)]
     pub kex_algorithms: Vec<String>,
+    #[serde(default)]
+    pub host_key_algorithms: Vec<String>,
+    #[serde(default)]
+    pub exchange_host_key: Option<String>,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -81,6 +85,13 @@ pub struct Classification {
     /// TLS: whether a TLS 1.2-only client is still accepted (classical fallback), when tested.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub tls12_accepted: Option<bool>,
+    /// TLS: whether the server accepts a CNSA 2.0 key exchange (ML-KEM-1024, alone or in
+    /// SecP384r1MLKEM1024), when the single-group probes give a clear answer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cnsa2_accepted: Option<bool>,
+    /// TLS: the CNSA 2.0 group the server accepted, hybrid first.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cnsa2_group: Option<String>,
     /// What to fix, most severe first, with stable identifiers (see `findings`).
     pub findings: Vec<Finding>,
 }
@@ -96,6 +107,8 @@ impl Classification {
             classical_algorithms: vec![],
             unrecognised_algorithms: vec![],
             browser_group: None,
+            cnsa2_accepted: None,
+            cnsa2_group: None,
             tls12_accepted: None,
             findings: vec![],
         }
@@ -116,6 +129,13 @@ pub fn classify(obs: &ObservationInput) -> Classification {
         ObservationInput::Ssh { ssh, error } => {
             let mut c = classify_ssh(ssh.as_ref(), error.as_deref());
             c.findings = findings::ssh(&c);
+            if let Some(s) = ssh {
+                c.findings.extend(findings::ssh_host_keys(
+                    &s.host_key_algorithms,
+                    s.exchange_host_key.as_deref(),
+                ));
+                c.findings.sort_by_key(|f| f.severity);
+            }
             c
         }
     }
@@ -240,8 +260,29 @@ fn classify_tls(probes: &[TlsProbeInput], error: Option<&str>) -> Classification
             "rejected" => Some(false),
             _ => None,
         });
+    // CNSA 2.0: ML-KEM-1024, hybrid with P-384 first. Accepted if either completed (or the server asked
+    // for it in a HelloRetryRequest); refused only when every such probe got a definite no.
+    let cnsa: Vec<_> = CNSA2_GROUPS
+        .iter()
+        .filter_map(|g| probes.iter().find(|p| p.group == *g))
+        .collect();
+    if let Some(p) = cnsa
+        .iter()
+        .find(|p| matches!(p.result.as_str(), "completed" | "retry"))
+    {
+        c.cnsa2_accepted = Some(true);
+        c.cnsa2_group = Some(p.group.clone());
+    } else if !cnsa.is_empty()
+        && cnsa
+            .iter()
+            .all(|p| matches!(p.result.as_str(), "rejected" | "not_tls13"))
+    {
+        c.cnsa2_accepted = Some(false);
+    }
     c
 }
+
+const CNSA2_GROUPS: &[&str] = &["SecP384r1MLKEM1024", "MLKEM1024"];
 
 fn classify_ssh(ssh: Option<&SshInput>, error: Option<&str>) -> Classification {
     let Some(ssh) = ssh else {
@@ -439,6 +480,8 @@ mod tests {
             ssh: Some(SshInput {
                 result: "exchanged".into(),
                 kex_algorithms: vec!["mlkem768x25519-sha256".into(), "curve25519-sha256".into()],
+                host_key_algorithms: vec![],
+                exchange_host_key: None,
             }),
             error: None,
         });
@@ -464,9 +507,65 @@ mod tests {
             ssh: Some(SshInput {
                 result: "advertised".into(),
                 kex_algorithms: kex.iter().map(|s| s.to_string()).collect(),
+                host_key_algorithms: vec![],
+                exchange_host_key: None,
             }),
             error: None,
         })
+    }
+
+    #[test]
+    fn cnsa2_acceptance() {
+        let c = tls(&[
+            ("X25519MLKEM768", "completed"),
+            ("SecP384r1MLKEM1024", "completed"),
+            ("MLKEM1024", "rejected"),
+        ]);
+        assert_eq!(
+            (c.cnsa2_accepted, c.cnsa2_group.as_deref()),
+            (Some(true), Some("SecP384r1MLKEM1024"))
+        );
+        let c = tls(&[
+            ("X25519MLKEM768", "completed"),
+            ("SecP384r1MLKEM1024", "rejected"),
+            ("MLKEM1024", "retry"),
+        ]);
+        assert_eq!(
+            (c.cnsa2_accepted, c.cnsa2_group.as_deref()),
+            (Some(true), Some("MLKEM1024"))
+        );
+        let c = tls(&[
+            ("X25519MLKEM768", "completed"),
+            ("SecP384r1MLKEM1024", "rejected"),
+            ("MLKEM1024", "rejected"),
+        ]);
+        assert_eq!((c.cnsa2_accepted, c.cnsa2_group), (Some(false), None));
+        // A timeout is not a no.
+        let c = tls(&[
+            ("X25519MLKEM768", "completed"),
+            ("SecP384r1MLKEM1024", "rejected"),
+            ("MLKEM1024", "timeout"),
+        ]);
+        assert_eq!(c.cnsa2_accepted, None);
+        let c = tls(&[("X25519MLKEM768", "completed")]);
+        assert_eq!(c.cnsa2_accepted, None);
+    }
+
+    #[test]
+    fn ssh_host_key_finding_is_added() {
+        let c = classify(&ObservationInput::Ssh {
+            ssh: Some(SshInput {
+                result: "advertised".into(),
+                kex_algorithms: vec!["mlkem768x25519-sha256".into()],
+                host_key_algorithms: vec!["rsa-sha2-512".into(), "ssh-ed25519".into()],
+                exchange_host_key: None,
+            }),
+            error: None,
+        });
+        assert_eq!(
+            c.findings.iter().map(|f| f.id).collect::<Vec<_>>(),
+            ["CMP-SSH-HOSTKEY-EC"]
+        );
     }
 
     #[test]

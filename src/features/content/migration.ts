@@ -22,6 +22,7 @@ export const MIGRATION: { group: "groupStandards" | "groupUs" | "groupEurope"; i
   {
     group: "groupUs",
     items: [
+      { key: "usgFollowUp", issuer: "ODNI · ONCD · NSA · CISA · NIST", date: "2026-12-30", url: "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/" },
       { key: "nsa", issuer: "NSA", date: "2026-12-02", url: "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF" },
       { key: "usEo", issuer: "The White House", date: "2026-06-22", url: "https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/" },
       { key: "omb", issuer: "OMB M-26-15", date: "2026-06-24", url: "https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf" },
