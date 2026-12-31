@@ -4,7 +4,7 @@
   "title": "checkmypqc.com",
   "description": "Check if a website or SSH server uses post-quantum cryptography, and how to fix it.",
   "version": "0.7.0",
-  "websiteUrl": "https://checkmypqc.com/#/learn/ai",
+  "websiteUrl": "https://checkmypqc.com/learn/ai/",
   "repository": { "url": "https://github.com/lhausermann/checkmypqc", "source": "github" },
   "remotes": [{ "type": "streamable-http", "url": "https://checkmypqc.com/mcp" }]
 }
