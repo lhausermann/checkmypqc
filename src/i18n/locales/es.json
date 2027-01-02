@@ -25,8 +25,8 @@
     "howItWorksDesc": "Qué ocurre al pulsar Comprobar y por qué nada sale de su dispositivo.",
     "whyPqc": "Por qué la PQC",
     "whyPqcDesc": "La amenaza cuántica explicada con sencillez y qué significa el intercambio de claves híbrido.",
-    "migration": "La migración está en marcha",
-    "migrationDesc": "Qué piden los gobiernos y los organismos de normalización a las organizaciones.",
+    "migration": "Calendario",
+    "migrationDesc": "Todos los plazos poscuánticos en una misma regla, y qué algoritmos siguen aceptando NIST, la NSA, la ANSSI y la ASD.",
     "nextSteps": "Qué hacer a continuación",
     "nextStepsDesc": "Una lista de tareas práctica para administradores.",
     "scope": "Qué abarca una comprobación",
@@ -241,7 +241,9 @@
     "openssh90to98": "El banner indica OpenSSH {version}: intercambio poscuántico solo mediante sntrup761. OpenSSH 9.9 y posteriores añaden ML-KEM (mlkem768x25519-sha256).",
     "cnsa2": "Intercambio de claves CNSA 2.0 (ML-KEM-1024)",
     "cnsa2Yes": "aceptado: {group}",
-    "cnsa2No": "no aceptado"
+    "cnsa2No": "no aceptado",
+    "cnsa2Anssi": "Este híbrido también cumple plenamente la recomendación de ANSSI.",
+    "sshPqHostKey": "Clave de host poscuántica ofrecida"
   },
   "watchlist": {
     "title": "Lista de seguimiento",
@@ -445,8 +447,8 @@
         "body": "NIST seleccionó HQC, basado en otra base matemática, como segundo algoritmo de establecimiento de claves por si ML-KEM llegara a debilitarse. No pretende sustituir a ML-KEM."
       },
       "nistIr8547": {
-        "title": "Calendario de transición para RSA y curvas elípticas",
-        "body": "NIST declarará obsoletos los algoritmos de clave pública vulnerables a la computación cuántica (RSA, ECDSA, EdDSA, DH, ECDH) después de 2030 y los prohibirá después de 2035. Los sistemas que protegen secretos de larga duración deberían migrar primero."
+        "title": "Calendario de transición para RSA y curvas elípticas (sustituido)",
+        "body": "NIST tenía previsto declarar obsoletos los algoritmos de clave pública vulnerables a la computación cuántica (RSA, ECDSA, EdDSA, DH, ECDH) después de 2030 y prohibirlos después de 2035. Sus calendarios de transición del 30 de diciembre de 2026 sustituyen estas fechas."
       },
       "usEo": {
         "title": "Orden ejecutiva de EE. UU. sobre ataques criptográficos avanzados",
@@ -483,8 +485,25 @@
       "usgFollowUp": {
         "title": "El Gobierno de EE. UU. pide abandonar pronto P-256 y Ed25519",
         "body": "ODNI, ONCD, NSA, CISA y NIST piden abandonar con un calendario acelerado DSA, los grupos Diffie-Hellman obsoletos, la criptografía basada en emparejamientos y las curvas elípticas distintas de P-384 y P-521 (como ECDH y ECDSA P-256, o Ed25519), después de que laboratorios de IA informaran de avances contra parte de la criptografía de clave pública. Paso intermedio: algoritmos que el NIST sigue aprobando; sistemas de seguridad nacional: CNSA 2.0, o CNSA 1.0 mientras tanto."
+      },
+      "nistTransitions": {
+        "title": "NIST acelera el abandono de RSA y las curvas elípticas",
+        "body": "Nuevas fechas sustituyen a las de SP 800-131A e IR 8547: las curvas elípticas de menos de 384 bits (P-256, Ed25519) quedan obsoletas desde ahora y prohibidas después del 31 de diciembre de 2027; RSA y las curvas más grandes quedan obsoletas a partir de 2029; está previsto prohibir los algoritmos de clave pública vulnerables a la computación cuántica después de 2032. NIST mantiene su confianza en ML-KEM, ML-DSA y SLH-DSA."
+      },
+      "anssiEcc": {
+        "title": "ANSSI: curvas de al menos 384 bits, RSA-3072 e híbridos lo antes posible",
+        "body": "Tras avances asistidos por IA contra las curvas elípticas, la agencia francesa de ciberseguridad recomienda, como medida provisional, curvas de al menos 384 bits y claves RSA de al menos 3072 bits, con los mayores tamaños posibles. Pide el intercambio de claves poscuántico híbrido lo antes posible en TLS, SSH e IPsec; los híbridos basados en curvas de 256 bits, como X25519MLKEM768, se aceptan para la transición. Las autoridades de certificación deberían planificar ya su propia transición."
+      },
+      "ncscStatement": {
+        "title": "NCSC: las acciones prioritarias para 2031 se mantienen",
+        "body": "El NCSC del Reino Unido afirma que la declaración de EE. UU. no cambia sus recomendaciones: las organizaciones con datos de alto valor o sistemas críticos deberían avanzar con urgencia hacia sus plazos y completar las acciones de máxima prioridad antes del 1 de enero de 2031."
+      },
+      "asdCurves": {
+        "title": "ASD: P-256 y Curve25519 ya no son adecuadas",
+        "body": "La ASD australiana ya no considera adecuadas P-256 y Curve25519 (usada por Ed25519 y X25519) cuando existen opciones más robustas. Recomienda P-384 o P-521 como medida provisional, actualizará su ISM para permitir solo esas curvas en ECDSA y ECDH, y pide a las organizaciones que revisen sus cadenas de certificados, incluidas las claves de las CA."
       }
-    }
+    },
+    "groupOther": "Otros países"
   },
   "next": {
     "title": "Qué hacer a continuación",
@@ -592,7 +611,7 @@
   "finding": {
     "CMP-TLS-KX-CLASSICAL": {
       "title": "Sin intercambio de claves poscuántico",
-      "body": "El servidor solo completa handshakes TLS 1.3 con grupos clásicos, así que el tráfico grabado hoy podría descifrarse más adelante, con un ordenador cuántico o mediante los avances contra la criptografía clásica de los que informó el Gobierno de EE. UU. en diciembre de 2026. Active el grupo híbrido X25519MLKEM768 y póngalo el primero."
+      "body": "El servidor solo completa handshakes TLS 1.3 con grupos clásicos, así que el tráfico grabado hoy podría descifrarse más adelante, con un ordenador cuántico o mediante los avances contra la criptografía clásica de los que se informó en diciembre de 2026. La ANSSI francesa recomienda el intercambio de claves híbrido lo antes posible, y NIST declaró obsoletas las curvas elípticas de menos de 384 bits, como X25519 y P-256, el 30 de diciembre de 2026. Active el grupo híbrido X25519MLKEM768 y póngalo el primero."
     },
     "CMP-TLS-NO-TLS13": {
       "title": "TLS 1.3 no está activado",
@@ -624,7 +643,7 @@
     },
     "CMP-SSH-KX-CLASSICAL": {
       "title": "Sin intercambio de claves poscuántico",
-      "body": "El servidor solo ofrece intercambio de claves clásico, y OpenSSH 10.1 y posteriores avisan a los usuarios en cada conexión. Actualice a OpenSSH 10, que ofrece mlkem768x25519-sha256 por defecto, o añádalo a KexAlgorithms."
+      "body": "El servidor solo ofrece intercambio de claves clásico, y OpenSSH 10.1 y posteriores advierten a los usuarios en cada conexión. La ANSSI francesa recomienda el intercambio de claves híbrido lo antes posible. Actualice a OpenSSH 10, que ofrece mlkem768x25519-sha256 por defecto, o añádalo a KexAlgorithms."
     },
     "CMP-SSH-KX-DRAFT-ONLY": {
       "title": "Solo un método poscuántico preestándar",
@@ -640,28 +659,33 @@
     },
     "CMP-TLS-CERT-CA-P256": {
       "title": "Una CA de la cadena de certificados usa una clave P-256",
-      "body": "El servidor envía un certificado de CA con una clave ECDSA P-256. Chrome ha anunciado que tiene previsto dejar de confiar en claves de CA P-256 el 15 de marzo de 2027 y mostrar en su lugar una advertencia a pantalla completa. Pida a su autoridad de certificación o a su proveedor de alojamiento un certificado de una CA que no use P-256 (por ejemplo P-384 o RSA) e instálelo antes de esa fecha. Esto afecta al certificado: el intercambio de claves poscuántico no se ve afectado.",
+      "body": "El servidor envía un certificado de CA con una clave ECDSA P-256. Chrome ha anunciado que tiene previsto dejar de confiar en claves de CA P-256 el 15 de marzo de 2027 y mostrar en su lugar una advertencia a página completa a los visitantes. NIST declaró obsoleta P-256 el 30 de diciembre de 2026 y la prohíbe para nuevas firmas después del 31 de diciembre de 2027, y la ANSSI francesa recomienda curvas de al menos 384 bits. Pida a su autoridad de certificación o a su proveedor de alojamiento un certificado de una CA que no use P-256 (por ejemplo, P-384 o RSA) e instálelo antes de marzo. Esto afecta al certificado: el intercambio de claves poscuántico no se ve afectado.",
       "source": "Anuncio de Chrome (3 de diciembre de 2026)"
     },
     "CMP-TLS-CERT-CA-P256-LIKELY": {
       "title": "La CA por encima de la cadena probablemente usa una clave P-256",
-      "body": "El último certificado que envía el servidor está firmado con ECDSA-SHA256 por una CA que no envía, lo que casi siempre significa una clave P-256. En ese caso, Chrome tiene previsto dejar de confiar en ella el 15 de marzo de 2027. Pregunte a su autoridad de certificación qué clave usa su CA emisora y sustituya el certificado si es P-256.",
+      "body": "El último certificado que envía el servidor está firmado con ECDSA-SHA256 por una CA que el servidor no envía, lo que casi siempre significa una clave P-256. En ese caso, Chrome tiene previsto dejar de confiar en él el 15 de marzo de 2027, y NIST prohíbe P-256 para nuevas firmas después del 31 de diciembre de 2027. Pregunte a su autoridad de certificación qué clave usa su CA emisora y sustituya el certificado si es P-256.",
       "source": "Anuncio de Chrome (3 de diciembre de 2026)"
     },
     "CMP-TLS-CERT-LEAF-P256": {
       "title": "La clave del servidor es P-256",
-      "body": "El certificado del servidor tiene una clave ECDSA P-256. El 30 de diciembre de 2026, el Gobierno de EE. UU. (ODNI, ONCD, NSA, CISA y NIST) incluyó ECDSA P-256 entre los algoritmos que hay que abandonar con un calendario acelerado, después de que laboratorios de IA informaran de avances contra parte de la criptografía de clave pública. Los navegadores siguen aceptando el certificado, así que hoy no se rompe nada. Sustitúyalo ya por una clave P-384 o RSA-3072: la mayoría de autoridades de certificación y clientes ACME pueden emitirla (Certbot: --key-type ecdsa --elliptic-curve secp384r1).",
+      "body": "El certificado del servidor tiene una clave ECDSA P-256. NIST declaró obsoleta P-256 el 30 de diciembre de 2026 y la prohíbe para nuevas firmas después del 31 de diciembre de 2027. El Gobierno de EE. UU. (ODNI, ONCD, NSA, CISA y NIST) la incluye entre los algoritmos que hay que abandonar con un calendario acelerado, y la ANSSI francesa recomienda curvas de al menos 384 bits. Los navegadores siguen aceptando el certificado, así que hoy no se rompe nada. Sustitúyalo ya por una clave P-384 o RSA-3072: la mayoría de autoridades de certificación y clientes ACME pueden emitirla (Certbot: --key-type ecdsa --elliptic-curve secp384r1).",
       "source": "Declaración conjunta del Gobierno de EE. UU. (30 de diciembre de 2026)"
     },
     "CMP-TLS-CERT-LEAF-ED25519": {
       "title": "La clave del servidor es Ed25519",
-      "body": "El certificado del servidor tiene una clave Ed25519. La declaración del Gobierno de EE. UU. del 30 de diciembre de 2026 nombra Ed25519 entre los algoritmos que hay que abandonar con un calendario acelerado. Sustituya el certificado por uno con clave P-384 o RSA-3072.",
+      "body": "El certificado del servidor tiene una clave Ed25519. NIST declaró obsoleto Ed25519 el 30 de diciembre de 2026 y lo prohíbe para nuevas firmas después del 31 de diciembre de 2027; el Gobierno de EE. UU. y la ANSSI francesa también aconsejan abandonarlo. Sustituya el certificado por uno con clave P-384 o RSA-3072.",
       "source": "Declaración conjunta del Gobierno de EE. UU. (30 de diciembre de 2026)"
     },
     "CMP-SSH-HOSTKEY-EC": {
       "title": "El servidor ofrece una clave de host Ed25519 o ECDSA P-256",
-      "body": "Los clientes OpenSSH actuales eligen primero una clave de host Ed25519 o ECDSA P-256 cuando el servidor ofrece una. La declaración del Gobierno de EE. UU. del 30 de diciembre de 2026 incluye ambas entre los algoritmos que hay que abandonar con un calendario acelerado. Mientras su software SSH no ofrezca claves de host poscuánticas, añada una clave de host ECDSA P-384 (ssh-keygen -t ecdsa -b 384) y, cuando sus clientes la conozcan, deje de ofrecer las claves Ed25519 y P-256. La guía de OpenSSH explica cómo.",
+      "body": "Los clientes OpenSSH actuales eligen primero una clave de host Ed25519 o ECDSA P-256 cuando el servidor ofrece una. NIST declaró obsoletas ambas el 30 de diciembre de 2026 y las prohíbe para nuevas firmas después del 31 de diciembre de 2027; el Gobierno de EE. UU. y la ANSSI francesa también aconsejan abandonarlas. Hasta que su software SSH ofrezca una clave de host poscuántica (la ANSSI acepta ssh-mldsa44-ed25519 para la transición), añada una clave de host ECDSA P-384 (ssh-keygen -t ecdsa -b 384) y, cuando sus clientes la conozcan, deje de ofrecer las claves Ed25519 y P-256. La guía de corrección de OpenSSH explica cómo hacerlo.",
       "source": "Declaración conjunta del Gobierno de EE. UU. (30 de diciembre de 2026)"
+    },
+    "CMP-TLS-CERT-LEAF-RSA-UNDER-3072": {
+      "title": "La clave RSA del servidor tiene menos de 3072 bits",
+      "body": "El certificado del servidor tiene una clave RSA de menos de 3072 bits, normalmente 2048. La ANSSI francesa recomienda al menos 3072 bits a partir de ahora, como hace CNSA 1.0 de la NSA para los sistemas de seguridad nacional. NIST sigue aceptando 2048 bits hasta finales de 2028 y después declara obsoleto RSA. Hoy no se rompe nada: en la próxima renovación, elija RSA-3072 o superior, o P-384 (Certbot: --rsa-key-size 3072, o --key-type ecdsa --elliptic-curve secp384r1).",
+      "source": "Dictamen de ANSSI sobre las curvas elípticas y RSA (18 de diciembre de 2026)"
     }
   },
   "fix": {
@@ -821,7 +845,7 @@
     "tlsMlkem": "Grupos ML-KEM puros para TLS 1.3, sin componente clásico.",
     "ianaGroups": "La lista oficial de códigos de grupos TLS, incluidos los borradores obsoletos de Kyber.",
     "openssl35": "OpenSSL 3.5 ofrece y prefiere X25519MLKEM768 por defecto.",
-    "nistIr8547": "Algoritmos clásicos de clave pública obsoletos después de 2030 y prohibidos después de 2035.",
+    "nistIr8547": "Algoritmos clásicos de clave pública obsoletos después de 2030 y prohibidos después de 2035; sustituido el 30 de diciembre de 2026 por los calendarios de transición de NIST.",
     "euRoadmap": "El calendario coordinado de la UE para que los Estados miembros pasen a la criptografía poscuántica.",
     "ncsc": "Los hitos de migración del Reino Unido para 2028, 2031 y 2035.",
     "anssi": "La posición de Francia sobre la migración a la criptografía poscuántica con algoritmos híbridos.",
@@ -839,7 +863,11 @@
     "acmCaa": "Si su dominio tiene un registro CAA, debe nombrar una CA de Amazon (amazon.com, amazontrust.com, awstrust.com o amazonaws.com); si no, ACM no puede emitir ni renovar el certificado.",
     "nsaImmediate": "El aviso de la NSA de diciembre de 2026 para sistemas de seguridad nacional: seis medidas inmediatas, desde el inventario y TLS 1.3 con híbridos poscuánticos (RFC 10024) hasta raíces RSA-3072 o P-384. Su anexo enumera los algoritmos CNSA 2.0 (ML-KEM-1024, ML-DSA-87) y CNSA 1.0 (solo P-384 para ECDH y ECDSA).",
     "usgFollowUp": "Continuación de la declaración del 2 de diciembre: los algoritmos que hay que abandonar con un calendario acelerado (DSA, grupos DH obsoletos, emparejamientos, curvas elípticas distintas de P-384 y P-521 como P-256 y Ed25519) y cómo priorizar.",
-    "nsaPressDec2": "Anuncio de la NSA del 2 de diciembre de 2026: laboratorios de IA han comunicado descubrimientos que afectan a parte de la criptografía en uso; los sistemas de seguridad nacional deben acelerar el paso a CNSA 2.0."
+    "nsaPressDec2": "Anuncio de la NSA del 2 de diciembre de 2026: laboratorios de IA han comunicado descubrimientos que afectan a parte de la criptografía en uso; los sistemas de seguridad nacional deben acelerar el paso a CNSA 2.0.",
+    "nistTransitions": "Las fechas vigentes: curvas de menos de 384 bits obsoletas desde ahora y prohibidas después de 2027, RSA obsoleto a partir de 2029.",
+    "anssiEcc": "Francia: curvas de al menos 384 bits, RSA de al menos 3072 bits e intercambio de claves híbrido lo antes posible.",
+    "asdCurves": "Australia: P-256 y Curve25519 ya no son adecuadas; P-384 o P-521 mientras tanto.",
+    "ncscStatement": "El Reino Unido mantiene sus plazos: acciones de máxima prioridad antes del 1 de enero de 2031."
   },
   "aiPage": {
     "title": "Usar con asistentes de IA",
@@ -972,7 +1000,7 @@
     },
     "q15": {
       "q": "¿Cuáles son los plazos para migrar a la criptografía poscuántica?",
-      "a": "El NIST declarará obsoletos los algoritmos de clave pública vulnerables a la computación cuántica después de 2030 y los prohibirá después de 2035. La hoja de ruta de la UE pide que los sistemas de alto riesgo estén migrados a finales de 2030. El NCSC británico fija hitos en 2028, 2031 y 2035."
+      "a": "NIST declaró obsoletas P-256, Ed25519 y las demás curvas elípticas de menos de 384 bits el 30 de diciembre de 2026 y las prohíbe después del 31 de diciembre de 2027. RSA y las curvas más grandes vienen después: obsoletas a partir de 2029, con prohibición prevista después de 2032. La hoja de ruta de la UE pide que los sistemas de alto riesgo estén migrados antes de que termine 2030, y el NCSC del Reino Unido fija hitos en 2028, 2031 y 2035. La página del calendario los sitúa todos en una misma regla."
     },
     "q16": {
       "q": "¿checkmypqc.com es gratuito y qué guarda?",
@@ -996,7 +1024,7 @@
     },
     "q21": {
       "q": "¿Sigue siendo seguro X25519 tras la declaración del Gobierno de EE. UU. de diciembre de 2026?",
-      "a": "Dentro de un híbrido, sí: X25519MLKEM768 sigue siendo seguro mientras ML-KEM resista, por eso los navegadores y el aviso de la NSA siguen recomendando híbridos. Solo, no por mucho tiempo: la declaración del 30 de diciembre de 2026 pide abandonar con un calendario acelerado las curvas elípticas distintas de P-384 y P-521, y X25519 es una de ellas, aunque no se nombra. Si su servidor aún negocia X25519 solo, active X25519MLKEM768."
+      "a": "Dentro de un híbrido, sí: X25519MLKEM768 sigue siendo seguro mientras ML-KEM resista, y por eso los navegadores lo siguen usando y la ANSSI francesa lo acepta para la transición. Por sí solo, no por mucho tiempo: la ASD australiana incluye Curve25519, la curva en la que se basa X25519, entre las curvas que ya no son adecuadas; NIST declaró obsoletas las curvas de menos de 384 bits el 30 de diciembre de 2026; la ANSSI recomienda al menos 384 bits. Si su servidor todavía negocia X25519 sin más, active X25519MLKEM768."
     },
     "q22": {
       "q": "¿Tengo que sustituir mi certificado P-256?",
@@ -1048,7 +1076,7 @@
     },
     "ed25519-x25519": {
       "term": "Ed25519 y X25519",
-      "def": "Algoritmos de curva elíptica sobre Curve25519: Ed25519 para firmas (claves de host SSH, algunos certificados) y X25519 para el intercambio de claves. La declaración del Gobierno de EE. UU. del 30 de diciembre de 2026 incluye Ed25519, ECDSA P-256 y otras curvas sobre cuerpos primos salvo P-384 y P-521 entre los algoritmos que hay que abandonar con un calendario acelerado; X25519 usa el mismo tipo de curva, aunque no se nombra. Dentro de un híbrido como X25519MLKEM768, ML-KEM sigue protegiendo el intercambio."
+      "def": "Algoritmos de curva elíptica sobre Curve25519: Ed25519 para firmas (claves de host SSH, algunos certificados) y X25519 para el intercambio de claves. La declaración del Gobierno de EE. UU. del 30 de diciembre de 2026 menciona Ed25519, la ASD australiana menciona Curve25519 (y, por tanto, también X25519), y NIST declaró obsoletas ese mismo día las curvas de menos de 384 bits. Dentro de un híbrido como X25519MLKEM768, ML-KEM sigue protegiendo el intercambio, y la ANSSI acepta estos híbridos para la transición."
     },
     "cnsa-1": {
       "term": "CNSA 1.0",
@@ -1111,5 +1139,80 @@
   "notFound": {
     "title": "Página no encontrada",
     "lead": "Esta página no existe o se ha movido. Compruebe un servicio o consulte las guías."
+  },
+  "findingSource": {
+    "nist": "Calendarios de transición de NIST (30 de diciembre de 2026)",
+    "anssi": "Dictamen de ANSSI sobre las curvas elípticas (18 de diciembre de 2026)",
+    "timeline": "Todos los plazos en una página",
+    "also": "Véase también"
+  },
+  "timeline": {
+    "title": "Calendario poscuántico",
+    "lead": "Los plazos fijados por los organismos públicos y lo que cada uno sigue aceptando. Actualizado tras las declaraciones de diciembre de 2026 de NIST, el Gobierno de EE. UU., la ANSSI, la ASD y el NCSC.",
+    "rulerTitle": "Los plazos de un vistazo",
+    "rulerLead": "Una línea por organismo, de 2027 a 2036. Cada punto es un plazo; pase el cursor por encima o consulte la lista de abajo. Cada nombre enlaza a su fuente.",
+    "today": "Hoy",
+    "lane": {
+      "nist": "NIST",
+      "chrome": "Chrome",
+      "us": "Gobierno federal de EE. UU.",
+      "eu": "Unión Europea",
+      "anssi": "ANSSI (Francia)",
+      "de": "Alemania",
+      "uk": "NCSC (Reino Unido)",
+      "asd": "ASD (Australia)"
+    },
+    "m": {
+      "nistEccDeprecated": "Curvas elípticas de menos de 384 bits (P-256, Ed25519) obsoletas: abandónelas ya",
+      "nistEccDisallowed": "Esas curvas, prohibidas para nuevas firmas e intercambios de claves",
+      "nistRsaDeprecated": "RSA y curvas de 384 bits o más, obsoletos",
+      "nistAllDisallowed": "Prohibición prevista de los algoritmos de clave pública vulnerables a la computación cuántica",
+      "chromeP256": "Chrome tiene previsto dejar de confiar en autoridades de certificación P-256",
+      "usKex": "Los sistemas federales de alto valor usan establecimiento de claves poscuántico",
+      "usSig": "Los sistemas federales de alto valor usan firmas poscuánticas",
+      "usFull": "Migración completa de los sistemas federales (OMB)",
+      "euRoadmaps": "Cada Estado miembro tiene una primera hoja de ruta nacional de PQC",
+      "euHigh": "Casos de uso de alto riesgo migrados",
+      "euMedium": "Casos de uso de riesgo medio migrados",
+      "anssiNow": "Curvas de al menos 384 bits y RSA-3072 desde ahora; intercambio de claves híbrido lo antes posible",
+      "deHigh": "Aplicaciones de alto riesgo resistentes a la computación cuántica",
+      "deMost": "La mayoría de las demás aplicaciones resistentes a la computación cuántica",
+      "ukDiscovery": "Objetivos fijados, descubrimiento terminado, plan inicial listo",
+      "ukPriority": "Migraciones de máxima prioridad completadas",
+      "ukAll": "Todos los sistemas, servicios y productos migrados",
+      "asdNow": "Pasar ya a P-384 o P-521; el ISM solo permitirá estas curvas"
+    },
+    "matrixTitle": "Quién acepta qué",
+    "matrixLead": "Los intercambios de claves y las claves que detecta una comprobación, y lo que cada organismo dice hoy sobre ellos. La última columna muestra lo que informa el comprobador.",
+    "col": {
+      "algorithm": "Algoritmo",
+      "nist": "NIST",
+      "nsa": "NSA, sistemas de seguridad nacional",
+      "anssi": "ANSSI (Francia)",
+      "asd": "ASD (Australia)",
+      "check": "checkmypqc"
+    },
+    "use": {
+      "tlsKx": "Intercambio de claves TLS, híbrido",
+      "sshKx": "Intercambio de claves SSH, híbrido",
+      "kx": "Intercambio de claves, por sí solo",
+      "sig": "Certificados y claves de host SSH",
+      "kxSig": "Intercambio de claves, certificados y claves de host",
+      "certSig": "Certificados"
+    },
+    "status": {
+      "ok": "Recomendado",
+      "transition": "Aceptado para la transición",
+      "interim": "Provisional, hasta el poscuántico",
+      "until2028": "Aceptable hasta 2028",
+      "deprecated": "Obsoleto, prohibido después de 2027",
+      "leave": "Abandonar",
+      "below": "Por debajo del tamaño recomendado",
+      "notCnsa2": "Insuficiente para CNSA 2.0",
+      "none": "No se pronuncia"
+    },
+    "noFinding": "Sin hallazgo",
+    "matrixNote": "Simplificado a partir de las fuentes. NIST clasifica las curvas por tamaño: X25519 tiene menos de 384 bits, como P-256. Para los híbridos, NIST evalúa ML-KEM (ML-KEM-768 es su opción por defecto), y el híbrido conserva la protección de ML-KEM. La columna de la NSA se refiere a los sistemas de seguridad nacional de EE. UU., que necesitan ML-KEM-1024 (CNSA 2.0), o P-384 y RSA-3072 (CNSA 1.0) hasta entonces. La ANSSI acepta para la transición los híbridos basados en curvas de 256 bits.",
+    "sourcesTitle": "Declaraciones y hojas de ruta"
   }
 }

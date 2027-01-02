@@ -1,7 +1,7 @@
 // Builds /mcp/catalog.json for the check server's MCP endpoint (server/src/mcp.rs) from the same
 // sources the website uses: English locale strings, findings, fix guides and references. The server
 // loads it at startup, so the MCP answers and the website can never disagree.
-import { FINDING_IDS, FINDINGS } from "../src/features/fix/findings";
+import { FINDING_IDS, FINDINGS, SHARED_SOURCES, TIMELINE_PATH } from "../src/features/fix/findings";
 import { GUIDES } from "../src/features/fix/guides";
 import { REFERENCES } from "../src/features/content/references";
 
@@ -33,6 +33,7 @@ export function buildCatalog({ en, site, version }: CatalogInput) {
       publisherUrl: site.url,
       source: site.sourceUrl,
       fixGuides: `${base}/fix/`,
+      timeline: `${base}${TIMELINE_PATH}/`,
       updates: `${base}/updates/`,
       advisory: `${base}/contact/`,
       privacy: `${base}/privacy/`,
@@ -55,6 +56,7 @@ export function buildCatalog({ en, site, version }: CatalogInput) {
         title: get(`finding.${id}.title`),
         body: get(`finding.${id}.body`),
         ...(f.source ? { source: f.source, sourceLabel: get(`finding.${id}.source`) } : {}),
+        ...(f.also ? { also: f.also.map((k) => ({ url: SHARED_SOURCES[k], label: get(`findingSource.${k}`) })) } : {}),
       };
     }),
     guides: GUIDES.map((g) => {

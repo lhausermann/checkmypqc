@@ -74,7 +74,7 @@ export function sitePages(get: Get, locale: string): PageMeta[] {
   const learn: { slug: string; key: string; md?: string }[] = [
     { slug: "how-it-works", key: "howItWorks", md: "how-it-works" },
     { slug: "why-pqc", key: "whyPqc", md: "why-pqc" },
-    { slug: "migration", key: "migration", md: "migration" },
+    { slug: "timeline", key: "migration", md: "timeline" },
     { slug: "next-steps", key: "nextSteps", md: "next-steps" },
     { slug: "scope", key: "scope", md: "scope" },
     { slug: "ai", key: "ai", md: "ai" },

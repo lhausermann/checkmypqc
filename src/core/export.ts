@@ -80,6 +80,7 @@ export function validObservationShape(o: unknown): o is Observation {
     (c.browser_group === undefined || isStr(c.browser_group)) &&
     (c.cnsa2_accepted === undefined || typeof c.cnsa2_accepted === "boolean") &&
     (c.cnsa2_group === undefined || isStr(c.cnsa2_group)) &&
+    (c.ssh_pq_host_keys === undefined || strArr(c.ssh_pq_host_keys)) &&
     validFindings(c.findings) &&
     (tls === undefined || (isArr(tls, 20) && tls.every(validTlsOutcome))) &&
     (ssh === undefined || (!!ssh && typeof ssh === "object" && strArr(ssh.kex_algorithms) && strArr(ssh.host_key_algorithms) && validClientOutcomes(ssh.client_outcomes)))

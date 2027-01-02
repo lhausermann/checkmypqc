@@ -92,6 +92,9 @@ pub struct Classification {
     /// TLS: the CNSA 2.0 group the server accepted, hybrid first.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cnsa2_group: Option<String>,
+    /// SSH: post-quantum host key types the server offers (ML-DSA or SLH-DSA, hybrids included).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub ssh_pq_host_keys: Vec<String>,
     /// What to fix, most severe first, with stable identifiers (see `findings`).
     pub findings: Vec<Finding>,
 }
@@ -109,6 +112,7 @@ impl Classification {
             browser_group: None,
             cnsa2_accepted: None,
             cnsa2_group: None,
+            ssh_pq_host_keys: vec![],
             tls12_accepted: None,
             findings: vec![],
         }
@@ -130,6 +134,7 @@ pub fn classify(obs: &ObservationInput) -> Classification {
             let mut c = classify_ssh(ssh.as_ref(), error.as_deref());
             c.findings = findings::ssh(&c);
             if let Some(s) = ssh {
+                c.ssh_pq_host_keys = findings::pq_host_keys(&s.host_key_algorithms);
                 c.findings.extend(findings::ssh_host_keys(
                     &s.host_key_algorithms,
                     s.exchange_host_key.as_deref(),
@@ -734,7 +739,7 @@ mod tests {
                     "X25519MLKEM768",
                     vec![cert("ECDSA P-384"), cert("ECDSA P-384")],
                 ),
-                probe("modern", vec![cert("RSA 2048"), cert("ECDSA P-256")]),
+                probe("modern", vec![cert("RSA 3072"), cert("ECDSA P-256")]),
             ],
             error: None,
         });

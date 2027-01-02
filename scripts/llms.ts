@@ -5,7 +5,8 @@
 //   /llms/<slug>.md        one clean markdown page per topic (the site itself uses hash routes,
 //                          which crawlers and language models cannot read)
 import { CHECKED_ON, MIGRATION } from "../src/features/content/migration";
-import { FINDING_IDS, FINDINGS } from "../src/features/fix/findings";
+import { COLUMNS, ROWS, upcoming } from "../src/features/content/timeline";
+import { FINDING_IDS, FINDINGS, SHARED_SOURCES } from "../src/features/fix/findings";
 import { GUIDES, GUIDE_GROUPS, type Guide } from "../src/features/fix/guides";
 import { REFERENCE_GROUPS, REFERENCES } from "../src/features/content/references";
 import { MCP_SETUP, MCP_URL } from "../src/features/content/mcp-setup";
@@ -81,17 +82,33 @@ export function buildLlms({ en, registry, site, version, locale = "en" }: LlmsIn
     get("why.hybrid"),
   ]);
 
-  const groupTitle = { groupStandards: "migration.groupStandards", groupUs: "migration.groupUs", groupEurope: "migration.groupEurope" } as const;
-  add("migration", get("learnMenu.migration"), get("learnMenu.migrationDesc"), [
-    get("migration.lead"),
+  const groupTitle = { groupStandards: "migration.groupStandards", groupUs: "migration.groupUs", groupEurope: "migration.groupEurope", groupOther: "migration.groupOther" } as const;
+  add("timeline", get("timeline.title"), get("learnMenu.migrationDesc"), [
+    get("timeline.lead"),
+    `## ${get("timeline.rulerTitle")}`,
+    upcoming()
+      .map((m) => `- **${fmtDate(m.date)}**, ${get(`timeline.lane.${m.lane}`)}: ${get(`timeline.m.${m.key}`)} (${m.url})`)
+      .join("\n"),
+    `## ${get("timeline.matrixTitle")}`,
+    get("timeline.matrixLead"),
+    [
+      `| ${get("timeline.col.algorithm")} | ${COLUMNS.map((c) => get(`timeline.col.${c.key}`)).join(" | ")} | ${get("timeline.col.check")} |`,
+      `|${" --- |".repeat(COLUMNS.length + 2)}`,
+      ...ROWS.map(
+        (r) =>
+          `| \`${r.name}\` (${get(`timeline.use.${r.use}`)}) | ${COLUMNS.map((c) => get(`timeline.status.${r.cells[c.key]}`)).join(" | ")} | ${r.check === "pass" ? get("timeline.noFinding") : `\`${r.check}\``} |`,
+      ),
+    ].join("\n"),
+    `${get("timeline.matrixNote")} ${COLUMNS.map((c) => `${get(`timeline.col.${c.key}`)}: ${c.url}`).join("; ")}.`,
+    `## ${get("timeline.sourcesTitle")}`,
     ...MIGRATION.flatMap((g) => [
-      `## ${get(groupTitle[g.group])}`,
+      `### ${get(groupTitle[g.group])}`,
       g.items
         .map((i) =>
           [
-            `### ${get(`migration.items.${i.key}.title`)}`,
+            `#### ${get(`migration.items.${i.key}.title`)}`,
             `${i.issuer}, ${fmtDate(i.date)}. ${get(`migration.items.${i.key}.body`)}`,
-            `${get("static.source")}: ${i.url} (${get("fix.checked").replace("{date}", fmtDate(CHECKED_ON))})${i.secondary ? `. ${get("migration.secondary")}` : ""}`,
+            `${get("static.source")}: ${i.url} (${get("fix.checked").replace("{date}", fmtDate(i.checked ?? CHECKED_ON))})${i.secondary ? `. ${get("migration.secondary")}` : ""}`,
           ].join("\n\n"),
         )
         .join("\n\n"),
@@ -123,7 +140,8 @@ export function buildLlms({ en, registry, site, version, locale = "en" }: LlmsIn
     get("fixPage.findingsLead"),
     FINDING_IDS.map((id) => {
       const src = FINDINGS[id].source;
-      return `- \`${id}\` (${get(`fix.severity.${FINDINGS[id].severity}`)}): **${get(`finding.${id}.title`)}.** ${get(`finding.${id}.body`)}${src ? ` ${get("static.source")}: [${get(`finding.${id}.source`)}](${src}).` : ""}`;
+      const also = (FINDINGS[id].also ?? []).map((k) => `[${get(`findingSource.${k}`)}](${SHARED_SOURCES[k]})`).join(", ");
+      return `- \`${id}\` (${get(`fix.severity.${FINDINGS[id].severity}`)}): **${get(`finding.${id}.title`)}.** ${get(`finding.${id}.body`)}${src ? ` ${get("static.source")}: [${get(`finding.${id}.source`)}](${src}).` : ""}${also ? ` ${get("findingSource.also")}: ${also}.` : ""}`;
     }).join("\n"),
     ...GUIDE_GROUPS.flatMap((group) => [
       `## ${get(`fix.group.${group}`)}`,
@@ -239,7 +257,7 @@ export function buildLlms({ en, registry, site, version, locale = "en" }: LlmsIn
         `- [Private app](${base}/install/): checks that never leave your device (Chrome, preview).`,
       ),
       `## Learn`,
-      list(...bySlug("how-it-works", "why-pqc", "migration", "next-steps", "fix", "ai", "scope", "references").map(line)),
+      list(...bySlug("how-it-works", "why-pqc", "timeline", "next-steps", "fix", "ai", "scope", "references").map(line)),
       `## Reference`,
       list(...bySlug("verdicts", "algorithms").map(line)),
       `## Project`,

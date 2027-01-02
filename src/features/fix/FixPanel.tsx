@@ -7,7 +7,7 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrig
 import type { Finding, Protocol, Severity } from "@/core/types";
 import { useI18n } from "@/i18n";
 import { href } from "@/lib/router";
-import { FINDINGS, fixModes } from "./findings";
+import { FINDINGS, SHARED_SOURCES, TIMELINE_PATH, fixModes } from "./findings";
 import { GUIDES, GUIDE_GROUPS, type Guide } from "./guides";
 
 const SEVERITY_VARIANT: Record<Severity, "warn" | "exp" | "neutral" | "outline"> = {
@@ -39,6 +39,7 @@ export function FindingItem({ finding }: { finding: Finding }) {
   const { t } = useI18n();
   const known = finding.id in FINDINGS;
   const source = known ? FINDINGS[finding.id].source : undefined;
+  const also = (known && FINDINGS[finding.id].also) || [];
   return (
     <li className="flex flex-col gap-1 rounded-lg border bg-card p-3">
       <div className="flex flex-wrap items-center gap-2">
@@ -46,10 +47,24 @@ export function FindingItem({ finding }: { finding: Finding }) {
         <span className="font-medium">{known ? t(`finding.${finding.id}.title`) : finding.id}</span>
       </div>
       {known && <p className="text-sm text-muted-foreground">{t(`finding.${finding.id}.body`)}</p>}
-      {source && (
-        <a className="inline-flex items-center gap-1 self-start text-xs text-primary hover:underline" href={source} target="_blank" rel="noopener noreferrer">
-          {t(`finding.${finding.id}.source`)} <ExternalLink className="size-3" aria-hidden />
-        </a>
+      {(source || also.length > 0) && (
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+          {source && (
+            <a className="inline-flex items-center gap-1 text-primary hover:underline" href={source} target="_blank" rel="noopener noreferrer">
+              {t(`finding.${finding.id}.source`)} <ExternalLink className="size-3" aria-hidden />
+            </a>
+          )}
+          {also.map((k) => (
+            <a key={k} className="inline-flex items-center gap-1 text-primary hover:underline" href={SHARED_SOURCES[k]} target="_blank" rel="noopener noreferrer">
+              {t(`findingSource.${k}`)} <ExternalLink className="size-3" aria-hidden />
+            </a>
+          ))}
+          {also.length > 0 && (
+            <a className="text-primary hover:underline" href={href(TIMELINE_PATH)}>
+              {t("findingSource.timeline")}
+            </a>
+          )}
+        </p>
       )}
       <code className="self-start text-[11px] text-muted-foreground">{finding.id}</code>
     </li>

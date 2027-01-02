@@ -273,10 +273,19 @@ export function ResultCard({
           <p className="text-sm">
             <span className="text-muted-foreground">{t("result.cnsa2")}: </span>
             {obs.classification.cnsa2_accepted ? (
-              <span className="font-mono text-[13px]">{t("result.cnsa2Yes", { group: obs.classification.cnsa2_group ?? "ML-KEM-1024" })}</span>
+              <>
+                <span className="font-mono text-[13px]">{t("result.cnsa2Yes", { group: obs.classification.cnsa2_group ?? "ML-KEM-1024" })}</span>
+                {obs.classification.cnsa2_group === "SecP384r1MLKEM1024" && <span className="text-muted-foreground"> {t("result.cnsa2Anssi")}</span>}
+              </>
             ) : (
               <span>{t("result.cnsa2No")}</span>
             )}
+          </p>
+        )}
+        {!!obs.classification.ssh_pq_host_keys?.length && (
+          <p className="text-sm">
+            <span className="text-muted-foreground">{t("result.sshPqHostKey")}: </span>
+            <span className="font-mono text-[13px]">{obs.classification.ssh_pq_host_keys.join(", ")}</span>
           </p>
         )}
         {asset.protocol === "tls" && v !== "unknown" && <p className="text-xs text-muted-foreground">{t("result.cdnNote")}</p>}

@@ -8,14 +8,17 @@ export interface MigrationItem {
   date: string;
   url: string;
   secondary?: boolean;
+  /** When we read it, if later than CHECKED_ON. */
+  checked?: string;
 }
 
-export const MIGRATION: { group: "groupStandards" | "groupUs" | "groupEurope"; items: MigrationItem[] }[] = [
+export const MIGRATION: { group: "groupStandards" | "groupUs" | "groupEurope" | "groupOther"; items: MigrationItem[] }[] = [
   {
     group: "groupStandards",
     items: [
       { key: "nistFips", issuer: "NIST", date: "2024-08-13", url: "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards" },
       { key: "nistHqc", issuer: "NIST", date: "2025-03-11", url: "https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption" },
+      { key: "nistTransitions", issuer: "NIST", date: "2026-12-30", url: "https://csrc.nist.gov/projects/crypto-transitions/timelines", checked: "2027-01-02" },
       { key: "nistIr8547", issuer: "NIST IR 8547", date: "2026-10-27", url: "https://csrc.nist.gov/pubs/ir/8547/final" },
     ],
   },
@@ -32,10 +35,18 @@ export const MIGRATION: { group: "groupStandards" | "groupUs" | "groupEurope"; i
   {
     group: "groupEurope",
     items: [
+      { key: "anssiEcc", issuer: "ANSSI (France)", date: "2026-12-18", url: "https://cyber.gouv.fr/actualites/courbes-elliptiques-et-transition-post-quantique/", checked: "2027-01-02" },
+      { key: "ncscStatement", issuer: "NCSC (UK)", date: "2026-12-30", url: "https://www.ncsc.gov.uk/news/statement-on-algorithms-requiring-post-quantum-cryptography-migration", checked: "2027-01-02" },
       { key: "eu", issuer: "EU NIS Cooperation Group", date: "2025-06-23", url: "https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography" },
       { key: "ncsc", issuer: "NCSC (UK)", date: "2025-03-20", url: "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines" },
       { key: "anssi", issuer: "ANSSI (France)", date: "2024-01-15", url: "https://messervices.cyber.gouv.fr/guides/avis-de-lanssi-sur-la-migration-vers-la-cryptographie-post-quantique-0" },
       { key: "de", issuer: "BMI · BSI (Germany)", date: "2026-10-12", url: "https://www.it-daily.net/shortnews/post-quanten-kryptografie-leitlinie", secondary: true },
+    ],
+  },
+  {
+    group: "groupOther",
+    items: [
+      { key: "asdCurves", issuer: "ASD (Australia)", date: "2026-12-31", url: "https://www.cyber.gov.au/blog/moving-away-from-weakened-cryptographic-algorithms", checked: "2027-01-02" },
     ],
   },
 ];

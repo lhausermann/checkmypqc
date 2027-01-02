@@ -1,7 +1,7 @@
 export const LEARN_ITEMS = [
   { path: "/learn/how-it-works", key: "howItWorks" },
   { path: "/learn/why-pqc", key: "whyPqc" },
-  { path: "/learn/migration", key: "migration" },
+  { path: "/learn/timeline", key: "migration" },
   { path: "/learn/next-steps", key: "nextSteps" },
   { path: "/fix", key: "fix" },
   { path: "/faq", key: "faq" },

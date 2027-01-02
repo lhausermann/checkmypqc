@@ -44,6 +44,8 @@ export interface Classification {
   cnsa2_accepted?: boolean;
   /** TLS: the CNSA 2.0 group accepted (SecP384r1MLKEM1024 or MLKEM1024). */
   cnsa2_group?: string;
+  /** SSH: post-quantum host key types the server offers (ML-DSA or SLH-DSA, hybrids included). */
+  ssh_pq_host_keys?: string[];
   /** Most severe first. Absent on observations made before engine 0.4. */
   findings?: Finding[];
 }

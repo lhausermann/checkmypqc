@@ -52,6 +52,7 @@ pub const CATALOG: &[Finding] = &[
     // Ed25519 among the algorithms to migrate away from on an accelerated timeline.
     f("CMP-TLS-CERT-LEAF-P256", Severity::High),
     f("CMP-TLS-CERT-LEAF-ED25519", Severity::High),
+    f("CMP-TLS-CERT-LEAF-RSA-UNDER-3072", Severity::Low),
     f("CMP-SSH-HOSTKEY-EC", Severity::High),
 ];
 
@@ -117,8 +118,28 @@ pub fn certificates(chain: &[CertInfo]) -> Vec<Finding> {
         v.push(get("CMP-TLS-CERT-LEAF-P256"));
     } else if leaf.key == "Ed25519" {
         v.push(get("CMP-TLS-CERT-LEAF-ED25519"));
+    } else if rsa_bits(&leaf.key).is_some_and(|b| b < 3072) {
+        v.push(get("CMP-TLS-CERT-LEAF-RSA-UNDER-3072"));
     }
     v
+}
+
+/// The modulus size of an "RSA <bits>" key description.
+fn rsa_bits(key: &str) -> Option<u32> {
+    key.strip_prefix("RSA ")?.parse().ok()
+}
+
+/// SSH host key types with a post-quantum signature (ML-DSA or SLH-DSA, alone or in a hybrid),
+/// such as ssh-mldsa44-ed25519.
+pub fn pq_host_keys(offered: &[String]) -> Vec<String> {
+    offered
+        .iter()
+        .filter(|k| {
+            let k = k.to_ascii_lowercase();
+            k.contains("mldsa") || k.contains("slhdsa")
+        })
+        .cloned()
+        .collect()
 }
 
 /// SSH host key types on elliptic curves the US government advises leaving (Ed25519, P-256),
@@ -195,6 +216,32 @@ mod host_key_tests {
     }
 
     #[test]
+    fn pq_host_keys_are_listed() {
+        let s = |v: &[&str]| v.iter().map(|x| x.to_string()).collect::<Vec<_>>();
+        assert_eq!(
+            pq_host_keys(&s(&["ssh-mldsa44-ed25519", "ssh-ed25519", "rsa-sha2-512"])),
+            ["ssh-mldsa44-ed25519"]
+        );
+        assert!(pq_host_keys(&s(&["ssh-ed25519"])).is_empty());
+        // A hybrid host key is not an Ed25519 key.
+        assert!(ssh_host_keys(&s(&["ssh-mldsa44-ed25519", "rsa-sha2-512"]), None).is_empty());
+    }
+
+    #[test]
+    fn rsa_leaf_size() {
+        let cert = |key: &str| CertInfo {
+            key: key.into(),
+            signature: "RSA PKCS#1 with SHA-256".into(),
+            self_signed: false,
+            pq: Some(false),
+        };
+        let ids_of = |k: &str| ids(certificates(&[cert(k), cert("RSA 4096")]));
+        assert_eq!(ids_of("RSA 2048"), ["CMP-TLS-CERT-LEAF-RSA-UNDER-3072"]);
+        assert!(ids_of("RSA 3072").is_empty());
+        assert!(ids_of("RSA 4096").is_empty());
+    }
+
+    #[test]
     fn server_key_severities() {
         assert_eq!(get("CMP-TLS-CERT-LEAF-P256").severity, Severity::High);
         assert_eq!(get("CMP-TLS-CERT-LEAF-ED25519").severity, Severity::High);
@@ -236,22 +283,22 @@ mod tests {
         let p384 = [cert(P256, S384, false), cert("ECDSA P-384", S384, false)];
         assert_eq!(cert_ids(&p384), ["CMP-TLS-CERT-LEAF-P256"]);
         // RSA all the way: nothing.
-        let rsa = [cert("RSA 2048", RSA, false), cert("RSA 2048", RSA, false)];
+        let rsa = [cert("RSA 3072", RSA, false), cert("RSA 3072", RSA, false)];
         assert!(cert_ids(&rsa).is_empty());
         // The last certificate sent is signed with ECDSA-SHA256 by a CA that was not sent.
         let hidden = [
-            cert("RSA 2048", S384, false),
+            cert("RSA 3072", S384, false),
             cert("ECDSA P-384", S256, false),
         ];
         assert_eq!(cert_ids(&hidden), ["CMP-TLS-CERT-CA-P256-LIKELY"]);
         // ... but not when that certificate is a root: its own key is known (P-384 here).
         let root = [
-            cert("RSA 2048", S384, false),
+            cert("RSA 3072", S384, false),
             cert("ECDSA P-384", S256, true),
         ];
         assert!(cert_ids(&root).is_empty());
         // A sent P-256 root counts as a CA.
-        let p256_root = [cert("RSA 2048", S256, false), cert(P256, S256, true)];
+        let p256_root = [cert("RSA 3072", S256, false), cert(P256, S256, true)];
         assert_eq!(cert_ids(&p256_root), ["CMP-TLS-CERT-CA-P256"]);
         assert!(cert_ids(&[]).is_empty());
     }

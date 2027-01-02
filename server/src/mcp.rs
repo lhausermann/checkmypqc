@@ -42,6 +42,8 @@ pub struct Site {
     pub url: String,
     #[serde(rename = "fixGuides")]
     pub fix_guides: String,
+    #[serde(default)]
+    pub timeline: Option<String>,
     pub updates: String,
     pub advisory: String,
     pub privacy: String,
@@ -84,6 +86,34 @@ pub struct FindingText {
     pub source: Option<String>,
     #[serde(rename = "sourceLabel")]
     pub source_label: Option<String>,
+    /// Shared sources that back the finding too (NIST, ANSSI).
+    #[serde(default)]
+    pub also: Vec<LinkText>,
+}
+
+#[derive(Debug, Deserialize, Clone)]
+pub struct LinkText {
+    pub url: String,
+    pub label: String,
+}
+
+impl FindingText {
+    /// "Source: A, url. Also: B, url; C, url." for one line of text.
+    fn sources_line(&self) -> Option<String> {
+        let mut parts = Vec::new();
+        if let (Some(src), Some(label)) = (&self.source, &self.source_label) {
+            parts.push(format!("Source: {label}, {src}."));
+        }
+        if !self.also.is_empty() {
+            let also: Vec<String> = self
+                .also
+                .iter()
+                .map(|l| format!("{}, {}", l.label, l.url))
+                .collect();
+            parts.push(format!("Also: {}.", also.join("; ")));
+        }
+        (!parts.is_empty()).then(|| parts.join(" "))
+    }
 }
 
 #[derive(Debug, Deserialize)]
@@ -435,13 +465,20 @@ impl Mcp {
             lines.push(format!("What a current browser negotiates: {g}."));
         }
         match class.get("cnsa2_accepted").and_then(Value::as_bool) {
-            Some(true) => lines.push(format!(
-                "CNSA 2.0 key exchange (ML-KEM-1024): accepted ({}).",
-                class
+            Some(true) => {
+                let g = class
                     .get("cnsa2_group")
                     .and_then(Value::as_str)
-                    .unwrap_or("ML-KEM-1024")
-            )),
+                    .unwrap_or("ML-KEM-1024");
+                let anssi = if g == "SecP384r1MLKEM1024" {
+                    " This hybrid also fully meets ANSSI's recommendation (curves of at least 384 bits)."
+                } else {
+                    ""
+                };
+                lines.push(format!(
+                    "CNSA 2.0 key exchange (ML-KEM-1024): accepted ({g}).{anssi}"
+                ))
+            }
             Some(false) => lines.push("CNSA 2.0 key exchange (ML-KEM-1024): not accepted.".into()),
             None => {}
         }
@@ -455,6 +492,17 @@ impl Mcp {
             lines.push(format!(
                 "SSH host key types offered: {}.",
                 host_keys.join(", ")
+            ));
+        }
+        let pq_host_keys: Vec<&str> = class
+            .get("ssh_pq_host_keys")
+            .and_then(Value::as_array)
+            .map(|a| a.iter().filter_map(Value::as_str).collect())
+            .unwrap_or_default();
+        if !pq_host_keys.is_empty() {
+            lines.push(format!(
+                "Post-quantum SSH host key offered: {}.",
+                pq_host_keys.join(", ")
             ));
         }
         let findings: Vec<Value> = class
@@ -479,8 +527,8 @@ impl Mcp {
             );
             if let Some(t) = text {
                 line.push_str(&format!(". {}", t.body));
-                if let (Some(src), Some(label)) = (&t.source, &t.source_label) {
-                    line.push_str(&format!(" Source: {label}, {src}"));
+                if let Some(srcs) = t.sources_line() {
+                    line.push_str(&format!(" {srcs}"));
                 }
             }
             lines.push(line);
@@ -530,6 +578,7 @@ impl Mcp {
             "cnsa2_accepted": class.get("cnsa2_accepted"),
             "cnsa2_group": class.get("cnsa2_group"),
             "ssh_host_key_algorithms": ssh_obs.and_then(|s| s.get("host_key_algorithms")),
+            "ssh_pq_host_keys": class.get("ssh_pq_host_keys"),
             "ssh_exchange_host_key": ssh_obs.and_then(|s| s.get("exchange_host_key")),
             "pq_algorithms": class.get("pq_algorithms"),
             "classical_algorithms": class.get("classical_algorithms"),
@@ -787,8 +836,11 @@ impl Mcp {
             ),
             f.body.clone(),
         ];
-        if let (Some(src), Some(label)) = (&f.source, &f.source_label) {
-            out.push(format!("Source: {label}, {src}"));
+        if let Some(srcs) = f.sources_line() {
+            out.push(srcs);
+        }
+        if let (false, Some(t)) = (f.also.is_empty(), &c.site.timeline) {
+            out.push(format!("Deadlines (NIST, ANSSI, EU, UK and others): {t}"));
         }
         match f.fix.as_deref() {
             Some(_) => out.push("Fix: call get_fix_guide with this finding ID and your server, runtime or provider.".into()),

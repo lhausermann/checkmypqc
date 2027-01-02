@@ -17,7 +17,7 @@ use axum::extract::{ConnectInfo, Request, State};
 use axum::handler::HandlerWithoutStateExt;
 use axum::http::{header, HeaderMap, HeaderName, HeaderValue, StatusCode};
 use axum::middleware::{self, Next};
-use axum::response::{IntoResponse, Response};
+use axum::response::{IntoResponse, Redirect, Response};
 use axum::routing::{get, post};
 use axum::{Json, Router};
 use guard::{GuardError, Protocol};
@@ -367,8 +367,24 @@ async fn main() {
         .map(|c| c.trim().to_string())
         .unwrap_or_else(|| default_csp.to_string());
     let csp: &'static str = Box::leak(csp.into_boxed_str());
+    // Pages that moved: old address → new one, in every locale (301 keeps search rankings).
+    let mut moved = Router::new();
+    for (from, to) in [
+        ("/learn/migration/", "/learn/timeline/"),
+        ("/learn/migration", "/learn/timeline/"),
+        ("/llms/migration.md", "/llms/timeline.md"),
+    ] {
+        for lang in ["", "/fr", "/de", "/es", "/it", "/nl"] {
+            let target = format!("{lang}{to}");
+            moved = moved.route(
+                &format!("{lang}{from}"),
+                get(move || async move { Redirect::permanent(&target) }),
+            );
+        }
+    }
     let app = Router::new()
         .route("/healthz", get(|| async { "ok" }))
+        .merge(moved)
         .merge(api)
         .merge(mcp_routes)
         .merge(well_known)
