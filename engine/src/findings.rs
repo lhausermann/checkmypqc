@@ -54,6 +54,8 @@ pub const CATALOG: &[Finding] = &[
     f("CMP-TLS-CERT-LEAF-ED25519", Severity::High),
     f("CMP-TLS-CERT-LEAF-RSA-UNDER-3072", Severity::Low),
     f("CMP-SSH-HOSTKEY-EC", Severity::High),
+    f("CMP-SSH-HOSTKEY-DSA", Severity::High),
+    f("CMP-SSH-KX-WEAK-DH", Severity::High),
 ];
 
 const fn f(id: &'static str, severity: Severity) -> Finding {
@@ -165,6 +167,20 @@ pub fn ssh_host_keys(offered: &[String], exchanged: Option<&str>) -> Vec<Finding
     }
 }
 
+/// Legacy algorithms the US government's statement of 30 December 2026 asks to mitigate
+/// immediately, as an SSH server offers them: DSA host keys (ssh-dss) and 1024-bit finite-field
+/// Diffie-Hellman (diffie-hellman-group1-sha1, which NIST disallows: prime under 2048 bits).
+pub fn ssh_legacy(kex: &[String], host_keys: &[String]) -> Vec<Finding> {
+    let mut v = Vec::new();
+    if host_keys.iter().any(|k| k.starts_with("ssh-dss")) {
+        v.push(get("CMP-SSH-HOSTKEY-DSA"));
+    }
+    if kex.iter().any(|k| k == "diffie-hellman-group1-sha1") {
+        v.push(get("CMP-SSH-KX-WEAK-DH"));
+    }
+    v
+}
+
 /// Findings for an SSH classification, most severe first.
 pub fn ssh(c: &Classification) -> Vec<Finding> {
     let mut v = Vec::new();
@@ -213,6 +229,23 @@ mod host_key_tests {
         );
         assert!(ssh_host_keys(&[], Some("ssh-rsa (rsa-sha2-512)")).is_empty());
         assert!(ssh_host_keys(&[], None).is_empty());
+    }
+
+    #[test]
+    fn legacy_ssh_algorithms() {
+        let s = |v: &[&str]| v.iter().map(|x| x.to_string()).collect::<Vec<_>>();
+        assert_eq!(
+            ids(ssh_legacy(
+                &s(&["curve25519-sha256", "diffie-hellman-group1-sha1"]),
+                &s(&["ssh-rsa", "ssh-dss"])
+            )),
+            ["CMP-SSH-HOSTKEY-DSA", "CMP-SSH-KX-WEAK-DH"]
+        );
+        assert!(ssh_legacy(
+            &s(&["diffie-hellman-group14-sha256"]),
+            &s(&["rsa-sha2-512"])
+        )
+        .is_empty());
     }
 
     #[test]

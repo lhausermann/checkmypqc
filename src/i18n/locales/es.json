@@ -40,7 +40,9 @@
     "faq": "Preguntas frecuentes",
     "faqDesc": "Respuestas directas sobre TLS y SSH poscuánticos: qué comprobar, qué corregir y cuándo.",
     "glossary": "Glosario",
-    "glossaryDesc": "Términos poscuánticos en una o dos frases, con su fuente."
+    "glossaryDesc": "Términos poscuánticos en una o dos frases, con su fuente.",
+    "news": "Novedades",
+    "newsDesc": "Qué ha cambiado en checkmypqc.com y los anuncios que hay detrás."
   },
   "footer": {
     "howItWorks": "Cómo funciona",
@@ -686,6 +688,16 @@
       "title": "La clave RSA del servidor tiene menos de 3072 bits",
       "body": "El certificado del servidor tiene una clave RSA de menos de 3072 bits, normalmente 2048. La ANSSI francesa recomienda al menos 3072 bits a partir de ahora, como hace CNSA 1.0 de la NSA para los sistemas de seguridad nacional. NIST sigue aceptando 2048 bits hasta finales de 2028 y después declara obsoleto RSA. Hoy no se rompe nada: en la próxima renovación, elija RSA-3072 o superior, o P-384 (Certbot: --rsa-key-size 3072, o --key-type ecdsa --elliptic-curve secp384r1).",
       "source": "Dictamen de ANSSI sobre las curvas elípticas y RSA (18 de diciembre de 2026)"
+    },
+    "CMP-SSH-HOSTKEY-DSA": {
+      "title": "El servidor ofrece una clave de host DSA",
+      "body": "El servidor ofrece una clave de host ssh-dss (DSA). La declaración del Gobierno de EE. UU. del 30 de diciembre de 2026 sitúa DSA entre los algoritmos más vulnerables, que hay que mitigar de inmediato, y NIST ya prohíbe DSA para nuevas firmas. OpenSSH eliminó ssh-dss; quite la clave DSA de HostKey y mantenga una clave de host RSA-3072 o ECDSA P-384.",
+      "source": "Declaración conjunta del Gobierno de EE. UU. (30 de diciembre de 2026)"
+    },
+    "CMP-SSH-KX-WEAK-DH": {
+      "title": "El servidor acepta Diffie-Hellman de 1024 bits",
+      "body": "El servidor ofrece diffie-hellman-group1-sha1, un intercambio de claves sobre un grupo de 1024 bits. La declaración del Gobierno de EE. UU. del 30 de diciembre de 2026 pide mitigar de inmediato los grupos Diffie-Hellman obsoletos, y NIST prohíbe los grupos de cuerpo finito de menos de 2048 bits. Quítelo de KexAlgorithms: la configuración de la guía de OpenSSH solo incluye intercambios de claves poscuánticos y actuales.",
+      "source": "Declaración conjunta del Gobierno de EE. UU. (30 de diciembre de 2026)"
     }
   },
   "fix": {
@@ -867,7 +879,8 @@
     "nistTransitions": "Las fechas vigentes: curvas de menos de 384 bits obsoletas desde ahora y prohibidas después de 2027, RSA obsoleto a partir de 2029.",
     "anssiEcc": "Francia: curvas de al menos 384 bits, RSA de al menos 3072 bits e intercambio de claves híbrido lo antes posible.",
     "asdCurves": "Australia: P-256 y Curve25519 ya no son adecuadas; P-384 o P-521 mientras tanto.",
-    "ncscStatement": "El Reino Unido mantiene sus plazos: acciones de máxima prioridad antes del 1 de enero de 2031."
+    "ncscStatement": "El Reino Unido mantiene sus plazos: acciones de máxima prioridad antes del 1 de enero de 2031.",
+    "symbolicFollowUp": "Una lectura de criptografía aplicada de la declaración del 30 de diciembre y de las fechas de NIST: lo que aún se desconoce, por qué DSA, los grupos DH antiguos y los emparejamientos van primero, y la excepción de los híbridos."
   },
   "aiPage": {
     "title": "Usar con asistentes de IA",
@@ -1024,7 +1037,7 @@
     },
     "q21": {
       "q": "¿Sigue siendo seguro X25519 tras la declaración del Gobierno de EE. UU. de diciembre de 2026?",
-      "a": "Dentro de un híbrido, sí: X25519MLKEM768 sigue siendo seguro mientras ML-KEM resista, y por eso los navegadores lo siguen usando y la ANSSI francesa lo acepta para la transición. Por sí solo, no por mucho tiempo: la ASD australiana incluye Curve25519, la curva en la que se basa X25519, entre las curvas que ya no son adecuadas; NIST declaró obsoletas las curvas de menos de 384 bits el 30 de diciembre de 2026; la ANSSI recomienda al menos 384 bits. Si su servidor todavía negocia X25519 sin más, active X25519MLKEM768."
+      "a": "Dentro de un híbrido, sí: X25519MLKEM768 sigue siendo seguro mientras ML-KEM resista. Los calendarios de NIST lo dicen expresamente: después de 2027, una curva prohibida puede seguir siendo una de las entradas de un intercambio de claves híbrido con ML-KEM. Los navegadores lo siguen usando y la ANSSI francesa lo acepta para la transición. Por sí solo, no por mucho tiempo: la ASD australiana cita Curve25519, la curva en la que se basa X25519, entre las curvas que ya no son adecuadas; NIST declaró obsoletas las curvas de menos de 384 bits el 30 de diciembre de 2026; la ANSSI recomienda al menos 384 bits. Si su servidor aún negocia X25519 solo, active X25519MLKEM768."
     },
     "q22": {
       "q": "¿Tengo que sustituir mi certificado P-256?",
@@ -1198,7 +1211,9 @@
       "kx": "Intercambio de claves, por sí solo",
       "sig": "Certificados y claves de host SSH",
       "kxSig": "Intercambio de claves, certificados y claves de host",
-      "certSig": "Certificados"
+      "certSig": "Certificados",
+      "legacySig": "Firmas, heredado",
+      "legacyKx": "Intercambio de claves, heredado"
     },
     "status": {
       "ok": "Recomendado",
@@ -1209,10 +1224,55 @@
       "leave": "Abandonar",
       "below": "Por debajo del tamaño recomendado",
       "notCnsa2": "Insuficiente para CNSA 2.0",
-      "none": "No se pronuncia"
+      "none": "No se pronuncia",
+      "disallowed": "Prohibido ya",
+      "leaveNow": "Abandonar ya"
     },
     "noFinding": "Sin hallazgo",
-    "matrixNote": "Simplificado a partir de las fuentes. NIST clasifica las curvas por tamaño: X25519 tiene menos de 384 bits, como P-256. Para los híbridos, NIST evalúa ML-KEM (ML-KEM-768 es su opción por defecto), y el híbrido conserva la protección de ML-KEM. La columna de la NSA se refiere a los sistemas de seguridad nacional de EE. UU., que necesitan ML-KEM-1024 (CNSA 2.0), o P-384 y RSA-3072 (CNSA 1.0) hasta entonces. La ANSSI acepta para la transición los híbridos basados en curvas de 256 bits.",
+    "matrixNote": "Simplificado a partir de las fuentes. NIST clasifica las curvas por tamaño: X25519 está por debajo de 384 bits, como P-256. NIST también indica que, después de 2027, una curva prohibida puede seguir siendo una de las entradas de un intercambio de claves híbrido con ML-KEM (ML-KEM-768 es su opción por defecto), o una parte de una firma doble. La columna de la NSA se refiere a los sistemas de seguridad nacional de EE. UU., que necesitan ML-KEM-1024 (CNSA 2.0), o P-384 y RSA-3072 (CNSA 1.0) hasta entonces. La ANSSI acepta para la transición híbridos basados en curvas de 256 bits. En TLS, el comprobador aún no evalúa Diffie-Hellman de cuerpo finito en TLS 1.2.",
     "sourcesTitle": "Declaraciones y hojas de ruta"
+  },
+  "news": {
+    "title": "Novedades",
+    "lead": "Qué ha cambiado en checkmypqc.com y los anuncios que hay detrás. Leemos cada fuente nosotros mismos antes de cambiar una comprobación.",
+    "homeTitle": "Novedades",
+    "updated": "Actualizado el {date}",
+    "following": "Seguimos los anuncios de NIST, la NSA, la ANSSI, el NCSC, la ASD, la UE y los navegadores, y actualizamos las comprobaciones cuando cambian.",
+    "all": "Todas las novedades",
+    "feed": "Feed Atom",
+    "items": {
+      "legacySsh": {
+        "title": "SSH: ahora se señalan las claves de host DSA y Diffie-Hellman de 1024 bits",
+        "body": "La declaración de EE. UU. pide mitigar de inmediato DSA y los grupos Diffie-Hellman antiguos. Una comprobación SSH señala ahora las claves de host ssh-dss y diffie-hellman-group1-sha1."
+      },
+      "timeline": {
+        "title": "Un solo calendario para NIST, la ANSSI, la ASD y el NCSC",
+        "body": "NIST ha adelantado sus fechas: P-256 y Ed25519 quedan prohibidas después de 2027. La ANSSI pide curvas de 384 bits y RSA-3072. Una nueva página sitúa todos los plazos en una misma escala, y ahora se señalan las claves RSA de menos de 3072 bits."
+      },
+      "usg": {
+        "title": "El Gobierno de EE. UU. señala P-256 y Ed25519",
+        "body": "Tras la declaración del 30 de diciembre, una clave de servidor P-256 o Ed25519 es un hallazgo de gravedad alta, se comprueban las claves de host SSH y los resultados muestran la compatibilidad con CNSA 2.0."
+      },
+      "nsa": {
+        "title": "El aviso de la NSA, leído en la fuente",
+        "body": "El calendario resume las seis acciones del aviso PP-26-4956 de la NSA, desde el inventario hasta aislar lo que no se puede actualizar."
+      },
+      "index": {
+        "title": "Primer índice PQC mensual",
+        "body": "Cuántos de los 2000 sitios web principales ofrecen intercambio de claves poscuántico, con los datos para descargar."
+      },
+      "chrome": {
+        "title": "El corte de P-256 en Chrome: comprobación de certificados",
+        "body": "Chrome prevé dejar de confiar en las autoridades de certificación P-256 el 15 de marzo de 2027. Cada comprobación lee ahora la cadena de certificados."
+      },
+      "mcp": {
+        "title": "Compruebe desde su asistente de IA",
+        "body": "Claude, ChatGPT y los asistentes de programación pueden comprobar un servicio y explicar los hallazgos a través de nuestro servidor MCP."
+      },
+      "fix": {
+        "title": "Una guía de corrección para cada hallazgo",
+        "body": "Los hallazgos tienen identificadores estables y configuraciones paso a paso para servidores, entornos de ejecución y proveedores en la nube."
+      }
+    }
   }
 }

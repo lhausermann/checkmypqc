@@ -87,7 +87,7 @@ export const LANES: Lane[] = [
 ];
 
 /** A cell of the matrix; label under `timeline.status.<status>`. */
-export type Status = "ok" | "transition" | "interim" | "until2028" | "deprecated" | "leave" | "below" | "notCnsa2" | "none";
+export type Status = "ok" | "transition" | "interim" | "until2028" | "deprecated" | "disallowed" | "leave" | "leaveNow" | "below" | "notCnsa2" | "none";
 
 export const STATUS_TONE: Record<Status, "ok" | "neutral" | "warn" | "outline"> = {
   ok: "ok",
@@ -95,7 +95,9 @@ export const STATUS_TONE: Record<Status, "ok" | "neutral" | "warn" | "outline"> 
   interim: "neutral",
   until2028: "neutral",
   deprecated: "warn",
+  disallowed: "warn",
   leave: "warn",
+  leaveNow: "warn",
   below: "warn",
   notCnsa2: "warn",
   none: "outline",
@@ -113,7 +115,7 @@ export type Column = (typeof COLUMNS)[number]["key"];
 export interface Row {
   /** Algorithm name as written in configurations; use under `timeline.use.<use>`. */
   name: string;
-  use: "tlsKx" | "sshKx" | "kx" | "sig" | "kxSig" | "certSig";
+  use: "tlsKx" | "sshKx" | "kx" | "sig" | "kxSig" | "certSig" | "legacySig" | "legacyKx";
   cells: Record<Column, Status>;
   /** What the checker reports: a finding id, or "pass" (no finding). */
   check: string;
@@ -129,6 +131,8 @@ export const ROWS: Row[] = [
   { name: "P-384", use: "kxSig", cells: { nist: "until2028", nsa: "interim", anssi: "interim", asd: "interim" }, check: "pass" },
   { name: "RSA-2048", use: "certSig", cells: { nist: "until2028", nsa: "below", anssi: "below", asd: "none" }, check: "CMP-TLS-CERT-LEAF-RSA-UNDER-3072" },
   { name: "RSA-3072", use: "certSig", cells: { nist: "until2028", nsa: "interim", anssi: "interim", asd: "none" }, check: "pass" },
+  { name: "DSA (ssh-dss)", use: "legacySig", cells: { nist: "disallowed", nsa: "leaveNow", anssi: "none", asd: "leaveNow" }, check: "CMP-SSH-HOSTKEY-DSA" },
+  { name: "1024-bit DH, RFC 5114 groups", use: "legacyKx", cells: { nist: "disallowed", nsa: "leaveNow", anssi: "none", asd: "leaveNow" }, check: "CMP-SSH-KX-WEAK-DH" },
 ];
 
 const DAY = 86_400_000;

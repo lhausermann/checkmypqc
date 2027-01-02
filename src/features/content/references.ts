@@ -278,6 +278,14 @@ export const REFERENCES: Reference[] = [
     url: "https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography",
   },
   {
+    id: "symbolicFollowUp",
+    group: "context",
+    title: "How to Interpret the NSA's Followup Guidance on Post-Quantum Migration",
+    publisher: "Symbolic Software",
+    date: "2026-12-31",
+    url: "https://symbolic.software/blog/2026-12-31-usg-post-quantum-follow-up/",
+  },
+  {
     id: "grubbsEssay",
     group: "context",
     title: "Un cri de cœur chiffré: why restricting LLM usage for cryptography research is bad",

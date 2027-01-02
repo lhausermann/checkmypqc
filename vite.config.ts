@@ -8,6 +8,7 @@ import webbundle from "rollup-plugin-webbundle";
 import * as wbnSign from "wbn-sign";
 import { publisher } from "./publisher.config";
 import { buildLlms, type Registry } from "./scripts/llms";
+import { buildNewsFeed } from "./scripts/news-feed";
 import { buildCatalog } from "./scripts/catalog";
 import { indexFiles, indexMarkdown } from "./scripts/index-pages";
 import { prerender, type SsrModule } from "./scripts/prerender";
@@ -58,7 +59,7 @@ function csp(target: "app" | "site", dev: boolean): Plugin {
       // The app gets its CSP from the signed bundle's headers; the dev server needs inline scripts for HMR.
       const tag =
         target === "site" && !dev
-          ? `<meta http-equiv="Content-Security-Policy" content="${siteCsp()}" />\n    <link rel="alternate" type="text/plain" href="/llms.txt" title="Summary for language models (llms.txt)" />\n    <!--seo-->`
+          ? `<meta http-equiv="Content-Security-Policy" content="${siteCsp()}" />\n    <link rel="alternate" type="text/plain" href="/llms.txt" title="Summary for language models (llms.txt)" />\n    <link rel="alternate" type="application/atom+xml" href="/news/feed.xml" title="checkmypqc.com: what\'s new" />\n    <!--seo-->`
           : "";
       return html.replace("<!--csp-->", tag);
     },
@@ -120,6 +121,7 @@ function llms(): Plugin {
       emit("llms.txt", out.index);
       emit("llms-full.txt", out.full);
       for (const p of out.pages) emit(`llms/${p.slug}.md`, p.body);
+      emit("news/feed.xml", buildNewsFeed({ en, base: publisher.siteUrl.replace(/\/$/, "") }));
       // Read by the check server's MCP endpoint (server/src/mcp.rs).
       emit("mcp/catalog.json", JSON.stringify(buildCatalog({ en, site: publisher, version: pkg.version }), null, 1) + "\n");
       // Monthly PQC index: data downloads and the markdown summary (the pages are prerendered React pages).

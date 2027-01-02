@@ -40,7 +40,9 @@
     "faq": "FAQ",
     "faqDesc": "Direct answers about post-quantum TLS and SSH: what to check, fix and when.",
     "glossary": "Glossary",
-    "glossaryDesc": "Post-quantum terms in one or two sentences, with their source."
+    "glossaryDesc": "Post-quantum terms in one or two sentences, with their source.",
+    "news": "What's new",
+    "newsDesc": "What changed on checkmypqc.com, and the announcements behind it."
   },
   "footer": {
     "howItWorks": "How it works",
@@ -684,6 +686,16 @@
       "title": "The server's RSA key is shorter than 3072 bits",
       "body": "The server's certificate has an RSA key shorter than 3072 bits, usually 2048. France's ANSSI recommends at least 3072 bits from now on, as NSA's CNSA 1.0 does for national security systems. NIST still accepts 2048 bits until the end of 2028, then deprecates RSA. Nothing breaks today: at your next renewal, choose RSA-3072 or larger, or P-384 (Certbot: --rsa-key-size 3072, or --key-type ecdsa --elliptic-curve secp384r1).",
       "source": "ANSSI opinion on elliptic curves and RSA (18 December 2026)"
+    },
+    "CMP-SSH-HOSTKEY-DSA": {
+      "title": "The server offers a DSA host key",
+      "body": "The server offers an ssh-dss (DSA) host key. The US government's statement of 30 December 2026 puts DSA among the most vulnerable algorithms, to mitigate immediately, and NIST already disallows DSA for new signatures. OpenSSH removed ssh-dss; remove the DSA key from HostKey and keep an RSA-3072 or ECDSA P-384 host key.",
+      "source": "US government joint statement (30 December 2026)"
+    },
+    "CMP-SSH-KX-WEAK-DH": {
+      "title": "The server accepts 1024-bit Diffie-Hellman",
+      "body": "The server offers diffie-hellman-group1-sha1, a key exchange over a 1024-bit group. The US government's statement of 30 December 2026 asks to mitigate deprecated Diffie-Hellman groups immediately, and NIST disallows finite-field groups under 2048 bits. Remove it from KexAlgorithms: the OpenSSH guide's configuration lists only post-quantum and current key exchanges.",
+      "source": "US government joint statement (30 December 2026)"
     }
   },
   "fix": {
@@ -865,7 +877,8 @@
     "nistTransitions": "The current dates: curves under 384 bits deprecated now and disallowed after 2027, RSA deprecated from 2029.",
     "anssiEcc": "France: curves of at least 384 bits, RSA of at least 3072 bits, hybrid key exchange as soon as possible.",
     "asdCurves": "Australia: P-256 and Curve25519 no longer suitable; P-384 or P-521 in the meantime.",
-    "ncscStatement": "The UK keeps its timelines: highest-priority actions by 1 January 2031."
+    "ncscStatement": "The UK keeps its timelines: highest-priority actions by 1 January 2031.",
+    "symbolicFollowUp": "An applied-cryptography reading of the 30 December statement and NIST's dates: what is still unknown, why DSA, old DH groups and pairings come first, and the hybrid exception."
   },
   "aiPage": {
     "title": "Use with AI assistants",
@@ -994,7 +1007,7 @@
     },
     "q21": {
       "q": "Is X25519 still safe after the US government's December 2026 statement?",
-      "a": "Inside a hybrid, yes: X25519MLKEM768 stays secure as long as ML-KEM holds, which is why browsers keep using it and France's ANSSI accepts it for the transition. Alone, not for long: Australia's ASD names Curve25519, the curve under X25519, among the curves no longer suitable; NIST deprecated curves smaller than 384 bits on 30 December 2026; ANSSI recommends at least 384 bits. If your server still negotiates plain X25519, enable X25519MLKEM768."
+      "a": "Inside a hybrid, yes: X25519MLKEM768 stays secure as long as ML-KEM holds. NIST's timelines say so explicitly: after 2027 a disallowed curve can still be one input of a hybrid key exchange with ML-KEM. Browsers keep using it and France's ANSSI accepts it for the transition. Alone, not for long: Australia's ASD names Curve25519, the curve under X25519, among the curves no longer suitable; NIST deprecated curves smaller than 384 bits on 30 December 2026; ANSSI recommends at least 384 bits. If your server still negotiates plain X25519, enable X25519MLKEM768."
     },
     "q22": {
       "q": "Do I need to replace my P-256 certificate?",
@@ -1196,7 +1209,9 @@
       "kx": "Key exchange, alone",
       "sig": "Certificates and SSH host keys",
       "kxSig": "Key exchange, certificates and host keys",
-      "certSig": "Certificates"
+      "certSig": "Certificates",
+      "legacySig": "Signatures, legacy",
+      "legacyKx": "Key exchange, legacy"
     },
     "status": {
       "ok": "Recommended",
@@ -1207,10 +1222,55 @@
       "leave": "Migrate away",
       "below": "Below the recommended size",
       "notCnsa2": "Not enough for CNSA 2.0",
-      "none": "Not addressed"
+      "none": "Not addressed",
+      "disallowed": "Disallowed now",
+      "leaveNow": "Migrate away now"
     },
     "noFinding": "No finding",
-    "matrixNote": "Simplified from the sources. NIST lists curves by size: X25519 is under 384 bits, like P-256. For hybrids, NIST rates ML-KEM (ML-KEM-768 is its default), and the hybrid keeps ML-KEM's protection. The NSA column is for US national security systems, which need ML-KEM-1024 (CNSA 2.0), or P-384 and RSA-3072 (CNSA 1.0) until then. ANSSI accepts hybrids built on 256-bit curves for the transition.",
+    "matrixNote": "Simplified from the sources. NIST lists curves by size: X25519 is under 384 bits, like P-256. NIST also says that after 2027 a disallowed curve can remain one input of a hybrid key exchange with ML-KEM (ML-KEM-768 is its default), or one part of a dual signature. The NSA column is for US national security systems, which need ML-KEM-1024 (CNSA 2.0), or P-384 and RSA-3072 (CNSA 1.0) until then. ANSSI accepts hybrids built on 256-bit curves for the transition. For TLS, the checker does not yet test finite-field Diffie-Hellman in TLS 1.2.",
     "sourcesTitle": "Statements and roadmaps"
+  },
+  "news": {
+    "title": "What's new",
+    "lead": "What changed on checkmypqc.com, and the announcements behind it. We read each source ourselves before changing a check.",
+    "homeTitle": "What's new",
+    "updated": "Updated {date}",
+    "following": "We follow NIST, the NSA, ANSSI, the NCSC, ASD, the EU and browser announcements, and update the checks when they change.",
+    "all": "All updates",
+    "feed": "Atom feed",
+    "items": {
+      "legacySsh": {
+        "title": "SSH: DSA host keys and 1024-bit Diffie-Hellman now reported",
+        "body": "The US statement asks to mitigate DSA and old Diffie-Hellman groups immediately. An SSH check now reports ssh-dss host keys and diffie-hellman-group1-sha1."
+      },
+      "timeline": {
+        "title": "One timeline for NIST, ANSSI, ASD and the NCSC",
+        "body": "NIST moved its dates: P-256 and Ed25519 are disallowed after 2027. ANSSI asks for 384-bit curves and RSA-3072. A new page puts every deadline on one ruler, and RSA keys under 3072 bits are now reported."
+      },
+      "usg": {
+        "title": "US government names P-256 and Ed25519",
+        "body": "After the 30 December statement, a P-256 or Ed25519 server key is a high finding, SSH host keys are checked, and results show CNSA 2.0 support."
+      },
+      "nsa": {
+        "title": "NSA advisory read at the source",
+        "body": "The timeline summarises the six actions of NSA advisory PP-26-4956, from inventory to isolating what cannot be upgraded."
+      },
+      "index": {
+        "title": "First monthly PQC index",
+        "body": "How many of the top 2,000 websites offer post-quantum key exchange, with the data to download."
+      },
+      "chrome": {
+        "title": "Chrome's P-256 cutoff: certificate checks",
+        "body": "Chrome intends to stop trusting P-256 certificate authorities on 15 March 2027. Each check now reads the certificate chain."
+      },
+      "mcp": {
+        "title": "Check from your AI assistant",
+        "body": "Claude, ChatGPT and coding assistants can check a service and explain findings through our MCP server."
+      },
+      "fix": {
+        "title": "A fix guide for every finding",
+        "body": "Findings have stable IDs and step-by-step configurations for servers, runtimes and cloud providers."
+      }
+    }
   }
 }

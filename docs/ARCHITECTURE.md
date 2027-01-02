@@ -281,6 +281,8 @@ P-256 key, which is reported as likely, not certain.
 | `CMP-TLS-CERT-LEAF-P256` | high | the server's own key is P-256 (US government statement of 30 Dec 2026: migrate on an accelerated timeline; raised from low in engine 0.6) |
 | `CMP-TLS-CERT-LEAF-ED25519` | high | the server's own key is Ed25519 (same statement) |
 | `CMP-TLS-CERT-LEAF-RSA-UNDER-3072` | low | the server's own key is RSA under 3072 bits (ANSSI, CNSA 1.0; NIST accepts 2048 until 2028) |
+| `CMP-SSH-HOSTKEY-DSA` | high | the server offers an `ssh-dss` host key (DSA: "mitigate immediately" in the US statement; NIST disallows DSA signing) |
+| `CMP-SSH-KX-WEAK-DH` | high | the server offers `diffie-hellman-group1-sha1` (1024-bit group; NIST disallows finite-field groups under 2048 bits) |
 | `CMP-SSH-HOSTKEY-EC` | high | the server offers an `ssh-ed25519` or `ecdsa-sha2-nistp256` host key (certificate and `sk-` variants included); without the list, the key it signed with |
 
 The classification also carries `cnsa2_accepted` and `cnsa2_group` (engine 0.6): whether the single-group probes for SecP384r1MLKEM1024 or MLKEM1024 completed (or got a HelloRetryRequest), `false` only when every such probe got a definite refusal. It is shown on the result card, not as a finding, because almost no public site offers it. For SSH, `ssh_pq_host_keys` (engine 0.7) lists the offered host key types with ML-DSA or SLH-DSA in their name, such as `ssh-mldsa44-ed25519`; a hybrid of that kind does not count as an Ed25519 key.

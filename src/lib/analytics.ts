@@ -18,7 +18,7 @@ declare global {
 // Keep in sync with the routes in App.tsx; anything else is reported as "/other".
 const SECTIONS = new Set([
   "/", "/watchlist", "/data", "/algorithms", "/about", "/privacy", "/contact", "/install", "/updates",
-  "/learn", "/learn/how-it-works", "/learn/why-pqc", "/learn/timeline", "/learn/next-steps", "/learn/scope", "/learn/references", "/learn/ai",
+  "/learn", "/learn/how-it-works", "/learn/why-pqc", "/learn/timeline", "/news", "/learn/next-steps", "/learn/scope", "/learn/references", "/learn/ai",
   "/fix", "/findings", "/glossary", "/faq", "/index",
 ]);
 /** Public pages with a public id: fix guides, findings, glossary terms, index months. */

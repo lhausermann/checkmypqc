@@ -45,6 +45,10 @@ export const FINDINGS: Record<string, { protocol: Protocol; severity: Severity; 
   "CMP-TLS-CERT-LEAF-RSA-UNDER-3072": { protocol: "tls", severity: "low", fix: null, source: SHARED_SOURCES.anssi, also: ["nist"] },
   // The fix is a new host key, shown in the OpenSSH guide; not a key exchange mode.
   "CMP-SSH-HOSTKEY-EC": { protocol: "ssh", severity: "high", fix: null, source: USG_FOLLOWUP, also: ["nist", "anssi"] },
+  // Legacy algorithms the statement asks to mitigate immediately. The transition config's
+  // KexAlgorithms line leaves group1 out.
+  "CMP-SSH-HOSTKEY-DSA": { protocol: "ssh", severity: "high", fix: null, source: USG_FOLLOWUP, also: ["nist"] },
+  "CMP-SSH-KX-WEAK-DH": { protocol: "ssh", severity: "high", fix: "transition", source: USG_FOLLOWUP, also: ["nist"] },
 };
 
 export const FINDING_IDS = Object.keys(FINDINGS);

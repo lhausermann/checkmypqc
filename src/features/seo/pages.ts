@@ -94,6 +94,7 @@ export function sitePages(get: Get, locale: string): PageMeta[] {
     const description = get(`learnMenu.${l.key}Desc`);
     pages.push({ path: `/learn/${l.slug}/`, title, description, crumbs: [home, learnRoot], related: [], jsonLd: article(title, description), markdown: l.md && `/llms/${l.md}.md`, frame: true });
   }
+  pages.push({ path: "/news/", title: get("news.title"), description: get("news.lead"), crumbs: [home], related: [], jsonLd: [{ "@type": "CollectionPage", name: get("news.title") }], markdown: "/llms/news.md", frame: true });
   pages.push({ path: "/about/", title: get("about.title"), description: firstSentence(get("about.p1", { publisher: publisher.name })), crumbs: [home], related: [], jsonLd: [{ "@type": "AboutPage", name: get("about.title") }], markdown: "/llms/about.md", frame: true });
   pages.push({ path: "/privacy/", title: get("privacy.title"), description: get("privacy.lead"), crumbs: [home], related: [], jsonLd: article(get("privacy.title"), get("privacy.lead")), markdown: "/llms/privacy.md", frame: true });
   pages.push({ path: "/algorithms/", title: get("registry.title"), description: get("registry.description"), crumbs: [home, learnRoot], related: [], jsonLd: article(get("registry.title"), get("registry.description")), frame: true });

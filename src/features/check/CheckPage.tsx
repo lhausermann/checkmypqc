@@ -10,6 +10,7 @@ import { engineLoadError } from "@/core/engine";
 import { displayHost, formatTarget } from "@/core/asset";
 import type { Asset, AssetInput, Observation, ProgressEvent } from "@/core/types";
 import { ContactCta } from "@/features/contact/ContactCta";
+import { HomeNews } from "@/features/content/NewsList";
 import { useI18n } from "@/i18n";
 import { href } from "@/lib/router";
 import { useApp } from "@/state/app";
@@ -244,6 +245,8 @@ export function CheckPage({ initial }: { initial?: URLSearchParams } = {}) {
           <a href={href("/learn/how-it-works")} className="self-start text-sm text-primary hover:underline">{t("common.learnMore")}</a>
         </section>
       )}
+
+      {phase.kind === "idle" && <HomeNews />}
     </div>
   );
 }

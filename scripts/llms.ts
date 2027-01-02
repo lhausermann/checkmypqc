@@ -6,6 +6,7 @@
 //                          which crawlers and language models cannot read)
 import { CHECKED_ON, MIGRATION } from "../src/features/content/migration";
 import { COLUMNS, ROWS, upcoming } from "../src/features/content/timeline";
+import { NEWS } from "../src/features/content/news";
 import { FINDING_IDS, FINDINGS, SHARED_SOURCES } from "../src/features/fix/findings";
 import { GUIDES, GUIDE_GROUPS, type Guide } from "../src/features/fix/guides";
 import { REFERENCE_GROUPS, REFERENCES } from "../src/features/content/references";
@@ -114,6 +115,11 @@ export function buildLlms({ en, registry, site, version, locale = "en" }: LlmsIn
         .join("\n\n"),
     ]),
     get("migration.disclaimer"),
+  ]);
+
+  add("news", get("news.title"), get("news.lead"), [
+    `${get("news.feed")}: ${base}/news/feed.xml`,
+    NEWS.map((n) => `- **${fmtDate(n.date)}: ${get(`news.items.${n.key}.title`)}.** ${get(`news.items.${n.key}.body`)} ${base}${n.path}/`).join("\n"),
   ]);
 
   add("next-steps", get("learnMenu.nextSteps"), get("learnMenu.nextStepsDesc"), [
@@ -257,7 +263,7 @@ export function buildLlms({ en, registry, site, version, locale = "en" }: LlmsIn
         `- [Private app](${base}/install/): checks that never leave your device (Chrome, preview).`,
       ),
       `## Learn`,
-      list(...bySlug("how-it-works", "why-pqc", "timeline", "next-steps", "fix", "ai", "scope", "references").map(line)),
+      list(...bySlug("how-it-works", "why-pqc", "timeline", "news", "next-steps", "fix", "ai", "scope", "references").map(line)),
       `## Reference`,
       list(...bySlug("verdicts", "algorithms").map(line)),
       `## Project`,

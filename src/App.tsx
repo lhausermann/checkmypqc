@@ -7,6 +7,7 @@ import { AssetPage } from "@/features/asset/AssetPage";
 import { CheckPage } from "@/features/check/CheckPage";
 import { ContactPage } from "@/features/contact/ContactPage";
 import * as Content from "@/features/content/pages";
+import { NewsPage } from "@/features/content/NewsList";
 import { DataPage, useCleanedNotice } from "@/features/data/DataPage";
 import { SharedResultPage } from "@/features/share/SharedResultPage";
 import { RegistrySheet } from "@/features/registry/RegistrySheet";
@@ -31,6 +32,7 @@ function Page({ path, params }: { path: string; params: URLSearchParams }) {
     "/learn/how-it-works": Content.HowItWorksPage,
     "/learn/why-pqc": Content.WhyPqcPage,
     "/learn/timeline": Content.TimelinePage,
+    "/news": NewsPage,
     "/learn/migration": Content.TimelinePage,
     "/learn/next-steps": Content.NextStepsPage,
     "/learn/scope": Content.ScopePage,

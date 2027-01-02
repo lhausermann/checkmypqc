@@ -135,6 +135,10 @@ pub fn classify(obs: &ObservationInput) -> Classification {
             c.findings = findings::ssh(&c);
             if let Some(s) = ssh {
                 c.ssh_pq_host_keys = findings::pq_host_keys(&s.host_key_algorithms);
+                c.findings.extend(findings::ssh_legacy(
+                    &s.kex_algorithms,
+                    &s.host_key_algorithms,
+                ));
                 c.findings.extend(findings::ssh_host_keys(
                     &s.host_key_algorithms,
                     s.exchange_host_key.as_deref(),

@@ -40,7 +40,9 @@
     "faq": "Veelgestelde vragen",
     "faqDesc": "Directe antwoorden over post-quantum TLS en SSH: wat controleren, wat oplossen en wanneer.",
     "glossary": "Woordenlijst",
-    "glossaryDesc": "Post-quantumbegrippen in één of twee zinnen, met hun bron."
+    "glossaryDesc": "Post-quantumbegrippen in één of twee zinnen, met hun bron.",
+    "news": "Nieuw",
+    "newsDesc": "Wat er veranderd is op checkmypqc.com, en de aankondigingen daarachter."
   },
   "footer": {
     "howItWorks": "Hoe het werkt",
@@ -684,6 +686,16 @@
       "title": "De RSA-sleutel van de server is korter dan 3072 bits",
       "body": "Het certificaat van de server heeft een RSA-sleutel korter dan 3072 bits, meestal 2048. Het Franse ANSSI raadt vanaf nu minstens 3072 bits aan, net als CNSA 1.0 van de NSA voor nationale veiligheidssystemen. NIST accepteert 2048 bits nog tot eind 2028 en merkt RSA daarna als verouderd aan. Vandaag gaat er niets stuk: kies bij uw volgende verlenging RSA-3072 of groter, of P-384 (Certbot: --rsa-key-size 3072, of --key-type ecdsa --elliptic-curve secp384r1).",
       "source": "Advies van ANSSI over elliptische krommen en RSA (18 december 2026)"
+    },
+    "CMP-SSH-HOSTKEY-DSA": {
+      "title": "De server biedt een DSA-hostsleutel aan",
+      "body": "De server biedt een ssh-dss-hostsleutel (DSA) aan. De verklaring van de Amerikaanse overheid van 30 december 2026 rekent DSA tot de kwetsbaarste algoritmen, die direct moeten worden aangepakt, en NIST staat DSA al niet meer toe voor nieuwe handtekeningen. OpenSSH heeft ssh-dss verwijderd; haal de DSA-sleutel uit HostKey en behoud een RSA-3072- of ECDSA P-384-hostsleutel.",
+      "source": "Gezamenlijke verklaring van de Amerikaanse overheid (30 december 2026)"
+    },
+    "CMP-SSH-KX-WEAK-DH": {
+      "title": "De server accepteert 1024-bit Diffie-Hellman",
+      "body": "De server biedt diffie-hellman-group1-sha1 aan, een sleuteluitwisseling over een 1024-bit groep. De verklaring van de Amerikaanse overheid van 30 december 2026 vraagt verouderde Diffie-Hellman-groepen direct aan te pakken, en NIST staat eindige-lichaamsgroepen onder 2048 bits niet toe. Verwijder het uit KexAlgorithms: de configuratie in de OpenSSH-handleiding bevat alleen post-quantum en actuele sleuteluitwisselingen.",
+      "source": "Gezamenlijke verklaring van de Amerikaanse overheid (30 december 2026)"
     }
   },
   "fix": {
@@ -865,7 +877,8 @@
     "nistTransitions": "De huidige data: krommen onder 384 bits nu verouderd en na 2027 niet meer toegestaan, RSA verouderd vanaf 2029.",
     "anssiEcc": "Frankrijk: krommen van minstens 384 bits, RSA van minstens 3072 bits, hybride sleuteluitwisseling zo snel mogelijk.",
     "asdCurves": "Australië: P-256 en Curve25519 niet langer geschikt; intussen P-384 of P-521.",
-    "ncscStatement": "Het Verenigd Koninkrijk houdt vast aan zijn tijdlijnen: acties met de hoogste prioriteit uiterlijk op 1 januari 2031."
+    "ncscStatement": "Het Verenigd Koninkrijk houdt vast aan zijn tijdlijnen: acties met de hoogste prioriteit uiterlijk op 1 januari 2031.",
+    "symbolicFollowUp": "Een lezing vanuit de toegepaste cryptografie van de verklaring van 30 december en de data van NIST: wat nog onbekend is, waarom DSA, oude DH-groepen en pairings eerst aan de beurt zijn, en de uitzondering voor hybriden."
   },
   "aiPage": {
     "title": "Gebruiken met AI-assistenten",
@@ -1022,7 +1035,7 @@
     },
     "q21": {
       "q": "Is X25519 nog veilig na de verklaring van de Amerikaanse overheid van december 2026?",
-      "a": "In een hybride wel: X25519MLKEM768 blijft veilig zolang ML-KEM standhoudt, daarom blijven browsers het gebruiken en accepteert het Franse ANSSI het voor de overgang. Alleen niet lang meer: het Australische ASD noemt Curve25519, de kromme onder X25519, bij de krommen die niet langer geschikt zijn; NIST heeft krommen kleiner dan 384 bits op 30 december 2026 als verouderd aangemerkt; ANSSI raadt minstens 384 bits aan. Onderhandelt uw server nog alleen X25519, schakel dan X25519MLKEM768 in."
+      "a": "Binnen een hybride, ja: X25519MLKEM768 blijft veilig zolang ML-KEM standhoudt. De tijdlijnen van NIST zeggen dat expliciet: na 2027 mag een niet meer toegestane kromme nog één invoer zijn van een hybride sleuteluitwisseling met ML-KEM. Browsers blijven het gebruiken en het Franse ANSSI accepteert het voor de overgang. Alleen, niet lang meer: het Australische ASD noemt Curve25519, de kromme onder X25519, bij de krommen die niet langer geschikt zijn; NIST heeft krommen kleiner dan 384 bits op 30 december 2026 als verouderd aangemerkt; ANSSI raadt minstens 384 bits aan. Onderhandelt uw server nog alleen X25519, schakel dan X25519MLKEM768 in."
     },
     "q22": {
       "q": "Moet ik mijn P-256-certificaat vervangen?",
@@ -1196,7 +1209,9 @@
       "kx": "Sleuteluitwisseling, alleen",
       "sig": "Certificaten en SSH-hostsleutels",
       "kxSig": "Sleuteluitwisseling, certificaten en hostsleutels",
-      "certSig": "Certificaten"
+      "certSig": "Certificaten",
+      "legacySig": "Handtekeningen, legacy",
+      "legacyKx": "Sleuteluitwisseling, legacy"
     },
     "status": {
       "ok": "Aanbevolen",
@@ -1207,10 +1222,55 @@
       "leave": "Afstappen",
       "below": "Onder de aanbevolen omvang",
       "notCnsa2": "Niet voldoende voor CNSA 2.0",
-      "none": "Niet behandeld"
+      "none": "Niet behandeld",
+      "disallowed": "Nu niet meer toegestaan",
+      "leaveNow": "Nu afstappen"
     },
     "noFinding": "Geen bevinding",
-    "matrixNote": "Vereenvoudigd ten opzichte van de bronnen. NIST deelt krommen in naar omvang: X25519 zit onder 384 bits, net als P-256. Voor hybrides beoordeelt NIST ML-KEM (ML-KEM-768 is de standaard), en de hybride behoudt de bescherming van ML-KEM. De NSA-kolom geldt voor Amerikaanse nationale veiligheidssystemen, die ML-KEM-1024 nodig hebben (CNSA 2.0), of tot die tijd P-384 en RSA-3072 (CNSA 1.0). ANSSI accepteert hybrides op basis van 256-bitskrommen voor de overgang.",
+    "matrixNote": "Vereenvoudigd op basis van de bronnen. NIST deelt krommen in naar grootte: X25519 zit onder 384 bits, net als P-256. NIST zegt ook dat een niet meer toegestane kromme na 2027 één invoer mag blijven van een hybride sleuteluitwisseling met ML-KEM (ML-KEM-768 is de standaard), of één deel van een dubbele handtekening. De NSA-kolom geldt voor Amerikaanse nationale veiligheidssystemen, die ML-KEM-1024 (CNSA 2.0) nodig hebben, of tot die tijd P-384 en RSA-3072 (CNSA 1.0). ANSSI accepteert voor de overgang hybriden op basis van 256-bit krommen. Voor TLS test de controle eindige-lichaams-Diffie-Hellman in TLS 1.2 nog niet.",
     "sourcesTitle": "Verklaringen en roadmaps"
+  },
+  "news": {
+    "title": "Nieuw",
+    "lead": "Wat er veranderd is op checkmypqc.com, en de aankondigingen daarachter. We lezen elke bron zelf voordat we een controle aanpassen.",
+    "homeTitle": "Nieuw",
+    "updated": "Bijgewerkt op {date}",
+    "following": "We volgen de aankondigingen van NIST, de NSA, ANSSI, het NCSC, ASD, de EU en browsers, en passen de controles aan als die veranderen.",
+    "all": "Alle updates",
+    "feed": "Atom-feed",
+    "items": {
+      "legacySsh": {
+        "title": "SSH: DSA-hostsleutels en 1024-bit Diffie-Hellman worden nu gemeld",
+        "body": "De Amerikaanse verklaring vraagt DSA en oude Diffie-Hellman-groepen direct aan te pakken. Een SSH-controle meldt nu ssh-dss-hostsleutels en diffie-hellman-group1-sha1."
+      },
+      "timeline": {
+        "title": "Eén tijdlijn voor NIST, ANSSI, ASD en het NCSC",
+        "body": "NIST heeft zijn data verschoven: P-256 en Ed25519 zijn na 2027 niet meer toegestaan. ANSSI vraagt om 384-bit krommen en RSA-3072. Een nieuwe pagina zet alle deadlines op één tijdas, en RSA-sleutels onder 3072 bits worden nu gemeld."
+      },
+      "usg": {
+        "title": "Amerikaanse overheid noemt P-256 en Ed25519",
+        "body": "Na de verklaring van 30 december is een P-256- of Ed25519-serversleutel een bevinding met hoge ernst, worden SSH-hostsleutels gecontroleerd en tonen de resultaten ondersteuning voor CNSA 2.0."
+      },
+      "nsa": {
+        "title": "NSA-advies gelezen bij de bron",
+        "body": "De tijdlijn vat de zes acties van NSA-advies PP-26-4956 samen, van inventarisatie tot het isoleren van wat niet kan worden bijgewerkt."
+      },
+      "index": {
+        "title": "Eerste maandelijkse PQC-index",
+        "body": "Hoeveel van de 2.000 grootste websites post-quantum sleuteluitwisseling aanbieden, met de gegevens om te downloaden."
+      },
+      "chrome": {
+        "title": "Chrome stopt met P-256: certificaatcontroles",
+        "body": "Chrome is van plan op 15 maart 2027 P-256-certificaatautoriteiten niet langer te vertrouwen. Elke controle leest nu de certificaatketen."
+      },
+      "mcp": {
+        "title": "Controleer vanuit uw AI-assistent",
+        "body": "Claude, ChatGPT en programmeerassistenten kunnen via onze MCP-server een dienst controleren en bevindingen uitleggen."
+      },
+      "fix": {
+        "title": "Een oplossingsgids voor elke bevinding",
+        "body": "Bevindingen hebben vaste ID's en stapsgewijze configuraties voor servers, runtimes en cloudproviders."
+      }
+    }
   }
 }
